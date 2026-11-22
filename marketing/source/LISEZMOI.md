@@ -5,14 +5,14 @@ Vidéos verticales 1080 × 1920, 30 images/seconde, sans son (la musique s'ajout
 - `../foyo-tiktok-intro.mp4` : 2,5 s, logo sur fond blanc, puis un volet bleu fait la transition vers la vidéo.
 - `../foyo-tiktok-outro.mp4` : 5,4 s, à placer en fin de vidéo. Le volet bleu ouvre sur « Tout votre logement, en location. » écrit mot à mot, pendant que les produits défilent en coupes rapides ; puis le logo, « Livré et installé la veille de votre arrivée. » et « Lien en bio ».
 
-- `../foyo-pub-10s.mp4` : 10 s, pub complète calée sur le jingle Suno. 0–3,8 s : « Électroménager », « TV », « Consoles » avec les produits ; 3,8–6 s : volet bleu « Livrés et installés avant votre arrivée. » ; 6,2 s : le logo se forme (le toit tombe vers 7 s, à caler sur « Fo-yo ») ; 7,4 s : « Chez vous, dès le premier jour. » jusqu'à la fin.
+- `../foyo-pub-musique.mp4` : 12,84 s, pub complète avec la musique Suno (`foyo-musique.mp3`). `../foyo-pub-sans-son.mp4` : la même sans son. Chaque changement tombe sur un temps fort de la musique : catégories et produits (0,1 · 1,0 · 2,1 · 3,3 · 4,3 · 5,5 s), volet bleu « Livrés et installés avant votre arrivée. » sur le gros coup de 6,6 s, sortie dans le silence de 9,2 s, toit du logo posé sur le coup de 10,2 s, slogan « Chez vous, dès le premier jour. » puis pulsation sur le coup final de 11,9 s. Photos produits : `hq_*.jpg`, versions 1600 px recadrées des images du site.
 
 Pour modifier un texte (accroche, arguments, « Lien en bio ») : éditez `anim.html` (fonction `build`), puis depuis ce dossier :
 
 ```
 node render.js intro 2.5
 node render.js outro2 5.4
-node render.js pub 10
+node render.js pub 12.84
 ffmpeg -framerate 30 -i f_outro2/%04d.png -c:v libx264 -pix_fmt yuv420p -crf 17 ../foyo-tiktok-outro.mp4
 ```
 
