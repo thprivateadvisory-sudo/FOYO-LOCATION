@@ -39,7 +39,14 @@
 #slog .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:10px}#slog .w span{display:inline-block}
 #slog .c{color:#183BCC}
 #ul2{position:absolute;height:12px;background:#183BCC;border-radius:6px}
-</style></head><body><div id="st"><div id="bg"></div><div id="logo"></div><div id="line"></div><div id="tag"></div><div id="h1"></div><div id="h2"></div><div class="pills" id="pills"></div><div id="cta"></div><div id="hl"></div><div id="ul"></div><div id="prod"></div><div id="sub"></div><div id="bio"></div><div id="kick"></div><div id="cat"></div><div id="prod2"></div><div id="wipe"></div><div id="msg"></div><div id="slog"></div><div id="ul2"></div></div>
+#tz{position:absolute;inset:0;display:none}
+#tzr{position:absolute;left:390px;width:300px}
+#tz1{position:absolute;left:0;right:0;top:820px;text-align:center;font:800 150px/1.05 "Sora";letter-spacing:-5px;color:#fff}
+#tz1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:14px}#tz1 .w span{display:inline-block}
+#tz1 .c{color:#8FA4FF}
+#dots i{font-style:normal;color:#8FA4FF;display:inline-block}
+#tz2{position:absolute;left:0;right:0;top:1250px;text-align:center;font:700 40px "Plus Jakarta Sans";color:#8C97AD;letter-spacing:-.2px}
+</style></head><body><div id="st"><div id="bg"></div><div id="logo"></div><div id="line"></div><div id="tag"></div><div id="h1"></div><div id="h2"></div><div class="pills" id="pills"></div><div id="cta"></div><div id="hl"></div><div id="ul"></div><div id="prod"></div><div id="sub"></div><div id="bio"></div><div id="kick"></div><div id="cat"></div><div id="prod2"></div><div id="wipe"></div><div id="msg"></div><div id="slog"></div><div id="ul2"></div><div id="tz"><img id="tzr" src="roof.png"><div id="tz1"><span class="w"><span>Bientôt</span></span><br><span class="w"><span class="c">disponible</span></span><span id="dots"><i>.</i><i>.</i><i>.</i></span></div><div id="tz2">Électroménager · TV · Consoles · Smartphones</div></div></div>
 <script>
 const LAY={"letters": [[532, 145, 738, 557], [723, 252, 1048, 568], [1024, 254, 1358, 647], [1314, 249, 1640, 568]], "roof": [738, 144, 1038, 279]};
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
@@ -61,6 +68,7 @@ function build(mode){MODE=mode;const lg=document.getElementById("logo");lg.inner
     sub.innerHTML="Livré et installé<br>la veille de votre arrivée.";
     bio.innerHTML=`Lien en bio<svg viewBox="0 0 24 24" fill="none" stroke="#183BCC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>`;
   }
+  if(mode==="teaser"){bg.style.background="#101A2C";tz.style.display="block";wipe.style.background="#FFFFFF";wipe.style.zIndex=5;lg.innerHTML=""}
   if(mode==="pub"){
     kick.innerHTML="En location avec <b>option d'achat</b>";
     cat.innerHTML=["Électroménager","TV","Consoles","Smartphones"].map(w=>`<span>${w}</span>`).join("");
@@ -90,6 +98,15 @@ function render(t){
     const lt=prog(t,1.2,1.6);const lw=520*eOut(lt);line.style.cssText=`left:${540-lw/2}px;top:1120px;width:${lw}px;opacity:${lt>0?1:0}`;
     const tg=eOut(prog(t,1.3,1.75));tag.style.cssText=`top:1160px;opacity:${tg};transform:translateY(${(1-tg)*30}px)`;
     const w=eInOut(prog(t,2.05,2.5));wipe.style.top=(1920*(1-w))+"px";
+  }else if(MODE==="teaser"){
+    // 3 s : « Bientôt disponible... » puis volet blanc vers la pub
+    const r=prog(t,0.15,0.75);tzr.style.top=(660-520*(1-eBounce(r)))+"px";tzr.style.opacity=r>0?1:0;
+    [...tz1.querySelectorAll(".w > span")].forEach((e,i)=>{const p=eOut(prog(t,0.55+i*0.18,0.95+i*0.18));e.style.transform=`translateY(${(1-p)*115}%)`});
+    [...dots.children].forEach((d,i)=>{const a=1.15+i*0.18;const p=eBack(prog(t,a,a+0.25));const b=t>1.9?Math.max(0,Math.sin((t-1.9-i*0.15)*Math.PI*2/0.9))*14:0;
+      d.style.opacity=clamp(prog(t,a,a+0.1));d.style.transform=`translateY(${(1-p)*40-b}px)`});
+    const k=eOut(prog(t,1.5,1.9));tz2.style.opacity=k;tz2.style.transform=`translateY(${(1-k)*25}px)`;
+    const z=1+0.03*prog(t,0,3);tz.style.transform=`scale(${z})`;
+    const w=eInOut(prog(t,2.55,3.0));wipe.style.top=(1920*(1-w))+"px";
   }else if(MODE==="pub"){
     // Calé sur la musique Suno (12,84 s). Temps forts : 0,1 · 1,0 · 2,1 · 3,3 · 4,3 · 5,5 · 6,6 · silence 9,2 · gros coup 10,2 · 11,1 · 11,9
     const k=eOut(prog(t,0.1,0.4));kick.style.opacity=k;kick.style.transform=`translateY(${(1-k)*25}px)`;
