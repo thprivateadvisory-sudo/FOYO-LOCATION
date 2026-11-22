@@ -26,7 +26,20 @@
 #sub{position:absolute;left:0;right:0;text-align:center;font:600 50px/1.3 "Plus Jakarta Sans";color:#3C475C;letter-spacing:-.5px}
 #bio{position:absolute;left:0;right:0;text-align:center;font:800 52px "Sora";letter-spacing:-1.5px;color:#183BCC}
 #bio svg{width:44px;height:44px;vertical-align:-8px;margin-left:10px}
-</style></head><body><div id="st"><div id="bg"></div><div id="logo"></div><div id="line"></div><div id="tag"></div><div id="h1"></div><div id="h2"></div><div class="pills" id="pills"></div><div id="cta"></div><div id="hl"></div><div id="ul"></div><div id="prod"></div><div id="sub"></div><div id="bio"></div><div id="wipe"></div></div>
+#kick{position:absolute;left:0;right:0;top:250px;text-align:center;font:700 46px "Plus Jakarta Sans";color:#6B7488;letter-spacing:-.3px}
+#kick b{color:#183BCC}
+#cat{position:absolute;left:0;right:0;top:330px;height:200px;overflow:hidden}
+#cat span{position:absolute;left:0;right:0;text-align:center;font:800 118px/190px "Sora";letter-spacing:-4px;color:#101A2C}
+#prod2{position:absolute;left:90px;top:640px;width:900px;height:900px}
+#prod2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#msg{position:absolute;left:0;right:0;top:700px;text-align:center;font:800 104px/1.08 "Sora";letter-spacing:-3.5px;color:#fff}
+#msg .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:10px}#msg .w span{display:inline-block}
+#msg .c{color:#8FA4FF}
+#slog{position:absolute;left:0;right:0;top:1130px;text-align:center;font:800 84px/1.1 "Sora";letter-spacing:-3px;color:#101A2C}
+#slog .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:10px}#slog .w span{display:inline-block}
+#slog .c{color:#183BCC}
+#ul2{position:absolute;height:12px;background:#183BCC;border-radius:6px}
+</style></head><body><div id="st"><div id="bg"></div><div id="logo"></div><div id="line"></div><div id="tag"></div><div id="h1"></div><div id="h2"></div><div class="pills" id="pills"></div><div id="cta"></div><div id="hl"></div><div id="ul"></div><div id="prod"></div><div id="sub"></div><div id="bio"></div><div id="kick"></div><div id="cat"></div><div id="prod2"></div><div id="wipe"></div><div id="msg"></div><div id="slog"></div><div id="ul2"></div></div>
 <script>
 const LAY={"letters": [[532, 145, 738, 557], [723, 252, 1048, 568], [1024, 254, 1358, 647], [1314, 249, 1640, 568]], "roof": [738, 144, 1038, 279]};
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
@@ -47,6 +60,14 @@ function build(mode){MODE=mode;const lg=document.getElementById("logo");lg.inner
     prod.innerHTML=["p_fr2","p_ll1","p_tv43","p_ps5","p_iph16"].map(p=>`<img src="${p}.jpg">`).join("");
     sub.innerHTML="Livré et installé<br>la veille de votre arrivée.";
     bio.innerHTML=`Lien en bio<svg viewBox="0 0 24 24" fill="none" stroke="#183BCC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>`;
+  }
+  if(mode==="pub"){
+    kick.innerHTML="En location avec <b>option d'achat</b>";
+    cat.innerHTML=["Électroménager","TV","Consoles"].map(w=>`<span>${w}</span>`).join("");
+    prod2.innerHTML=["p_fr2","p_ll1","p_tv43","p_ps5"].map(p=>`<img src="${p}.jpg">`).join("");
+    const wr=(a,c)=>a.map(x=>`<span class="w"><span class="${c||""}">${x}</span></span>`).join(" ");
+    msg.innerHTML=wr(["Livrés","et"])+"<br>"+wr(["installés"])+"<br>"+wr(["avant","votre"],"c")+"<br>"+wr(["arrivée."],"c");
+    slog.innerHTML=wr(["Chez","vous,"])+"<br>"+wr(["dès","le","premier","jour."],"c");
   }
   if(mode==="intro"){tag.textContent="Électroménager, TV & high-tech en location"}
   else if(mode==="outro"){h1.textContent="Votre logement équipé";h2.textContent="avant même d'y entrer.";
@@ -69,6 +90,32 @@ function render(t){
     const lt=prog(t,1.2,1.6);const lw=520*eOut(lt);line.style.cssText=`left:${540-lw/2}px;top:1120px;width:${lw}px;opacity:${lt>0?1:0}`;
     const tg=eOut(prog(t,1.3,1.75));tag.style.cssText=`top:1160px;opacity:${tg};transform:translateY(${(1-tg)*30}px)`;
     const w=eInOut(prog(t,2.05,2.5));wipe.style.top=(1920*(1-w))+"px";
+  }else if(MODE==="pub"){
+    // Scène 1 (0–3.8 s) : catégories + produits en coupes rapides
+    const k=eOut(prog(t,0.1,0.45));kick.style.opacity=k;kick.style.transform=`translateY(${(1-k)*25}px)`;
+    const W=[[0.15,1.55],[1.55,2.6],[2.6,3.9]];
+    [...cat.children].forEach((e,i)=>{const [a,b]=W[i];const inn=eOut(prog(t,a,a+0.35));const out=i<2?eInOut(prog(t,b-0.22,b)):0;
+      e.style.transform=`translateY(${(1-inn)*105-out*105}%)`;});
+    const P2=[[0.3,0.95],[0.95,1.6],[1.6,2.65],[2.65,3.9]];
+    [...prod2.children].forEach((im,i)=>{const [a,b]=P2[i];const on=t>=a&&t<b;const ph=eOut(prog(t,a,a+0.25));
+      im.style.opacity=on?1:0;im.style.transform=`scale(${0.9+0.1*ph}) translateY(${(t-a)*-12}px)`;});
+    const gone=t>=4.0?'hidden':'visible';kick.style.visibility=cat.style.visibility=prod2.style.visibility=gone;
+    // Volet bleu (3.6–4.0) puis sortie vers le haut (6.0–6.45)
+    const wi=eInOut(prog(t,3.6,4.0)),wo=eInOut(prog(t,6.0,6.45));
+    wipe.style.top=(1920*(1-wi)-1920*wo)+"px";
+    // Scène 2 : « Livrés et installés avant votre arrivée. »
+    [...msg.querySelectorAll(".w > span")].forEach((e,i)=>{const p=eOut(prog(t,3.9+i*0.17,4.3+i*0.17));e.style.transform=`translateY(${(1-p)*115}%)`});
+    msg.style.transform=`translateY(${-1920*wo}px)`;
+    // Scène 3 : logo + slogan
+    const P=place(0.72,540,800);const show=t>=6.15;
+    LAY.letters.forEach((b,i)=>{const p=prog(t,6.2+i*0.08,6.65+i*0.08);set(document.getElementById("L"+i),P(b),0,(1-eBack(p))*150,1,0,show?clamp(p*3):0)});
+    const pr=prog(t,6.75,7.25);const sq=pr>0.55&&pr<0.75?1-0.18*Math.sin(Math.PI*(pr-0.55)/0.2):1;
+    set(document.getElementById("R"),P(LAY.roof),0,-500*(1-eBounce(pr)),1,0,pr>0?1:0,sq);
+    [...slog.querySelectorAll(".w > span")].forEach((e,i)=>{const p=eOut(prog(t,7.35+i*0.12,7.75+i*0.12));e.style.transform=`translateY(${(1-p)*115}%)`});
+    const last=slog.querySelectorAll(".c");const r1=last[0].getBoundingClientRect(),r2=last[last.length-1].getBoundingClientRect();
+    const u=eOut(prog(t,8.1,8.5));ul2.style.cssText=`left:${r1.left}px;top:${r1.bottom+4}px;width:${(r2.right-r1.left)*u}px;opacity:${u>0?1:0}`;
+    // léger zoom de fin
+    const z=1+0.02*prog(t,7.2,10);document.getElementById("logo").style.cssText=`position:absolute;inset:0;transform:scale(${z});transform-origin:540px 800px`;
   }else if(MODE==="outro2"){
     const w=eInOut(prog(t,0,0.4));wipe.style.top=(-1920*w)+"px";
     const out=eInOut(prog(t,2.35,2.75));
