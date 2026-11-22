@@ -7,7 +7,7 @@ Vidéos verticales 1080 × 1920, 30 images/seconde, sans son (la musique s'ajout
 
 - `../foyo-pub-musique.mp4` : 12,84 s, pub complète avec la musique Suno (`foyo-musique.mp3`). `../foyo-pub-sans-son.mp4` : la même sans son. Chaque changement tombe sur un temps fort de la musique : catégories et produits (0,1 · 1,0 · 2,1 · 3,3 · 4,3 · 5,5 s), volet bleu « Livrés et installés avant votre arrivée. » sur le gros coup de 6,6 s, sortie dans le silence de 9,2 s, toit du logo posé sur le coup de 10,2 s, slogan « Chez vous, dès le premier jour. » puis pulsation sur le coup final de 11,9 s. Photos produits : `hq_*.jpg`, versions 1600 px recadrées des images du site.
 
-- `../foyo-teaser-pub-musique.mp4` : 15,84 s, teaser « Bientôt disponible... » (3 s, fond bleu nuit, sans musique) puis la pub ; la musique démarre à 3 s. `../foyo-teaser-pub-sans-son.mp4` : la même sans son.
+- `../foyo-teaser-pub-musique.mp4` : 15,84 s, teaser « Bientôt disponible... » (3 s, fond bleu nuit) puis la pub. Sur le teaser : les 3 premières secondes de la musique à l'envers, étouffées et en crescendo (effet bande-annonce) ; la musique démarre en plein à 3 s sur le volet blanc. `../foyo-teaser-pub-sans-son.mp4` : la même sans son.
 
 Pour modifier un texte (accroche, arguments, « Lien en bio ») : éditez `anim.html` (fonction `build`), puis depuis ce dossier :
 
