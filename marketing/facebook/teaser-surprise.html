@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1080px;overflow:hidden}
+body{background:#2338C8;font-family:"Plus Jakarta Sans",sans-serif;color:#fff;position:relative}
+.top{position:absolute;top:58px;left:76px;right:76px;display:flex;justify-content:space-between;font-weight:700;font-size:17px;letter-spacing:.22em}
+.glow{position:absolute;left:50%;top:430px;width:900px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 60%)}
+svg.roof{position:absolute;left:0;top:0}
+.dots i{position:absolute;border-radius:50%;background:#fff}
+.content{position:absolute;top:418px;left:0;right:0;text-align:center}
+.kicker{display:inline-block;font-weight:800;font-size:19px;letter-spacing:.26em;background:#fff;color:#2338C8;padding:12px 26px;border-radius:999px;margin-bottom:34px}
+h1{font-family:Sora,sans-serif;font-weight:800;font-size:112px;line-height:.98;letter-spacing:-.045em}
+h1 span{color:#B9C3F8;display:block}
+.sub{margin-top:34px;font-family:Sora,sans-serif;font-weight:700;font-size:36px;letter-spacing:-.01em}
+.sub b{color:#FFD45C}
+.small{margin-top:16px;font-size:23px;line-height:1.45;opacity:.9;font-weight:500}
+.bottom{position:absolute;left:76px;right:76px;bottom:62px;border-top:2px solid rgba(255,255,255,.28);padding-top:34px;display:flex;justify-content:space-between;align-items:center}
+.bottom img{height:58px}
+.bottom div{font-weight:700;font-size:17px;letter-spacing:.22em}
+</style></head><body>
+<div class="top"><span>N° 002</span><span>DÉCEMBRE 2026</span></div>
+<div class="glow"></div>
+
+<!-- toit + cadeau -->
+<svg class="roof" width="1080" height="420" viewBox="0 0 1080 420">
+  <path d="M-20 300 L540 40 L1100 300" fill="none" stroke="#fff" stroke-width="54" stroke-linejoin="round"/>
+  <g transform="translate(540 250)">
+    <!-- couvercle -->
+    <rect x="-118" y="-64" width="236" height="52" rx="10" fill="#FFD45C"/>
+    <!-- boite -->
+    <rect x="-100" y="-12" width="200" height="150" rx="10" fill="#fff"/>
+    <rect x="-20" y="-12" width="40" height="150" fill="#FFD45C"/>
+    <rect x="-20" y="-64" width="40" height="52" fill="#fff"/>
+    <!-- noeud -->
+    <path d="M0 -64 C -40 -130 -110 -110 -78 -76 C -60 -60 -24 -64 0 -64 Z" fill="#fff"/>
+    <path d="M0 -64 C 40 -130 110 -110 78 -76 C 60 -60 24 -64 0 -64 Z" fill="#fff"/>
+    <circle cx="0" cy="-66" r="14" fill="#FFD45C"/>
+    <!-- point d'interrogation -->
+    <text x="-60" y="96" font-family="Sora" font-weight="800" font-size="84" fill="#2338C8" text-anchor="middle">?</text>
+  </g>
+</svg>
+<div class="dots">
+  <i style="left:300px;top:190px;width:14px;height:14px;background:#FFD45C"></i>
+  <i style="left:770px;top:170px;width:10px;height:10px"></i>
+  <i style="left:820px;top:260px;width:16px;height:16px;background:#B9C3F8"></i>
+  <i style="left:250px;top:300px;width:9px;height:9px"></i>
+  <i style="left:715px;top:330px;width:8px;height:8px;background:#FFD45C"></i>
+  <i style="left:355px;top:345px;width:12px;height:12px;background:#B9C3F8"></i>
+</div>
+
+<div class="content">
+  <div class="kicker">LE COMPTE À REBOURS EST LANCÉ</div>
+  <h1>Plus que<span>quelques jours.</span></h1>
+  <div class="sub">Et on a déjà <b>une surprise</b> pour vous.</div>
+  <div class="small">Le lancement officiel de Foyo approche.<br>Abonnez-vous pour être les premiers informés.</div>
+</div>
+
+<div class="bottom"><img src="logo-blanc.png" alt="foyo"><div>BIENTÔT CHEZ VOUS</div></div>
+</body></html>
