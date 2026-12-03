@@ -5,14 +5,14 @@
  */
 return [
   // Adresse publique du site, sans « / » final
-  'site_url'      => 'https://www.foyo.fr',
-  // Adresse du dossier api/ s'il est hébergé ailleurs que le site (ex. 'https://api.foyo.fr/api'). Vide = site_url + /api
+  'site_url'      => 'https://www.chezfoyo.fr',
+  // Adresse du dossier api/ s'il est hébergé ailleurs que le site (ex. 'https://api.chezfoyo.fr/api'). Vide = site_url + /api
   'api_url'       => '',
 
   // E-mails
-  'mail_from'      => 'commandes@foyo.fr',      // expéditeur des e-mails clients
+  'mail_from'      => 'commandes@chezfoyo.fr',      // expéditeur des e-mails clients
   'mail_from_name' => 'Foyo',
-  'support_email'  => 'service-client@foyo.fr', // reçoit les messages du service client et les alertes de commande
+  'support_email'  => 'service-client@chezfoyo.fr', // reçoit les messages du service client et les alertes de commande
   'support_phone'  => '01 00 00 00 00',          // affiché dans les e-mails ; laisser vide pour masquer
   'support_hours'  => 'du lundi au samedi, de 9 h à 19 h',
 
@@ -20,7 +20,7 @@ return [
   'smtp' => [
     'host'   => 'smtp.ionos.fr',
     'port'   => 587,          // 587 = STARTTLS, 465 = SSL
-    'user'   => 'commandes@foyo.fr',
+    'user'   => 'commandes@chezfoyo.fr',
     'pass'   => '',
   ],
 

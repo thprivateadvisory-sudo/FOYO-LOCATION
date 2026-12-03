@@ -13,7 +13,7 @@ Le site est publié par GitHub Pages à partir de la branche `main`. GitHub Page
 
 **Relier le domaine IONOS à GitHub Pages** (une fois le domaine acheté) :
 
-1. Dans GitHub : *Settings → Pages → Custom domain*, saisissez `www.votre-domaine.fr` et enregistrez. GitHub ajoute un fichier `CNAME` au dépôt.
+1. Dans GitHub : *Settings → Pages → Custom domain*, saisissez `www.chezfoyo.fr` et enregistrez. GitHub ajoute un fichier `CNAME` au dépôt.
 2. Chez IONOS : *Domaines → DNS* :
    - un enregistrement **CNAME** `www` vers `thprivateadvisory-sudo.github.io` ;
    - quatre enregistrements **A** pour `@` vers `185.199.108.153`, `185.199.109.153`, `185.199.110.153` et `185.199.111.153`.
@@ -21,19 +21,19 @@ Le site est publié par GitHub Pages à partir de la branche `main`. GitHub Page
 
 ## Plus tard : activer le serveur (e-mails automatiques, suivi, espace de gestion)
 
-Le serveur est déjà écrit et testé, dans le dossier `api/`. Il lui faut un hébergement PHP, par exemple une offre d'hébergement web IONOS sur `api.votre-domaine.fr`, pendant que le site reste sur GitHub. Une fois en place, indiquez son adresse dans `CONFIG.API` (par exemple `https://api.votre-domaine.fr/api/`) : le site bascule automatiquement sur le parcours complet. La suite de ce guide décrit cette installation. Dans ce cas, `site_url` dans `config.php` doit rester l'adresse du site (`https://www.votre-domaine.fr`), et le serveur accepte les requêtes venant de cette adresse.
+Le serveur est déjà écrit et testé, dans le dossier `api/`. Il lui faut un hébergement PHP, par exemple une offre d'hébergement web IONOS sur `api.chezfoyo.fr`, pendant que le site reste sur GitHub. Une fois en place, indiquez son adresse dans `CONFIG.API` (par exemple `https://api.chezfoyo.fr/api/`) : le site bascule automatiquement sur le parcours complet. La suite de ce guide décrit cette installation. Dans ce cas, `site_url` dans `config.php` doit rester l'adresse du site (`https://www.chezfoyo.fr`), et le serveur accepte les requêtes venant de cette adresse.
 
 ## 1. Prérequis chez IONOS
 
 - Un hébergement web avec **PHP 8.1 ou plus récent** (Espace client IONOS → Hébergement → Paramètres PHP).
 - Votre nom de domaine relié à cet hébergement, avec le **certificat SSL activé** (https).
 - Deux adresses e-mail sur votre domaine, par exemple :
-  - `commandes@votre-domaine.fr` : expéditeur des e-mails envoyés aux clients ;
-  - `service-client@votre-domaine.fr` : reçoit les demandes du service client et les alertes de nouvelle commande.
+  - `commandes@chezfoyo.fr` : expéditeur des e-mails envoyés aux clients ;
+  - `service-client@chezfoyo.fr` : reçoit les demandes du service client et les alertes de nouvelle commande.
 
 ## 2. Envoyer les fichiers
 
-Copiez le dossier `api/` sur l'hébergement PHP, par SFTP avec FileZilla. Si le serveur n'est pas à l'adresse `site_url` + `/api`, renseignez `api_url` dans `config.php` (par exemple `https://api.votre-domaine.fr/api`). Le logo des e-mails est chargé depuis le site.
+Copiez le dossier `api/` sur l'hébergement PHP, par SFTP avec FileZilla. Si le serveur n'est pas à l'adresse `site_url` + `/api`, renseignez `api_url` dans `config.php` (par exemple `https://api.chezfoyo.fr/api`). Le logo des e-mails est chargé depuis le site.
 
 Les fichiers `.htaccess` du dossier `api/` doivent être copiés aussi : ils empêchent l'accès aux fichiers internes et aux données des clients.
 
@@ -43,7 +43,7 @@ Sur le serveur, copiez `api/config.sample.php` en **`api/config.php`** et compl�
 
 | Réglage | À mettre |
 |---|---|
-| `site_url` | `https://www.votre-domaine.fr` (sans `/` à la fin) |
+| `site_url` | `https://www.chezfoyo.fr` (sans `/` à la fin) |
 | `mail_from`, `support_email` | les deux adresses créées à l'étape 1 |
 | `support_phone`, `support_hours` | votre numéro et vos horaires (laissez le numéro vide pour le masquer) |
 | `smtp` | `smtp.ionos.fr`, port `587`, l'adresse `commandes@…` et **son mot de passe** |
@@ -73,9 +73,9 @@ En haut du script, dans `CONFIG` :
 1. Passez une commande sur le site avec votre propre adresse e-mail.
 2. Sur la page du simulateur (mode test), choisissez « dossier accepté ».
 3. Vérifiez la réception de l'e-mail de confirmation, et celle de l'alerte sur l'adresse du service client.
-4. Ouvrez **`https://www.votre-domaine.fr/api/admin/`**, connectez-vous, puis faites avancer la commande (« En préparation », « Livraison planifiée »…) : le client reçoit un e-mail à chaque étape.
+4. Ouvrez **`https://www.chezfoyo.fr/api/admin/`**, connectez-vous, puis faites avancer la commande (« En préparation », « Livraison planifiée »…) : le client reçoit un e-mail à chaque étape.
 5. Envoyez un message depuis la page Service client et répondez-y depuis l'espace de gestion.
-6. Vérifiez que `https://www.votre-domaine.fr/api/data/` et `https://www.votre-domaine.fr/api/config.php` affichent bien une erreur 403 (accès interdit).
+6. Vérifiez que `https://www.chezfoyo.fr/api/data/` et `https://www.chezfoyo.fr/api/config.php` affichent bien une erreur 403 (accès interdit).
 
 Une copie de chaque e-mail envoyé est conservée dans `api/data/outbox/`.
 
@@ -83,7 +83,7 @@ Une copie de chaque e-mail envoyé est conservée dans `api/data/outbox/`.
 
 Quand le contrat avec l'organisme de crédit est signé :
 
-- **S'il fournit un lien de souscription** : `partner_mode = 'redirect'` et `partner_url = '…'`. Le partenaire doit renvoyer le client vers `https://www.votre-domaine.fr/api/partner/return.php`. Le résultat du dossier arrive ensuite par notification (`api/partner/webhook.php`), ou vous le saisissez dans l'espace de gestion.
+- **S'il fournit un lien de souscription** : `partner_mode = 'redirect'` et `partner_url = '…'`. Le partenaire doit renvoyer le client vers `https://www.chezfoyo.fr/api/partner/return.php`. Le résultat du dossier arrive ensuite par notification (`api/partner/webhook.php`), ou vous le saisissez dans l'espace de gestion.
 - **S'il fournit une API** : `partner_mode = 'api'`, puis compléter les deux parties marquées `TODO partenaire` dans `api/partner.php` et `api/partner/webhook.php` avec sa documentation technique et ses accès de test.
 
 **Passez en mode `redirect` ou `api` avant d'ouvrir le site au public** : en mode `test`, aucun contrat n'est signé et aucun loyer n'est prélevé.
