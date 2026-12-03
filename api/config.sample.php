@@ -5,7 +5,7 @@
  */
 return [
   // Adresse publique du site, sans « / » final
-  'site_url'      => 'https://www.chezfoyo.fr',
+  'site_url'      => 'https://chezfoyo.fr',
   // Adresse du dossier api/ s'il est hébergé ailleurs que le site (ex. 'https://api.chezfoyo.fr/api'). Vide = site_url + /api
   'api_url'       => '',
 
