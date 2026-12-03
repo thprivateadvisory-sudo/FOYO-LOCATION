@@ -163,7 +163,7 @@ function send_mail(string $to, string $subject, string $html, string $text, ?str
     'MIME-Version' => '1.0',
     'Content-Type' => "multipart/alternative; boundary=\"$boundary\"",
     'Date' => date('r'),
-    'Message-ID' => '<' . bin2hex(random_bytes(12)) . '@' . (explode('@', $from)[1] ?? 'foyo.fr') . '>',
+    'Message-ID' => '<' . bin2hex(random_bytes(12)) . '@' . (explode('@', $from)[1] ?? 'chezfoyo.fr') . '>',
   ];
   $body = "--$boundary\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
         . chunk_split(base64_encode($text))
