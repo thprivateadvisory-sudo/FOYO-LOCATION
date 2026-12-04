@@ -139,38 +139,6 @@
    ]
   },
   {
-   "id": "canape-nuage",
-   "cat": "canape",
-   "name": "Canapé Nuage 3 places",
-   "tag": "Livré compressé. Ouvrez, il gonfle. C’est tout.",
-   "desc": "Assise profonde en chenille crème toute douce, sans structure rigide. Il arrive compressé dans son carton : vous le déballez, il reprend sa forme. Aucun montage.",
-   "specs": [
-    [
-     "Dimensions",
-     "211 × 93 × 64 cm"
-    ],
-    [
-     "Places",
-     "3 places"
-    ],
-    [
-     "Montage",
-     "Aucun, livré compressé"
-    ],
-    [
-     "Revêtement",
-     "Chenille, crème"
-    ]
-   ],
-   "price": 509,
-   "badge": "Sans montage",
-   "img": [
-    "canape-nuage-1.webp",
-    "canape-nuage-2.webp",
-    "canape-nuage-3.webp"
-   ]
-  },
-  {
    "id": "canape-angle-come",
    "cat": "canape-angle",
    "name": "Canapé d’angle Côme 4 places",
@@ -199,8 +167,7 @@
    "img": [
     "canape-angle-come-1.webp",
     "canape-angle-come-2.webp",
-    "canape-angle-come-3.webp",
-    "canape-angle-come-4.webp"
+    "canape-angle-come-3.webp"
    ]
   },
   {
@@ -231,9 +198,7 @@
    "badge": "Convertible",
    "img": [
     "canape-angle-oslo-1.webp",
-    "canape-angle-oslo-2.webp",
-    "canape-angle-oslo-3.webp",
-    "canape-angle-oslo-4.webp"
+    "canape-angle-oslo-2.webp"
    ]
   },
   {
@@ -298,8 +263,7 @@
    "img": [
     "fauteuil-hygge-1.webp",
     "fauteuil-hygge-2.webp",
-    "fauteuil-hygge-3.webp",
-    "fauteuil-hygge-4.webp"
+    "fauteuil-hygge-3.webp"
    ]
   },
   {
@@ -393,8 +357,7 @@
    "img": [
     "lit-neon-1.webp",
     "lit-neon-2.webp",
-    "lit-neon-3.webp",
-    "lit-neon-4.webp"
+    "lit-neon-3.webp"
    ]
   },
   {
@@ -458,8 +421,7 @@
    "img": [
     "lit-galaxie-1.webp",
     "lit-galaxie-2.webp",
-    "lit-galaxie-3.webp",
-    "lit-galaxie-4.webp"
+    "lit-galaxie-3.webp"
    ]
   },
   {
@@ -491,8 +453,7 @@
    "img": [
     "table-basse-loft-1.webp",
     "table-basse-loft-2.webp",
-    "table-basse-loft-3.webp",
-    "table-basse-loft-4.webp"
+    "table-basse-loft-3.webp"
    ]
   },
   {
@@ -555,8 +516,7 @@
    "img": [
     "tables-gigognes-marbella-1.webp",
     "tables-gigognes-marbella-2.webp",
-    "tables-gigognes-marbella-3.webp",
-    "tables-gigognes-marbella-4.webp"
+    "tables-gigognes-marbella-3.webp"
    ]
   },
   {
@@ -619,8 +579,7 @@
    "img": [
     "ensemble-bar-duo-1.webp",
     "ensemble-bar-duo-2.webp",
-    "ensemble-bar-duo-3.webp",
-    "ensemble-bar-duo-4.webp"
+    "ensemble-bar-duo-3.webp"
    ]
   },
   {
@@ -963,8 +922,7 @@
    "badge": "Petit prix",
    "img": [
     "commode-duo-1.webp",
-    "commode-duo-2.webp",
-    "commode-duo-3.webp"
+    "commode-duo-2.webp"
    ]
   },
   {
@@ -995,8 +953,7 @@
    "badge": "Coup de cœur",
    "img": [
     "commode-bali-1.webp",
-    "commode-bali-2.webp",
-    "commode-bali-3.webp"
+    "commode-bali-2.webp"
    ]
   },
   {
