@@ -1,0 +1,64 @@
+/* foyo-paiement : service de paiement dédié à Foyo (Cloudflare Worker), séparé de tout le reste.
+   Il ouvre une session Stripe Checkout « intégrée » : le client paie sur chezfoyo.fr, sans quitter le site.
+   - Secret à définir dans Cloudflare (Settings > Variables and Secrets) : STRIPE_SECRET_KEY
+     = clé restreinte Stripe avec « Checkout Sessions : écriture » (rien d'autre).
+   - Le catalogue ci-dessous (PRIX) est écrit par seo/stripe.js : seuls ces prix peuvent être vendus,
+     le navigateur ne choisit jamais un montant.
+   Routes : POST /session {items:[{id,color}], date}  ->  {clientSecret}
+            GET  /statut?id=cs_...                     ->  {status, email}                         */
+const SITE = "https://chezfoyo.fr";
+const ORIGINS = [SITE, "https://www.chezfoyo.fr", "http://localhost:8765"];
+/*PRIX*/const PRIX = {"iph16":{"price":"price_1Uj5FRRmrarRZT7eeCOxjL21","name":"Apple iPhone 16 128 Go","install":false},"iph16p":{"price":"price_1Uj5FSRmrarRZT7egLfHLsOH","name":"Apple iPhone 16 Pro 256 Go","install":false},"s25":{"price":"price_1Uj5FTRmrarRZT7eN6uneuL7","name":"Samsung Galaxy S25 256 Go","install":false},"a56":{"price":"price_1Uj5FTRmrarRZT7eoG1fB4tq","name":"Samsung Galaxy A56 128 Go","install":false},"pix9a":{"price":"price_1Uj5FURmrarRZT7eOY0qqt2Q","name":"Google Pixel 9a 128 Go","install":false},"rn14":{"price":"price_1Uj5FVRmrarRZT7eRwxswVei","name":"Xiaomi Redmi Note 14 Pro","install":false},"tv43":{"price":"price_1Uj5FVRmrarRZT7e6442hkpe","name":"Samsung TV Crystal UHD 43 pouces","install":true},"tv50":{"price":"price_1Uj5FWRmrarRZT7eMhKdxoYZ","name":"Hisense TV QLED 50 pouces","install":true},"tv55q":{"price":"price_1Uj5FXRmrarRZT7eXnJn0csj","name":"TCL TV QLED 55 pouces 144 Hz","install":true},"tv55o":{"price":"price_1Uj5FXRmrarRZT7eFrJPoWuX","name":"LG TV OLED 55 pouces série C","install":true},"tv65":{"price":"price_1Uj5FYRmrarRZT7eJffAE51z","name":"Sony TV Bravia 65 pouces Mini LED","install":true},"ps5":{"price":"price_1Uj5FZRmrarRZT7ehNVvjJ94","name":"Sony PS5 Slim","install":false},"ps5p":{"price":"price_1Uj5FZRmrarRZT7ecpRpdfti","name":"Sony PS5 Pro","install":false},"xsx":{"price":"price_1Uj5FaRmrarRZT7eRDoKwxHs","name":"Microsoft Xbox Series X","install":false},"sw2":{"price":"price_1Uj5FbRmrarRZT7eOaZVIQC8","name":"Nintendo Switch 2","install":false},"fr1":{"price":"price_1Uj5FbRmrarRZT7eLbAnv8UQ","name":"Beko Réfrigérateur combiné 300 L","install":true},"fr2":{"price":"price_1Uj5FcRmrarRZT7ey6mmmHZT","name":"Samsung Réfrigérateur combiné 390 L","install":true},"fr3":{"price":"price_1Uj5FdRmrarRZT7eepiIriFp","name":"LG Réfrigérateur américain 635 L","install":true},"ll1":{"price":"price_1Uj5FdRmrarRZT7etJJibvm5","name":"Whirlpool Lave-linge 8 kg","install":true},"ll2":{"price":"price_1Uj5FeRmrarRZT7eg5aNMyWN","name":"Bosch Lave-linge 9 kg Série 6","install":true},"ll3":{"price":"price_1Uj5FfRmrarRZT7eq3FzRVRp","name":"Samsung Lave-linge séchant 10/6 kg","install":true},"lv1":{"price":"price_1Uj5FfRmrarRZT7ev8rClOB1","name":"Beko Lave-vaisselle 13 couverts","install":true},"lv2":{"price":"price_1Uj5FgRmrarRZT7e1QXzAxcP","name":"Bosch Lave-vaisselle 14 couverts","install":true},"pl1":{"price":"price_1Uj5FhRmrarRZT7e7yuya8dg","name":"Sauter Plaque induction 3 foyers","install":true},"pl2":{"price":"price_1Uj5FhRmrarRZT7ehSzKzhX6","name":"Bosch Plaque induction 4 foyers modulable","install":true},"fo1":{"price":"price_1Uj5FiRmrarRZT7eHzo9qffQ","name":"Whirlpool Four multifonction 71 L","install":true},"fo2":{"price":"price_1Uj5FjRmrarRZT7exIFLVuWG","name":"Bosch Four vapeur Série 8","install":true},"mo1":{"price":"price_1Uj5FjRmrarRZT7eH1HBSSdp","name":"Samsung Micro-ondes grill 23 L","install":true},"mo2":{"price":"price_1Uj5FkRmrarRZT7ePW5uPHPa","name":"Panasonic Micro-ondes combiné 27 L","install":true},"se1":{"price":"price_1Uj5FlRmrarRZT7ekLA9d443","name":"Beko Sèche-linge pompe à chaleur 8 kg","install":true},"as1":{"price":"price_1Uj5FlRmrarRZT7eUUuWolaw","name":"Rowenta Aspirateur balai X-Force","install":false},"as2":{"price":"price_1Uj5FmRmrarRZT7ebS182wsA","name":"Dyson Aspirateur balai V15 Detect","install":false},"pc1":{"price":"price_1Uj5FnRmrarRZT7ersDyBXnr","name":"Lenovo PC portable IdeaPad 15 pouces","install":false},"pc2":{"price":"price_1Uj5FnRmrarRZT7eDmmsHBue","name":"Apple MacBook Air 13 pouces","install":false}};/*/PRIX*/
+
+const cors = (req) => { const o = req.headers.get("Origin"); return { "Access-Control-Allow-Origin": ORIGINS.includes(o) ? o : SITE, "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Vary": "Origin" }; };
+const json = (req, data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json", ...cors(req) } });
+const form = (o, pre = "", out = new URLSearchParams()) => { for (const [k, v] of Object.entries(o)) { const key = pre ? `${pre}[${k}]` : k;
+  if (v && typeof v === "object") form(v, key, out); else if (v !== undefined && v !== null) out.append(key, String(v)); } return out; };
+const stripe = async (env, method, path, params) => {
+  const r = await fetch("https://api.stripe.com/v1/" + path, { method, headers: { Authorization: "Bearer " + env.STRIPE_SECRET_KEY, "Content-Type": "application/x-www-form-urlencoded" }, body: params ? form(params) : undefined });
+  const j = await r.json(); if (j.error) throw new Error(j.error.message); return j;
+};
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
+    try {
+      if (req.method === "POST" && url.pathname === "/session") {
+        const body = await req.json().catch(() => ({}));
+        const items = Array.isArray(body.items) ? body.items.slice(0, 20) : [];
+        const qty = new Map(), colors = [];
+        for (const it of items) { if (!it || !PRIX[it.id]) return json(req, { error: "Produit inconnu." }, 400);
+          qty.set(it.id, Math.min((qty.get(it.id) || 0) + 1, 5));
+          if (it.color) colors.push(`${PRIX[it.id].name} : ${String(it.color).slice(0, 40)}`); }
+        if (!qty.size) return json(req, { error: "Panier vide." }, 400);
+        const install = [...qty.keys()].some((id) => PRIX[id].install);
+        const date = /^\d{4}-\d{2}-\d{2}$/.test(body.date || "") ? body.date : "";
+        const dateFr = date ? date.split("-").reverse().join("/") : "";
+        const meta = { site: "chezfoyo.fr", articles: [...qty].map(([id, q]) => q > 1 ? `${id}x${q}` : id).join(",").slice(0, 500), coloris: colors.join(" | ").slice(0, 500), date_souhaitee: date };
+        const s = await stripe(env, "POST", "checkout/sessions", {
+          ui_mode: "embedded_page", mode: "payment", locale: "fr",
+          return_url: `${SITE}/merci/?commande={CHECKOUT_SESSION_ID}`,
+          line_items: [...qty].map(([id, q]) => ({ price: PRIX[id].price, quantity: q })),
+          shipping_address_collection: { allowed_countries: ["FR"] },
+          phone_number_collection: { enabled: true },
+          billing_address_collection: "auto",
+          custom_fields: [{ key: "livraison", label: { type: "custom", custom: "Date de livraison souhaitée" }, type: "text", optional: true, text: { maximum_length: 60, default_value: dateFr || undefined } }],
+          invoice_creation: { enabled: true, invoice_data: { description: "Commande Foyo", footer: "Foyo · chezfoyo.fr · contact@chezfoyo.fr", metadata: { site: "chezfoyo.fr" } } },
+          custom_text: { submit: { message: `${install ? "Livraison, installation et reprise de l'ancien appareil comprises" : "Livraison comprise"} en France métropolitaine. Nous vous contactons sous 24 heures ouvrées pour fixer la date. Droit de rétractation de 14 jours.` } },
+          payment_intent_data: { description: "Commande Foyo", metadata: meta },
+          metadata: meta,
+        });
+        return json(req, { clientSecret: s.client_secret });
+      }
+      if (req.method === "GET" && url.pathname === "/statut") {
+        const id = url.searchParams.get("id") || "";
+        if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(id)) return json(req, { error: "Commande inconnue." }, 400);
+        const s = await stripe(env, "GET", "checkout/sessions/" + id);
+        if (!s.metadata || s.metadata.site !== "chezfoyo.fr") return json(req, { error: "Commande inconnue." }, 404);
+        return json(req, { status: s.status, paid: s.payment_status, email: s.customer_details && s.customer_details.email });
+      }
+      return json(req, { error: "Introuvable." }, 404);
+    } catch (e) { console.log("Stripe :", e.message); return json(req, { error: "Le paiement est momentanément indisponible. Réessayez dans un instant." }, 502); }
+  },
+};

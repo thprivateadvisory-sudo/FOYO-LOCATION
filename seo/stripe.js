@@ -91,4 +91,8 @@ const html = fs.readFileSync(f, "utf8");
 const line = `const BUY=${JSON.stringify(BUY)}; /* liens de paiement Stripe, écrits par seo/stripe.js */`;
 const out = /^const BUY=.*$/m.test(html) ? html.replace(/^const BUY=.*$/m, line) : html.replace(/^(const PACKS_ETU=)/m, line + "\n$1");
 fs.writeFileSync(f, out);
+/* 4. Catalogue autorisé du service de paiement intégré (paiement/worker.js) */
+const W = path.join(ROOT, "paiement", "worker.js");
+const PRIX = Object.fromEntries(P.map((p) => [p.id, { price: st.products[p.id].price, name: full(p), install: !noInstall(p) }]));
+fs.writeFileSync(W, fs.readFileSync(W, "utf8").replace(/\/\*PRIX\*\/.*\/\*\/PRIX\*\//, `/*PRIX*/const PRIX = ${JSON.stringify(PRIX)};/*/PRIX*/`));
 console.log(`${Object.keys(BUY).length} liens de paiement à jour.`);

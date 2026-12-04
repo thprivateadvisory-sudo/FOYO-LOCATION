@@ -406,7 +406,15 @@ footer.ft a:hover{color:#fff}
 .pp-sum{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:16px 0 0;font-size:14.5px;color:var(--ink-2)}
 .pp-sum dd{margin:0;text-align:right;color:var(--ink);font-weight:700}
 .pp-cta{display:grid;gap:10px;margin-top:20px}
-.pp-soon{margin-top:26px;padding:14px 16px;border-radius:12px;background:var(--blue-wash,#E9EDFB);display:grid;gap:2px;font-size:14.5px;color:var(--ink-2)}.pp-soon b{color:var(--ink)}
+.pp-soon{margin-top:26px;padding:16px;border-radius:12px;background:var(--blue-wash,#E9EDFB);border:1px solid var(--blue);display:grid;gap:4px;font-size:14.5px;color:var(--ink-2)}.pp-soon b{color:var(--ink);font-size:16px}
+.tag-soon{justify-self:start;background:var(--blue);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.soon-pill{display:block;margin-top:10px;padding:8px 11px;border-radius:10px;background:var(--blue-wash,#E9EDFB);color:var(--ink-2);font-size:13px;line-height:1.35;font-weight:500}.soon-pill b{color:var(--blue);font-weight:800}
+.pk.feat .soon-pill{background:rgba(255,255,255,.12);color:#fff}.pk.feat .soon-pill b{color:#fff}
+.pay-grid{display:grid;gap:24px;margin-top:20px;align-items:start}@media (min-width:920px){.pay-grid{grid-template-columns:380px 1fr}}
+.pay-sum{background:var(--white);border:1px solid var(--rule);border-radius:14px;padding:20px}.pay-sum h2{font-size:18px;margin-bottom:12px}
+.pay-sum .ln{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}.pay-sum .ln .pic{width:48px;height:48px;display:grid;place-items:center;overflow:hidden}.pay-sum .ln .pic img{max-width:100%;max-height:100%}.pay-sum .ln b{display:block}
+.pay-tot{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 8px;font-weight:700}.pay-tot b{font-size:24px}
+.pay-ck{background:var(--white);border:1px solid var(--rule);border-radius:14px;padding:12px;min-height:420px}.pay-err{padding:20px;display:grid;gap:12px;justify-items:start}
 .apf input{font:inherit;padding:11px 12px;border:1px solid var(--rule);border-radius:10px;width:100%;box-sizing:border-box}
 .pp-inc{list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--rule);display:grid;gap:10px;font-size:14.5px;color:var(--ink-2)}
 .pp-inc li{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start}
@@ -800,6 +808,8 @@ ol.tl{list-style:none;margin:0;padding:0}
    ========================================================= */
 const CONFIG={
   LOA:false,        // location avec option d’achat : false tant que le partenaire financier n’est pas en place (achat comptant et Klarna en avant)
+  PAY_API:"",        // service de paiement intégré foyo-paiement (Cloudflare), ex. "https://foyo-paiement.xxx.workers.dev". Vide = liens de paiement Stripe
+  STRIPE_PK:"",      // clé publique Stripe (pk_live_...), nécessaire au paiement intégré
   FORMSPREE:"",      // sans serveur : adresse Formspree (ex. "https://formspree.io/f/abcdwxyz") qui transmet commandes et messages par e-mail. Vide = ouverture de la messagerie du client
   PARTNER_URL:"",    // lien de souscription fourni par le partenaire financier (vérification + signature)
   AI_ENDPOINT:"",    // facultatif : adresse d'un service IA. Vide = conseiller intégré
@@ -1001,15 +1011,19 @@ const buyKey=ids=>{if(ids.length===1)return ids[0];const k=[...ids].sort().join(
   for(let i=0;i<PACKS_ETU.length;i++)if([...PACKS_ETU[i][2]].sort().join()===k)return "etu:"+i;return null};
 const buyUrl=ids=>{const k=ids.length&&buyKey(ids);return (k&&typeof BUY!=="undefined"&&BUY[k])||null};
 const KLARNA="En une fois, ou en 3 ou 4 fois avec Klarna";
+const PAY_ON=()=>!!(CONFIG.PAY_API&&CONFIG.STRIPE_PK);
+const canPay=ids=>ids.length>0&&(PAY_ON()||!!buyUrl(ids));
+const payHref=ids=>"#paiement/"+ids.join(",");
+const soonPill=ids=>`<span class="soon-pill"><b>Bientôt disponible</b> · location avec option d’achat dès ${eur(sumM(ids,36))}/mois</span>`;
 function renderPacks(){
   const f=PACKS[S.fmt];
   $("packsGrid").innerHTML=f.list.map(([n,pr,desc,ids],i)=>{
-    const t=sumM(ids,24),u=buyUrl(ids);
+    const t=sumM(ids,24);
     return `<article class="pk ${i===1?"feat":""}">${i===1?'<span class="tag">Recommandé</span>':""}
       <div><h3>${n}</h3><p class="muted" style="margin-top:6px">${desc}</p></div>
-      ${LOA?`<div class="pp num">${eur(t)}<small> /mois sur 24 mois</small></div>`:`<div class="pp num">${eur(sumP(ids))}<small> livraison et installation comprises</small></div><p class="fine" style="margin-top:-6px">${KLARNA}. Location : dès ${eur(sumM(ids,36))}/mois, bientôt.</p>`}
+      ${LOA?`<div class="pp num">${eur(t)}<small> /mois sur 24 mois</small></div>`:`<div class="pp num">${eur(sumP(ids))}<small> livraison et installation comprises</small></div><p class="fine" style="margin-top:-6px">${KLARNA}.</p>${soonPill(ids)}`}
       <ul>${ids.map(id=>`<li><svg><use href="#i-check"/></svg><span>${esc(BY[id].name)}</span></li>`).join("")}</ul>
-      <div class="go">${LOA||!u?`<button class="btn ${i===1?"btn-blue":"btn-ink"} btn-full" type="button" data-rent="${ids.join(",")}">${LOA?"Louer ce pack":"Commander ce pack"}</button>`:`<a class="btn ${i===1?"btn-blue":"btn-ink"} btn-full" href="${u}">Acheter ce pack</a>`}
+      <div class="go">${LOA||!canPay(ids)?`<button class="btn ${i===1?"btn-blue":"btn-ink"} btn-full" type="button" data-rent="${ids.join(",")}">${LOA?"Louer ce pack":"Commander ce pack"}</button>`:`<a class="btn ${i===1?"btn-blue":"btn-ink"} btn-full" href="${payHref(ids)}">Acheter ce pack</a>`}
       <button class="btn btn-line btn-full btn-sm" type="button" data-tune="${i}">Le personnaliser</button></div></article>`}).join("");
 }
 
@@ -1018,8 +1032,8 @@ function renderFilters(){$("filters").innerHTML=TABS.map(([n],i)=>`<button type=
 const card=p=>`<article class="prod">
     <a class="plink" href="#produit/${p.id}"><div class="plate">${pic(p)}<span class="dim num">${esc(p.dim)}</span>${p.badge?`<span class="badge">${esc(p.badge)}</span>`:""}</div>
     <div><div class="br">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><p class="sp">${esc(p.spec)}</p></div></a>
-    ${LOA?`<div class="pr num">${eur(monthly(p.price,24))}<small> /mois</small><span class="own-l">puis à vous pour ${eur(Math.round(p.price*RES[24]))}</span></div>`:`<div class="pr num">${eur(p.price)}<span class="own-l">ou en 3 ou 4 fois avec Klarna</span></div>`}
-    <div class="act"><label class="cmpck"><input type="checkbox" data-cmp="${p.id}" ${S.cmp.includes(p.id)?"checked":""}>Comparer</label>${LOA||!buyUrl([p.id])?`<button class="btn btn-ink btn-sm" type="button" data-add="${p.id}">${LOA?"Louer":"Ajouter"}</button>`:`<a class="btn btn-ink btn-sm" href="${buyUrl([p.id])}">Acheter</a>`}</div>
+    ${LOA?`<div class="pr num">${eur(monthly(p.price,24))}<small> /mois</small><span class="own-l">puis à vous pour ${eur(Math.round(p.price*RES[24]))}</span></div>`:`<div class="pr num">${eur(p.price)}<span class="own-l">ou en 3 ou 4 fois avec Klarna</span></div>${soonPill([p.id])}`}
+    <div class="act"><label class="cmpck"><input type="checkbox" data-cmp="${p.id}" ${S.cmp.includes(p.id)?"checked":""}>Comparer</label>${LOA||!canPay([p.id])?`<button class="btn btn-ink btn-sm" type="button" data-add="${p.id}">${LOA?"Louer":"Ajouter"}</button>`:`<a class="btn btn-ink btn-sm" href="${payHref([p.id])}">Acheter</a>`}</div>
   </article>`;
 function renderGrid(){
   const f=TABS[S.tab][1];
@@ -1038,7 +1052,7 @@ function compare(ids){
   panel(`<div class="ph"><h3>Comparatif</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div><div class="pb"><div class="ctbl"><table>
   <tr><th></th>${ps.map(p=>`<td><b style="font-size:15px">${esc(p.name)}</b></td>`).join("")}</tr>
   ${rows.map(([l,f])=>`<tr><th>${l}</th>${ps.map(p=>`<td>${f(p)}</td>`).join("")}</tr>`).join("")}
-  <tr><th></th>${ps.map(p=>`<td>${LOA||!buyUrl([p.id])?`<button class="btn btn-blue btn-sm" type="button" data-add="${p.id}">${LOA?"Louer":"Ajouter"}</button>`:`<a class="btn btn-blue btn-sm" href="${buyUrl([p.id])}">Acheter</a>`}</td>`).join("")}</tr></table></div>${v}</div>`,true);
+  <tr><th></th>${ps.map(p=>`<td>${LOA||!canPay([p.id])?`<button class="btn btn-blue btn-sm" type="button" data-add="${p.id}">${LOA?"Louer":"Ajouter"}</button>`:`<a class="btn btn-blue btn-sm" href="${payHref([p.id])}">Acheter</a>`}</td>`).join("")}</tr></table></div>${v}</div>`,true);
 }
 
 /* ---------- Calendrier ---------- */
@@ -1051,6 +1065,34 @@ function renderTimeline(){
 /* ---------- Panier ---------- */
 function renderCartBtn(){$("cartN").textContent=S.cart.length;$("cartSum").textContent=LOA?eur(sumM(S.cart,24))+"/mois":eur(sumP(S.cart))}
 function addCart(ids,quiet){ids.forEach(i=>BY[i]&&S.cart.push(i));saveCart();renderCartBtn();if(!quiet)toast(ids.length>1?`${ids.length} produits ajoutés au panier`:"Ajouté au panier")}
+/* Paiement intégré : Stripe Embedded Checkout, le client reste sur chezfoyo.fr */
+let CK=null;
+const loadStripe=()=>window.Stripe?Promise.resolve(window.Stripe):new Promise((ok,ko)=>{const x=document.createElement("script");x.src="https://js.stripe.com/v3/";x.onload=()=>ok(window.Stripe);x.onerror=()=>ko(new Error("Le module de paiement n’a pas pu se charger. Vérifiez votre connexion."));document.head.appendChild(x)});
+async function renderPaiement(ids){
+  const el=$("flow");
+  if(!ids.length){el.innerHTML=`<div class="wrap fl-wrap"><h1 class="fl-title">Rien à payer</h1><p class="fl-sub">Choisissez un appareil ou un pack pour commencer.</p><a class="btn btn-blue" href="#packs">Voir les packs</a></div>`;return}
+  if(!PAY_ON()){const u=buyUrl(ids);if(u){location.replace(u);return}S.cart=[...ids];saveCart();renderCartBtn();history.replaceState(null,"","#top");route();openCart();return}
+  const inst=ids.some(id=>!["phone","console","pc","aspirateur"].includes(BY[id].cat));
+  el.innerHTML=`<div class="wrap fl-wrap"><h1 class="fl-title">Paiement sécurisé</h1><p class="fl-sub">${KLARNA}. Vos données bancaires sont traitées par Stripe et ne passent jamais par notre site.</p>
+  <div class="pay-grid"><aside class="pay-sum"><h2>Votre commande</h2>
+  ${ids.map(id=>{const p=BY[id];return `<div class="ln"><span class="pic">${pic(p)}</span><span><b>${esc(p.brand+" "+p.name)}</b><span class="fine">${S.col[id]?esc(S.col[id]):esc(CAT[p.cat])}</span></span><span class="num">${eur(p.price)}</span></div>`}).join("")}
+  <div class="pay-tot"><span>Total</span><b class="num">${eur(sumP(ids))}</b></div>
+  <p class="fine">Livraison${inst?", installation et reprise de l’ancien appareil":""} comprises en France métropolitaine. Nous vous contactons sous 24 heures ouvrées pour fixer la date. 14 jours pour changer d’avis.</p>
+  ${soonPill(ids)}
+  <p style="margin-top:14px"><a href="#top">← Continuer mes achats</a></p></aside>
+  <div class="pay-ck" id="ckout"><p class="fine">Chargement du paiement sécurisé…</p></div></div></div>`;
+  try{
+    const Stripe=await loadStripe();const stripe=Stripe(CONFIG.STRIPE_PK);
+    if(CK){try{CK.destroy()}catch(e){}CK=null}
+    const date=S.date?ymd(livr(S.date)):"";
+    const r=await fetch(CONFIG.PAY_API.replace(/\/$/,"")+"/session",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:ids.map(id=>({id,color:S.col[id]||""})),date})}).catch(()=>null);
+    const j=r&&await r.json().catch(()=>null);if(!r||!r.ok||!j||!j.clientSecret)throw new Error((j&&j.error)||"Le paiement est momentanément indisponible.");
+    const mk=(stripe.createEmbeddedCheckoutPage||stripe.initEmbeddedCheckout).bind(stripe); // nom actuel de Stripe.js, ancien en repli
+    CK=await mk({fetchClientSecret:async()=>j.clientSecret});
+    if(!location.hash.startsWith("#paiement")){CK.destroy();CK=null;return}
+    $("ckout").innerHTML="";CK.mount("#ckout");
+  }catch(err){$("ckout").innerHTML=`<div class="pay-err"><p>${esc(err.message||"Le paiement est momentanément indisponible.")}</p>${buyUrl(ids)?`<a class="btn btn-blue" href="${buyUrl(ids)}">Payer sur la page sécurisée de Stripe</a>`:`<p class="fine">Écrivez-nous à ${CONFIG.SUPPORT_EMAIL} : nous vous envoyons un lien de paiement.</p>`}</div>`}
+}
 function askPay(){
   panel(`<div class="ph"><h3>Recevoir mon lien de paiement</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div><div class="pb">
   <p style="color:var(--ink-2)">Nous vous envoyons par e-mail un lien de paiement sécurisé pour votre sélection (${eur(sumP(S.cart))}), sous 24 heures ouvrées.</p>
@@ -1070,7 +1112,7 @@ function openCart(){
   ${S.cart.map((id,i)=>{const p=BY[id];return `<div class="cline"><span class="pic">${pic(p)}</span><span><b style="display:block">${esc(p.name)}</b><span class="fine num">${S.col[id]?esc(S.col[id])+" · ":""}${LOA?eur(monthly(p.price,24))+" /mois":eur(p.price)}</span></span><button class="rm" type="button" data-rm="${i}">Retirer</button></div>`}).join("")}
   ${LOA?`<div class="sumbox"><div><span class="label">Total sur 24 mois</span><div class="big num">${eur(sumM(S.cart,24))}</div></div></div>
   <button class="btn btn-blue btn-full" type="button" data-checkout>Commander</button>`:`<div class="sumbox"><div><span class="label">Total, livraison et installation comprises</span><div class="big num">${eur(sumP(S.cart))}</div></div></div>
-  ${buyUrl(S.cart)?`<a class="btn btn-blue btn-full" href="${buyUrl(S.cart)}">Payer ${eur(sumP(S.cart))}</a><p class="fine" style="margin-top:10px;text-align:center">${KLARNA}, sur la page sécurisée de Stripe.</p>`:`<button class="btn btn-blue btn-full" type="button" data-askpay>Recevoir mon lien de paiement</button><p class="fine" style="margin-top:10px">Pour une sélection sur mesure, nous vous envoyons par e-mail un lien de paiement sécurisé unique sous 24 heures ouvrées. ${KLARNA}.</p>`}`}</div>`);
+  ${canPay(S.cart)?`<a class="btn btn-blue btn-full" href="${payHref(S.cart)}" data-close>Payer ${eur(sumP(S.cart))}</a><p class="fine" style="margin-top:10px;text-align:center">${KLARNA}, paiement sécurisé par Stripe.</p>`:`<button class="btn btn-blue btn-full" type="button" data-askpay>Recevoir mon lien de paiement</button><p class="fine" style="margin-top:10px">Pour une sélection sur mesure, nous vous envoyons par e-mail un lien de paiement sécurisé unique sous 24 heures ouvrées. ${KLARNA}.</p>`}`}</div>`);
 }
 
 /* ---------- Commande ---------- */
@@ -1115,7 +1157,7 @@ document.addEventListener("click",e=>{
   if(ds.addall){addCart(ds.addall.split(","));return}
   if(ds.cmpids){compare(ds.cmpids.split(","));return}
   if(ds.rm!==undefined){S.cart.splice(+ds.rm,1);saveCart();renderCartBtn();openCart();return}
-  if(ds.checkout!==undefined){if(!LOA){const u=buyUrl(S.cart);if(u){location.href=u;return}openCart();return}checkout();return}
+  if(ds.checkout!==undefined){if(!LOA){if(canPay(S.cart)){location.hash=payHref(S.cart);return}openCart();return}checkout();return}
   if(ds.legal){legal(ds.legal);return}
   if(ds.clear!==undefined){S.cart=[];saveCart();renderCartBtn()}
   if(ds.close!==undefined){closePanel();if(t.tagName==="BUTTON")return}
@@ -1129,7 +1171,7 @@ document.addEventListener("change",e=>{
 });
 $("cmpGo").onclick=()=>compare(S.cmp);
 $("cartBtn").onclick=openCart;
-$("rentPack").onclick=()=>{S.cart=[];addCart(S.pack,true);if(!LOA){const u=buyUrl(S.cart);if(u){location.href=u;return}openCart();return}checkout()};
+$("rentPack").onclick=()=>{S.cart=[];addCart(S.pack,true);if(!LOA){if(canPay(S.cart)){location.hash=payHref(S.cart);return}openCart();return}checkout()};
 if(!LOA){$("rentPack").textContent="Acheter ce pack";$("durs").hidden=true;$("slipTotal").previousElementSibling.textContent="À l’achat"}
 $("askPack").onclick=()=>{openChat();send(`J'emménage le ${fdate(S.date,{day:"numeric",month:"long"})} dans ${S.type==="maison"?"une maison":"un appartement"} ${S.size===1?"studio":"T"+S.size}, ${S.people} personnes, budget ${S.budget} € par mois. Que me conseillez-vous ?`)};
 
@@ -1312,8 +1354,8 @@ function renderPP(){
       <p class="sp">${esc(p.spec)}</p>
       ${LOA?`<div class="pp-price"><span class="big num">${eur(m)}</span><small>par mois pendant ${d} mois</small></div>`:`<div class="pp-price"><span class="big num">${eur(p.price)}</span><small>livraison${["phone","console","pc","aspirateur"].includes(p.cat)?"":" et installation"} comprises</small></div><p class="fine" style="margin:-4px 0 14px">${KLARNA}, selon éligibilité.</p>`}
       ${cols.length?`<div class="pp-row"><div class="label">Coloris <b>${esc(cols[PP.c][0])}</b></div><div class="sws" role="group" aria-label="Coloris">${cols.map((c,i)=>`<button type="button" class="sw" style="background:${c[1]}" data-ppc="${i}" aria-pressed="${i===PP.c}" aria-label="${esc(c[0])}" title="${esc(c[0])}"></button>`).join("")}</div></div>`:""}
-      ${LOA?"":`<div class="pp-cta">${buyUrl([p.id])?`<a class="btn btn-blue btn-full" href="${buyUrl([p.id])}">Acheter · ${eur(p.price)}</a>`:""}<button class="btn btn-line btn-full btn-sm" type="button" data-ppadd="${p.id}">Ajouter au panier</button><button class="linkbtn" type="button" data-chat style="justify-self:center;margin-top:4px">Une question ? Demandez au conseiller</button></div>
-      <div class="pp-soon"><b>Bientôt : la location avec option d'achat</b><span>Payez par mois, l'appareil est à vous à la fin. Aperçu des mensualités :</span></div>`}
+      ${LOA?"":`<div class="pp-cta">${canPay([p.id])?`<a class="btn btn-blue btn-full" href="${payHref([p.id])}" data-ppcol="${p.id}">Acheter · ${eur(p.price)}</a>`:""}<button class="btn btn-line btn-full btn-sm" type="button" data-ppadd="${p.id}">Ajouter au panier</button><button class="linkbtn" type="button" data-chat style="justify-self:center;margin-top:4px">Une question ? Demandez au conseiller</button></div>
+      <div class="pp-soon"><span class="tag-soon">Bientôt disponible</span><b>Location avec option d’achat dès ${eur(monthly(p.price,36))}/mois</b><span>Payez par mois, l’appareil est à vous à la fin. Aperçu des mensualités :</span></div>`}
       <div class="pp-row"><div class="label">Durée du contrat</div><div class="durs" role="group" aria-label="Durée du contrat">${[12,24,36].map(x=>`<button type="button" data-ppd="${x}" aria-pressed="${x===d}">${x} mois</button>`).join("")}</div>
         <dl class="pp-sum num"><dt>Mensualité</dt><dd>${eur(m)}</dd><dt>Total des ${d} loyers</dt><dd>${eur(tot)}</dd><dt>Pour le garder à la fin</dt><dd>${eur(rach)}</dd><dt>Prix de l'appareil neuf</dt><dd>${eur(p.price)}</dd></dl></div>
       ${LOA?`<div class="pp-cta"><button class="btn btn-blue btn-full" type="button" data-ppbuy="${p.id}">Louer pour ${eur(m)} /mois</button><button class="btn btn-line btn-full btn-sm" type="button" data-ppadd="${p.id}">Ajouter au panier</button><button class="linkbtn" type="button" data-chat style="justify-self:center;margin-top:4px">Une question ? Demandez au conseiller</button></div>`:""}
@@ -1542,8 +1584,11 @@ document.addEventListener("click",e=>{
 const TITLE0=document.title;
 function route(){
   const h=decodeURIComponent(location.hash);
+  if(CK&&!h.startsWith("#paiement")){try{CK.destroy()}catch(e){}CK=null}
+  const pm=h.match(/^#paiement\/([\w,-]+)$/);
+  if(pm){const ids=pm[1].split(",").filter(i=>BY[i]);$("flow").hidden=false;$("top").hidden=true;$("pp").hidden=true;document.body.classList.add("in-order");closePanel();document.title="Paiement sécurisé | Foyo";renderPaiement(ids);window.scrollTo(0,0);return}
   const lm=h.match(/^#louer\/([\w,-]+)(?:\/(12|24|36))?$/); // lien « Louer ce pack » depuis les pages statiques
-  if(lm){const ids=lm[1].split(",").filter(i=>BY[i]);if(ids.length){if(!LOA&&buyUrl(ids)){location.replace(buyUrl(ids));return}S.cart=[];addCart(ids,true);if(lm[2])S.dur=+lm[2];if(!LOA){history.replaceState(null,"","#top");openCart();return}history.replaceState(null,"","#commande");checkout();return}}
+  if(lm){const ids=lm[1].split(",").filter(i=>BY[i]);if(ids.length){if(!LOA&&canPay(ids)){history.replaceState(null,"",payHref(ids));route();return}S.cart=[];addCart(ids,true);if(lm[2])S.dur=+lm[2];if(!LOA){history.replaceState(null,"","#top");openCart();return}history.replaceState(null,"","#commande");checkout();return}}
   const fm=h.match(/^#(commande|suivi|aide)(?:\/(.*))?$/);
   $("flow").hidden=!fm;document.body.classList.toggle("in-order",!!fm&&fm[1]==="commande");
   if(fm){$("top").hidden=true;$("pp").hidden=true;const a=(fm[2]||"").split("/");closePanel();
@@ -1560,6 +1605,7 @@ function route(){
   const t=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();
 }
 window.addEventListener("hashchange",route);
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-ppcol]");if(a){const c=COL[a.dataset.ppcol];if(c){S.col[a.dataset.ppcol]=c[PP.c][0];saveCart()}}},true);
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;const ds=t.dataset;
   if(ds.ppc!==undefined){PP.c=+ds.ppc;renderPP();return}
