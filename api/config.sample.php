@@ -12,7 +12,7 @@ return [
   // E-mails
   'mail_from'      => 'commandes@chezfoyo.fr',      // expéditeur des e-mails clients
   'mail_from_name' => 'Foyo',
-  'support_email'  => 'service-client@chezfoyo.fr', // reçoit les messages du service client et les alertes de commande
+  'support_email'  => 'contact@chezfoyo.fr', // reçoit les messages du service client et les alertes de commande
   'support_phone'  => '01 00 00 00 00',          // affiché dans les e-mails ; laisser vide pour masquer
   'support_hours'  => 'du lundi au samedi, de 9 h à 19 h',
 

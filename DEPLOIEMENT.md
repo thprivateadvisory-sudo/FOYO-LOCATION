@@ -29,7 +29,7 @@ Le serveur est déjà écrit et testé, dans le dossier `api/`. Il lui faut un h
 - Votre nom de domaine relié à cet hébergement, avec le **certificat SSL activé** (https).
 - Deux adresses e-mail sur votre domaine, par exemple :
   - `commandes@chezfoyo.fr` : expéditeur des e-mails envoyés aux clients ;
-  - `service-client@chezfoyo.fr` : reçoit les demandes du service client et les alertes de nouvelle commande.
+  - `contact@chezfoyo.fr` : reçoit les demandes du service client et les alertes de nouvelle commande.
 
 ## 2. Envoyer les fichiers
 
