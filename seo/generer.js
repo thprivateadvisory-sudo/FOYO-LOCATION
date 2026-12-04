@@ -22,6 +22,12 @@ const grab = (name) => {
 };
 const P = grab("P"), COEF = grab("COEF"), RES = grab("RES"), CAT = grab("CAT"), IMG = grab("IMG"), COL = grab("COL");
 const monthly = (price, d) => Math.ceil(price * COEF[d] * 100) / 100;
+const PACKS = grab("PACKS");
+const buildPack = (() => { // même calcul que le site pour composer chaque pack
+  const start = html.indexOf("function buildPack("); let i = html.indexOf("{", start), depth = 0;
+  for (; i < html.length; i++) { if (html[i] === "{") depth++; else if (html[i] === "}" && --depth === 0) break; }
+  return Function("P", "monthly", html.slice(start, i + 1) + "\nreturn buildPack;")(P, monthly);
+})();
 const eur = (v) => { const r = Math.round(v * 100) / 100; return r.toLocaleString("fr-FR", { minimumFractionDigits: r % 1 ? 2 : 0, maximumFractionDigits: 2 }).replace(/ | /g, " ") + " €"; };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const slug = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -156,7 +162,7 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script
 </head>
 <body>
 <header class="top"><div class="wrap"><a href="/" aria-label="Foyo, accueil"><img src="${LOGO}" alt="Foyo" width="67" height="30"></a>
-<nav aria-label="Navigation principale">${CATS.filter((c) => !c.parent).map((c) => `<a href="/${c.slug}/">${c.nav}</a>`).join("")}<a class="btn btn-blue cta" href="/#packs">Composer mon pack</a></nav></div></header>
+<nav aria-label="Navigation principale"><a href="/pack-demenagement/">Packs</a>${CATS.filter((c) => !c.parent).map((c) => `<a href="/${c.slug}/">${c.nav}</a>`).join("")}<a class="btn btn-blue cta" href="/#packs">Composer mon pack</a></nav></div></header>
 <main>`;
 
 const crumbs = (items) => `<nav class="crumbs wrap" aria-label="Fil d'Ariane"><ol>${items.map(([n, u], i) => i < items.length - 1 ? `<li><a href="${u}">${esc(n)}</a></li>` : `<li aria-current="page">${esc(n)}</li>`).join("")}</ol></nav>`;
@@ -172,7 +178,7 @@ const foot = () => `</main>
 <div class="cols">
 <div><h4>Location par catégorie</h4><ul>${CATS.filter((c) => !c.parent).map((c) => `<li><a href="/${c.slug}/">${esc(c.h1.replace(/ avec option d'achat/, ""))}</a></li>`).join("")}</ul></div>
 <div><h4>Électroménager</h4><ul>${CATS.filter((c) => c.parent).map((c) => `<li><a href="/${c.slug}/">${esc(c.h1.replace(/ avec option d'achat/, ""))}</a></li>`).join("")}</ul></div>
-<div><h4>Foyo</h4><ul><li><a href="/#packs">Packs déménagement</a></li><li><a href="/#fonctionnement">Comment ça marche</a></li><li><a href="/#questions">Questions fréquentes</a></li><li><a href="/#aide">Service client</a></li></ul></div>
+<div><h4>Foyo</h4><ul><li><a href="/pack-demenagement/">Packs déménagement</a></li><li><a href="/pack-demenagement-studio-t2/">Pack studio et T2</a></li><li><a href="/pack-demenagement-famille/">Pack famille et maison</a></li><li><a href="/#fonctionnement">Comment ça marche</a></li><li><a href="/#questions">Questions fréquentes</a></li><li><a href="/#aide">Service client</a></li></ul></div>
 </div>
 <div class="legal"><p class="warn">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p>
 <p>Location avec option d'achat sous réserve d'acceptation de votre dossier par notre partenaire financier. Mensualités indiquées hors assurance facultative, calculées sur la base du prix de l'appareil neuf. Vous disposez d'un délai de rétractation de 14 jours.</p>
@@ -239,6 +245,92 @@ ${perks([p.cat])}
 ${sim.length ? `<section class="s w"><div class="wrap"><h2>Vous pourriez aussi louer</h2><div class="grid">${sim.map(card).join("")}</div></div></section>` : ""}` +
     faqBlock() + foot();
   write(url, html); urls.push([url, "0.6"]);
+}
+
+/* --- Pages packs déménagement --- */
+const FMT = {
+  petit: { slug: "pack-demenagement-studio-t2", nav: "Studio et T2", label: "Pour un studio ou un T2", more: "Tout savoir sur les packs studio et T2",
+    title: "Pack déménagement studio et T2 : électroménager et TV en location",
+    h1: "Pack déménagement studio et T2",
+    lead: "Étudiant, jeune actif ou couple : l'électroménager de votre studio ou de votre T2, livré et branché la veille de votre arrivée, à payer par mois.",
+    body: [
+      ["Pour qui ?", "Ces packs sont pensés pour un logement d'une ou deux pièces, pour une ou deux personnes : premier appartement, studio étudiant, mutation, installation en couple."],
+      ["Un pack qui s'adapte", "Chaque pack se personnalise : vous retirez un appareil que vous avez déjà, ou vous en changez un pour un autre modèle. La mensualité se recalcule aussitôt."]],
+    faq: [["Je suis étudiant, puis-je louer un pack ?", "Oui, si vous êtes majeur, résidez en France métropolitaine et avez un compte bancaire en France. Comme pour tout dossier, notre partenaire financier étudie la demande et peut l'accepter ou la refuser."],
+          ["Mon studio est meublé, le pack est-il utile ?", "Un logement meublé fournit souvent le strict minimum. Vous pouvez louer seulement ce qui manque, par exemple un lave-linge ou une TV, en personnalisant le pack."]] },
+  famille: { slug: "pack-demenagement-famille", nav: "Famille et maison", label: "Pour une famille, en maison ou grand appartement", more: "Tout savoir sur les packs famille et maison",
+    title: "Pack déménagement famille et maison : électroménager en location",
+    h1: "Pack déménagement famille et maison",
+    lead: "Lave-vaisselle, sèche-linge, four, grande TV : équipez toute la maison d'un coup, avec des packs pensés pour une famille, livrés et installés la veille de votre arrivée.",
+    body: [
+      ["Pour qui ?", "Ces packs sont pensés pour une famille de 3 personnes ou plus, en maison ou en appartement de trois pièces et plus : le lave-vaisselle est inclus dès le premier pack, et le sèche-linge à partir du Confort."],
+      ["Tout le même jour", "Un seul rendez-vous : nous livrons, installons, branchons et testons chaque appareil, puis repartons avec les anciens. Vous gagnez des jours de démarches et de magasins."]],
+    faq: [["Pouvez-vous reprendre nos anciens appareils ?", "Oui, la reprise est comprise le jour de la livraison. Les appareils repris sont confiés à une filière de recyclage."],
+          ["Peut-on ajouter un appareil plus tard ?", "Oui, vous pouvez louer un appareil supplémentaire à tout moment, avec son propre contrat."]] },
+};
+const PACK_FAQ = [
+  ["Quand le pack est-il livré ?", "Vous choisissez votre date d'emménagement : nous livrons et installons tout la veille, pour que le logement soit prêt à vivre dès votre arrivée."],
+  ["L'installation est-elle comprise ?", "Oui. Le gros électroménager est installé, branché et testé, et vos anciens appareils sont repris le même jour."],
+  ...FAQ.slice(0, 3),
+];
+const packsOf = (fmt) => { const ks = PACKS[fmt].list.map(([name, budget, prio], i) => {
+  const ids = buildPack({ ...PACKS[fmt].base, budget, prio, dur: 24 });
+  const items = ids.map((id) => P.find((p) => p.id === id));
+  return { name, items, feat: i === 1, m24: items.reduce((s, p) => s + monthly(p.price, 24), 0), m36: items.reduce((s, p) => s + monthly(p.price, 36), 0), neuf: items.reduce((s, p) => s + p.price, 0) };
+}); describe(ks); return ks; };
+const low = (c) => CAT[c].toLowerCase();
+const listFr = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " et " + a[a.length - 1];
+const describe = (ks) => ks.forEach((k, i) => { // résumé exact de ce que contient le pack
+  if (!i) { k.desc = "Les indispensables : " + listFr(k.items.map((p) => low(p.cat))) + "."; return; }
+  const prev = ks[i - 1], pc = prev.items.map((p) => p.cat);
+  const add = k.items.filter((p) => !pc.includes(p.cat)).map((p) => low(p.cat));
+  const up = k.items.filter((p) => { const q = prev.items.find((x) => x.cat === p.cat); return q && p.price > q.price; }).map((p) => low(p.cat));
+  k.desc = [add.length ? "En plus du pack " + prev.name + " : " + listFr(add) + "." : "", up.length ? "Modèle supérieur pour : " + listFr(up) + "." : ""].filter(Boolean).join(" ");
+});
+const packCard = (k) => `<article class="pk${k.feat ? " feat" : ""}">${k.feat ? '<span class="tag">Le plus choisi</span>' : ""}<h3>${esc(k.name)}</h3><p class="sp">${esc(k.desc)}</p>
+<p class="pr"><b class="num">${eur(k.m24)}</b> <small>/mois sur 24 mois</small></p><p class="fine" style="margin-top:2px">ou ${eur(k.m36)}/mois sur 36 mois · ${k.items.length} appareils</p>
+<ul>${k.items.map((p) => `<li><a href="${prodUrl(p)}">${esc(full(p))}</a></li>`).join("")}</ul>
+<a class="btn ${k.feat ? "btn-blue" : "btn-line"}" href="/#packs">Louer ce pack</a></article>`;
+const steps = `<section class="s w"><div class="wrap"><h2>Comment ça marche</h2><ol class="steps">
+<li><b>Choisissez votre date</b>La date de votre emménagement, tout simplement.</li>
+<li><b>Composez votre pack</b>Partez d'un pack et retirez ou changez les appareils.</li>
+<li><b>Validez votre dossier</b>Sans apport : seul le premier loyer est prélevé à la signature.</li>
+<li><b>Livré la veille</b>Installé, branché, testé, et vos anciens appareils repris.</li></ol></div></section>`;
+const faqOf = (list) => `<section class="s"><div class="wrap"><h2>Questions fréquentes</h2><div class="faq">${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></div></section>`;
+const faqLd = (list) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: list.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
+
+{ // page principale
+  const url = "/pack-demenagement/", trail = [["Accueil", "/"], ["Packs déménagement", url]];
+  const all = { petit: packsOf("petit"), famille: packsOf("famille") };
+  const min = Math.min(...all.petit.map((k) => k.m36)), ess = all.petit[0], fam = all.famille[0];
+  const html = head({ title: "Pack déménagement : électroménager et TV livrés la veille | Foyo", url, ld: [crumbsLd(trail), faqLd(PACK_FAQ)],
+      desc: `Équipez votre logement avant d'y entrer : électroménager et TV en pack, livrés et installés la veille de votre arrivée. Dès ${eur(min)}/mois, sans apport.` }) +
+    crumbs(trail) +
+    `<section class="hero"><div class="wrap"><h1>Pack déménagement : votre logement équipé la veille de votre arrivée</h1><p class="lead">Réfrigérateur, lave-linge, plaque, micro-ondes, TV et plus : choisissez un pack, indiquez votre date, et tout est livré, installé et branché avant que vous ne posiez vos cartons. Vous payez par mois, sans apport.</p>${perks(["frigo"])}</div></section>` +
+    Object.entries(all).map(([f, ks], i) => `<section class="s${i ? "" : " w"}"><div class="wrap"><h2>${FMT[f].label}</h2><div class="packs">${ks.map(packCard).join("")}</div><p style="margin-top:18px"><a href="/${FMT[f].slug}/">${esc(FMT[f].more)} →</a></p></div></section>`).join("") +
+    steps +
+    `<section class="s"><div class="wrap prose"><h2>Pourquoi louer plutôt qu'acheter en déménageant ?</h2>
+<p>Un déménagement coûte déjà cher : caution, premier loyer, frais d'agence, camion. Équiper un studio avec le pack Essentiel représente ${eur(ess.neuf)} d'achats en magasin, et ${eur(fam.neuf)} pour une maison familiale. Avec Foyo, vous étalez cette somme : ${eur(ess.m24)} par mois pour le studio, ${eur(fam.m24)} pour la famille, sur 24 mois.</p>
+<p>Vous évitez aussi les allers-retours en magasin, la location d'un utilitaire et les après-midi de branchement. Et à la fin du contrat, les appareils sont à vous si vous le souhaitez, pour un dernier montant fixé dès la signature.</p></div></section>` +
+    faqOf(PACK_FAQ) + foot();
+  write(url, html); urls.push([url, "0.9"]);
+}
+for (const [f, F] of Object.entries(FMT)) { // pages par format de logement
+  const url = `/${F.slug}/`, trail = [["Accueil", "/"], ["Packs déménagement", "/pack-demenagement/"], [F.nav, url]];
+  const ks = packsOf(f), other = Object.entries(FMT).find(([g]) => g !== f)[1];
+  const cats = [...new Set(ks.flatMap((k) => k.items.map((p) => p.cat)))];
+  const fq = [...F.faq, ...PACK_FAQ.slice(0, 2)];
+  const html = head({ title: F.title + " | Foyo", url, ld: [crumbsLd(trail), faqLd(fq)], image: imgOf(ks[1].items.find((p) => p.cat === "tv") || ks[1].items[0]) ? "/" + imgOf(ks[1].items.find((p) => p.cat === "tv") || ks[1].items[0]) : null,
+      desc: `${F.h1} : électroménager et TV livrés et installés la veille de votre arrivée. Dès ${eur(Math.min(...ks.map((k) => k.m36)))}/mois, sans apport, pannes couvertes.` }) +
+    crumbs(trail) +
+    `<section class="hero"><div class="wrap"><h1>${esc(F.h1)}</h1><p class="lead">${esc(F.lead)}</p>${perks(["frigo"])}</div></section>` +
+    `<section class="s w"><div class="wrap"><h2>Trois packs, dès ${eur(Math.min(...ks.map((k) => k.m24)))} par mois sur 24 mois</h2><div class="packs">${ks.map(packCard).join("")}</div></div></section>` +
+    `<section class="s"><div class="wrap"><h2>Ce que contient chaque pack</h2><div class="tw"><table><thead><tr><th>Appareil</th>${ks.map((k) => `<th>${esc(k.name)}</th>`).join("")}</tr></thead><tbody>${cats.map((c) => `<tr><th scope="row">${esc(CAT[c])}</th>${ks.map((k) => { const p = k.items.find((x) => x.cat === c); return `<td>${p ? `<a href="${prodUrl(p)}">${esc(full(p))}</a>` : "—"}</td>`; }).join("")}</tr>`).join("")}
+<tr><th scope="row">Prix total en magasin</th>${ks.map((k) => `<td class="num">${eur(k.neuf)}</td>`).join("")}</tr><tr><th scope="row">Par mois sur 24 mois</th>${ks.map((k) => `<td class="num"><b>${eur(k.m24)}</b></td>`).join("")}</tr></tbody></table></div></div></section>` +
+    steps +
+    `<section class="s"><div class="wrap prose">${[F.body[0], ["Essentiel, Confort ou Premium ?", ks.map((k) => `Pack ${k.name}, ${eur(k.m24)} par mois. ${k.desc}`).join(" ")], ...F.body.slice(1)].map(([h, t]) => `<h3>${esc(h)}</h3><p>${esc(t)}</p>`).join("")}<p style="margin-top:18px"><a href="/${other.slug}/">Voir aussi : ${esc(other.h1.toLowerCase().replace("pack déménagement", "packs"))} →</a></p></div></section>` +
+    faqOf(fq) + foot();
+  write(url, html); urls.push([url, "0.8"]);
 }
 
 /* --- Sitemap --- */
