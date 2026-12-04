@@ -130,6 +130,7 @@ const head = ({ title, desc, url, image, ld }) => `<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script src="/verrou.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
