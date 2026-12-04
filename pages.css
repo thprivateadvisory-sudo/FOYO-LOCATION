@@ -91,3 +91,22 @@ tbody th{font-weight:600;color:var(--ink-2);width:42%}
 .steps b{display:block;color:var(--ink);font-family:var(--font-display);font-size:17px;margin-bottom:4px}
 .prose h2{color:var(--ink)}
 .steps-w .steps li{background:var(--white);border:1px solid var(--rule)}
+/* Guides, partenaires */
+.kick{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.guide h2{margin-top:34px;margin-bottom:12px}.guide h2:first-child{margin-top:0}
+.guide .tw{margin:14px 0}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.check li{position:relative;padding-left:32px}
+.check li::before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:6px;background:var(--blue-wash);color:var(--blue);font-weight:800;font-size:13px;display:grid;place-items:center}
+.check b{color:var(--ink)}
+tr.sep td{border-top:2px solid var(--rule)}
+.packs.seg{align-items:stretch}.packs .pk h3 a{text-decoration:none;color:inherit}.packs .pk h3 a:hover{color:var(--blue)}
+.form{display:grid;gap:14px;grid-template-columns:1fr;max-width:760px;margin-top:20px}
+@media (min-width:640px){.form{grid-template-columns:1fr 1fr}.form .full{grid-column:1/-1}}
+.form label{display:grid;gap:6px;font-weight:600;font-size:15px;color:var(--ink)}
+.form label small{font-weight:500;color:var(--muted)}
+.form input,.form select,.form textarea{font:inherit;font-weight:400;color:var(--ink);background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:11px 12px;width:100%;box-sizing:border-box}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+.form textarea{resize:vertical}
+.msg{padding:12px 14px;border-radius:10px;font-size:15px}.msg.ok{background:#E7F5EF;color:var(--green)}.msg.err{background:#FDECEC;color:#B42318}
+.form button.btn{font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}.form button.btn:disabled{opacity:.6}
