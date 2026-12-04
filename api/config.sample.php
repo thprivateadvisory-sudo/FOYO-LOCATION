@@ -38,5 +38,5 @@ return [
   'partner_api'    => ['base_url' => '', 'key' => '', 'secret' => '', 'webhook_secret' => ''],
 
   // Société (affiché en pied des e-mails)
-  'company_line' => 'Foyo, marque du Groupe Cohesif · 200 rue de la Croix-Nivert, 75015 Paris',
+  'company_line' => 'Foyo · 200 rue de la Croix-Nivert, 75015 Paris',
 ];
