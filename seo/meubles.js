@@ -1,0 +1,107 @@
+/* Boutique Meubles : /meubles/ et une page par meuble. Données : seo/meubles.json (aucune information fournisseur).
+   Appelé par generer.js. Paiement : paiement intégré (CONFIG.PAY_API + STRIPE_PK) sinon lien Stripe (BUY[id]). */
+module.exports = (ctx) => {
+  const { fs, path, ROOT, SITE, head, foot, crumbs, crumbsLd, write, urls, esc, eur, CONFIG, BUY } = ctx;
+  const { cats: CATS, items: M } = JSON.parse(fs.readFileSync(path.join(__dirname, "meubles.json"), "utf8"));
+  const ORDER = Object.keys(CATS);
+  M.sort((a, b) => ORDER.indexOf(a.cat) - ORDER.indexOf(b.cat));
+  const url = (m) => `/meubles/${m.id}/`;
+  const img = (f, sm) => `/img/meubles/${sm ? "sm/" : ""}${f}`;
+  const four = (p) => eur(Math.ceil(p * 100 / 4) / 100);
+  const PAY = { api: (CONFIG.PAY_API || "").replace(/\/$/, ""), pk: CONFIG.STRIPE_PK || "" };
+  const css = `<link rel="stylesheet" href="/meubles/meubles.css">`;
+  const page = (o) => head(o).replace("</head>", css + "\n</head>").replace("<body>", '<body class="mb">');
+  const DELAI = "3 à 7 jours ouvrés";
+
+  const TICK = ["Livraison offerte", "Livré en 3 à 7 jours", "4 fois sans frais avec Klarna", "14 jours pour changer d’avis", "Paiement sécurisé", "Le prix affiché est le prix payé"];
+  const ticker = `<div class="mb-tick" aria-hidden="true"><div>${[...TICK, ...TICK].map((t) => `<span>${t}</span>`).join("")}</div></div>`;
+  const card = (m) => `<article class="mb-card" data-cat="${m.cat}"><a href="${url(m)}">
+<div class="mb-pic"><img src="${img(m.img[0], 1)}" alt="${esc(m.name)}" width="600" height="600" loading="lazy" decoding="async">${m.badge ? `<span class="mb-sticker">${esc(m.badge)}</span>` : ""}</div>
+<div class="mb-b"><h3>${esc(m.name)}</h3><p class="mb-tag">${esc(m.tag)}</p>
+<p class="mb-price"><b class="num">${eur(m.price)}</b><small>ou 4 × ${four(m.price)}</small></p>
+<p class="mb-ship">Livraison offerte · ${DELAI}</p></div></a></article>`;
+
+  const FAQ = [
+    ["En combien de temps suis-je livré ?", `En ${DELAI} après votre commande, partout en France métropolitaine. Nos meubles partent d’entrepôts situés en France. Vous recevez un e-mail avec le numéro de suivi dès l’expédition.`],
+    ["La livraison est-elle vraiment gratuite ?", "Oui. Le prix affiché comprend la livraison à domicile. Aucun frais ajouté au moment de payer."],
+    ["Le meuble est-il à monter ?", "La plupart des meubles sont livrés en kit avec la notice et toute la visserie. Comptez de 20 minutes (table basse) à 2 heures (armoire, canapé d’angle). Le canapé Nuage, lui, arrive compressé et se déplie tout seul : aucun montage."],
+    ["Le livreur monte-t-il le colis chez moi ?", "Le transporteur livre à votre adresse. Les gros meubles (canapés, lits, armoires) pèsent souvent plus de 30 kg et peuvent arriver en plusieurs colis : prévoyez un coup de main pour les monter à l’étage."],
+    ["Puis-je payer en plusieurs fois ?", "Oui : en une fois par carte, ou en 3 ou 4 fois sans frais avec Klarna, sous réserve d’acceptation par Klarna. Vous choisissez au moment de payer, sans quitter le site."],
+    ["Et si le meuble ne me plaît pas ?", "Vous avez 14 jours après la réception pour changer d’avis, sans vous justifier. Le meuble doit être renvoyé complet dans son emballage ; les frais de retour sont à votre charge. Vous êtes remboursé sous 14 jours."],
+    ["Que se passe-t-il si un meuble arrive abîmé ?", "Prenez une photo et écrivez-nous à contact@chezfoyo.fr dans les 48 heures : nous envoyons la pièce de remplacement ou un nouveau meuble, sans frais. Tous nos meubles sont neufs et couverts par la garantie légale de conformité de 2 ans."],
+  ];
+  const faq = (list) => `<section class="mb-s"><div class="wrap"><h2 class="mb-h">Vos questions. Nos réponses.</h2><div class="mb-faq">${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></div></section>`;
+  const faqLd = (list) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: list.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
+  const trust = `<section class="mb-trust"><div class="wrap">
+<div><b>0 €</b><span>de livraison. Le prix affiché est le prix payé.</span></div>
+<div><b>3 à 7 j</b><span>pour être livré. Pas 3 mois.</span></div>
+<div><b>4×</b><span>sans frais avec Klarna.</span></div>
+<div><b>14 j</b><span>pour changer d’avis.</span></div></div></section>`;
+  const dates = `<script>(function(){function add(n){var d=new Date();while(n>0){d.setDate(d.getDate()+1);var w=d.getDay();if(w&&w<6)n--}return d}
+var f=function(d){return d.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"long"})};
+document.querySelectorAll("[data-eta]").forEach(function(e){e.textContent="entre le "+f(add(3))+" et le "+f(add(7))})})();</script>`;
+
+  /* ---- Page boutique ---- */
+  const hero = M.find((m) => m.id === "canape-nuage") || M[0];
+  const counts = Object.fromEntries(ORDER.map((c) => [c, M.filter((m) => m.cat === c).length]));
+  write("/meubles/", page({ title: "Meubles livrés en 3 à 7 jours, livraison offerte | Foyo", desc: `Canapés, lits, armoires, meubles TV, bureaux : ${M.length} meubles neufs livrés chez vous en ${DELAI}, livraison offerte, paiement en 4 fois sans frais avec Klarna.`, url: "/meubles/", image: img(hero.img[0]),
+    ld: [crumbsLd([["Accueil", "/"], ["Meubles", "/meubles/"]]), faqLd(FAQ), { "@context": "https://schema.org", "@type": "ItemList", itemListElement: M.map((m, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + url(m), name: m.name })) }] }) +
+`<section class="mb-hero"><div class="wrap">
+<div class="mb-hero-t"><p class="mb-kick">Nouveau chez Foyo : les meubles</p>
+<h1>Le canapé, c’est maintenant.<br><span>Pas dans 3 mois.</span></h1>
+<p class="mb-lead">${M.length} meubles neufs, livrés chez vous en ${DELAI}. Livraison offerte, paiement en 4 fois sans frais. Et rien d’autre à payer.</p>
+<div class="mb-cta"><a class="mb-btn" href="#meubles">Voir les meubles</a><a class="mb-btn ghost" href="#comment">Comment ça marche</a></div>
+<p class="mb-eta">Commandé aujourd’hui, livré <b data-eta>en ${DELAI}</b>.</p></div>
+<div class="mb-hero-i"><img src="${img(hero.img[0])}" alt="${esc(hero.name)}" width="1200" height="1200" fetchpriority="high"><span class="mb-burst"><b>${eur(hero.price)}</b>livré</span></div>
+</div></section>
+${ticker}
+<section class="mb-s" id="meubles"><div class="wrap">
+<h2 class="mb-h">Choisissez. On livre.</h2>
+<div class="mb-chips" role="group" aria-label="Filtrer par type de meuble"><button class="on" type="button" data-f="">Tout <small>${M.length}</small></button>${ORDER.filter((c) => counts[c]).map((c) => `<button type="button" data-f="${c}">${esc(CATS[c])} <small>${counts[c]}</small></button>`).join("")}</div>
+<div class="mb-grid">${M.map(card).join("")}</div></div></section>
+${trust}
+<section class="mb-s mb-how" id="comment"><div class="wrap"><h2 class="mb-h">Trois étapes. Zéro prise de tête.</h2>
+<ol><li><b>Aujourd’hui</b><span>Vous choisissez et vous payez sur le site, en une fois ou en 4 fois sans frais. Confirmation immédiate par e-mail.</span></li>
+<li><b>Expédition</b><span>Votre meuble est préparé et expédié depuis un entrepôt en France. Vous recevez le numéro de suivi par e-mail.</span></li>
+<li><b>Jour 3 à 7</b><span>Livraison chez vous. Notice et visserie fournies, montage simple. Un souci ? On vous répond sous 24 heures.</span></li></ol></div></section>
+${faq(FAQ)}
+<section class="mb-final"><div class="wrap"><h2>Votre salon ne va pas se meubler tout seul.</h2><a class="mb-btn" href="#meubles">Je choisis mon meuble</a></div></section>
+<script>(function(){var b=document.querySelectorAll(".mb-chips button"),c=document.querySelectorAll(".mb-card");b.forEach(function(x){x.addEventListener("click",function(){b.forEach(function(y){y.classList.toggle("on",y===x)});var f=x.dataset.f;c.forEach(function(k){k.hidden=!!f&&k.dataset.cat!==f})})})})();</script>
+${dates}` + foot());
+  urls.push(["/meubles/", "0.9"]);
+
+  /* ---- Pages produit ---- */
+  for (const m of M) {
+    const sim = M.filter((x) => x.cat === m.cat && x.id !== m.id).concat(M.filter((x) => x.cat !== m.cat && x.price <= m.price * 1.5 && x.price >= m.price * 0.5)).slice(0, 4);
+    const link = BUY[m.id] || "";
+    const ld = { "@context": "https://schema.org", "@type": "Product", name: m.name, description: m.desc, image: m.img.map((f) => SITE + img(f)), sku: m.id, brand: { "@type": "Brand", name: "Foyo" },
+      offers: { "@type": "Offer", url: SITE + url(m), priceCurrency: "EUR", price: m.price, availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition",
+        shippingDetails: { "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "EUR" }, shippingDestination: { "@type": "DefinedRegion", addressCountry: "FR" },
+          deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitCode: "DAY" }, transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 5, unitCode: "DAY" } } },
+        hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: "FR", returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: 14, returnFees: "https://schema.org/ReturnFeesCustomerResponsibility" } } };
+    write(url(m), page({ title: `${m.name} : ${eur(m.price)} livré en 3 à 7 jours | Foyo`, desc: `${m.name}. ${m.desc} ${eur(m.price)}, livraison offerte en ${DELAI}, ou 4 × ${four(m.price)} sans frais avec Klarna.`.slice(0, 300), url: url(m), image: img(m.img[0]),
+      ld: [crumbsLd([["Accueil", "/"], ["Meubles", "/meubles/"], [m.name, url(m)]]), ld] }) +
+`${crumbs([["Accueil", "/"], ["Meubles", "/meubles/"], [m.name, url(m)]])}
+<section class="mb-pp"><div class="wrap">
+<div class="mb-gal"><div class="mb-main"><img id="mbMain" src="${img(m.img[0])}" alt="${esc(m.name)}" width="1200" height="1200" fetchpriority="high">${m.badge ? `<span class="mb-sticker">${esc(m.badge)}</span>` : ""}</div>
+${m.img.length > 1 ? `<div class="mb-thumbs">${m.img.map((f, i) => `<button type="button" data-src="${img(f)}"${i ? "" : ' class="on"'} aria-label="Photo ${i + 1}"><img src="${img(f, 1)}" alt="" width="120" height="120" loading="lazy"></button>`).join("")}</div>` : ""}</div>
+<div class="mb-info"><p class="mb-kick">${esc(CATS[m.cat])}</p><h1>${esc(m.name)}</h1><p class="mb-punch">${esc(m.tag)}</p>
+<p class="mb-big num">${eur(m.price)}</p><p class="mb-klarna">ou <b>4 × ${four(m.price)}</b> sans frais avec Klarna</p>
+<p class="mb-when"><b>Livraison offerte</b>, livré chez vous <b data-eta>en ${DELAI}</b></p>
+<button class="mb-btn mb-buy" type="button" data-id="${m.id}" data-link="${esc(link)}">Acheter · ${eur(m.price)}</button>
+<ul class="mb-ok"><li>Livraison à domicile offerte, avec suivi</li><li>${PAY.api && PAY.pk ? "Paiement sécurisé, sans quitter le site" : "Paiement sécurisé par Stripe"}</li><li>14 jours pour changer d’avis</li><li>Neuf, garantie légale de 2 ans</li></ul>
+<p class="mb-desc">${esc(m.desc)}</p>
+<table class="mb-spec"><tbody>${m.specs.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}<tr><th scope="row">Livraison</th><td>Offerte, en ${DELAI}, France métropolitaine</td></tr></tbody></table>
+<p class="mb-note">Livré en kit avec notice et visserie, sauf mention contraire. Photos non contractuelles : la décoration n’est pas incluse.</p></div>
+</div></section>
+<div class="mb-ck" id="mbCk" hidden><div class="mb-ck-in" role="dialog" aria-modal="true" aria-label="Paiement sécurisé"><button class="mb-x" type="button" aria-label="Fermer">×</button><div class="mb-ck-h"><b>${esc(m.name)}</b><span>${eur(m.price)} · livraison offerte</span></div><div id="mbPay"><p class="mb-load">Chargement du paiement sécurisé…</p></div></div></div>
+${ticker}
+${sim.length ? `<section class="mb-s"><div class="wrap"><h2 class="mb-h">Ça irait bien avec.</h2><div class="mb-grid">${sim.map(card).join("")}</div></div></section>` : ""}
+${faq(FAQ.slice(0, 4))}
+<div class="mb-bar"><span><b>${eur(m.price)}</b><small>livraison offerte</small></span><button class="mb-btn" type="button" data-buyproxy>Acheter</button></div>
+<script>window.FOYO_PAY=${JSON.stringify(PAY)};</script><script src="/meubles/achat.js" defer></script>
+${dates}` + foot());
+    urls.push([url(m), "0.7"]);
+  }
+  console.log(`Boutique meubles : ${M.length} pages produits.`);
+};

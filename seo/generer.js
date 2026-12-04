@@ -139,7 +139,7 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script
 </head>
 <body>
 <header class="top"><div class="wrap"><a href="/" aria-label="Foyo, accueil"><img src="${LOGO}" alt="Foyo" width="67" height="30"></a>
-<nav aria-label="Navigation principale"><a href="/pack-demenagement/">Packs</a>${CATS.filter((c) => !c.parent).map((c) => `<a href="/${c.slug}/">${c.nav}</a>`).join("")}<a class="btn btn-blue cta" href="/#packs">Composer mon pack</a></nav></div></header>
+<nav aria-label="Navigation principale"><a href="/pack-demenagement/">Packs</a><a href="/meubles/">Meubles</a>${CATS.filter((c) => !c.parent).map((c) => `<a href="/${c.slug}/">${c.nav}</a>`).join("")}<a class="btn btn-blue cta" href="/#packs">Composer mon pack</a></nav></div></header>
 ${LOA ? "" : `<div class="soon"><div class="wrap">Achetez au prix affiché, en une fois ou <b>en 3 ou 4 fois avec Klarna</b>. La location avec option d'achat arrive bientôt.</div></div>`}
 <main>`;
 
@@ -157,7 +157,7 @@ const foot = () => `</main>
 <div class="cols">
 <div><h4>Location par catégorie</h4><ul>${CATS.filter((c) => !c.parent).map((c) => `<li><a href="/${c.slug}/">${esc(c.h1.replace(/ avec option d'achat/, ""))}</a></li>`).join("")}</ul></div>
 <div><h4>Électroménager</h4><ul>${CATS.filter((c) => c.parent).map((c) => `<li><a href="/${c.slug}/">${esc(c.h1.replace(/ avec option d'achat/, ""))}</a></li>`).join("")}</ul></div>
-<div><h4>Foyo</h4><ul><li><a href="/qui-sommes-nous/">Qui sommes-nous</a></li><li><a href="/pack-demenagement/">Packs déménagement</a></li><li><a href="/pack-demenagement-studio-t2/">Pack studio et T2</a></li><li><a href="/pack-demenagement-famille/">Pack famille et maison</a></li><li><a href="/pack-etudiant/">Pack rentrée étudiant</a></li><li><a href="/guides/">Guides emménagement</a></li><li><a href="/partenaires/">Partenaires</a></li><li><a href="/#fonctionnement">Comment ça marche</a></li><li><a href="/#questions">Questions fréquentes</a></li><li><a href="/#aide">Service client</a></li></ul></div>
+<div><h4>Foyo</h4><ul><li><a href="/meubles/">Meubles livrés en 3 à 7 jours</a></li><li><a href="/qui-sommes-nous/">Qui sommes-nous</a></li><li><a href="/pack-demenagement/">Packs déménagement</a></li><li><a href="/pack-demenagement-studio-t2/">Pack studio et T2</a></li><li><a href="/pack-demenagement-famille/">Pack famille et maison</a></li><li><a href="/pack-etudiant/">Pack rentrée étudiant</a></li><li><a href="/guides/">Guides emménagement</a></li><li><a href="/partenaires/">Partenaires</a></li><li><a href="/#fonctionnement">Comment ça marche</a></li><li><a href="/#questions">Questions fréquentes</a></li><li><a href="/#aide">Service client</a></li></ul></div>
 </div>
 <div class="legal"><p class="warn">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p>
 <p>Location avec option d'achat sous réserve d'acceptation de votre dossier par notre partenaire financier. Mensualités indiquées hors assurance facultative, calculées sur la base du prix de l'appareil neuf. Vous disposez d'un délai de rétractation de 14 jours.</p>
@@ -348,6 +348,9 @@ for (const [f, F] of Object.entries(FMT)) { // pages par format de logement
 /* --- Pack étudiant, guides, partenaires --- */
 const CONFIG = CONF;
 require("./pages-plus.js")({ PACKS_ETU, P, RES, PACKS, CONFIG, monthly, eur, esc, head, foot, crumbs, crumbsLd, perks, card, write, urls, packsOf, packCard, steps, faqOf, faqLd, prodUrl, full, imgOf, listFr, FAQ, SITE, TODAY });
+
+/* --- Boutique meubles --- */
+require("./meubles.js")({ fs, path, ROOT, SITE, head, foot, crumbs, crumbsLd, write, urls, esc, eur, CONFIG, BUY });
 
 /* --- Page de confirmation après paiement (non indexée) --- */
 write("/merci/", head({ title: "Merci pour votre commande | Foyo", desc: "Votre paiement est confirmé.", url: "/merci/", ld: [] }).replace('content="index, follow, max-image-preview:large, max-snippet:-1"', 'content="noindex, nofollow"') +
