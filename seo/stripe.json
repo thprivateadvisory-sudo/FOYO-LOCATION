@@ -339,6 +339,36 @@
    "product": "prod_Vkb7OrJ033wpC1",
    "price": "price_1Uj5v3RmrarRZT7e8qUnfsg6",
    "amount": 36900
+  },
+  "pack-salon-cosy": {
+   "product": "prod_VkbWvwGOuL2FQk",
+   "price": "price_1Uj6J0RmrarRZT7egfKF4sLn",
+   "amount": 75900
+  },
+  "pack-salon-grand-format": {
+   "product": "prod_VkbWrNxc62xucV",
+   "price": "price_1Uj6J1RmrarRZT7em1vhLs5r",
+   "amount": 99900
+  },
+  "pack-chambre-douceur": {
+   "product": "prod_VkbWSiCi2I6hvM",
+   "price": "price_1Uj6J2RmrarRZT7eGO1S6Rcx",
+   "amount": 99900
+  },
+  "pack-chambre-malin": {
+   "product": "prod_VkbWBFppTEgQqw",
+   "price": "price_1Uj6J3RmrarRZT7eLQAaOBiY",
+   "amount": 60900
+  },
+  "pack-studio": {
+   "product": "prod_VkbWxSVObNMgt5",
+   "price": "price_1Uj6J4RmrarRZT7ebcqR6fLA",
+   "amount": 99900
+  },
+  "pack-repas-scandi": {
+   "product": "prod_VkbWfrthvQmGiU",
+   "price": "price_1Uj6J5RmrarRZT7ey4WeQLGK",
+   "amount": 50900
   }
  },
  "links": {
@@ -721,6 +751,36 @@
    "id": "plink_1Uj5v4RmrarRZT7echZKMCZH",
    "url": "https://buy.stripe.com/3cIeVfbn40lC7UY2ExaVa2a",
    "sig": "[2,\"price_1Uj5v3RmrarRZT7e8qUnfsg6\"]"
+  },
+  "pack-salon-cosy": {
+   "id": "plink_1Uj6J0RmrarRZT7ejiGYlcau",
+   "url": "https://buy.stripe.com/6oUcN7bn48S8b7agvnaVa2b",
+   "sig": "[2,\"price_1Uj6J0RmrarRZT7egfKF4sLn\"]"
+  },
+  "pack-salon-grand-format": {
+   "id": "plink_1Uj6J2RmrarRZT7eRIBJ3S13",
+   "url": "https://buy.stripe.com/eVq00l9eWc4kejmgvnaVa2c",
+   "sig": "[2,\"price_1Uj6J1RmrarRZT7em1vhLs5r\"]"
+  },
+  "pack-chambre-douceur": {
+   "id": "plink_1Uj6J3RmrarRZT7etTfVNIWv",
+   "url": "https://buy.stripe.com/4gMcN7bn41pG7UYenfaVa2d",
+   "sig": "[2,\"price_1Uj6J2RmrarRZT7eGO1S6Rcx\"]"
+  },
+  "pack-chambre-malin": {
+   "id": "plink_1Uj6J4RmrarRZT7eI72VKHdf",
+   "url": "https://buy.stripe.com/cNidRb4YG0lC5MQ1AtaVa2e",
+   "sig": "[2,\"price_1Uj6J3RmrarRZT7eLQAaOBiY\"]"
+  },
+  "pack-studio": {
+   "id": "plink_1Uj6J5RmrarRZT7ejtYXqr7H",
+   "url": "https://buy.stripe.com/fZu6oJezg8S83EI5QJaVa2f",
+   "sig": "[2,\"price_1Uj6J4RmrarRZT7ebcqR6fLA\"]"
+  },
+  "pack-repas-scandi": {
+   "id": "plink_1Uj6J6RmrarRZT7elZrdVoqe",
+   "url": "https://buy.stripe.com/00w14pgHo6K08Z21AtaVa2g",
+   "sig": "[2,\"price_1Uj6J5RmrarRZT7ey4WeQLGK\"]"
   }
  }
 }
