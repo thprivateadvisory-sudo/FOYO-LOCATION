@@ -1,0 +1,1098 @@
+{
+ "cats": {
+  "canape": "Canapés",
+  "canape-angle": "Canapés d’angle",
+  "fauteuil": "Fauteuils",
+  "meuble-tv": "Meubles TV",
+  "table-basse": "Tables basses",
+  "table": "Tables et chaises",
+  "lit": "Lits",
+  "armoire": "Armoires",
+  "commode": "Commodes",
+  "buffet": "Buffets",
+  "chaussures": "Entrée",
+  "bureau": "Bureaux"
+ },
+ "items": [
+  {
+   "id": "tv-nara",
+   "cat": "meuble-tv",
+   "name": "Meuble TV Nara 160 cm",
+   "tag": "Le grand format qui cache tout.",
+   "desc": "Deux portes à ouverture par simple pression, deux niches ouvertes pour la box et la console, pieds en métal noir. Il accueille un téléviseur jusqu’à 65 pouces.",
+   "specs": [
+    [
+     "Dimensions",
+     "160 cm de large"
+    ],
+    [
+     "Téléviseur",
+     "Jusqu’à 65 pouces"
+    ],
+    [
+     "Rangement",
+     "2 portes push, 2 niches ouvertes"
+    ],
+    [
+     "Finition",
+     "Bois naturel, pieds métal noir"
+    ]
+   ],
+   "price": 179,
+   "badge": "Grand format",
+   "img": [
+    "tv-nara-1.webp",
+    "tv-nara-2.webp"
+   ]
+  },
+  {
+   "id": "tv-bali",
+   "cat": "meuble-tv",
+   "name": "Meuble TV Bali 135 cm",
+   "tag": "Le rotin, version salon.",
+   "desc": "Portes en cannage effet rotin, deux compartiments ouverts au centre, finition chêne. Le meuble TV qui réchauffe une pièce sans la surcharger.",
+   "specs": [
+    [
+     "Dimensions",
+     "135 cm de large"
+    ],
+    [
+     "Téléviseur",
+     "Jusqu’à 65 pouces"
+    ],
+    [
+     "Rangement",
+     "2 portes cannage, 2 niches ouvertes"
+    ],
+    [
+     "Finition",
+     "Chêne et effet rotin"
+    ]
+   ],
+   "price": 169,
+   "badge": "Coup de cœur",
+   "img": [
+    "tv-bali-1.webp",
+    "tv-bali-2.webp"
+   ]
+  },
+  {
+   "id": "tv-sauge",
+   "cat": "meuble-tv",
+   "name": "Meuble TV Sauge 120 cm",
+   "tag": "Vert sauge. Parce que le blanc, ça va bien.",
+   "desc": "Deux portes, un tiroir et un compartiment ouvert, pieds en bois surélevés. Le format idéal pour un studio ou une chambre.",
+   "specs": [
+    [
+     "Dimensions",
+     "120 cm de large"
+    ],
+    [
+     "Téléviseur",
+     "Jusqu’à 36 pouces"
+    ],
+    [
+     "Rangement",
+     "2 portes, 1 tiroir, 1 niche"
+    ],
+    [
+     "Finition",
+     "Vert clair et bois"
+    ]
+   ],
+   "price": 189,
+   "badge": "Petit espace",
+   "img": [
+    "tv-sauge-1.webp",
+    "tv-sauge-2.webp"
+   ]
+  },
+  {
+   "id": "canape-lin-pouf",
+   "cat": "canape",
+   "name": "Canapé Lin 3 places + pouf coffre",
+   "tag": "Le pouf qui se transforme en méridienne.",
+   "desc": "Canapé 3 places à l’assise large, avec un pouf coffre qui se place à gauche ou à droite pour faire une méridienne. Tissu aspect lin crème, pieds en bois.",
+   "specs": [
+    [
+     "Dimensions",
+     "210 cm de large"
+    ],
+    [
+     "Places",
+     "3 places + pouf"
+    ],
+    [
+     "Rangement",
+     "Pouf coffre"
+    ],
+    [
+     "Revêtement",
+     "Tissu aspect lin, crème"
+    ]
+   ],
+   "price": 489,
+   "badge": "Modulable",
+   "img": [
+    "canape-lin-pouf-1.webp",
+    "canape-lin-pouf-2.webp"
+   ]
+  },
+  {
+   "id": "canape-nuage",
+   "cat": "canape",
+   "name": "Canapé Nuage 3 places",
+   "tag": "Livré compressé. Ouvrez, il gonfle. C’est tout.",
+   "desc": "Assise profonde en chenille crème toute douce, sans structure rigide. Il arrive compressé dans son carton : vous le déballez, il reprend sa forme. Aucun montage.",
+   "specs": [
+    [
+     "Dimensions",
+     "211 × 93 × 64 cm"
+    ],
+    [
+     "Places",
+     "3 places"
+    ],
+    [
+     "Montage",
+     "Aucun, livré compressé"
+    ],
+    [
+     "Revêtement",
+     "Chenille, crème"
+    ]
+   ],
+   "price": 509,
+   "badge": "Sans montage",
+   "img": [
+    "canape-nuage-1.webp",
+    "canape-nuage-2.webp",
+    "canape-nuage-3.webp"
+   ]
+  },
+  {
+   "id": "canape-angle-come",
+   "cat": "canape-angle",
+   "name": "Canapé d’angle Côme 4 places",
+   "tag": "Velours côtelé, pouf ovale, zéro regret.",
+   "desc": "Grand canapé d’angle 4 places en velours côtelé beige, avec un repose-pieds ovale modulable. Le centre du salon, littéralement.",
+   "specs": [
+    [
+     "Dimensions",
+     "256,5 × 133,5 × 89 cm"
+    ],
+    [
+     "Places",
+     "4 places"
+    ],
+    [
+     "Revêtement",
+     "Velours côtelé, beige"
+    ],
+    [
+     "Inclus",
+     "Repose-pieds ovale"
+    ]
+   ],
+   "price": 669,
+   "badge": "Grand format",
+   "img": [
+    "canape-angle-come-1.webp",
+    "canape-angle-come-2.webp",
+    "canape-angle-come-3.webp",
+    "canape-angle-come-4.webp"
+   ]
+  },
+  {
+   "id": "canape-angle-oslo",
+   "cat": "canape-angle",
+   "name": "Canapé d’angle convertible Oslo",
+   "tag": "Canapé le jour, lit le soir, coffre tout le temps.",
+   "desc": "Canapé d’angle convertible avec coffre de rangement sous la méridienne, réversible à gauche ou à droite. Revêtement imitation lin gris.",
+   "specs": [
+    [
+     "Dimensions",
+     "219,5 × 142,5 × 83 cm"
+    ],
+    [
+     "Couchage",
+     "Convertible"
+    ],
+    [
+     "Rangement",
+     "Coffre sous méridienne"
+    ],
+    [
+     "Revêtement",
+     "Imitation lin, gris"
+    ]
+   ],
+   "price": 689,
+   "badge": "Convertible",
+   "img": [
+    "canape-angle-oslo-1.webp",
+    "canape-angle-oslo-2.webp",
+    "canape-angle-oslo-3.webp",
+    "canape-angle-oslo-4.webp"
+   ]
+  },
+  {
+   "id": "canape-angle-lisbonne",
+   "cat": "canape-angle",
+   "name": "Canapé d’angle convertible Lisbonne",
+   "tag": "Le canapé qui recharge aussi votre téléphone.",
+   "desc": "Canapé d’angle 3 places convertible, coffre de rangement, port USB et pouf amovible. Revêtement doux beige.",
+   "specs": [
+    [
+     "Dimensions",
+     "214 × 131 × 87 cm"
+    ],
+    [
+     "Couchage",
+     "Convertible, 182 × 122 cm"
+    ],
+    [
+     "Rangement",
+     "Coffre + niche latérale"
+    ],
+    [
+     "Plus",
+     "Port USB, pouf amovible"
+    ]
+   ],
+   "price": 679,
+   "badge": "Convertible",
+   "img": [
+    "canape-angle-lisbonne-1.webp",
+    "canape-angle-lisbonne-2.webp",
+    "canape-angle-lisbonne-3.webp",
+    "canape-angle-lisbonne-4.webp"
+   ]
+  },
+  {
+   "id": "fauteuil-hygge",
+   "cat": "fauteuil",
+   "name": "Fauteuil à bascule Hygge",
+   "tag": "Il berce. Il s’allonge. Il ne juge pas.",
+   "desc": "Fauteuil à bascule rembourré en lin, avec repose-pieds rétractable, coussin lombaire et poches latérales pour la télécommande.",
+   "specs": [
+    [
+     "Type",
+     "À bascule, inclinable"
+    ],
+    [
+     "Repose-pieds",
+     "Rétractable"
+    ],
+    [
+     "Revêtement",
+     "Lin, crème"
+    ],
+    [
+     "Plus",
+     "Coussin lombaire, poches latérales"
+    ]
+   ],
+   "price": 309,
+   "badge": "Coup de cœur",
+   "img": [
+    "fauteuil-hygge-1.webp",
+    "fauteuil-hygge-2.webp",
+    "fauteuil-hygge-3.webp",
+    "fauteuil-hygge-4.webp"
+   ]
+  },
+  {
+   "id": "fauteuil-relax-zen",
+   "cat": "fauteuil",
+   "name": "Fauteuil relax Zen + pouf",
+   "tag": "Pivote à 360°. S’incline à 135°. Vous, vous ne bougez plus.",
+   "desc": "Fauteuil relax pivotant avec dossier inclinable jusqu’à 135° et son repose-pieds assorti. Revêtement tissu beige, base chromée.",
+   "specs": [
+    [
+     "Dimensions",
+     "71 × 69 × 104 cm"
+    ],
+    [
+     "Inclinaison",
+     "Jusqu’à 135°"
+    ],
+    [
+     "Rotation",
+     "360°"
+    ],
+    [
+     "Inclus",
+     "Repose-pieds 42 × 43 cm"
+    ]
+   ],
+   "price": 239,
+   "badge": "Relax",
+   "img": [
+    "fauteuil-relax-zen-1.webp",
+    "fauteuil-relax-zen-2.webp"
+   ]
+  },
+  {
+   "id": "fauteuil-bouclette",
+   "cat": "fauteuil",
+   "name": "Fauteuil Bouclette",
+   "tag": "Le fauteuil qu’on a envie de caresser.",
+   "desc": "Fauteuil capitonné à oreilles en tissu bouclette beige, pieds en bois massif. Petit encombrement, gros effet.",
+   "specs": [
+    [
+     "Dimensions",
+     "71 × 74 × 96 cm"
+    ],
+    [
+     "Revêtement",
+     "Bouclette, beige"
+    ],
+    [
+     "Pieds",
+     "Bois"
+    ],
+    [
+     "Charge max.",
+     "120 kg"
+    ]
+   ],
+   "price": 189,
+   "badge": "Petit prix",
+   "img": [
+    "fauteuil-bouclette-1.webp",
+    "fauteuil-bouclette-2.webp"
+   ]
+  },
+  {
+   "id": "lit-neon",
+   "cat": "lit",
+   "name": "Lit Néon 140 × 190 avec tiroirs et LED",
+   "tag": "Quatre tiroirs dessous. Une ambiance lumineuse autour.",
+   "desc": "Lit double rembourré gris foncé avec quatre tiroirs de rangement et un éclairage LED intégré à la tête de lit et au cadre. Sommier à lattes inclus, matelas non inclus.",
+   "specs": [
+    [
+     "Couchage",
+     "140 × 190 cm"
+    ],
+    [
+     "Rangement",
+     "4 tiroirs"
+    ],
+    [
+     "Plus",
+     "Éclairage LED"
+    ],
+    [
+     "Matelas",
+     "Non inclus"
+    ]
+   ],
+   "price": 359,
+   "badge": "Rangement XXL",
+   "img": [
+    "lit-neon-1.webp",
+    "lit-neon-2.webp",
+    "lit-neon-3.webp",
+    "lit-neon-4.webp"
+   ]
+  },
+  {
+   "id": "lit-douceur",
+   "cat": "lit",
+   "name": "Lit coffre Douceur 140 × 190",
+   "tag": "Tissu bouclé, coffre géant, tête de lit arrondie.",
+   "desc": "Lit double avec tête de lit arrondie rembourrée et coffre de rangement à ouverture hydraulique sous tout le sommier. Tissu bouclé beige. Matelas non inclus.",
+   "specs": [
+    [
+     "Couchage",
+     "140 × 190 cm"
+    ],
+    [
+     "Rangement",
+     "Coffre hydraulique"
+    ],
+    [
+     "Revêtement",
+     "Bouclé, beige"
+    ],
+    [
+     "Matelas",
+     "Non inclus"
+    ]
+   ],
+   "price": 599,
+   "badge": "Coup de cœur",
+   "img": [
+    "lit-douceur-1.webp",
+    "lit-douceur-2.webp",
+    "lit-douceur-3.webp"
+   ]
+  },
+  {
+   "id": "lit-galaxie",
+   "cat": "lit",
+   "name": "Lit coffre Galaxie 140 × 190 LED",
+   "tag": "Le lit qui range tout et éclaire le reste.",
+   "desc": "Lit double gris avec coffre hydraulique, double éclairage LED, prises de courant dans la tête de lit et sommier à lattes. Matelas non inclus.",
+   "specs": [
+    [
+     "Couchage",
+     "140 × 190 cm"
+    ],
+    [
+     "Rangement",
+     "Coffre hydraulique"
+    ],
+    [
+     "Plus",
+     "LED, prises intégrées"
+    ],
+    [
+     "Matelas",
+     "Non inclus"
+    ]
+   ],
+   "price": 409,
+   "badge": "Tout-en-un",
+   "img": [
+    "lit-galaxie-1.webp",
+    "lit-galaxie-2.webp",
+    "lit-galaxie-3.webp",
+    "lit-galaxie-4.webp"
+   ]
+  },
+  {
+   "id": "table-basse-loft",
+   "cat": "table-basse",
+   "name": "Table basse ronde Loft Ø 80",
+   "tag": "Le plateau se relève. Le salon devient bureau.",
+   "desc": "Table basse ronde au plateau relevable, compartiment caché et étagère basse. Bois effet vieilli, structure métal noir.",
+   "specs": [
+    [
+     "Dimensions",
+     "Ø 80 cm"
+    ],
+    [
+     "Plateau",
+     "Relevable"
+    ],
+    [
+     "Rangement",
+     "Compartiment caché"
+    ],
+    [
+     "Finition",
+     "Bois rustique, métal noir"
+    ]
+   ],
+   "price": 179,
+   "badge": "Malin",
+   "img": [
+    "table-basse-loft-1.webp",
+    "table-basse-loft-2.webp",
+    "table-basse-loft-3.webp",
+    "table-basse-loft-4.webp"
+   ]
+  },
+  {
+   "id": "table-basse-studio",
+   "cat": "table-basse",
+   "name": "Table basse relevable Studio",
+   "tag": "Dîner devant la série, enfin confortablement.",
+   "desc": "Table basse blanche à plateau relevable, compartiment caché et étagères ouvertes. Hauteur de 49 à 62,5 cm.",
+   "specs": [
+    [
+     "Dimensions",
+     "105 × 50 × 49 à 62,5 cm"
+    ],
+    [
+     "Plateau",
+     "Relevable"
+    ],
+    [
+     "Rangement",
+     "Compartiment + étagères"
+    ],
+    [
+     "Finition",
+     "Blanc et bois"
+    ]
+   ],
+   "price": 159,
+   "badge": "Petit prix",
+   "img": [
+    "table-basse-studio-1.webp",
+    "table-basse-studio-2.webp"
+   ]
+  },
+  {
+   "id": "tables-gigognes-marbella",
+   "cat": "table-basse",
+   "name": "Tables gigognes Marbella",
+   "tag": "Deux tables, un seul effet : waouh.",
+   "desc": "Duo de tables basses rondes gigognes, plateaux effet marbre blanc et structure dorée. Elles s’emboîtent pour gagner de la place.",
+   "specs": [
+    [
+     "Dimensions",
+     "Ø 70 cm et Ø 45 cm"
+    ],
+    [
+     "Plateau",
+     "Effet marbre blanc"
+    ],
+    [
+     "Structure",
+     "Métal doré"
+    ],
+    [
+     "Inclus",
+     "2 tables"
+    ]
+   ],
+   "price": 159,
+   "badge": "Chic",
+   "img": [
+    "tables-gigognes-marbella-1.webp",
+    "tables-gigognes-marbella-2.webp",
+    "tables-gigognes-marbella-3.webp",
+    "tables-gigognes-marbella-4.webp"
+   ]
+  },
+  {
+   "id": "ensemble-nordique",
+   "cat": "table",
+   "name": "Ensemble Nordique table + 4 chaises",
+   "tag": "Le repas à 4, livré en un seul clic.",
+   "desc": "Table de cuisine en bois naturel et quatre chaises à dossier croisé, structure métal blanc. Tout pour recevoir dès le premier soir.",
+   "specs": [
+    [
+     "Table",
+     "108 × 60 × 75 cm"
+    ],
+    [
+     "Chaises",
+     "4 chaises"
+    ],
+    [
+     "Charge max. chaise",
+     "136 kg"
+    ],
+    [
+     "Finition",
+     "Bois naturel et blanc"
+    ]
+   ],
+   "price": 269,
+   "badge": "Prêt à recevoir",
+   "img": [
+    "ensemble-nordique-1.webp",
+    "ensemble-nordique-2.webp"
+   ]
+  },
+  {
+   "id": "ensemble-bar-duo",
+   "cat": "table",
+   "name": "Ensemble de bar Duo",
+   "tag": "Pour deux. Avec rangement. Sans encombrement.",
+   "desc": "Table de bar avec étagères de rangement intégrées et deux tabourets assortis. Parfait pour une petite cuisine ou un studio.",
+   "specs": [
+    [
+     "Composition",
+     "1 table + 2 tabourets"
+    ],
+    [
+     "Rangement",
+     "Étagères latérales"
+    ],
+    [
+     "Pour",
+     "2 personnes"
+    ],
+    [
+     "Finition",
+     "Bois rustique, métal noir"
+    ]
+   ],
+   "price": 149,
+   "badge": "Petit espace",
+   "img": [
+    "ensemble-bar-duo-1.webp",
+    "ensemble-bar-duo-2.webp",
+    "ensemble-bar-duo-3.webp",
+    "ensemble-bar-duo-4.webp"
+   ]
+  },
+  {
+   "id": "ensemble-bar-factory",
+   "cat": "table",
+   "name": "Ensemble de bar Factory",
+   "tag": "Table haute, 4 tabourets, ambiance loft.",
+   "desc": "Table haute de style industriel et quatre tabourets avec repose-pieds, plateau effet chêne et cadre en métal noir.",
+   "specs": [
+    [
+     "Table",
+     "100 × 60 × 88 cm"
+    ],
+    [
+     "Composition",
+     "1 table + 4 tabourets"
+    ],
+    [
+     "Charge max. tabouret",
+     "100 kg"
+    ],
+    [
+     "Finition",
+     "Effet chêne, métal noir"
+    ]
+   ],
+   "price": 179,
+   "badge": "Style loft",
+   "img": [
+    "ensemble-bar-factory-1.webp",
+    "ensemble-bar-factory-2.webp"
+   ]
+  },
+  {
+   "id": "chaussures-lignes",
+   "cat": "chaussures",
+   "name": "Meuble à chaussures Lignes 18 paires",
+   "tag": "24 cm de profondeur. 18 paires rangées.",
+   "desc": "Meuble à chaussures étroit à trois abattants, façades cannelées blanches et pieds dorés. Il tient derrière une porte d’entrée.",
+   "specs": [
+    [
+     "Dimensions",
+     "60 × 24 × 128 cm"
+    ],
+    [
+     "Capacité",
+     "18 paires"
+    ],
+    [
+     "Rangement",
+     "3 abattants"
+    ],
+    [
+     "Finition",
+     "Blanc, pieds dorés"
+    ]
+   ],
+   "price": 169,
+   "badge": "Gain de place",
+   "img": [
+    "chaussures-lignes-1.webp",
+    "chaussures-lignes-2.webp"
+   ]
+  },
+  {
+   "id": "chaussures-boheme",
+   "cat": "chaussures",
+   "name": "Meuble à chaussures Bohème 14 paires",
+   "tag": "Les baskets rangées, le rotin en vitrine.",
+   "desc": "Meuble à chaussures étroit avec deux abattants dont une façade effet cannage rotin, plateau bois clair.",
+   "specs": [
+    [
+     "Dimensions",
+     "80 × 24 × 95,5 cm"
+    ],
+    [
+     "Capacité",
+     "14 paires"
+    ],
+    [
+     "Rangement",
+     "2 abattants"
+    ],
+    [
+     "Finition",
+     "Blanc et rotin"
+    ]
+   ],
+   "price": 159,
+   "badge": "Coup de cœur",
+   "img": [
+    "chaussures-boheme-1.webp",
+    "chaussures-boheme-2.webp"
+   ]
+  },
+  {
+   "id": "chaussures-grand-large",
+   "cat": "chaussures",
+   "name": "Meuble à chaussures Grand Large 20 paires",
+   "tag": "Toute la famille rentre dedans. Les chaussures, pas la famille.",
+   "desc": "Meuble à chaussures avec quatre abattants et façades blanches brillantes, cadre bois clair. Séparateurs réglables.",
+   "specs": [
+    [
+     "Dimensions",
+     "105 × 24 × 92,5 cm"
+    ],
+    [
+     "Capacité",
+     "20 paires"
+    ],
+    [
+     "Rangement",
+     "4 abattants"
+    ],
+    [
+     "Finition",
+     "Blanc brillant et bois"
+    ]
+   ],
+   "price": 209,
+   "badge": "Famille",
+   "img": [
+    "chaussures-grand-large-1.webp",
+    "chaussures-grand-large-2.webp"
+   ]
+  },
+  {
+   "id": "bureau-assis-debout",
+   "cat": "bureau",
+   "name": "Bureau assis-debout électrique",
+   "tag": "Debout, assis, debout. Votre dos dit merci.",
+   "desc": "Bureau réglable en hauteur par moteur électrique, avec mémoires de position et chargeur USB. Plateau blanc 120 × 60 cm.",
+   "specs": [
+    [
+     "Plateau",
+     "120 × 60 cm"
+    ],
+    [
+     "Hauteur",
+     "73 à 118 cm"
+    ],
+    [
+     "Réglage",
+     "Électrique, mémoires"
+    ],
+    [
+     "Plus",
+     "Chargeur USB"
+    ]
+   ],
+   "price": 189,
+   "badge": "Télétravail",
+   "img": [
+    "bureau-assis-debout-1.webp",
+    "bureau-assis-debout-2.webp"
+   ]
+  },
+  {
+   "id": "bureau-arc",
+   "cat": "bureau",
+   "name": "Bureau Arc 80 × 50",
+   "tag": "Petit bureau, grandes idées.",
+   "desc": "Bureau compact au piètement en arc, plateau bois clair et étagère de rangement basse. Il se glisse dans une chambre ou un coin de salon.",
+   "specs": [
+    [
+     "Dimensions",
+     "80 × 50 × 75 cm"
+    ],
+    [
+     "Rangement",
+     "Étagère basse"
+    ],
+    [
+     "Structure",
+     "Métal et bois"
+    ],
+    [
+     "Pour",
+     "Études, télétravail"
+    ]
+   ],
+   "price": 109,
+   "badge": "Petit prix",
+   "img": [
+    "bureau-arc-1.webp",
+    "bureau-arc-2.webp",
+    "bureau-arc-3.webp"
+   ]
+  },
+  {
+   "id": "bureau-biblio",
+   "cat": "bureau",
+   "name": "Bureau Biblio avec étagères",
+   "tag": "Le bureau et la bibliothèque, en un seul meuble.",
+   "desc": "Bureau informatique noir de 120 cm avec bibliothèque intégrée à six compartiments ouverts, réversible à gauche ou à droite.",
+   "specs": [
+    [
+     "Largeur",
+     "120 cm"
+    ],
+    [
+     "Rangement",
+     "6 compartiments ouverts"
+    ],
+    [
+     "Montage",
+     "Réversible"
+    ],
+    [
+     "Finition",
+     "Noir"
+    ]
+   ],
+   "price": 159,
+   "badge": "2 en 1",
+   "img": [
+    "bureau-biblio-1.webp",
+    "bureau-biblio-2.webp"
+   ]
+  },
+  {
+   "id": "penderie-atelier",
+   "cat": "armoire",
+   "name": "Penderie mobile Atelier",
+   "tag": "Le dressing qui roule.",
+   "desc": "Penderie ouverte en bois naturel avec barre de suspension, deux niches basses et quatre roulettes pivotantes.",
+   "specs": [
+    [
+     "Dimensions",
+     "60 × 40 × 128 cm"
+    ],
+    [
+     "Rangement",
+     "Penderie + 2 niches"
+    ],
+    [
+     "Mobilité",
+     "4 roulettes"
+    ],
+    [
+     "Finition",
+     "Bois naturel"
+    ]
+   ],
+   "price": 139,
+   "badge": "Petit prix",
+   "img": [
+    "penderie-atelier-1.webp",
+    "penderie-atelier-2.webp"
+   ]
+  },
+  {
+   "id": "armoire-miroir",
+   "cat": "armoire",
+   "name": "Armoire Miroir 2 portes",
+   "tag": "Un miroir pleine hauteur, offert avec l’armoire.",
+   "desc": "Armoire blanche avec porte miroir, penderie, deux grands tiroirs et barre de suspension.",
+   "specs": [
+    [
+     "Dimensions",
+     "80 × 50 × 180 cm"
+    ],
+    [
+     "Rangement",
+     "Penderie + 2 tiroirs"
+    ],
+    [
+     "Plus",
+     "Miroir pleine hauteur"
+    ],
+    [
+     "Finition",
+     "Blanc"
+    ]
+   ],
+   "price": 359,
+   "badge": "Miroir inclus",
+   "img": [
+    "armoire-miroir-1.webp",
+    "armoire-miroir-2.webp"
+   ]
+  },
+  {
+   "id": "armoire-riviera",
+   "cat": "armoire",
+   "name": "Armoire Riviera",
+   "tag": "Blanc, rotin et pieds dorés. Rien que ça.",
+   "desc": "Armoire deux portes avec barre de penderie, niche ouverte et tiroir façade rotin, sur pieds métal doré.",
+   "specs": [
+    [
+     "Dimensions",
+     "80 × 48 × 175 cm"
+    ],
+    [
+     "Rangement",
+     "Penderie, niche, tiroir"
+    ],
+    [
+     "Pieds",
+     "Métal doré"
+    ],
+    [
+     "Finition",
+     "Blanc et rotin"
+    ]
+   ],
+   "price": 269,
+   "badge": "Coup de cœur",
+   "img": [
+    "armoire-riviera-1.webp",
+    "armoire-riviera-2.webp",
+    "armoire-riviera-3.webp"
+   ]
+  },
+  {
+   "id": "commode-duo",
+   "cat": "commode",
+   "name": "Commode Duo 4 tiroirs",
+   "tag": "La commode qui va partout.",
+   "desc": "Commode quatre tiroirs à façades effet bois et caisson blanc, poignées métal. Sobre, solide, facile à placer.",
+   "specs": [
+    [
+     "Dimensions",
+     "76 × 35 × 72 cm"
+    ],
+    [
+     "Rangement",
+     "4 tiroirs"
+    ],
+    [
+     "Finition",
+     "Blanc et effet bois"
+    ],
+    [
+     "Pour",
+     "Chambre, entrée"
+    ]
+   ],
+   "price": 159,
+   "badge": "Petit prix",
+   "img": [
+    "commode-duo-1.webp",
+    "commode-duo-2.webp",
+    "commode-duo-3.webp"
+   ]
+  },
+  {
+   "id": "commode-bali",
+   "cat": "commode",
+   "name": "Commode Bali 4 tiroirs",
+   "tag": "Quatre tiroirs de rotin, zéro tiroir en vrac.",
+   "desc": "Commode haute à quatre tiroirs en cannage effet rotin, aspect bois clair, pieds évasés. Système anti-basculement fourni.",
+   "specs": [
+    [
+     "Dimensions",
+     "80 × 35 × 95 cm"
+    ],
+    [
+     "Rangement",
+     "4 tiroirs"
+    ],
+    [
+     "Finition",
+     "Bois clair, rotin"
+    ],
+    [
+     "Sécurité",
+     "Anti-basculement"
+    ]
+   ],
+   "price": 219,
+   "badge": "Coup de cœur",
+   "img": [
+    "commode-bali-1.webp",
+    "commode-bali-2.webp",
+    "commode-bali-3.webp"
+   ]
+  },
+  {
+   "id": "buffet-ondes",
+   "cat": "buffet",
+   "name": "Buffet Ondes 140 cm",
+   "tag": "Façades ondulées, pieds dorés, salon validé.",
+   "desc": "Buffet blanc à façades cannelées graphiques, deux placards avec étagères réglables, piètement doré.",
+   "specs": [
+    [
+     "Dimensions",
+     "140 × 40 × 75 cm"
+    ],
+    [
+     "Rangement",
+     "2 placards, étagères réglables"
+    ],
+    [
+     "Charge max.",
+     "60 kg"
+    ],
+    [
+     "Finition",
+     "Blanc, métal doré"
+    ]
+   ],
+   "price": 249,
+   "badge": "Chic",
+   "img": [
+    "buffet-ondes-1.webp",
+    "buffet-ondes-2.webp"
+   ]
+  },
+  {
+   "id": "buffet-scandi",
+   "cat": "buffet",
+   "name": "Buffet Scandi 140 cm",
+   "tag": "Des portes qui se ferment en douceur. Même claquées.",
+   "desc": "Buffet blanc et chêne avec deux portes à fermeture amortie, deux tiroirs et étagère réglable, piètement métal noir. Bois certifié FSC.",
+   "specs": [
+    [
+     "Dimensions",
+     "140 cm de large"
+    ],
+    [
+     "Rangement",
+     "2 portes, 2 tiroirs"
+    ],
+    [
+     "Plus",
+     "Fermeture amortie"
+    ],
+    [
+     "Finition",
+     "Blanc et chêne"
+    ]
+   ],
+   "price": 279,
+   "badge": "Scandinave",
+   "img": [
+    "buffet-scandi-1.webp",
+    "buffet-scandi-2.webp"
+   ]
+  },
+  {
+   "id": "buffet-havane",
+   "cat": "buffet",
+   "name": "Buffet Havane 141 cm",
+   "tag": "Noyer, rotin et portes coulissantes. La classe.",
+   "desc": "Buffet en finition noyer avec portes coulissantes, tiroirs façade rotin, étagères réglables et dessus arrondi.",
+   "specs": [
+    [
+     "Dimensions",
+     "141 cm de large"
+    ],
+    [
+     "Rangement",
+     "Portes coulissantes, tiroirs"
+    ],
+    [
+     "Plus",
+     "Étagères réglables"
+    ],
+    [
+     "Finition",
+     "Noyer et rotin"
+    ]
+   ],
+   "price": 369,
+   "badge": "Coup de cœur",
+   "img": [
+    "buffet-havane-1.webp",
+    "buffet-havane-2.webp",
+    "buffet-havane-3.webp",
+    "buffet-havane-4.webp"
+   ]
+  }
+ ]
+}

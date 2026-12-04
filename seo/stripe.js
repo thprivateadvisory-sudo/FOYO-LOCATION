@@ -82,6 +82,43 @@ for (const [key, ids, label] of groups) {
   BUY[key] = l.url;
 }
 
+/* 2 bis. Meubles (seo/meubles.json) : un produit, un prix et un lien par meuble */
+const MEUBLES = JSON.parse(fs.readFileSync(path.join(__dirname, "meubles.json"), "utf8")).items;
+const MSG_MEUBLE = "Foyo (chezfoyo.fr). Livraison offerte à domicile en 3 à 7 jours ouvrés en France métropolitaine, avec suivi par e-mail. Meuble livré en kit avec notice. Droit de rétractation de 14 jours.";
+for (const m of MEUBLES) {
+  let s = st.products[m.id];
+  if (!s) {
+    const pr = api("POST", "products", { name: m.name, description: m.desc, images: [SITE + "/img/meubles/" + m.img[0]], metadata: { ...META, foyo_id: m.id, rayon: "meubles" }, shippable: true });
+    s = st.products[m.id] = { product: pr.id }; save(); console.log("produit créé :", m.name);
+  }
+  const amount = Math.round(m.price * 100);
+  if (s.amount !== amount) {
+    const price = api("POST", "prices", { product: s.product, currency: "eur", unit_amount: amount, metadata: { ...META, foyo_id: m.id } });
+    if (s.price) api("POST", "prices/" + s.price, { active: false });
+    api("POST", "products/" + s.product, { default_price: price.id });
+    Object.assign(s, { price: price.id, amount }); save(); console.log("prix :", m.name, m.price, "€");
+  }
+  const sig = JSON.stringify([VERSION, s.price]);
+  let l = st.links[m.id];
+  if (!l || l.sig !== sig) {
+    const link = api("POST", "payment_links", {
+      line_items: [{ price: s.price, quantity: 1 }],
+      after_completion: { type: "redirect", redirect: { url: `${SITE}/merci/?commande={CHECKOUT_SESSION_ID}` } },
+      shipping_address_collection: { allowed_countries: ["FR"] },
+      phone_number_collection: { enabled: true },
+      billing_address_collection: "auto",
+      invoice_creation: { enabled: true, invoice_data: { description: `Foyo · ${m.name}`, footer: "Foyo · chezfoyo.fr · contact@chezfoyo.fr", metadata: META } },
+      custom_text: { submit: { message: MSG_MEUBLE } },
+      payment_intent_data: { description: `Foyo · ${m.name}`, metadata: { ...META, foyo: m.id } },
+      metadata: { ...META, foyo: m.id },
+    });
+    if (l) api("POST", "payment_links/" + l.id, { active: false });
+    l = st.links[m.id] = { id: link.id, url: link.url, sig }; save();
+    console.log("lien :", m.name, link.url);
+  }
+  BUY[m.id] = l.url;
+}
+
 /* 3. Retire les liens qui ne correspondent plus à rien (produit ou pack supprimé) */
 for (const [key, l] of Object.entries(st.links)) if (!BUY[key]) { api("POST", "payment_links/" + l.id, { active: false }); delete st.links[key]; console.log("lien désactivé :", key); }
 
@@ -94,5 +131,6 @@ fs.writeFileSync(f, out);
 /* 4. Catalogue autorisé du service de paiement intégré (paiement/worker.js) */
 const W = path.join(ROOT, "paiement", "worker.js");
 const PRIX = Object.fromEntries(P.map((p) => [p.id, { price: st.products[p.id].price, name: full(p), install: !noInstall(p) }]));
+for (const m of MEUBLES) PRIX[m.id] = { price: st.products[m.id].price, name: m.name, install: false, meuble: true };
 fs.writeFileSync(W, fs.readFileSync(W, "utf8").replace(/\/\*PRIX\*\/.*\/\*\/PRIX\*\//, `/*PRIX*/const PRIX = ${JSON.stringify(PRIX)};/*/PRIX*/`));
 console.log(`${Object.keys(BUY).length} liens de paiement à jour.`);
