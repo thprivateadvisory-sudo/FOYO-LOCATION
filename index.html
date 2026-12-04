@@ -727,7 +727,7 @@ ol.tl{list-style:none;margin:0;padding:0}
         <p>Vous équipez votre logement avec un contrat qui vous engage : vous devez savoir à qui vous avez affaire et ce que vous signez. Voici nos engagements.</p>
       </div>
       <div class="trust">
-        <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Une entreprise française</h3><p>Foyo est basée à Paris, dans le 15<sup>e</sup>. Toutes nos informations légales sont dans les <button class="linkbtn" type="button" data-legal="mentions">mentions légales</button>.</p></div>
+        <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Une entreprise française</h3><p>Foyo est basée à Paris, dans le 15<sup>e</sup>. Toutes nos informations légales sont dans les <button class="linkbtn" type="button" data-legal="mentions">mentions légales</button>. <a href="/qui-sommes-nous/">Qui sommes-nous ?</a></p></div>
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Rien à payer pour demander</h3><p>Aucun paiement sur ce site. Seul le premier loyer est prélevé, une fois votre dossier accepté et le contrat signé.</p></div>
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Le coût total, avant de signer</h3><p>Mensualité, total des loyers et prix pour garder l'appareil : tout est affiché sur chaque produit. Aucun frais caché.</p></div>
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>14 jours pour changer d'avis</h3><p>Après la signature, vous pouvez vous rétracter sans avoir à vous justifier.</p></div>
@@ -766,7 +766,7 @@ ol.tl{list-style:none;margin:0;padding:0}
     <div><h4>Louer</h4><ul><li><a href="#packs">Packs déménagement</a></li><li><a href="/pack-demenagement-studio-t2/">Pack studio et T2</a></li><li><a href="/pack-demenagement-famille/">Pack famille et maison</a></li><li><a href="#catalogue">Catalogue</a></li><li><a data-chat>Conseiller</a></li></ul></div>
     <div><h4>Location par catégorie</h4><ul><li><a href="/location-telephone/">Téléphones</a></li><li><a href="/location-television/">Télévisions</a></li><li><a href="/location-console/">Consoles</a></li><li><a href="/location-electromenager/">Électroménager</a></li><li><a href="/location-lave-linge/">Lave-linge</a></li><li><a href="/location-refrigerateur/">Réfrigérateurs</a></li><li><a href="/location-ordinateur-portable/">Ordinateurs</a></li></ul></div>
     <div><h4>Aide</h4><ul><li><a href="#fonctionnement">Comment ça marche</a></li><li><a href="#aide">Service client</a></li><li><a href="#suivi">Suivre ma commande</a></li><li><a href="#questions">Questions fréquentes</a></li></ul></div>
-    <div><h4>Informations</h4><ul><li><a data-legal="mentions">Mentions légales</a></li><li><a data-legal="cgl">Conditions de location</a></li><li><a data-legal="rgpd">Confidentialité</a></li></ul></div>
+    <div><h4>Informations</h4><ul><li><a href="/qui-sommes-nous/">Qui sommes-nous</a></li><li><a data-legal="mentions">Mentions légales</a></li><li><a data-legal="cgl">Conditions de location</a></li><li><a data-legal="rgpd">Confidentialité</a></li></ul></div>
     <div class="legal">
       <p class="warn">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p>
       <p>Location avec option d'achat sous réserve d'acceptation de votre dossier par notre partenaire financier. Mensualités indiquées hors assurance facultative. Le coût total et le prix de rachat sont affichés pour chaque produit avant la signature. Vous disposez d'un délai de rétractation de 14 jours.</p>
@@ -1510,6 +1510,7 @@ function route(){
   if(p){if(PP.id!==p.id){PP.id=p.id;PP.c=0;const sc=S.col[p.id];if(sc&&COL[p.id]){const k=COL[p.id].findIndex(c=>c[0]===sc);if(k>-1)PP.c=k}}
     renderPP();document.title=`${p.brand} ${p.name} en location | Foyo`;window.scrollTo(0,0);return}
   document.title=TITLE0;PP.id=null;
+  const lg={"#mentions-legales":"mentions","#conditions-de-location":"cgl","#confidentialite":"rgpd"}[location.hash];if(lg){legal(lg);return} // liens directs depuis les autres pages
   const t=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();
 }
 window.addEventListener("hashchange",route);
