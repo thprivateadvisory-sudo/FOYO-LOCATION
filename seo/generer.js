@@ -173,7 +173,7 @@ const foot = () => `</main>
 <div class="cols">
 <div><h4>Location par catégorie</h4><ul>${CATS.filter((c) => !c.parent).map((c) => `<li><a href="/${c.slug}/">${esc(c.h1.replace(/ avec option d'achat/, ""))}</a></li>`).join("")}</ul></div>
 <div><h4>Électroménager</h4><ul>${CATS.filter((c) => c.parent).map((c) => `<li><a href="/${c.slug}/">${esc(c.h1.replace(/ avec option d'achat/, ""))}</a></li>`).join("")}</ul></div>
-<div><h4>Foyo</h4><ul><li><a href="/qui-sommes-nous/">Qui sommes-nous</a></li><li><a href="/pack-demenagement/">Packs déménagement</a></li><li><a href="/pack-demenagement-studio-t2/">Pack studio et T2</a></li><li><a href="/pack-demenagement-famille/">Pack famille et maison</a></li><li><a href="/#fonctionnement">Comment ça marche</a></li><li><a href="/#questions">Questions fréquentes</a></li><li><a href="/#aide">Service client</a></li></ul></div>
+<div><h4>Foyo</h4><ul><li><a href="/qui-sommes-nous/">Qui sommes-nous</a></li><li><a href="/pack-demenagement/">Packs déménagement</a></li><li><a href="/pack-demenagement-studio-t2/">Pack studio et T2</a></li><li><a href="/pack-demenagement-famille/">Pack famille et maison</a></li><li><a href="/pack-etudiant/">Pack rentrée étudiant</a></li><li><a href="/guides/">Guides emménagement</a></li><li><a href="/partenaires/">Partenaires</a></li><li><a href="/#fonctionnement">Comment ça marche</a></li><li><a href="/#questions">Questions fréquentes</a></li><li><a href="/#aide">Service client</a></li></ul></div>
 </div>
 <div class="legal"><p class="warn">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p>
 <p>Location avec option d'achat sous réserve d'acceptation de votre dossier par notre partenaire financier. Mensualités indiquées hors assurance facultative, calculées sur la base du prix de l'appareil neuf. Vous disposez d'un délai de rétractation de 14 jours.</p>
@@ -274,10 +274,11 @@ const packsOf = (fmt) => PACKS[fmt].list.map(([name, prio, desc, ids], i) => {
   const items = ids.map((id) => P.find((p) => p.id === id));
   return { name, desc, items, feat: i === 1, m24: items.reduce((s, p) => s + monthly(p.price, 24), 0), m36: items.reduce((s, p) => s + monthly(p.price, 36), 0), neuf: items.reduce((s, p) => s + p.price, 0) };
 });
-const packCard = (k) => `<article class="pk${k.feat ? " feat" : ""}">${k.feat ? '<span class="tag">Recommandé</span>' : ""}<h3>${esc(k.name)}</h3><p class="sp">${esc(k.desc)}</p>
-<p class="pr"><b class="num">${eur(k.m24)}</b> <small>/mois sur 24 mois</small></p><p class="fine" style="margin-top:2px">ou ${eur(k.m36)}/mois sur 36 mois · ${k.items.length} appareils</p>
+const packCard = (k, d = 24) => { const a = d === 36 ? k.m36 : k.m24, b = d === 36 ? k.m24 : k.m36, e = d === 36 ? 24 : 36;
+  return `<article class="pk${k.feat ? " feat" : ""}">${k.feat ? '<span class="tag">Recommandé</span>' : ""}<h3>${esc(k.name)}</h3><p class="sp">${esc(k.desc)}</p>
+<p class="pr"><b class="num">${eur(a)}</b> <small>/mois sur ${d} mois</small></p><p class="fine" style="margin-top:2px">ou ${eur(b)}/mois sur ${e} mois · ${k.items.length} appareils</p>
 <ul>${k.items.map((p) => `<li><a href="${prodUrl(p)}">${esc(full(p))}</a></li>`).join("")}</ul>
-<a class="btn ${k.feat ? "btn-blue" : "btn-line"}" href="/#packs">Louer ce pack</a></article>`;
+<a class="btn ${k.feat ? "btn-blue" : "btn-line"}" href="/#louer/${k.items.map((p) => p.id).join(",")}/${d}">Louer ce pack</a></article>`; };
 const steps = `<section class="s w"><div class="wrap"><h2>Comment ça marche</h2><ol class="steps">
 <li><b>Choisissez votre date</b>La date de votre emménagement, tout simplement.</li>
 <li><b>Composez votre pack</b>Partez d'un pack et retirez ou changez les appareils.</li>
@@ -294,7 +295,7 @@ const faqLd = (list) => ({ "@context": "https://schema.org", "@type": "FAQPage",
       desc: `Équipez votre logement avant d'y entrer : électroménager et TV en pack, livrés et installés la veille de votre arrivée. Dès ${eur(min)}/mois, sans apport.` }) +
     crumbs(trail) +
     `<section class="hero"><div class="wrap"><h1>Pack déménagement : votre logement équipé la veille de votre arrivée</h1><p class="lead">Réfrigérateur, lave-linge, plaque, micro-ondes, TV et plus : choisissez un pack, indiquez votre date, et tout est livré, installé et branché avant que vous ne posiez vos cartons. Vous payez par mois, sans apport.</p>${perks(["frigo"])}</div></section>` +
-    Object.entries(all).map(([f, ks], i) => `<section class="s${i ? "" : " w"}"><div class="wrap"><h2>${FMT[f].label}</h2><div class="packs">${ks.map(packCard).join("")}</div><p style="margin-top:18px"><a href="/${FMT[f].slug}/">${esc(FMT[f].more)} →</a></p></div></section>`).join("") +
+    Object.entries(all).map(([f, ks], i) => `<section class="s${i ? "" : " w"}"><div class="wrap"><h2>${FMT[f].label}</h2><div class="packs">${ks.map((k) => packCard(k)).join("")}</div><p style="margin-top:18px"><a href="/${FMT[f].slug}/">${esc(FMT[f].more)} →</a></p></div></section>`).join("") +
     steps +
     `<section class="s"><div class="wrap prose"><h2>Pourquoi louer plutôt qu'acheter en déménageant ?</h2>
 <p>Un déménagement coûte déjà cher : caution, premier loyer, frais d'agence, camion. Équiper un studio avec le pack Essentiel représente ${eur(ess.neuf)} d'achats en magasin, et ${eur(fam.neuf)} pour une maison familiale. Avec Foyo, vous étalez cette somme : ${eur(ess.m24)} par mois pour le studio, ${eur(fam.m24)} pour la famille, sur 24 mois.</p>
@@ -311,7 +312,7 @@ for (const [f, F] of Object.entries(FMT)) { // pages par format de logement
       desc: `${F.h1} : électroménager et TV livrés et installés la veille de votre arrivée. Dès ${eur(Math.min(...ks.map((k) => k.m36)))}/mois, sans apport, pannes couvertes.` }) +
     crumbs(trail) +
     `<section class="hero"><div class="wrap"><h1>${esc(F.h1)}</h1><p class="lead">${esc(F.lead)}</p>${perks(["frigo"])}</div></section>` +
-    `<section class="s w"><div class="wrap"><h2>Trois packs, dès ${eur(Math.min(...ks.map((k) => k.m24)))} par mois sur 24 mois</h2><div class="packs">${ks.map(packCard).join("")}</div></div></section>` +
+    `<section class="s w"><div class="wrap"><h2>Trois packs, dès ${eur(Math.min(...ks.map((k) => k.m24)))} par mois sur 24 mois</h2><div class="packs">${ks.map((k) => packCard(k)).join("")}</div></div></section>` +
     `<section class="s"><div class="wrap"><h2>Ce que contient chaque pack</h2><div class="tw"><table><thead><tr><th>Appareil</th>${ks.map((k) => `<th>${esc(k.name)}</th>`).join("")}</tr></thead><tbody>${cats.map((c) => `<tr><th scope="row">${esc(CAT[c])}</th>${ks.map((k) => { const p = k.items.find((x) => x.cat === c); return `<td>${p ? `<a href="${prodUrl(p)}">${esc(full(p))}</a>` : "—"}</td>`; }).join("")}</tr>`).join("")}
 <tr><th scope="row">Prix total en magasin</th>${ks.map((k) => `<td class="num">${eur(k.neuf)}</td>`).join("")}</tr><tr><th scope="row">Par mois sur 24 mois</th>${ks.map((k) => `<td class="num"><b>${eur(k.m24)}</b></td>`).join("")}</tr></tbody></table></div></div></section>` +
     steps +
@@ -356,6 +357,10 @@ for (const [f, F] of Object.entries(FMT)) { // pages par format de logement
 </tbody></table></div></div></section>` + foot();
   write(url, html); urls.push([url, "0.5"]);
 }
+
+/* --- Pack étudiant, guides, partenaires --- */
+let CONFIG = {}; try { CONFIG = grab("CONFIG"); } catch (e) { /* formulaire en repli e-mail */ }
+require("./pages-plus.js")({ P, RES, PACKS, CONFIG, monthly, eur, esc, head, foot, crumbs, crumbsLd, perks, card, write, urls, packsOf, packCard, steps, faqOf, faqLd, prodUrl, full, imgOf, listFr, FAQ, SITE, TODAY });
 
 /* --- Sitemap --- */
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
