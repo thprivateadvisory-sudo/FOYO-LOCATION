@@ -23,11 +23,6 @@ const grab = (name) => {
 const P = grab("P"), COEF = grab("COEF"), RES = grab("RES"), CAT = grab("CAT"), IMG = grab("IMG"), COL = grab("COL");
 const monthly = (price, d) => Math.ceil(price * COEF[d] * 100) / 100;
 const PACKS = grab("PACKS");
-const buildPack = (() => { // même calcul que le site pour composer chaque pack
-  const start = html.indexOf("function buildPack("); let i = html.indexOf("{", start), depth = 0;
-  for (; i < html.length; i++) { if (html[i] === "{") depth++; else if (html[i] === "}" && --depth === 0) break; }
-  return Function("P", "monthly", html.slice(start, i + 1) + "\nreturn buildPack;")(P, monthly);
-})();
 const eur = (v) => { const r = Math.round(v * 100) / 100; return r.toLocaleString("fr-FR", { minimumFractionDigits: r % 1 ? 2 : 0, maximumFractionDigits: 2 }).replace(/ | /g, " ") + " €"; };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const slug = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -273,19 +268,9 @@ const PACK_FAQ = [
   ["L'installation est-elle comprise ?", "Oui. Le gros électroménager est installé, branché et testé, et vos anciens appareils sont repris le même jour."],
   ...FAQ.slice(0, 3),
 ];
-const packsOf = (fmt) => { const ks = PACKS[fmt].list.map(([name, budget, prio], i) => {
-  const ids = buildPack({ ...PACKS[fmt].base, budget, prio, dur: 24 });
+const packsOf = (fmt) => PACKS[fmt].list.map(([name, prio, desc, ids], i) => {
   const items = ids.map((id) => P.find((p) => p.id === id));
-  return { name, items, feat: i === 1, m24: items.reduce((s, p) => s + monthly(p.price, 24), 0), m36: items.reduce((s, p) => s + monthly(p.price, 36), 0), neuf: items.reduce((s, p) => s + p.price, 0) };
-}); describe(ks); return ks; };
-const low = (c) => CAT[c].toLowerCase();
-const listFr = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " et " + a[a.length - 1];
-const describe = (ks) => ks.forEach((k, i) => { // résumé exact de ce que contient le pack
-  if (!i) { k.desc = "Les indispensables : " + listFr(k.items.map((p) => low(p.cat))) + "."; return; }
-  const prev = ks[i - 1], pc = prev.items.map((p) => p.cat);
-  const add = k.items.filter((p) => !pc.includes(p.cat)).map((p) => low(p.cat));
-  const up = k.items.filter((p) => { const q = prev.items.find((x) => x.cat === p.cat); return q && p.price > q.price; }).map((p) => low(p.cat));
-  k.desc = [add.length ? "En plus du pack " + prev.name + " : " + listFr(add) + "." : "", up.length ? "Modèle supérieur pour : " + listFr(up) + "." : ""].filter(Boolean).join(" ");
+  return { name, desc, items, feat: i === 1, m24: items.reduce((s, p) => s + monthly(p.price, 24), 0), m36: items.reduce((s, p) => s + monthly(p.price, 36), 0), neuf: items.reduce((s, p) => s + p.price, 0) };
 });
 const packCard = (k) => `<article class="pk${k.feat ? " feat" : ""}">${k.feat ? '<span class="tag">Le plus choisi</span>' : ""}<h3>${esc(k.name)}</h3><p class="sp">${esc(k.desc)}</p>
 <p class="pr"><b class="num">${eur(k.m24)}</b> <small>/mois sur 24 mois</small></p><p class="fine" style="margin-top:2px">ou ${eur(k.m36)}/mois sur 36 mois · ${k.items.length} appareils</p>
