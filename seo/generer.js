@@ -21,7 +21,7 @@ const grab = (name) => {
   return Function("return (" + html.slice(start + name.length + 7, i + 1) + ")")();
 };
 const P = grab("P"), COEF = grab("COEF"), RES = grab("RES"), CAT = grab("CAT"), IMG = grab("IMG"), COL = grab("COL");
-const monthly = (price, d) => Math.ceil(price * COEF[d] * 100) / 100;
+const monthly = (price, d) => Math.ceil(Math.round(price * COEF[d] * 1e6) / 1e4) / 100;
 const PACKS = grab("PACKS");
 const eur = (v) => { const r = Math.round(v * 100) / 100; return r.toLocaleString("fr-FR", { minimumFractionDigits: r % 1 ? 2 : 0, maximumFractionDigits: 2 }).replace(/ | /g, " ") + " €"; };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -273,7 +273,7 @@ const packsOf = (fmt) => PACKS[fmt].list.map(([name, prio, desc, ids], i) => {
   const items = ids.map((id) => P.find((p) => p.id === id));
   return { name, desc, items, feat: i === 1, m24: items.reduce((s, p) => s + monthly(p.price, 24), 0), m36: items.reduce((s, p) => s + monthly(p.price, 36), 0), neuf: items.reduce((s, p) => s + p.price, 0) };
 });
-const packCard = (k) => `<article class="pk${k.feat ? " feat" : ""}">${k.feat ? '<span class="tag">Le plus choisi</span>' : ""}<h3>${esc(k.name)}</h3><p class="sp">${esc(k.desc)}</p>
+const packCard = (k) => `<article class="pk${k.feat ? " feat" : ""}">${k.feat ? '<span class="tag">Recommandé</span>' : ""}<h3>${esc(k.name)}</h3><p class="sp">${esc(k.desc)}</p>
 <p class="pr"><b class="num">${eur(k.m24)}</b> <small>/mois sur 24 mois</small></p><p class="fine" style="margin-top:2px">ou ${eur(k.m36)}/mois sur 36 mois · ${k.items.length} appareils</p>
 <ul>${k.items.map((p) => `<li><a href="${prodUrl(p)}">${esc(full(p))}</a></li>`).join("")}</ul>
 <a class="btn ${k.feat ? "btn-blue" : "btn-line"}" href="/#packs">Louer ce pack</a></article>`;
