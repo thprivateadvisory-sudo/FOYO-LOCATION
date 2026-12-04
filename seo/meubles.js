@@ -16,7 +16,7 @@ module.exports = (ctx) => {
   const TICK = ["Livraison offerte", "Livré en 3 à 7 jours", "4 fois sans frais avec Klarna", "14 jours pour changer d’avis", "Paiement sécurisé", "Le prix affiché est le prix payé"];
   const ticker = `<div class="mb-tick" aria-hidden="true"><div>${[...TICK, ...TICK].map((t) => `<span>${t}</span>`).join("")}</div></div>`;
   const card = (m) => `<article class="mb-card" data-cat="${m.cat}"><a href="${url(m)}">
-<div class="mb-pic"><img src="${img(m.img[0], 1)}" alt="${esc(m.name)}" width="600" height="600" loading="lazy" decoding="async">${m.badge ? `<span class="mb-sticker">${esc(m.badge)}</span>` : ""}</div>
+<div class="mb-pic"><img src="${img(m.img[0], 1)}" alt="${esc(m.name)}" width="600" height="600" loading="lazy" decoding="async">${m.img[1] ? `<img class="mb-alt" src="${img(m.img[1], 1)}" alt="" width="600" height="600" loading="lazy" decoding="async">` : ""}${m.badge ? `<span class="mb-sticker">${esc(m.badge)}</span>` : ""}</div>
 <div class="mb-b"><h3>${esc(m.name)}</h3><p class="mb-tag">${esc(m.tag)}</p>
 <p class="mb-price"><b class="num">${eur(m.price)}</b><small>ou 4 × ${four(m.price)}</small></p>
 <p class="mb-ship">Livraison offerte · ${DELAI}</p></div></a></article>`;
@@ -24,7 +24,7 @@ module.exports = (ctx) => {
   const FAQ = [
     ["En combien de temps suis-je livré ?", `En ${DELAI} après votre commande, partout en France métropolitaine. Nos meubles partent d’entrepôts situés en France. Vous recevez un e-mail avec le numéro de suivi dès l’expédition.`],
     ["La livraison est-elle vraiment gratuite ?", "Oui. Le prix affiché comprend la livraison à domicile. Aucun frais ajouté au moment de payer."],
-    ["Le meuble est-il à monter ?", "La plupart des meubles sont livrés en kit avec la notice et toute la visserie. Comptez de 20 minutes (table basse) à 2 heures (armoire, canapé d’angle). Le canapé Nuage, lui, arrive compressé et se déplie tout seul : aucun montage."],
+    ["Le meuble est-il à monter ?", "La plupart des meubles sont livrés en kit avec la notice et toute la visserie. Comptez de 20 minutes (table basse) à 2 heures (armoire, canapé d’angle)."],
     ["Le livreur monte-t-il le colis chez moi ?", "Le transporteur livre à votre adresse. Les gros meubles (canapés, lits, armoires) pèsent souvent plus de 30 kg et peuvent arriver en plusieurs colis : prévoyez un coup de main pour les monter à l’étage."],
     ["Puis-je payer en plusieurs fois ?", "Oui : en une fois par carte, ou en 3 ou 4 fois sans frais avec Klarna, sous réserve d’acceptation par Klarna. Vous choisissez au moment de payer, sans quitter le site."],
     ["Et si le meuble ne me plaît pas ?", "Vous avez 14 jours après la réception pour changer d’avis, sans vous justifier. Le meuble doit être renvoyé complet dans son emballage ; les frais de retour sont à votre charge. Vous êtes remboursé sous 14 jours."],
@@ -42,7 +42,7 @@ var f=function(d){return d.toLocaleDateString("fr-FR",{weekday:"short",day:"nume
 document.querySelectorAll("[data-eta]").forEach(function(e){e.textContent="entre le "+f(add(3))+" et le "+f(add(7))})})();</script>`;
 
   /* ---- Page boutique ---- */
-  const hero = M.find((m) => m.id === "canape-nuage") || M[0];
+  const hero = M.find((m) => m.id === "canape-lin-pouf") || M[0];
   const counts = Object.fromEntries(ORDER.map((c) => [c, M.filter((m) => m.cat === c).length]));
   write("/meubles/", page({ title: "Meubles livrés en 3 à 7 jours, livraison offerte | Foyo", desc: `Canapés, lits, armoires, meubles TV, bureaux : ${M.length} meubles neufs livrés chez vous en ${DELAI}, livraison offerte, paiement en 4 fois sans frais avec Klarna.`, url: "/meubles/", image: img(hero.img[0]),
     ld: [crumbsLd([["Accueil", "/"], ["Meubles", "/meubles/"]]), faqLd(FAQ), { "@context": "https://schema.org", "@type": "ItemList", itemListElement: M.map((m, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + url(m), name: m.name })) }] }) +
@@ -52,7 +52,7 @@ document.querySelectorAll("[data-eta]").forEach(function(e){e.textContent="entre
 <p class="mb-lead">${M.length} meubles neufs, livrés chez vous en ${DELAI}. Livraison offerte, paiement en 4 fois sans frais. Et rien d’autre à payer.</p>
 <div class="mb-cta"><a class="mb-btn" href="#meubles">Voir les meubles</a><a class="mb-btn ghost" href="#comment">Comment ça marche</a></div>
 <p class="mb-eta">Commandé aujourd’hui, livré <b data-eta>en ${DELAI}</b>.</p></div>
-<div class="mb-hero-i"><img src="${img(hero.img[0])}" alt="${esc(hero.name)}" width="1200" height="1200" fetchpriority="high"><span class="mb-burst"><b>${eur(hero.price)}</b>livré</span></div>
+<div class="mb-hero-i"><img src="${img(hero.img[1] || hero.img[0])}" alt="${esc(hero.name)}" width="1200" height="1200" fetchpriority="high"><span class="mb-burst"><b>${eur(hero.price)}</b>livré</span></div>
 </div></section>
 ${ticker}
 <section class="mb-s" id="meubles"><div class="wrap">

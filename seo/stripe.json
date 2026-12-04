@@ -577,11 +577,6 @@
    "url": "https://buy.stripe.com/3cIeVf3UCc4k4IM5QJaVa1G",
    "sig": "[2,\"price_1Uj5uLRmrarRZT7eqhgpRTur\"]"
   },
-  "canape-nuage": {
-   "id": "plink_1Uj5uNRmrarRZT7et7G2Wvjy",
-   "url": "https://buy.stripe.com/7sYdRb62K0lC1wA92VaVa1H",
-   "sig": "[2,\"price_1Uj5uMRmrarRZT7e8Xx0vidu\"]"
-  },
   "canape-angle-come": {
    "id": "plink_1Uj5uORmrarRZT7e2vjbWKTL",
    "url": "https://buy.stripe.com/7sY8wR0Iq0lCejmenfaVa1I",
