@@ -83,7 +83,8 @@ for (const [key, ids, label] of groups) {
 }
 
 /* 2 bis. Meubles (seo/meubles.json) : un produit, un prix et un lien par meuble */
-const MEUBLES = JSON.parse(fs.readFileSync(path.join(__dirname, "meubles.json"), "utf8")).items;
+const MJ = JSON.parse(fs.readFileSync(path.join(__dirname, "meubles.json"), "utf8"));
+const MEUBLES = [...MJ.items, ...(MJ.packs || []).map((p) => ({ ...p, desc: p.desc + " Contenu : " + p.items.map((i) => MJ.items.find((x) => x.id === i).name).join(", ") + "." }))];
 const MSG_MEUBLE = "Foyo (chezfoyo.fr). Livraison offerte à domicile en 3 à 7 jours ouvrés en France métropolitaine, avec suivi par e-mail. Meuble livré en kit avec notice. Droit de rétractation de 14 jours.";
 for (const m of MEUBLES) {
   let s = st.products[m.id];
