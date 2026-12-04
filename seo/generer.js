@@ -173,7 +173,7 @@ const foot = () => `</main>
 <div class="cols">
 <div><h4>Location par catégorie</h4><ul>${CATS.filter((c) => !c.parent).map((c) => `<li><a href="/${c.slug}/">${esc(c.h1.replace(/ avec option d'achat/, ""))}</a></li>`).join("")}</ul></div>
 <div><h4>Électroménager</h4><ul>${CATS.filter((c) => c.parent).map((c) => `<li><a href="/${c.slug}/">${esc(c.h1.replace(/ avec option d'achat/, ""))}</a></li>`).join("")}</ul></div>
-<div><h4>Foyo</h4><ul><li><a href="/pack-demenagement/">Packs déménagement</a></li><li><a href="/pack-demenagement-studio-t2/">Pack studio et T2</a></li><li><a href="/pack-demenagement-famille/">Pack famille et maison</a></li><li><a href="/#fonctionnement">Comment ça marche</a></li><li><a href="/#questions">Questions fréquentes</a></li><li><a href="/#aide">Service client</a></li></ul></div>
+<div><h4>Foyo</h4><ul><li><a href="/qui-sommes-nous/">Qui sommes-nous</a></li><li><a href="/pack-demenagement/">Packs déménagement</a></li><li><a href="/pack-demenagement-studio-t2/">Pack studio et T2</a></li><li><a href="/pack-demenagement-famille/">Pack famille et maison</a></li><li><a href="/#fonctionnement">Comment ça marche</a></li><li><a href="/#questions">Questions fréquentes</a></li><li><a href="/#aide">Service client</a></li></ul></div>
 </div>
 <div class="legal"><p class="warn">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p>
 <p>Location avec option d'achat sous réserve d'acceptation de votre dossier par notre partenaire financier. Mensualités indiquées hors assurance facultative, calculées sur la base du prix de l'appareil neuf. Vous disposez d'un délai de rétractation de 14 jours.</p>
@@ -269,6 +269,7 @@ const PACK_FAQ = [
   ["L'installation est-elle comprise ?", "Oui. Le gros électroménager est installé, branché et testé, et vos anciens appareils sont repris le même jour."],
   ...FAQ.slice(0, 3),
 ];
+const listFr = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " et " + a[a.length - 1];
 const packsOf = (fmt) => PACKS[fmt].list.map(([name, prio, desc, ids], i) => {
   const items = ids.map((id) => P.find((p) => p.id === id));
   return { name, desc, items, feat: i === 1, m24: items.reduce((s, p) => s + monthly(p.price, 24), 0), m36: items.reduce((s, p) => s + monthly(p.price, 36), 0), neuf: items.reduce((s, p) => s + p.price, 0) };
@@ -317,6 +318,43 @@ for (const [f, F] of Object.entries(FMT)) { // pages par format de logement
     `<section class="s"><div class="wrap prose">${[F.body[0], ["Essentiel, Confort ou Premium ?", ks.map((k) => `Pack ${k.name}, ${eur(k.m24)} par mois. ${k.desc}`).join(" ")], ...F.body.slice(1)].map(([h, t]) => `<h3>${esc(h)}</h3><p>${esc(t)}</p>`).join("")}<p style="margin-top:18px"><a href="/${other.slug}/">Voir aussi : ${esc(other.h1.toLowerCase().replace("pack déménagement", "packs"))} →</a></p></div></section>` +
     faqOf(fq) + foot();
   write(url, html); urls.push([url, "0.8"]);
+}
+
+/* --- Page Qui sommes-nous --- */
+{
+  const url = "/qui-sommes-nous/", trail = [["Accueil", "/"], ["Qui sommes-nous", url]];
+  const st = packsOf("petit")[0], fa = packsOf("famille")[1];
+  const brands = [...new Set(P.map((p) => p.brand))];
+  const ld = [crumbsLd(trail), { "@context": "https://schema.org", "@type": "AboutPage", name: "Qui sommes-nous", url: SITE + url,
+    mainEntity: { "@type": "Organization", name: "Foyo", url: SITE + "/", logo: SITE + "/img/logo-foyo.png", email: "contact@chezfoyo.fr",
+      address: { "@type": "PostalAddress", streetAddress: "200 rue de la Croix-Nivert", postalCode: "75015", addressLocality: "Paris", addressCountry: "FR" } } }];
+  const html = head({ title: "Qui sommes-nous : Foyo, l'équipement du logement payé par mois | Foyo", url, ld,
+      desc: "Foyo est une entreprise française basée à Paris. Nous équipons votre logement en électroménager, TV et high-tech, payés par mois et à vous à la fin du contrat." }) +
+    crumbs(trail) +
+    `<section class="hero"><div class="wrap"><h1>Équiper son logement ne devrait pas coûter un mois de salaire d'un coup</h1><p class="lead">Foyo est une entreprise française, basée à Paris. Nous livrons et installons l'électroménager, la TV et le high-tech de votre logement, que vous payez par mois. À la fin du contrat, tout est à vous.</p></div></section>
+<section class="s w"><div class="wrap prose"><h2>Pourquoi Foyo existe</h2>
+<p>Un emménagement arrive toujours avec une pile de dépenses : dépôt de garantie, premier loyer, frais d'agence, camion. Et le logement est vide. Équiper un studio du strict nécessaire coûte déjà ${eur(st.neuf)} en magasin ; une maison familiale bien équipée, plus de ${eur(Math.floor(fa.neuf / 100) * 100)}.</p>
+<p>Beaucoup se rabattent alors sur des appareils d'occasion sans garantie, ou sur un crédit à la consommation compliqué à comprendre. Nous avons créé Foyo pour une solution plus simple : des appareils neufs, livrés et branchés avant votre arrivée, une mensualité fixe, et l'appareil qui vous appartient à la fin.</p></div></section>
+<section class="s steps-w"><div class="wrap"><h2>Comment nous travaillons</h2><ol class="steps">
+<li><b>Des appareils neufs</b>Uniquement des marques reconnues : ${esc(listFr(brands.slice(0, 8)))}… Jamais de reconditionné présenté comme neuf.</li>
+<li><b>Des prix lisibles</b>Mensualité, total des loyers et prix pour garder l'appareil sont affichés sur chaque produit, avant toute démarche.</li>
+<li><b>Un partenaire financier</b>Votre dossier est étudié par notre partenaire financier, qui gère le contrat et les prélèvements. Rien n'est prélevé avant l'accord et la signature.</li>
+<li><b>Un service jusque chez vous</b>Livraison, installation, branchement et reprise de vos anciens appareils, puis pannes couvertes pendant tout le contrat.</li></ol></div></section>
+<section class="s w"><div class="wrap"><h2>Nos engagements</h2><div class="packs">
+<article class="pk"><h3>La transparence</h3><p class="sp">Le coût total est affiché avant de signer. Pas de frais cachés, pas de surprise au dernier mois : le prix pour garder l'appareil est fixé dès le départ.</p></article>
+<article class="pk"><h3>Le droit de changer d'avis</h3><p class="sp">Vous disposez de 14 jours après la signature pour vous rétracter, sans avoir à vous justifier.</p></article>
+<article class="pk"><h3>Une vraie réponse</h3><p class="sp">Une personne de l'équipe vous répond par e-mail sous 24 heures ouvrées, du lundi au samedi. Notre conseiller virtuel, lui, répond tout de suite pour vous aider à choisir.</p></article>
+</div></div></section>
+<section class="s"><div class="wrap prose"><h2>Foyo en bref</h2>
+<div class="tw"><table><tbody>
+<tr><th scope="row">Entreprise</th><td>Foyo, entreprise française</td></tr>
+<tr><th scope="row">Adresse</th><td>200 rue de la Croix-Nivert, 75015 Paris</td></tr>
+<tr><th scope="row">Contact</th><td><a href="mailto:contact@chezfoyo.fr">contact@chezfoyo.fr</a>, réponse sous 24 heures ouvrées</td></tr>
+<tr><th scope="row">Zone de livraison</th><td>France métropolitaine</td></tr>
+<tr><th scope="row">Catalogue</th><td>${P.length} appareils neufs de ${brands.length} marques, ${Object.keys(PACKS).length * 3} packs déménagement</td></tr>
+<tr><th scope="row">Informations légales</th><td><a href="/#mentions-legales">Mentions légales</a> · <a href="/#conditions-de-location">Conditions de location</a> · <a href="/#confidentialite">Confidentialité</a></td></tr>
+</tbody></table></div></div></section>` + foot();
+  write(url, html); urls.push([url, "0.5"]);
 }
 
 /* --- Sitemap --- */

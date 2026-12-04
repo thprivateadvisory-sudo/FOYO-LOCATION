@@ -90,3 +90,4 @@ tbody th{font-weight:600;color:var(--ink-2);width:42%}
 .steps li::before{content:counter(st);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;margin-bottom:10px}
 .steps b{display:block;color:var(--ink);font-family:var(--font-display);font-size:17px;margin-bottom:4px}
 .prose h2{color:var(--ink)}
+.steps-w .steps li{background:var(--white);border:1px solid var(--rule)}
