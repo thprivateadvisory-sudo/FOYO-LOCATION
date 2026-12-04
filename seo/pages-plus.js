@@ -1,7 +1,7 @@
 /* Pages éditoriales : pack rentrée étudiant, guides d'emménagement, partenaires.
    Appelé par generer.js, qui fournit le catalogue, les tarifs et les gabarits (ctx). */
 module.exports = (ctx) => {
-  const { P, RES, PACKS, CONFIG, monthly, eur, esc, head, foot, crumbs, crumbsLd, perks, card, write, urls, packsOf, packCard, steps, faqOf, faqLd, prodUrl, full, imgOf, listFr, FAQ, SITE, TODAY } = ctx;
+  const { PACKS_ETU, P, RES, PACKS, CONFIG, monthly, eur, esc, head, foot, crumbs, crumbsLd, perks, card, write, urls, packsOf, packCard, steps, faqOf, faqLd, prodUrl, full, imgOf, listFr, FAQ, SITE, TODAY } = ctx;
   const by = (id) => P.find((p) => p.id === id);
   const mkPack = ([name, desc, ids], i, feat) => { const items = ids.map(by);
     return { name, desc, items, feat: i === feat, m24: items.reduce((s, p) => s + monthly(p.price, 24), 0), m36: items.reduce((s, p) => s + monthly(p.price, 36), 0), neuf: items.reduce((s, p) => s + p.price, 0) }; };
@@ -12,11 +12,7 @@ module.exports = (ctx) => {
   const ELIG = FAQ.find(([q]) => /qui peut/i.test(q)) || ["Qui peut louer ?", "Toute personne majeure résidant en France métropolitaine, avec un compte bancaire en France. Le dossier est étudié par notre partenaire financier, qui peut l'accepter ou le refuser."];
 
   /* --- Pack rentrée étudiant --- */
-  const STU = [
-    ["Cuisine", "Réfrigérateur, plaque induction et micro-ondes : de quoi cuisiner dès le premier soir dans un studio vide.", ["fr1", "pl1", "mo1"]],
-    ["Études", "Le pack Cuisine, plus un PC portable 15 pouces pour les cours, les dossiers et les partiels.", ["fr1", "pl1", "mo1", "pc1"]],
-    ["Autonome", "Le pack Études, plus un lave-linge 8 kg pour ne plus passer ses dimanches à la laverie.", ["fr1", "ll1", "pl1", "mo1", "pc1"]],
-  ].map((x, i) => mkPack(x, i, 1));
+  const STU = PACKS_ETU.map((x, i) => mkPack(x, i, 1));
   const STU_FAQ = [
     ["Je suis étudiant, puis-je louer un pack ?", "Oui, si vous êtes majeur, résidez en France métropolitaine et avez un compte bancaire en France. Comme pour tout dossier, notre partenaire financier étudie la demande et peut l'accepter ou la refuser."],
     ["Le pack est-il réservé à la rentrée de septembre ?", "Non. Vous choisissez librement votre date d'emménagement, que ce soit en août, en septembre ou pour un second semestre en janvier. Nous livrons la veille."],

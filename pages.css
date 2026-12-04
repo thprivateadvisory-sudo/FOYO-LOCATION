@@ -110,3 +110,4 @@ tr.sep td{border-top:2px solid var(--rule)}
 .form textarea{resize:vertical}
 .msg{padding:12px 14px;border-radius:10px;font-size:15px}.msg.ok{background:#E7F5EF;color:var(--green)}.msg.err{background:#FDECEC;color:#B42318}
 .form button.btn{font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}.form button.btn:disabled{opacity:.6}
+.soon{background:var(--ink);color:#fff;font-size:14px;padding:9px 0;text-align:center}.soon b{color:#fff}

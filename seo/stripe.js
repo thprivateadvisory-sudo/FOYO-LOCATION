@@ -1,0 +1,94 @@
+/* Crée et tient à jour les liens de paiement Stripe (achat comptant, Klarna) de chaque produit et de chaque pack.
+   À relancer après un changement de prix ou de catalogue :  node seo/stripe.js  puis  node seo/generer.js
+   - L'état (identifiants Stripe) est gardé dans seo/stripe.json : rien n'est recréé inutilement.
+   - Les liens sont écrits dans index.html (const BUY), lu ensuite par le site et par generer.js.
+   - Tous les objets créés portent metadata site=chezfoyo.fr : les autres activités du compte ne sont jamais touchées.
+   La clé API n'est pas dans ce fichier : elle est ajoutée aux requêtes par l'environnement (ou STRIPE_KEY). */
+const { execFileSync } = require("child_process");
+const { fs, path, ROOT, SITE, P, IMG, COL, PACKS, PACKS_ETU } = require("./catalogue.js");
+
+const STATE = path.join(__dirname, "stripe.json");
+const st = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, "utf8")) : { products: {}, links: {} };
+const save = () => fs.writeFileSync(STATE, JSON.stringify(st, null, 1) + "\n"); // après chaque création : une erreur ne crée jamais de doublon
+const VERSION = 2; // à incrémenter si les options des liens changent : tous les liens sont alors recréés
+
+const flat = (o, pre = "", out = []) => { for (const [k, v] of Object.entries(o)) { const key = pre ? `${pre}[${k}]` : k;
+  if (v && typeof v === "object") flat(v, key, out); else if (v !== undefined) out.push([key, String(v)]); } return out; };
+const api = (method, url, params = {}) => {
+  const args = ["-s", "-X", method, "https://api.stripe.com/v1/" + url];
+  if (process.env.STRIPE_KEY) args.push("-u", process.env.STRIPE_KEY + ":");
+  for (const [k, v] of flat(params)) args.push("--data-urlencode", `${k}=${v}`);
+  const r = JSON.parse(execFileSync("curl", args, { encoding: "utf8" }));
+  if (r.error) throw new Error(`${method} ${url} : ${r.error.message}`);
+  return r;
+};
+const META = { site: "chezfoyo.fr" };
+const full = (p) => p.name.startsWith(p.brand) ? p.name : p.brand + " " + p.name;
+const noInstall = (p) => ["phone", "console", "pc", "aspirateur"].includes(p.cat);
+
+/* 1. Un produit et un prix Stripe par appareil */
+for (const p of P) {
+  let s = st.products[p.id];
+  if (!s) {
+    const img = IMG[p.id] && IMG[p.id].u;
+    const pr = api("POST", "products", { name: full(p), description: p.spec, images: img ? [SITE + "/" + img] : undefined, metadata: { ...META, foyo_id: p.id }, shippable: true });
+    s = st.products[p.id] = { product: pr.id };
+    save(); console.log("produit créé :", full(p));
+  }
+  const amount = Math.round(p.price * 100);
+  if (s.amount !== amount) {
+    const price = api("POST", "prices", { product: s.product, currency: "eur", unit_amount: amount, metadata: { ...META, foyo_id: p.id } });
+    if (s.price) api("POST", "prices/" + s.price, { active: false });
+    api("POST", "products/" + s.product, { default_price: price.id });
+    Object.assign(s, { price: price.id, amount }); save();
+    console.log("prix :", full(p), p.price, "€");
+  }
+}
+
+/* 2. Un lien de paiement par produit et par pack */
+const groups = [
+  ...P.map((p) => [p.id, [p.id], full(p)]),
+  ...Object.entries(PACKS).flatMap(([f, F]) => F.list.map(([n, , , ids], i) => [`${f}:${i}`, ids, `Pack ${n} ${f === "petit" ? "studio et T2" : "famille"}`])),
+  ...PACKS_ETU.map(([n, , ids], i) => [`etu:${i}`, ids, `Pack étudiant ${n}`]),
+];
+const BUY = {};
+for (const [key, ids, label] of groups) {
+  const items = ids.map((id) => P.find((p) => p.id === id));
+  const sig = JSON.stringify([VERSION, ids.map((id) => st.products[id].price)]);
+  let l = st.links[key];
+  if (!l || l.sig !== sig) {
+    const one = items.length === 1 ? items[0] : null;
+    const cols = one && COL[one.id] && COL[one.id].length > 1 ? COL[one.id] : null;
+    const fields = [{ key: "livraison", label: { type: "custom", custom: "Date de livraison souhaitée" }, type: "text", optional: true, text: { maximum_length: 60 } }];
+    if (cols) fields.unshift({ key: "coloris", label: { type: "custom", custom: "Coloris" }, type: "dropdown",
+      dropdown: { options: cols.map((c, i) => ({ label: c[0], value: "c" + i + c[0].normalize("NFD").replace(/[^A-Za-z0-9]/g, "").slice(0, 40) })) } });
+    const install = items.every(noInstall) ? "Livraison comprise" : "Livraison, installation et reprise de l'ancien appareil comprises";
+    const link = api("POST", "payment_links", {
+      line_items: items.map((p) => ({ price: st.products[p.id].price, quantity: 1 })),
+      after_completion: { type: "redirect", redirect: { url: `${SITE}/merci/?commande={CHECKOUT_SESSION_ID}` } },
+      shipping_address_collection: { allowed_countries: ["FR"] },
+      phone_number_collection: { enabled: true },
+      billing_address_collection: "auto",
+      invoice_creation: { enabled: true, invoice_data: { description: `Foyo · ${label}`, footer: "Foyo · chezfoyo.fr · contact@chezfoyo.fr", metadata: META } },
+      custom_fields: fields,
+      custom_text: { submit: { message: `Foyo (chezfoyo.fr). ${install} en France métropolitaine. Nous vous contactons sous 24 heures ouvrées pour fixer la date de livraison. Droit de rétractation de 14 jours.` } },
+      payment_intent_data: { description: `Foyo · ${label}`, metadata: { ...META, foyo: key } },
+      metadata: { ...META, foyo: key },
+    });
+    if (l) api("POST", "payment_links/" + l.id, { active: false });
+    l = st.links[key] = { id: link.id, url: link.url, sig }; save();
+    console.log("lien :", label, link.url);
+  }
+  BUY[key] = l.url;
+}
+
+/* 3. Retire les liens qui ne correspondent plus à rien (produit ou pack supprimé) */
+for (const [key, l] of Object.entries(st.links)) if (!BUY[key]) { api("POST", "payment_links/" + l.id, { active: false }); delete st.links[key]; console.log("lien désactivé :", key); }
+
+save();
+const f = path.join(ROOT, "index.html");
+const html = fs.readFileSync(f, "utf8");
+const line = `const BUY=${JSON.stringify(BUY)}; /* liens de paiement Stripe, écrits par seo/stripe.js */`;
+const out = /^const BUY=.*$/m.test(html) ? html.replace(/^const BUY=.*$/m, line) : html.replace(/^(const PACKS_ETU=)/m, line + "\n$1");
+fs.writeFileSync(f, out);
+console.log(`${Object.keys(BUY).length} liens de paiement à jour.`);
