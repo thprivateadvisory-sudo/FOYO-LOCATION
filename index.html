@@ -1497,9 +1497,9 @@ if(window.claude&&window.claude.use)samplerP=window.claude.use("sample").catch((
 </script>
 <script>
 /* Conseiller animé : chargé après la page pour ne pas la ralentir, sauf si l'utilisateur préfère réduire les animations */
-addEventListener("load",()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+addEventListener("load",()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches||(navigator.connection&&navigator.connection.saveData))return;
   const im=document.querySelector(".fab .perso");if(!im)return;const a=new Image();
-  a.onload=()=>{im.src=a.src;im.classList.add("anim")};a.src="img/conseiller-anim.webp"});
+  a.onload=()=>{im.src=a.src;im.classList.add("anim")};a.src=matchMedia("(max-width:559px)").matches?"img/conseiller-anim-m.webp":"img/conseiller-anim.webp"});
 </script>
 </body>
 </html>
