@@ -4,6 +4,8 @@
 const { fs, path, ROOT, SITE, html, grab, P, COEF, RES, CAT, IMG, COL, monthly, PACKS, PACKS_ETU, CONFIG: CONF, BUY, eur, esc, slug, TODAY, NOINSTALL } = require("./catalogue.js");
 const LOA = !!CONF.LOA; // false : achat comptant et Klarna en avant, location « bientôt » (CONFIG.LOA dans index.html)
 const KLARNA = "En une fois, ou en 3 ou 4 fois avec Klarna";
+const payLink = (ids) => `/#paiement/${ids.join(",")}`;
+const soonPill = (m) => `<span class="soon-pill"><b>Bientôt disponible</b> · location avec option d’achat dès ${eur(m)}/mois</span>`;
 const buyOf = (ids) => { if (ids.length === 1) return BUY[ids[0]] || null; const k = [...ids].sort().join();
   for (const [f, F] of Object.entries(PACKS)) for (let i = 0; i < F.list.length; i++) if ([...F.list[i][3]].sort().join() === k) return BUY[f + ":" + i] || null;
   for (let i = 0; i < PACKS_ETU.length; i++) if ([...PACKS_ETU[i][2]].sort().join() === k) return BUY["etu:" + i] || null; return null; };
@@ -168,7 +170,7 @@ const foot = () => `</main>
 
 const card = (p) => { const u = imgOf(p);
   return `<article class="prod"><a href="${prodUrl(p)}"><div class="pic">${u ? `<img src="/${u.replace("img/", "img/sm/")}" alt="${esc(full(p))}" loading="lazy" decoding="async" width="800" height="600">` : ""}</div>
-<div class="b"><div class="br">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><p class="sp">${esc(p.spec)}</p><p class="pr">dès <b class="num">${eur(from(p))}</b> <small>/mois sur 36 mois</small></p></div></a></article>`; };
+<div class="b"><div class="br">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><p class="sp">${esc(p.spec)}</p>${LOA ? `<p class="pr">dès <b class="num">${eur(from(p))}</b> <small>/mois sur 36 mois</small></p>` : `<p class="pr"><b class="num">${eur(p.price)}</b> <small>livraison comprise</small></p>${soonPill(from(p))}`}</div></a></article>`; };
 
 const SOON = [["à payer par mois", "à payer en une fois ou en 3 ou 4 fois"], ["et payez par mois", "et payez en une fois ou en 3 ou 4 fois"], ["Vous payez par mois, sans apport.", "Vous payez en une fois, ou en 3 ou 4 fois avec Klarna."], ["et vous payez par mois, sans apport.", "et vous payez en une fois, ou en 3 ou 4 fois avec Klarna."], ["que vous payez par mois. À la fin du contrat, tout est à vous.", "que vous payez en une fois ou en 3 ou 4 fois, et bientôt par mois."], ["payé par mois et sans apport", "payé en une fois ou en 3 ou 4 fois"], ["payé par mois, sans apport", "payé en une fois ou en 3 ou 4 fois"]];
 const write = (url, content) => { if (!LOA) for (const [a, b] of SOON) content = content.split(a).join(b); const f = path.join(ROOT, url, "index.html"); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content); };
@@ -214,10 +216,11 @@ for (const p of P) {
     `<div class="wrap pmain"><div class="pimg">${u ? `<img src="/${u}" alt="${esc(name)}" width="1600" height="1600" fetchpriority="high">` : ""}</div>
 <div class="pbuy"><div class="br">${esc(p.brand)}</div><h1>Location ${esc(p.name)}</h1><p class="sp">${esc(p.spec)}.</p>
 ${LOA ? `<span class="big num">${eur(m36)}</span><span>par mois pendant 36 mois, ou ${eur(rows[0].m)} par mois sur 12 mois</span>` : `<span class="big num">${eur(p.price)}</span><span>livraison${NOINSTALL.includes(p.cat) ? "" : " et installation"} comprises. ${KLARNA}, selon éligibilité.</span>`}
+${LOA ? "" : soonPill(m36)}
 ${perks([p.cat])}
-<div class="cta">${LOA || !buyOf([p.id]) ? `<a class="btn btn-blue" href="/#produit/${p.id}">${LOA ? "Louer ce modèle" : "Commander"}</a>` : `<a class="btn btn-blue" href="${buyOf([p.id])}">Acheter · ${eur(p.price)}</a>`}<a class="btn btn-line" href="/${c.slug}/">Voir les autres modèles</a></div>
+<div class="cta">${LOA || !buyOf([p.id]) ? `<a class="btn btn-blue" href="/#produit/${p.id}">${LOA ? "Louer ce modèle" : "Commander"}</a>` : `<a class="btn btn-blue" href="${payLink([p.id])}">Acheter · ${eur(p.price)}</a>`}<a class="btn btn-line" href="/${c.slug}/">Voir les autres modèles</a></div>
 <p class="fine">${LOA ? "" : "Paiement sécurisé par Stripe. Paiement en plusieurs fois sous réserve d'acceptation par Klarna. "}Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p></div></div>
-<section class="s w"><div class="wrap"><h2>Combien coûte ${esc(name)} en location ?</h2>${LOA ? "" : `<p class="fine" style="margin:-6px 0 14px">La location avec option d'achat arrive bientôt. Aperçu des mensualités :</p>`}
+<section class="s w"><div class="wrap"><h2>Combien coûte ${esc(name)} en location ?</h2>${LOA ? "" : `<p style="margin:-6px 0 14px"><span class="tag-soon">Bientôt disponible</span> La location avec option d'achat arrive bientôt. Aperçu des mensualités :</p>`}
 <div class="tw"><table class="num"><thead><tr><th>Durée</th><th>Mensualité</th><th>Total des loyers</th><th>Pour le garder à la fin</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${r.d} mois</td><td>${eur(r.m)}</td><td>${eur(r.tot)}</td><td>${eur(r.r)}</td></tr>`).join("")}</tbody></table></div>
 <p class="fine">Prix de l'appareil neuf : ${eur(p.price)}. Mensualités hors assurance facultative. À la fin du contrat, vous choisissez : vous le gardez en réglant le montant indiqué, vous le rendez sans rien payer de plus, ou vous passez à un modèle récent.</p></div></section>
 <section class="s"><div class="wrap"><h2>Caractéristiques</h2><div class="tw"><table><tbody>${specs.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div></div></section>
@@ -260,9 +263,9 @@ const packsOf = (fmt) => PACKS[fmt].list.map(([name, prio, desc, ids], i) => {
 const packCard = (k, d = 24) => { const a = d === 36 ? k.m36 : k.m24, b = d === 36 ? k.m24 : k.m36, e = d === 36 ? 24 : 36;
   return `<article class="pk${k.feat ? " feat" : ""}">${k.feat ? '<span class="tag">Recommandé</span>' : ""}<h3>${esc(k.name)}</h3><p class="sp">${esc(k.desc)}</p>
 ${LOA ? `<p class="pr"><b class="num">${eur(a)}</b> <small>/mois sur ${d} mois</small></p><p class="fine" style="margin-top:2px">ou ${eur(b)}/mois sur ${e} mois · ${k.items.length} appareils</p>`
-  : `<p class="pr"><b class="num">${eur(k.neuf)}</b> <small>livraison et installation comprises</small></p><p class="fine" style="margin-top:2px">${KLARNA} · ${k.items.length} appareils<br>Location : dès ${eur(k.m36)}/mois, bientôt</p>`}
+  : `<p class="pr"><b class="num">${eur(k.neuf)}</b> <small>livraison et installation comprises</small></p><p class="fine" style="margin-top:2px">${KLARNA} · ${k.items.length} appareils</p>${soonPill(k.m36)}`}
 <ul>${k.items.map((p) => `<li><a href="${prodUrl(p)}">${esc(full(p))}</a></li>`).join("")}</ul>
-<a class="btn ${k.feat ? "btn-blue" : "btn-line"}" href="${!LOA && buyOf(k.items.map((p) => p.id)) ? buyOf(k.items.map((p) => p.id)) : `/#louer/${k.items.map((p) => p.id).join(",")}/${d}`}">${LOA ? "Louer ce pack" : "Acheter ce pack"}</a></article>`; };
+<a class="btn ${k.feat ? "btn-blue" : "btn-line"}" href="${!LOA && buyOf(k.items.map((p) => p.id)) ? payLink(k.items.map((p) => p.id)) : `/#louer/${k.items.map((p) => p.id).join(",")}/${d}`}">${LOA ? "Louer ce pack" : "Acheter ce pack"}</a></article>`; };
 const steps = `<section class="s w"><div class="wrap"><h2>Comment ça marche</h2><ol class="steps">
 <li><b>Choisissez votre date</b>La date de votre emménagement, tout simplement.</li>
 <li><b>Composez votre pack</b>Partez d'un pack et retirez ou changez les appareils.</li>
@@ -350,7 +353,9 @@ require("./pages-plus.js")({ PACKS_ETU, P, RES, PACKS, CONFIG, monthly, eur, esc
 write("/merci/", head({ title: "Merci pour votre commande | Foyo", desc: "Votre paiement est confirmé.", url: "/merci/", ld: [] }).replace('content="index, follow, max-image-preview:large, max-snippet:-1"', 'content="noindex, nofollow"') +
   `<section class="hero"><div class="wrap"><h1>Merci, votre commande est confirmée</h1><p class="lead">Votre paiement est bien reçu et votre facture vous est envoyée par e-mail. Une personne de l'équipe vous contacte sous 24 heures ouvrées pour fixer la date de livraison.</p></div></section>
 <section class="s w"><div class="wrap prose"><h2>Et maintenant ?</h2><ol class="check" style="list-style:none"><li><b>Confirmation par e-mail</b> : vérifiez vos courriers indésirables si vous ne la voyez pas.</li><li><b>Prise de rendez-vous</b> : nous vous appelons ou vous écrivons pour convenir du jour de livraison.</li><li><b>Livraison et installation</b> : l'appareil est livré, installé et testé, et votre ancien appareil repris s'il y a lieu.</li></ol>
-<p style="margin-top:18px">Une question sur votre commande ? Écrivez à <a href="mailto:contact@chezfoyo.fr">contact@chezfoyo.fr</a> en indiquant votre nom.</p><p style="margin-top:18px"><a class="btn btn-blue" href="/">Retour à l'accueil</a></p></div></section>` + foot());
+<p style="margin-top:18px">Une question sur votre commande ? Écrivez à <a href="mailto:contact@chezfoyo.fr">contact@chezfoyo.fr</a> en indiquant votre nom.</p><p style="margin-top:18px"><a class="btn btn-blue" href="/">Retour à l'accueil</a></p></div></section>
+${CONF.PAY_API ? `<script>(function(){var id=new URLSearchParams(location.search).get("commande");if(!id||id.indexOf("{")>-1)return;
+fetch(${JSON.stringify(CONF.PAY_API.replace(/\/$/, ""))}+"/statut?id="+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(j){if(j.paid!=="paid"&&j.status!=="complete"){var h=document.querySelector(".hero h1"),l=document.querySelector(".hero .lead");h.textContent="Votre paiement n'est pas encore confirmé";l.textContent="Si vous avez payé avec Klarna, la confirmation peut prendre quelques minutes. Sinon, revenez sur le site pour finaliser votre commande, ou écrivez-nous à contact@chezfoyo.fr.";}else if(j.email){document.querySelector(".hero .lead").textContent+=" Confirmation envoyée à "+j.email+"."}}).catch(function(){})})();</script>` : ""}` + foot());
 
 /* --- Sitemap --- */
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
