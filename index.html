@@ -950,20 +950,26 @@ function swapPanel(id){
 }
 
 /* ---------- Packs prêts ---------- */
-const PACKS={
-  petit:{base:{type:"appartement",size:2,people:1},list:[["Essentiel",45,[],"Le nécessaire pour vivre dès le premier soir."],["Confort",85,["cinema"],"Lave-vaisselle, belle TV et moins de corvées."],["Premium",150,["gaming","cuisine"],"Grandes marques, console et cuisine haut de gamme."]]},
-  famille:{base:{type:"maison",size:4,people:4},list:[["Essentiel",110,[],"Les grands volumes pour toute la famille."],["Confort",175,["cinema"],"Sèche-linge, grand écran et silence en cuisine."],["Premium",250,["gaming","cuisine"],"Le meilleur de chaque catégorie, console comprise."]]}
+const PACKS={ /* composition fixe : chaque formule reprend la précédente avec des modèles égaux ou meilleurs */
+  petit:{base:{type:"appartement",size:2,people:1},list:[
+    ["Essentiel",[],"Réfrigérateur, lave-linge, plaque induction et micro-ondes : de quoi vivre dès le premier soir.",["fr1","ll1","pl1","mo1"]],
+    ["Confort",["cinema"],"Tout l'Essentiel, plus une TV 4K 43 pouces et un aspirateur balai sans fil.",["fr1","ll1","pl1","mo1","tv43","as1"]],
+    ["Premium",["gaming"],"Tout le Confort, plus un lave-vaisselle, une PS5, une TV 55 pouces 144 Hz et un lave-linge Bosch 9 kg.",["fr1","ll2","pl1","mo1","tv55q","as1","lv1","ps5"]]]},
+  famille:{base:{type:"maison",size:4,people:4},list:[
+    ["Essentiel",[],"Réfrigérateur 390 L, lave-linge 9 kg, lave-vaisselle, plaque et micro-ondes pour toute la famille.",["fr2","ll2","pl1","mo1","lv1"]],
+    ["Confort",["cinema"],"Tout l'Essentiel, plus un four, un sèche-linge et une TV 4K 50 pouces.",["fr2","ll2","pl1","mo1","lv1","fo1","se1","tv50"]],
+    ["Premium",["gaming"],"Tout le Confort en version supérieure : plaque 4 foyers, lave-vaisselle silencieux, TV 55 pouces 144 Hz, plus une PS5 et un aspirateur sans fil.",["fr2","ll2","pl2","mo1","lv2","fo1","se1","tv55q","as1","ps5"]]]}
 };
 function renderPacks(){
   const f=PACKS[S.fmt];
-  $("packsGrid").innerHTML=f.list.map(([n,b,pr,desc],i)=>{
-    const ids=buildPack({...f.base,budget:b,prio:pr,dur:24}),t=sumM(ids,24);
+  $("packsGrid").innerHTML=f.list.map(([n,pr,desc,ids],i)=>{
+    const t=sumM(ids,24);
     return `<article class="pk ${i===1?"feat":""}">${i===1?'<span class="tag">Le plus choisi</span>':""}
       <div><h3>${n}</h3><p class="muted" style="margin-top:6px">${desc}</p></div>
       <div class="pp num">${eur(t)}<small> /mois sur 24 mois</small></div>
       <ul>${ids.map(id=>`<li><svg><use href="#i-check"/></svg><span>${esc(BY[id].name)}</span></li>`).join("")}</ul>
       <div class="go"><button class="btn ${i===1?"btn-blue":"btn-ink"} btn-full" type="button" data-rent="${ids.join(",")}">Louer ce pack</button>
-      <button class="btn btn-line btn-full btn-sm" type="button" data-tune="${b}|${pr.join(",")}">Le personnaliser</button></div></article>`}).join("");
+      <button class="btn btn-line btn-full btn-sm" type="button" data-tune="${i}">Le personnaliser</button></div></article>`}).join("");
 }
 
 /* ---------- Catalogue ---------- */
@@ -1040,7 +1046,7 @@ document.addEventListener("click",e=>{
   if(ds.pick){const i=S.pack.indexOf(ds.from);if(i>-1)S.pack[i]=ds.pick;S.locked=true;closePanel();renderSlip();return}
   if(ds.f){S.fmt=ds.f;document.querySelectorAll("#pkSwitch button").forEach(b=>b.setAttribute("aria-pressed",b===t));renderPacks();return}
   if(ds.rent){S.cart=[];addCart(ds.rent.split(","),true);checkout();return}
-  if(ds.tune){const [b,pr]=ds.tune.split("|");Object.assign(S,PACKS[S.fmt].base,{budget:+b,prio:pr?pr.split(","):[],locked:false});syncHero();renderSlip();$("slip").scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(ds.tune){const [,pr,,ids]=PACKS[S.fmt].list[+ds.tune];Object.assign(S,PACKS[S.fmt].base,{budget:Math.ceil(sumM(ids,S.dur)/5)*5,prio:[...pr],pack:[...ids],locked:true});syncHero();renderSlip();$("slip").scrollIntoView({behavior:"smooth",block:"start"});return}
   if(ds.tab!==undefined){S.tab=+ds.tab;renderFilters();renderGrid();return}
   if(ds.add){addCart([ds.add]);return}
   if(ds.addall){addCart(ds.addall.split(","));return}
