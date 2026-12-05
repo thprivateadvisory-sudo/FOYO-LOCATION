@@ -236,6 +236,11 @@ section.s{padding:64px 0}
 .prod .pr{font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:auto}
 .prod .pr small{font-family:var(--font-body);font-size:13px;color:var(--muted);font-weight:600;letter-spacing:0;white-space:nowrap}
 .prod .act{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.prod.sold .plate img{filter:grayscale(.55);opacity:.75;object-fit:contain!important}
+.sold-stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);z-index:2;background:#D33A1C;color:#fff;font-family:var(--font-display);font-weight:800;font-size:clamp(16px,3.4vw,24px);letter-spacing:.04em;text-transform:uppercase;padding:6px 14px;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.25);white-space:nowrap}
+.prod.sold .pr s{color:var(--muted);font-size:.8em;margin-left:4px}
+.sold-joke{font-size:13.5px;font-weight:700;color:#D33A1C;line-height:1.35}
+.sold-joke small{display:block;font-weight:600;color:var(--muted);margin-top:4px}
 .cmpck{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
 .cmpck input{accent-color:var(--blue);width:16px;height:16px}
 @media(max-width:559px){.prod{padding:12px}.prod .act{flex-direction:column;align-items:stretch;gap:10px}.prod .act .btn{width:100%}}
@@ -1061,9 +1066,20 @@ const card=p=>`<article class="prod">
     ${LOA?`<div class="pr num">${eur(monthly(p.price,24))}<small> /mois</small><span class="own-l">puis à vous pour ${eur(Math.round(p.price*RES[24]))}</span></div>`:`<div class="pr num">${eur(p.price)}<span class="own-l">ou en 3 ou 4 fois avec Klarna</span></div>${soonPill([p.id])}`}
     <div class="act"><label class="cmpck"><input type="checkbox" data-cmp="${p.id}" ${S.cmp.includes(p.id)?"checked":""}>Comparer</label>${LOA||!canPay([p.id])?`<button class="btn btn-ink btn-sm" type="button" data-add="${p.id}">${LOA?"Louer":"Ajouter"}</button>`:`<a class="btn btn-ink btn-sm" href="${payHref([p.id])}">Acheter</a>`}</div>
   </article>`;
+/* Produits épuisés : affichés pour l'exemple, sans bouton d'achat */
+const SOLD=[{id:"gta6",cat:"console",brand:"Rockstar Games",name:"GTA VI · PS5 et Xbox Series",price:40,img:"img/gta6.jpg"}];
+const soldCard=p=>`<article class="prod sold" id="${p.id}">
+    <div class="plate"><img class="pimg" src="${p.img.replace("img/","img/sm/")}" alt="${esc(p.name)}, épuisé" loading="lazy" decoding="async" width="800" height="640"><span class="sold-stamp">Épuisé</span></div>
+    <div><div class="br">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><p class="sp">Grand Theft Auto VI, version boîte.</p></div>
+    <div class="pr num">${eur(p.price)}<span class="own-l" style="color:#D33A1C">Rupture de stock</span></div>
+    <p class="sold-joke">Il était là. À ${eur(p.price)}. Il est parti.<small>Moralité : la prochaine fois, on commande avant de « réfléchir encore un peu ».</small></p>
+    <div class="act"><a class="btn btn-line btn-sm" style="width:100%" href="mailto:contact@chezfoyo.fr?subject=${encodeURIComponent("Prévenez-moi : "+p.name)}">Prévenez-moi</a></div>
+  </article>`;
 function renderGrid(){
   const f=TABS[S.tab][1];
-  $("grid").innerHTML=P.filter(p=>!f||f.includes(p.cat)).map(card).join("");
+  const list=P.filter(p=>!f||f.includes(p.cat)).map(p=>[p.cat,card(p)]);
+  for(const x of SOLD){if(f&&!f.includes(x.cat))continue;let i=-1;list.forEach(([c],k)=>{if(c===x.cat)i=k});list.splice(i+1,0,[x.cat,soldCard(x)])}
+  $("grid").innerHTML=list.map(x=>x[1]).join("");
 }
 function renderCmpBar(){const n=S.cmp.length;$("cmpBar").classList.toggle("on",n>0);$("cmpTxt").textContent=n<2?"Choisissez un deuxième produit":`${n} produits sélectionnés`;$("cmpGo").disabled=n<2}
 function compare(ids){
