@@ -834,8 +834,8 @@ ol.tl{list-style:none;margin:0;padding:0}
    ========================================================= */
 const CONFIG={
   LOA:false,        // location avec option d’achat : false tant que le partenaire financier n’est pas en place (achat comptant et Klarna en avant)
-  PAY_API:"",        // service de paiement intégré foyo-paiement (Cloudflare), ex. "https://foyo-paiement.xxx.workers.dev". Vide = liens de paiement Stripe
-  STRIPE_PK:"",      // clé publique Stripe (pk_live_...), nécessaire au paiement intégré
+  PAY_API:"https://foyo-paiement.muddy-fog-dddb.workers.dev",        // service de paiement intégré foyo-paiement (Cloudflare), ex. "https://foyo-paiement.xxx.workers.dev". Vide = liens de paiement Stripe
+  STRIPE_PK:"pk_live_51TOybqRmrarRZT7ezNz8gy54YSqyGtY5gY4g6RvyBxl7JWYAbFNFMadiSR7C1pKUnVnwDMRn8LrX3Ds0JeNlE5g400ndJUulYO",      // clé publique Stripe (pk_live_...), nécessaire au paiement intégré
   FORMSPREE:"",      // sans serveur : adresse Formspree (ex. "https://formspree.io/f/abcdwxyz") qui transmet commandes et messages par e-mail. Vide = ouverture de la messagerie du client
   PARTNER_URL:"",    // lien de souscription fourni par le partenaire financier (vérification + signature)
   AI_ENDPOINT:"",    // facultatif : adresse d'un service IA. Vide = conseiller intégré
