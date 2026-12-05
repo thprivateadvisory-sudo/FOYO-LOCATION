@@ -88,6 +88,13 @@ nav.main a:hover{color:var(--blue)}
 .cartbtn .t{display:none}
 .mbtop{display:inline-flex;align-items:center;height:42px;padding:0 14px;border-radius:var(--r);background:#D33A1C;color:#fff;font-weight:700;font-size:14px;text-decoration:none}
 @media(min-width:900px){.mbtop{display:none}}
+.rayons{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rayons::-webkit-scrollbar{display:none}
+.rayons a{flex:none;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;padding:8px 13px;border:1.5px solid var(--rule);border-radius:99px;background:#fff}
+.rayons a:active{background:var(--ink);color:#fff}
+@media(min-width:900px){.rayons{display:none}}
+/* téléphone : le bouton d'action remonte, les 3 étapes passent dessous */
+@media(max-width:899px){.hero .wrap>div:first-child{display:flex;flex-direction:column}.hero .own{align-self:flex-start}.hero .steps3{order:9;margin-top:26px}.hero .wrap{padding-top:24px}}
 .vendband{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:14px;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .vendband b{display:block;font-size:17px}.vendband span{color:var(--ink-2);font-size:15px}
 .vendband a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:#0F2A22;color:#fff;font-weight:800;text-decoration:none;white-space:nowrap}
@@ -642,20 +649,12 @@ ol.tl{list-style:none;margin:0;padding:0}
       </button>
     </div>
   </div>
+  <nav class="rayons" aria-label="Rayons">
+    <a href="#packs">Packs</a><a href="#catalogue" data-tab="2">Télévisions</a><a href="#catalogue" data-tab="1">Téléphones</a><a href="#catalogue" data-tab="3">Consoles</a><a href="#catalogue" data-tab="4">Cuisine</a><a href="#catalogue" data-tab="5">Linge</a><a href="/meubles/">Meubles</a><a href="/vendre/">Vendre</a>
+  </nav>
 </header>
 
 <main id="top">
-  <!-- PRODUIT D'APPEL : GTA VI épuisé -->
-  <section class="oups" id="oups" aria-label="GTA VI épuisé">
-    <div class="wrap">
-      <a class="oups-pic" href="#gta6" data-oups-go><img src="img/sm/gta6-sq.webp" alt="GTA VI, PS5 et Xbox Series" width="360" height="360" fetchpriority="high"><span>Épuisé</span></a>
-      <div><span class="oups-k">GTA VI à 40 € · Épuisé</span>
-        <h2>Oups. Vous le vouliez&nbsp;? <em>C’est trop tard.</em></h2>
-        <p>Parti plus vite qu’une voiture volée à Vice City. Désolé. Enfin… pas trop.<span class="oups-m"> La prochaine fois, on commande avant de réfléchir.</span></p></div>
-      <div class="oups-act"><a class="oups-go" href="#catalogue" data-oups-go>Les consoles en stock</a><a class="oups-me" href="mailto:contact@chezfoyo.fr?subject=Pr%C3%A9venez-moi%20%3A%20GTA%20VI">Prévenez-moi</a></div>
-    </div>
-    <button class="oups-x" type="button" aria-label="Fermer">×</button>
-  </section>
   <!-- HERO = configurateur -->
   <div class="hero">
     <div class="wrap">
@@ -734,6 +733,17 @@ ol.tl{list-style:none;margin:0;padding:0}
     <div class="fact"><b>Bientôt</b><span>la location avec option d'achat</span></div>
   </div></div>
 
+  <!-- PRODUIT D'APPEL : GTA VI épuisé -->
+  <section class="oups" id="oups" aria-label="GTA VI épuisé">
+    <div class="wrap">
+      <a class="oups-pic" href="#gta6" data-oups-go><img src="img/sm/gta6-sq.webp" alt="GTA VI, PS5 et Xbox Series" width="360" height="360" loading="lazy"><span>Épuisé</span></a>
+      <div><span class="oups-k">GTA VI à 40 € · Épuisé</span>
+        <h2>Oups. Vous le vouliez&nbsp;? <em>C’est trop tard.</em></h2>
+        <p>Parti plus vite qu’une voiture volée à Vice City. Désolé. Enfin… pas trop.<span class="oups-m"> La prochaine fois, on commande avant de réfléchir.</span></p></div>
+      <div class="oups-act"><a class="oups-go" href="#catalogue" data-oups-go>Les consoles en stock</a><a class="oups-me" href="mailto:contact@chezfoyo.fr?subject=Pr%C3%A9venez-moi%20%3A%20GTA%20VI">Prévenez-moi</a></div>
+    </div>
+    <button class="oups-x" type="button" aria-label="Fermer">×</button>
+  </section>
   <!-- PACKS -->
   <section class="s" id="packs">
     <div class="wrap">
