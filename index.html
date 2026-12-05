@@ -564,6 +564,7 @@ ol.tl{list-style:none;margin:0;padding:0}
   <span><b>Paiement sécurisé</b> par Stripe</span>
   <span><b>Livraison et installation</b> la veille de votre arrivée</span>
   <span><b>Reprise</b> de vos anciens appareils</span>
+  <span><b>Les cartons</b>, c’est vous. Le reste, c’est nous.</span>
 </div></div>
 
 <header class="top">
@@ -764,7 +765,7 @@ ol.tl{list-style:none;margin:0;padding:0}
       <div class="trust">
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Une entreprise française</h3><p>Foyo est basée à Paris, dans le 15<sup>e</sup>. Toutes nos informations légales sont dans les <button class="linkbtn" type="button" data-legal="mentions">mentions légales</button>. <a href="/qui-sommes-nous/">Qui sommes-nous ?</a></p></div>
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Un paiement sécurisé</h3><p>Le paiement se fait sur la page sécurisée de Stripe, en une fois ou en 3 ou 4 fois avec Klarna. Vos données bancaires ne passent jamais par notre site.</p></div>
-        <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Le prix final, tout compris</h3><p>Le prix affiché comprend la livraison, l'installation et la reprise de votre ancien appareil. Aucun frais caché.</p></div>
+        <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Le prix final, tout compris</h3><p>Le prix affiché comprend la livraison, l'installation et la reprise de votre ancien appareil. Aucun frais caché : on a cherché, il n’y en a pas.</p></div>
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>14 jours pour changer d'avis</h3><p>Après la livraison, vous pouvez vous rétracter sans avoir à vous justifier, et être remboursé.</p></div>
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Des appareils neufs de grandes marques</h3><p>Samsung, Bosch, LG, Apple, Sony, Whirlpool… Garantie légale de conformité de 2 ans sur chaque appareil.</p></div>
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Une vraie personne vous répond</h3><p>Écrivez à <a href="mailto:contact@chezfoyo.fr">contact@chezfoyo.fr</a> : réponse sous 24 heures ouvrées, du lundi au samedi.</p></div>
@@ -782,6 +783,7 @@ ol.tl{list-style:none;margin:0;padding:0}
         <details><summary>Combien de temps pour avoir une réponse ?</summary><p>Vous envoyez votre demande en quelques minutes, depuis votre téléphone. Notre partenaire financier étudie votre dossier et vous recevez la réponse par e-mail sous 24 heures ouvrées, souvent bien plus vite.</p></details>
         <details><summary>Que se passe-t-il si un appareil tombe en panne ?</summary><p>Les pannes sont couvertes pendant toute la durée du contrat. Nous réparons ou remplaçons l'appareil, déplacement compris.</p></details>
         <details><summary>Puis-je racheter avant la fin du contrat ?</summary><p>Oui. Le montant restant dû est indiqué dans votre espace client et vous pouvez solder à tout moment.</p></details>
+        <details><summary>Vous montez aussi les cartons ?</summary><p>Non. On livre, on installe, on branche et on teste vos appareils, et on repart avec les anciens. Les cartons, on vous laisse ce plaisir.</p></details>
         <details><summary>La livraison est-elle comprise ?</summary><p>Oui, avec l'installation et le branchement du gros électroménager, ainsi que la reprise de vos anciens appareils le même jour.</p></details>
         <details><summary>Je déménage pendant le contrat, comment faire ?</summary><p>Vous gardez vos appareils et votre contrat continue. Indiquez votre nouvelle adresse dans votre espace client.</p></details>
       </div>
@@ -789,7 +791,7 @@ ol.tl{list-style:none;margin:0;padding:0}
   </section>
 
   <div class="final"><div class="wrap">
-    <div><h2>Votre pack est prêt en 5 minutes.</h2><p>Choisissez votre date, on s'occupe du reste.</p></div>
+    <div><h2>Votre pack est prêt en 5 minutes.</h2><p>Choisissez votre date, on s'occupe du reste. Gardez vos forces pour les cartons.</p></div>
     <a class="btn" href="#top">Composer mon pack <svg class="arrow"><use href="#i-arrow"/></svg></a>
   </div></div>
 </main>
@@ -1094,7 +1096,7 @@ let CK=null;
 const loadStripe=()=>window.Stripe?Promise.resolve(window.Stripe):new Promise((ok,ko)=>{const x=document.createElement("script");x.src="https://js.stripe.com/v3/";x.onload=()=>ok(window.Stripe);x.onerror=()=>ko(new Error("Le module de paiement n’a pas pu se charger. Vérifiez votre connexion."));document.head.appendChild(x)});
 async function renderPaiement(ids){
   const el=$("flow");
-  if(!ids.length){el.innerHTML=`<div class="wrap fl-wrap"><h1 class="fl-title">Rien à payer</h1><p class="fl-sub">Choisissez un appareil ou un pack pour commencer.</p><a class="btn btn-blue" href="#packs">Voir les packs</a></div>`;return}
+  if(!ids.length){el.innerHTML=`<div class="wrap fl-wrap"><h1 class="fl-title">Rien à payer</h1><p class="fl-sub">Pour l’instant. Choisissez un appareil ou un pack pour commencer.</p><a class="btn btn-blue" href="#packs">Voir les packs</a></div>`;return}
   if(!PAY_ON()){const u=buyUrl(ids);if(u){location.replace(u);return}S.cart=[...ids];saveCart();renderCartBtn();history.replaceState(null,"","#top");route();openCart();return}
   const inst=ids.some(id=>!["phone","console","pc","aspirateur"].includes(BY[id].cat));
   el.innerHTML=`<div class="wrap fl-wrap"><h1 class="fl-title">Paiement sécurisé</h1><p class="fl-sub">${KLARNA}. Vos données bancaires sont traitées par Stripe et ne passent jamais par notre site.</p>
@@ -1131,7 +1133,7 @@ function askPay(){
       $("apm").textContent=r==="sent"?"Merci, votre demande est envoyée. Vous recevez votre lien sous 24 heures ouvrées.":"Votre messagerie s'ouvre avec la demande rédigée : il ne reste qu'à l'envoyer."}
     catch(err){$("apm").textContent=err.message}}}
 function openCart(){
-  if(!S.cart.length){panel(`<div class="ph"><h3>Panier</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div><div class="pb"><p style="color:var(--ink-2)">Votre panier est vide.</p><a class="btn btn-blue btn-full" href="#top" data-close style="margin-top:16px">Composer mon pack</a></div>`);return}
+  if(!S.cart.length){panel(`<div class="ph"><h3>Panier</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div><div class="pb"><p style="color:var(--ink-2)">Votre panier est vide. Pour l’instant, il ressemble un peu à votre futur logement.</p><a class="btn btn-blue btn-full" href="#top" data-close style="margin-top:16px">Composer mon pack</a></div>`);return}
   panel(`<div class="ph"><h3>Panier</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div><div class="pb">
   ${S.cart.map((id,i)=>{const p=BY[id];return `<div class="cline"><span class="pic">${pic(p)}</span><span><b style="display:block">${esc(p.name)}</b><span class="fine num">${S.col[id]?esc(S.col[id])+" · ":""}${LOA?eur(monthly(p.price,24))+" /mois":eur(p.price)}</span></span><button class="rm" type="button" data-rm="${i}">Retirer</button></div>`}).join("")}
   ${LOA?`<div class="sumbox"><div><span class="label">Total sur 24 mois</span><div class="big num">${eur(sumM(S.cart,24))}</div></div></div>
@@ -1398,7 +1400,7 @@ function renderPP(){
     <div>${p.s?`<h2>Notre évaluation</h2>${[["Photo","photo"],["Batterie","batterie"],["Puissance","perf"],["Écran","ecran"]].map(([n,k])=>`<div class="score"><span>${n}</span><i><b style="width:${p.s[k]*10}%"></b></i><b class="num">${p.s[k]}/10</b></div>`).join("")}<div style="height:28px"></div>`:""}
       <h2>À la fin du contrat, il est à vous</h2><div class="ends-mini"><div><b>Vous le gardez</b>Vous réglez ${eur(rach)} et l'appareil est à vous, définitivement.</div><div><b>Vous rendez</b>Nous venons le récupérer, vous ne payez plus rien.</div><div><b>Vous changez</b>Vous passez au modèle récent avec un nouveau contrat.</div></div></div>
   </div></section>
-  ${sim.length?`<section class="pp-more"><div class="wrap"><h2>Vous pourriez aussi louer</h2><div class="grid">${sim.map(card).join("")}</div></div></section>`:""}`;
+  ${sim.length?`<section class="pp-more"><div class="wrap"><h2>Ça irait bien avec</h2><div class="grid">${sim.map(card).join("")}</div></div></section>`:""}`;
 }
 
 /* =========================================================
@@ -1434,7 +1436,7 @@ function asideSum(){
 }
 function renderCommande(){
   const el=$("flow");
-  if(!S.cart.length){el.innerHTML=`<div class="wrap fl-wrap"><h1 class="fl-title">Votre panier est vide</h1><p class="fl-sub">Choisissez un appareil dans le catalogue ou composez votre pack déménagement.</p><a class="btn btn-blue" href="#catalogue">Voir le catalogue</a></div>`;return}
+  if(!S.cart.length){el.innerHTML=`<div class="wrap fl-wrap"><h1 class="fl-title">Votre panier est vide</h1><p class="fl-sub">Aussi vide qu’un appartement le jour de la remise des clés. On arrange ça ? Choisissez un appareil dans le catalogue ou composez votre pack déménagement.</p><a class="btn btn-blue" href="#catalogue">Voir le catalogue</a></div>`;return}
   const st=FL.step,v=k=>esc(FL.f[k]||"");
   let main="";
   if(st===1){
@@ -1652,5 +1654,6 @@ addEventListener("load",()=>{if(matchMedia("(prefers-reduced-motion: reduce)").m
   const im=document.querySelector(".fab .perso");if(!im)return;const a=new Image();
   a.onload=()=>{im.src=a.src;im.classList.add("anim")};a.src=matchMedia("(max-width:559px)").matches?"img/conseiller-anim-m.webp":"img/conseiller-anim.webp"});
 </script>
+<script>(function(){var o=document.title;document.addEventListener("visibilitychange",function(){if(document.hidden){o=document.title;document.title="Psst… votre frigo vous attend"}else document.title=o})})();</script>
 </body>
 </html>
