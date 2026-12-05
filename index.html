@@ -587,6 +587,13 @@ ol.tl{list-style:none;margin:0;padding:0}
 .fab-tip{position:fixed;right:16px;bottom:128px;z-index:50;max-width:240px;background:var(--white);color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:11px 14px;font:600 14px/1.4 var(--font-body);text-align:left;box-shadow:0 10px 28px rgba(16,26,44,.18);cursor:pointer;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .25s,transform .25s}
 .fab-tip::after{content:"";position:absolute;right:62px;bottom:-7px;width:12px;height:12px;background:var(--white);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);transform:rotate(45deg)}
 .fab-tip.on{opacity:1;transform:none;pointer-events:auto}
+.fab-tip{padding:0;cursor:default;max-width:260px}
+.fab-tip-b{display:block;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:12px 34px 12px 14px;cursor:pointer;border-radius:10px}
+.fab-tip-b:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.fab-tip-b .ft-k{display:block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#1F8A5B;margin-bottom:3px}
+.fab-tip-b .ft-go{display:inline-block;margin-top:6px;font-size:13px;font-weight:800;color:var(--blue)}
+.fab-tip-x{position:absolute;top:2px;right:2px;width:32px;height:32px;border:0;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;border-radius:8px}
+.fab-tip-x:hover{background:rgba(16,26,44,.06);color:var(--ink)}
 .fab-tip small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:2px}
 .demo-head .perso-av{width:40px;height:40px;flex:none;border-radius:10px;object-fit:cover;object-position:50% 20%;background:var(--blue-wash)}
 @media (prefers-reduced-motion: reduce){.fab .perso,.fab .fab-dot{animation:none!important}}
@@ -885,7 +892,7 @@ ol.tl{list-style:none;margin:0;padding:0}
 <div class="cmpbar" id="cmpBar"><span id="cmpTxt"></span><button class="btn btn-blue btn-sm" type="button" id="cmpGo">Comparer</button></div>
 
 <button class="fab" type="button" data-chat aria-label="Ouvrir le conseiller"><img class="perso" src="img/conseiller.webp" alt="" width="110" height="102" decoding="async"><span class="fab-dot" aria-hidden="true"></span></button>
-<button class="fab-tip" type="button" data-chat id="fabTip">Une question ? Je vous aide à choisir.<small>Réponse immédiate, 7 j/7</small></button>
+<div class="fab-tip" id="fabTip" role="status" aria-live="polite"><button class="fab-tip-b" type="button" data-chat id="fabTipB">Une question ? Je vous aide à choisir.<small>Réponse immédiate, 7 j/7</small></button><button class="fab-tip-x" type="button" id="fabTipX" aria-label="Fermer le message">×</button></div>
 
 <div class="chat" id="chat" role="dialog" aria-label="Conseiller Foyo">
   <div class="demo-head"><img class="perso-av" src="img/conseiller-avatar.webp" alt="" width="40" height="40"><div style="flex:1"><b>Conseiller Foyo</b><small>Assistant virtuel, répond tout de suite</small></div><button class="x" type="button" id="chatX" aria-label="Fermer le conseiller">×</button></div>
@@ -1720,10 +1727,37 @@ document.addEventListener("click",e=>{
   if(ds.ppadd){const c=COL[ds.ppadd];if(c)S.col[ds.ppadd]=c[PP.c][0];addCart([ds.ppadd],true);toast(c?`Ajouté au panier, coloris ${c[PP.c][0]}`:"Ajouté au panier");return}
 });
 $("yr").textContent=new Date().getFullYear();
-(()=>{let seen=false;try{seen=sessionStorage.getItem("foyo_tip")==="1"}catch(e){}if(seen)return;
-  const tip=$("fabTip");const hide=()=>tip.classList.remove("on");
-  setTimeout(()=>{if($("chat").classList.contains("on")||!$("flow").hidden)return;tip.classList.add("on");try{sessionStorage.setItem("foyo_tip","1")}catch(e){}setTimeout(hide,9000)},6000);
-  document.addEventListener("click",hide,{capture:true});})();
+/* Bulles du conseiller : 4 maximum par visite, espacées, jamais pendant une commande ou une discussion.
+   Le temps ne compte que quand la page est affichée. Fermer une bulle avec × coupe les suivantes. */
+(()=>{const tip=$("fabTip"),body=$("fabTipB"),x=$("fabTipX");if(!tip)return;
+  const ss=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):sessionStorage.setItem(k,v)}catch(e){return null}};
+  const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+  if(ss("foyo_tip_off"))return;
+  let shown=+(ss("foyo_tip_n")||0),t=+(ss("foyo_tip_t")||0),last=-1e9,timer=0,mode="";
+  let recoSeen=false;const rs=$("reconditionne");
+  if(rs&&"IntersectionObserver"in window)new IntersectionObserver(e=>{if(e.some(z=>z.isIntersecting))recoSeen=true},{threshold:.4}).observe(rs);
+  const recoOk=()=>!recoSeen&&Date.now()-(+(ls("foyo_reco_tip")||0))>3*864e5;
+  const B=[
+    {at:8,txt:()=>`Une question ? Je vous aide à choisir.<small>Réponse immédiate, 7 j/7</small>`},
+    {at:50,txt:()=>`Prenez votre temps. Je me sers un café pendant que vous choisissez.<small>Pas de vendeur pressé ici. Juste moi et ma tasse.</small>`},
+    {at:110,id:"reco",ok:recoOk,txt:()=>`<span class="ft-k">Bientôt chez Foyo</span>Le reconditionné arrive. Comme neuf, sauf le prix.<span class="ft-go">Je veux être prévenu →</span>`},
+    {at:200,txt:()=>`On commence à bien se connaître, vous et moi. Comment va la famille ?<small>Si elle déménage aussi, j’ai des packs.</small>`},
+    {at:320,txt:()=>S.cart.length?`Votre panier vous fait de l’œil. Livraison et installation incluses, je dis ça, je dis rien.<small>Une hésitation ? Demandez-moi.</small>`:`Toujours pas commandé ? Sérieux ?<small>Je plaisante. Dites-moi ce qu’il vous faut, je trouve en 30 secondes.</small>`}
+  ];
+  let idx=+(ss("foyo_tip_i")||0);
+  const hide=()=>{tip.classList.remove("on");clearTimeout(timer)};
+  const busy=()=>$("chat").classList.contains("on")||!$("flow").hidden||document.querySelector(".fab.away")||document.hidden;
+  const show=b=>{mode=b.id||"";body.innerHTML=b.txt();
+    if(mode==="reco"){body.removeAttribute("data-chat");ls("foyo_reco_tip",Date.now())}else body.setAttribute("data-chat","");
+    tip.classList.add("on");shown++;last=t;ss("foyo_tip_n",shown);clearTimeout(timer);timer=setTimeout(hide,11000)};
+  body.addEventListener("click",()=>{if(mode==="reco"){hide();const r=$("reconditionne");if(r)r.scrollIntoView({behavior:"smooth"})}});
+  x.addEventListener("click",e=>{e.stopPropagation();hide();ss("foyo_tip_off","1")});
+  document.addEventListener("click",e=>{if(!tip.contains(e.target))hide()},{capture:true});
+  const tick=setInterval(()=>{if(document.hidden)return;t++;ss("foyo_tip_t",t);
+    if(shown>=4||idx>=B.length){clearInterval(tick);return}
+    const b=B[idx];if(t<b.at||t-last<40||busy()||tip.classList.contains("on"))return;
+    idx++;ss("foyo_tip_i",idx);if(b.ok&&!b.ok())return;show(b)},1000);
+})();
 route();
 if(window.claude&&window.claude.use)samplerP=window.claude.use("sample").catch(()=>null);
 </script>
