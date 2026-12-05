@@ -1,5 +1,5 @@
 /* Boutique Meubles : ton franc, gros titres, couleurs chaudes. S'ajoute à /pages.css. */
-.mb{--cream:#FBF3E8;--cream-2:#F4E6D2;--flame:#D33A1C;--flame-d:#B02D12;--sun:#FFC83D;--brown:#3B2416;background:var(--cream)}
+.mb{--cream:#FBF3E8;--cream-2:#F4E6D2;--flame:#C0321A;--flame-d:#B02D12;--sun:#FFC83D;--brown:#3B2416;background:var(--cream)}
 .mb-h{font-family:var(--font-display);font-weight:700;font-size:clamp(30px,5vw,52px);letter-spacing:-.035em;line-height:1.02;margin-bottom:22px}
 .mb-kick{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--flame)}
 .mb-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:999px;background:var(--flame);color:#fff;font-weight:800;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}

@@ -107,7 +107,11 @@ const from = (p) => monthly(p.price, 36);
 
 /* --- Gabarit commun --- */
 const LOGO = "/img/logo-foyo.png";
-const head = ({ title, desc, url, image, ld }) => `<!DOCTYPE html>
+/* Google coupe vers 60-65 caractères (titre) et 155-160 (description) */
+const fitT = (t) => (t.length > 65 && t.endsWith(" | Foyo") ? t.slice(0, -7) : t);
+const fitD = (d) => { d = String(d).replace(/\s+/g, " ").trim(); if (d.length <= 160) return d;
+  const c = d.slice(0, 158), dot = c.lastIndexOf(". "); return dot > 90 ? c.slice(0, dot + 1) : c.slice(0, c.lastIndexOf(" ")).replace(/[,;:]$/, "") + "…"; };
+const head = ({ title, desc, url, image, ld }) => (title = fitT(title), desc = fitD(desc), `<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -131,9 +135,9 @@ const head = ({ title, desc, url, image, ld }) => `<!DOCTYPE html>
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Sora";src:url(/fonts/sora.woff2) format("woff2");font-weight:100 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Plus Jakarta Sans";src:url(/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <link rel="stylesheet" href="/pages.css">
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n")}
 </head>
@@ -141,7 +145,7 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script
 <header class="top"><div class="wrap"><a href="/" aria-label="Foyo, accueil"><img src="${LOGO}" alt="Foyo" width="67" height="30"></a>
 <nav aria-label="Navigation principale"><a href="/pack-demenagement/">Packs</a><a href="/meubles/">Meubles</a>${CATS.filter((c) => !c.parent).map((c) => `<a href="/${c.slug}/">${c.nav}</a>`).join("")}<a class="btn btn-blue cta" href="/#packs">Composer mon pack</a></nav></div></header>
 ${LOA ? "" : `<div class="soon"><div class="wrap">Achetez au prix affiché, en une fois ou <b>en 3 ou 4 fois avec Klarna</b>. La location avec option d'achat arrive bientôt.</div></div>`}
-<main>`;
+<main>`);
 
 const crumbs = (items) => `<nav class="crumbs wrap" aria-label="Fil d'Ariane"><ol>${items.map(([n, u], i) => i < items.length - 1 ? `<li><a href="${u}">${esc(n)}</a></li>` : `<li aria-current="page">${esc(n)}</li>`).join("")}</ol></nav>`;
 const crumbsLd = (items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + u })) });
@@ -155,9 +159,9 @@ const foot = () => `</main>
 <section class="final"><div class="wrap"><h2>Votre logement équipé, livré la veille de votre arrivée.</h2><a class="btn btn-blue" href="/#packs">Composer mon pack</a></div></section>
 <footer class="ft"><div class="wrap">
 <div class="cols">
-<div><h4>Location par catégorie</h4><ul>${CATS.filter((c) => !c.parent).map((c) => `<li><a href="/${c.slug}/">${esc(c.h1.replace(/ avec option d'achat/, ""))}</a></li>`).join("")}</ul></div>
-<div><h4>Électroménager</h4><ul>${CATS.filter((c) => c.parent).map((c) => `<li><a href="/${c.slug}/">${esc(c.h1.replace(/ avec option d'achat/, ""))}</a></li>`).join("")}</ul></div>
-<div><h4>Foyo</h4><ul><li><a href="/meubles/">Meubles livrés en 3 à 7 jours</a></li><li><a href="/vendre/">Vends ton produit</a></li><li><a href="/qui-sommes-nous/">Qui sommes-nous</a></li><li><a href="/pack-demenagement/">Packs déménagement</a></li><li><a href="/pack-demenagement-studio-t2/">Pack studio et T2</a></li><li><a href="/pack-demenagement-famille/">Pack famille et maison</a></li><li><a href="/pack-etudiant/">Pack rentrée étudiant</a></li><li><a href="/guides/">Guides emménagement</a></li><li><a href="/partenaires/">Partenaires</a></li><li><a href="/#fonctionnement">Comment ça marche</a></li><li><a href="/#questions">Questions fréquentes</a></li><li><a href="/#aide">Service client</a></li></ul></div>
+<div><p class="fh">Location par catégorie</p><ul>${CATS.filter((c) => !c.parent).map((c) => `<li><a href="/${c.slug}/">${esc(c.h1.replace(/ avec option d'achat/, ""))}</a></li>`).join("")}</ul></div>
+<div><p class="fh">Électroménager</p><ul>${CATS.filter((c) => c.parent).map((c) => `<li><a href="/${c.slug}/">${esc(c.h1.replace(/ avec option d'achat/, ""))}</a></li>`).join("")}</ul></div>
+<div><p class="fh">Foyo</p><ul><li><a href="/meubles/">Meubles livrés en 3 à 7 jours</a></li><li><a href="/vendre/">Vends ton produit</a></li><li><a href="/qui-sommes-nous/">Qui sommes-nous</a></li><li><a href="/pack-demenagement/">Packs déménagement</a></li><li><a href="/pack-demenagement-studio-t2/">Pack studio et T2</a></li><li><a href="/pack-demenagement-famille/">Pack famille et maison</a></li><li><a href="/pack-etudiant/">Pack rentrée étudiant</a></li><li><a href="/guides/">Guides emménagement</a></li><li><a href="/partenaires/">Partenaires</a></li><li><a href="/#fonctionnement">Comment ça marche</a></li><li><a href="/#questions">Questions fréquentes</a></li><li><a href="/#aide">Service client</a></li></ul></div>
 </div>
 <div class="legal"><p class="warn">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p>
 <p>Location avec option d'achat sous réserve d'acceptation de votre dossier par notre partenaire financier. Mensualités indiquées hors assurance facultative, calculées sur la base du prix de l'appareil neuf. Vous disposez d'un délai de rétractation de 14 jours.</p>
@@ -169,7 +173,7 @@ const foot = () => `</main>
 `;
 
 const card = (p) => { const u = imgOf(p);
-  return `<article class="prod"><a href="${prodUrl(p)}"><div class="pic">${u ? `<img src="/${u.replace("img/", "img/sm/")}" alt="${esc(full(p))}" loading="lazy" decoding="async" width="800" height="600">` : ""}</div>
+  return `<article class="prod"><a href="${prodUrl(p)}"><div class="pic">${u ? `<img src="/${u.replace("img/", "img/sm/").replace(/\.jpg$/, ".webp")}" srcset="/${u.replace("img/", "img/xs/").replace(/\.jpg$/, ".webp")} 400w, /${u.replace("img/", "img/sm/").replace(/\.jpg$/, ".webp")} 800w" sizes="(min-width:1000px) 300px, 50vw" alt="${esc(full(p))}" loading="lazy" decoding="async" width="800" height="600">` : ""}</div>
 <div class="b"><div class="br">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><p class="sp">${esc(p.spec)}</p>${LOA ? `<p class="pr">dès <b class="num">${eur(from(p))}</b> <small>/mois sur 36 mois</small></p>` : `<p class="pr"><b class="num">${eur(p.price)}</b> <small>livraison comprise</small></p>${soonPill(from(p))}`}</div></a></article>`; };
 
 const SOON = [["à payer par mois", "à payer en une fois ou en 3 ou 4 fois"], ["et payez par mois", "et payez en une fois ou en 3 ou 4 fois"], ["Vous payez par mois, sans apport.", "Vous payez en une fois, ou en 3 ou 4 fois avec Klarna."], ["et vous payez par mois, sans apport.", "et vous payez en une fois, ou en 3 ou 4 fois avec Klarna."], ["que vous payez par mois. À la fin du contrat, tout est à vous.", "que vous payez en une fois ou en 3 ou 4 fois, et bientôt par mois."], ["payé par mois et sans apport", "payé en une fois ou en 3 ou 4 fois"], ["payé par mois, sans apport", "payé en une fois ou en 3 ou 4 fois"]];
@@ -177,7 +181,7 @@ const write = (url, content) => { if (!LOA) for (const [a, b] of SOON) content =
 const urls = [["/", "1.0"]];
 
 /* Produit épuisé affiché sur la page Consoles (sans achat) */
-const SOLD_CARD = `<article class="prod sold"><a href="mailto:contact@chezfoyo.fr?subject=${encodeURIComponent("Prévenez-moi : GTA VI")}"><div class="pic" style="position:relative"><img src="/img/sm/gta6.jpg" alt="GTA VI PS5 et Xbox Series, épuisé" loading="lazy" decoding="async" width="800" height="640" style="filter:grayscale(.55);opacity:.75"><span class="sold-stamp">Épuisé</span></div>
+const SOLD_CARD = `<article class="prod sold"><a href="mailto:contact@chezfoyo.fr?subject=${encodeURIComponent("Prévenez-moi : GTA VI")}"><div class="pic" style="position:relative"><img src="/img/sm/gta6.webp" alt="GTA VI PS5 et Xbox Series, épuisé" loading="lazy" decoding="async" width="800" height="640" style="filter:grayscale(.55);opacity:.75"><span class="sold-stamp">Épuisé</span></div>
 <div class="b"><div class="br">Rockstar Games</div><h3>GTA VI · PS5 et Xbox Series</h3><p class="pr"><b class="num">40 €</b> <small style="color:#D33A1C">rupture de stock</small></p><p class="sold-joke">Il était là. À 40 €. Il est parti.<small>Moralité : la prochaine fois, on commande avant de « réfléchir encore un peu ».</small></p><p class="sp" style="margin-top:6px;text-decoration:underline">Prévenez-moi s’il revient</p></div></a></article>`;
 
 /* --- Pages catégories --- */
@@ -217,7 +221,7 @@ for (const p of P) {
   const ld = [crumbsLd(trail)];
   const html = head({ title, desc, url, image: u ? "/" + u : null, ld }) +
     crumbs(trail) +
-    `<div class="wrap pmain"><div class="pimg">${u ? `<img src="/${u}" alt="${esc(name)}" width="1600" height="1600" fetchpriority="high">` : ""}</div>
+    `<div class="wrap pmain"><div class="pimg">${u ? `<img src="/${u.replace(/\.jpg$/, ".webp")}" srcset="/${u.replace("img/", "img/sm/").replace(/\.jpg$/, ".webp")} 800w, /${u.replace(/\.jpg$/, ".webp")} 1600w" sizes="(min-width:900px) 560px, 100vw" alt="${esc(name)}" width="1600" height="1600" fetchpriority="high">` : ""}</div>
 <div class="pbuy"><div class="br">${esc(p.brand)}</div><h1>Location ${esc(p.name)}</h1><p class="sp">${esc(p.spec)}.</p>
 ${LOA ? `<span class="big num">${eur(m36)}</span><span>par mois pendant 36 mois, ou ${eur(rows[0].m)} par mois sur 12 mois</span>` : `<span class="big num">${eur(p.price)}</span><span>livraison${NOINSTALL.includes(p.cat) ? " comprise" : " et installation comprises"}. ${KLARNA}, selon éligibilité.</span>`}
 ${LOA ? "" : soonPill(m36)}
