@@ -176,7 +176,7 @@ const card = (p) => { const u = imgOf(p);
   return `<article class="prod"><a href="${prodUrl(p)}"><div class="pic">${u ? `<img src="/${u.replace("img/", "img/sm/").replace(/\.jpg$/, ".webp")}" srcset="/${u.replace("img/", "img/xs/").replace(/\.jpg$/, ".webp")} 400w, /${u.replace("img/", "img/sm/").replace(/\.jpg$/, ".webp")} 800w" sizes="(min-width:1000px) 300px, 50vw" alt="${esc(full(p))}" loading="lazy" decoding="async" width="800" height="600">` : ""}</div>
 <div class="b"><div class="br">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><p class="sp">${esc(p.spec)}</p>${p.dl ? `<p class="sp" style="color:#9A4A06;font-weight:700">Livraison jusqu’à 2 semaines</p>` : ""}${LOA ? `<p class="pr">dès <b class="num">${eur(from(p))}</b> <small>/mois sur 36 mois</small></p>` : `<p class="pr"><b class="num">${eur(p.price)}</b> <small>livraison comprise</small></p>${soonPill(from(p))}`}</div></a></article>`; };
 
-const SOON = [["à payer par mois", "à payer en une fois ou en 3 ou 4 fois"], ["et payez par mois", "et payez en une fois ou en 3 ou 4 fois"], ["Vous payez par mois, sans apport.", "Vous payez en une fois, ou en 3 ou 4 fois avec Klarna."], ["et vous payez par mois, sans apport.", "et vous payez en une fois, ou en 3 ou 4 fois avec Klarna."], ["que vous payez par mois. À la fin du contrat, tout est à vous.", "que vous payez en une fois ou en 3 ou 4 fois, et bientôt par mois."], ["payé par mois et sans apport", "payé en une fois ou en 3 ou 4 fois"], ["payé par mois, sans apport", "payé en une fois ou en 3 ou 4 fois"]];
+const SOON = [["Vous pourriez aussi louer", "Vous aimerez aussi"], ["à payer par mois", "à payer en une fois ou en 3 ou 4 fois"], ["et payez par mois", "et payez en une fois ou en 3 ou 4 fois"], ["Vous payez par mois, sans apport.", "Vous payez en une fois, ou en 3 ou 4 fois avec Klarna."], ["et vous payez par mois, sans apport.", "et vous payez en une fois, ou en 3 ou 4 fois avec Klarna."], ["que vous payez par mois. À la fin du contrat, tout est à vous.", "que vous payez en une fois ou en 3 ou 4 fois, et bientôt par mois."], ["payé par mois et sans apport", "payé en une fois ou en 3 ou 4 fois"], ["payé par mois, sans apport", "payé en une fois ou en 3 ou 4 fois"]];
 const write = (url, content) => { if (!LOA) for (const [a, b] of SOON) content = content.split(a).join(b); const f = path.join(ROOT, url, "index.html"); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content); };
 const urls = [["/", "1.0"]];
 
@@ -216,13 +216,13 @@ for (const p of P) {
   if (cols.length) specs.push(["Coloris disponibles", cols.map((x) => x[0]).join(", ")]);
   specs.push(["Prix de l'appareil neuf", eur(p.price)]);
   const sim = P.filter((x) => x.cat === p.cat && x.id !== p.id).concat(P.filter((x) => c.cats.includes(x.cat) && x.cat !== p.cat)).slice(0, 4);
-  const title = `Location ${name} dès ${eur(m36)}/mois | Foyo`;
+  const title = LOA ? `Location ${name} dès ${eur(m36)}/mois | Foyo` : `${name} neuf à ${eur(p.price)}, livraison offerte | Foyo`; // pas de prix « par mois » annoncé tant que la location n’est pas ouverte
   const desc = !LOA ? `${name} neuf à ${eur(p.price)}, livraison${NOINSTALL.includes(p.cat) ? " comprise" : " comprise"}, en une fois ou en 3 ou 4 fois avec Klarna. Location avec option d'achat bientôt.` : `Louez ${name} dès ${eur(m36)}/mois sur 36 mois, sans apport. Livraison${NOINSTALL.includes(p.cat) ? " comprise" : " comprise"}, pannes couvertes, à vous à la fin.`;
   const ld = [crumbsLd(trail)];
   const html = head({ title, desc, url, image: u ? "/" + u : null, ld }) +
     crumbs(trail) +
     `<div class="wrap pmain"><div class="pimg">${u ? `<img src="/${u.replace(/\.jpg$/, ".webp")}" srcset="/${u.replace("img/", "img/sm/").replace(/\.jpg$/, ".webp")} 800w, /${u.replace(/\.jpg$/, ".webp")} 1600w" sizes="(min-width:900px) 560px, 100vw" alt="${esc(name)}" width="1600" height="1600" fetchpriority="high">` : ""}</div>
-<div class="pbuy"><div class="br">${esc(p.brand)}</div><h1>Location ${esc(p.name)}</h1><p class="sp">${esc(p.spec)}.</p>${p.dl ? `<p class="sp" style="color:#9A4A06;font-weight:700">Livraison jusqu’à 2 semaines : forte demande, réassort en cours.</p>` : ""}
+<div class="pbuy"><div class="br">${esc(p.brand)}</div><h1>${LOA ? "Location " : ""}${esc(p.name)}</h1><p class="sp">${esc(p.spec)}.</p>${p.dl ? `<p class="sp" style="color:#9A4A06;font-weight:700">Livraison jusqu’à 2 semaines : forte demande, réassort en cours.</p>` : ""}
 ${LOA ? `<span class="big num">${eur(m36)}</span><span>par mois pendant 36 mois, ou ${eur(rows[0].m)} par mois sur 12 mois</span>` : `<span class="big num">${eur(p.price)}</span><span>livraison${NOINSTALL.includes(p.cat) ? " comprise" : " comprise"}. ${KLARNA}, selon éligibilité.</span>`}
 ${LOA ? "" : soonPill(m36)}
 ${perks([p.cat])}
