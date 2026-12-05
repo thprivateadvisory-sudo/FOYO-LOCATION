@@ -83,6 +83,16 @@ nav.main a:hover{color:var(--blue)}
 .cartbtn{display:flex;align-items:center;gap:10px;height:42px;padding:0 14px;border:1px solid var(--rule);background:var(--white);border-radius:var(--r);cursor:pointer;font-weight:700;font-size:14px}
 .cartbtn .c{background:var(--blue);color:#fff;border-radius:4px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 5px}
 .cartbtn .t{display:none}
+.mbtop{display:inline-flex;align-items:center;height:42px;padding:0 14px;border-radius:var(--r);background:#D33A1C;color:#fff;font-weight:700;font-size:14px;text-decoration:none}
+@media(min-width:900px){.mbtop{display:none}}
+.mbhome{display:grid;gap:0;background:#F3EEE7;border-radius:14px;overflow:hidden;text-decoration:none;color:#3a2418}
+.mbhome img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.mbhome div{padding:24px}
+.mbhome .k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#D33A1C}
+.mbhome h2{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:8px 0 10px;color:#3a2418}
+.mbhome p{margin:0 0 18px;font-size:17px}
+.mbhome .go{display:inline-flex;height:52px;align-items:center;padding:0 22px;border-radius:var(--r);background:#D33A1C;color:#fff;font-weight:700}
+@media(min-width:900px){.mbhome{grid-template-columns:7fr 5fr;align-items:center}.mbhome div{padding:40px}}
 @media(min-width:560px){.cartbtn .t{display:inline}}
 
 /* Boutons */
@@ -569,6 +579,7 @@ ol.tl{list-style:none;margin:0;padding:0}
       <a href="#suivi">Suivre ma commande</a>
     </nav>
     <div class="hright">
+      <a class="mbtop" href="/meubles/">Meubles</a>
       <button class="cartbtn" type="button" id="cartBtn" aria-label="Voir le panier">
         <svg width="20" height="20"><use href="#i-bag"/></svg>
         <span class="t num" id="cartSum">0 €/mois</span>
@@ -681,6 +692,18 @@ ol.tl{list-style:none;margin:0;padding:0}
       </div>
       <div class="filters" role="tablist" id="filters"></div>
       <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- MEUBLES -->
+  <section class="s" id="meubles">
+    <div class="wrap">
+      <a class="mbhome" href="/meubles/">
+        <img src="img/meubles/canape-lin-pouf-2.webp" alt="Canapé 3 places et son pouf dans un salon lumineux" loading="lazy">
+        <div><span class="k">Nouveau chez Foyo</span><h2>Les meubles aussi.</h2>
+        <p>Canapés, lits, rangements et packs complets. Livrés chez vous en 3 à 7 jours ouvrés, livraison offerte, paiement en 4 fois.</p>
+        <span class="go">Voir les meubles →</span></div>
+      </a>
     </div>
   </section>
 
