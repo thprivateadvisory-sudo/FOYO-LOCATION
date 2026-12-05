@@ -15,7 +15,10 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 .top nav a{text-decoration:none;color:var(--ink-2)}.top nav a:hover{color:var(--blue)}
 .top nav a.cta{color:#fff;min-height:40px;padding:0 16px;font-size:14px}.top nav a.cta:hover{color:#fff}
 .top nav{align-items:center}
-@media (max-width:640px){.top nav a:not(.cta){display:none}}
+@media (max-width:1060px){.top nav{gap:14px;font-size:14px}.top nav a:nth-child(n+4):not(.cta){display:none}}
+@media (max-width:640px){.top nav{gap:8px}.top nav a:not(.cta):not([href="/meubles/"]){display:none}
+.top nav a[href="/meubles/"]{background:#D33A1C;color:#fff;min-height:40px;padding:0 14px;border-radius:8px;display:inline-flex;align-items:center;font-size:14px}
+.top nav a.cta{padding:0 12px;font-size:13px;white-space:nowrap}.top nav a{white-space:nowrap}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid transparent}
 .btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue-deep)}
 .btn-line{border-color:var(--ink);color:var(--ink);background:transparent}

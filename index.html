@@ -68,7 +68,7 @@ img{max-width:100%;display:block}
 /* Bandeau + header */
 .band{background:var(--ink);color:#C9D0DE;font-size:13px}
 .band .wrap{display:flex;gap:28px;justify-content:center;padding-top:8px;padding-bottom:8px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
-.band b{color:#fff;font-weight:600}@media(max-width:700px){.band span:not(:first-child){display:none}}
+.band b{color:#fff;font-weight:600}@media(max-width:1440px){.band span:nth-child(5){display:none}}@media(min-width:1441px){.band span:nth-child(4){display:none}}@media(max-width:1180px){.band span:nth-child(4){display:none}}@media(max-width:900px){.band span:nth-child(3){display:none}}@media(max-width:700px){.band span:not(:first-child){display:none}}
 header.top{position:sticky;top:0;z-index:40;background:var(--white);border-bottom:1px solid var(--rule)}
 .hbar{display:flex;align-items:center;height:68px;gap:28px}
 .hbar .logo img{height:34px;width:auto}
@@ -77,6 +77,8 @@ nav.main a{text-decoration:none;font-weight:600;font-size:15px;color:var(--ink-2
 nav.main a{white-space:nowrap}
 @media(max-width:1240px){nav.main{gap:18px}nav.main a{font-size:14px}}
 @media(max-width:1100px){nav.main a[href='#suivi']{display:none}}
+@media(max-width:1440px){nav.main a[href='#fonctionnement']{display:none}}
+.cartbtn{white-space:nowrap;flex:none}
 nav.main a:hover{color:var(--blue)}
 @media(min-width:900px){nav.main{display:flex}}
 .hright{margin-left:auto;display:flex;gap:10px;align-items:center}
@@ -157,7 +159,7 @@ nav.main a:hover{color:var(--blue)}
 .sl .n{font-weight:600;line-height:1.3}
 .sl .n small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
 .sl .p{font-weight:700;white-space:nowrap}
-.sl .chg{border:0;background:none;padding:0;color:var(--blue);font-weight:700;font-size:12.5px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.sl .chg{border:0;background:none;padding:10px 4px;margin:-10px -4px;color:var(--blue);font-weight:700;font-size:12.5px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .slip-total{display:flex;justify-content:space-between;align-items:flex-end;padding:16px 20px;border-top:1px dashed #C5CAD5;gap:12px;flex-wrap:wrap}
 .slip-total .big{font-family:var(--font-display);font-weight:700;font-size:38px;letter-spacing:-.03em;line-height:1}
 .slip-total .big small{font-size:15px;color:var(--muted);font-weight:500;letter-spacing:0}
@@ -536,6 +538,7 @@ ol.tl{list-style:none;margin:0;padding:0}
 
 /* ---------- Personnage du conseiller ---------- */
 .fab{padding:0;width:128px;height:118px;background:none;box-shadow:none;border-radius:0;overflow:visible;right:10px;bottom:6px}
+.fab{transition:transform .25s ease,opacity .25s}.fab.away{transform:translateY(140%);opacity:0;pointer-events:none}
 .fab:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:12px}
 @media(max-width:899px){body.in-order .fab,body.in-order .fab-tip{display:none}}
 .fab .perso{position:absolute;left:0;bottom:0;width:128px;height:auto;transform-origin:50% 100%;filter:drop-shadow(0 6px 10px rgba(16,26,44,.28));animation:p-idle 6s ease-in-out infinite;pointer-events:none}
@@ -566,7 +569,7 @@ ol.tl{list-style:none;margin:0;padding:0}
 
 <div class="band"><div class="wrap">
   <span><b>Payez en 3 ou 4 fois</b> avec Klarna</span>
-  <span><b>Paiement sécurisé</b> par Stripe</span>
+  <span><b>Paiement sécurisé</b> sur le site</span>
   <span><b>Livraison et installation</b> la veille de votre arrivée</span>
   <span><b>Reprise</b> de vos anciens appareils</span>
   <span><b>Les cartons</b>, c’est vous. Le reste, c’est nous.</span>
@@ -605,7 +608,7 @@ ol.tl{list-style:none;margin:0;padding:0}
         <p class="lead">Réfrigérateur, lave-linge, TV : choisissez vos appareils neufs, <b>nous les livrons et les installons la veille de votre arrivée</b>. Payez en une fois, ou en 3 ou 4 fois avec Klarna. Bientôt, vous pourrez aussi les payer par mois en location avec option d'achat.</p>
         <div class="steps3">
           <div><span class="k">Aujourd'hui</span><b>Vous choisissez</b><small>Un pack ou un appareil, au prix affiché tout compris.</small></div>
-          <div><span class="k">Au paiement</span><b>En 1, 3 ou 4 fois</b><small>Par carte ou avec Klarna, sur la page sécurisée de Stripe.</small></div>
+          <div><span class="k">Au paiement</span><b>En 1, 3 ou 4 fois</b><small>Par carte ou avec Klarna, sans quitter le site.</small></div>
           <div class="fin"><span class="k">La veille</span><b>Livré et installé</b><small>Branché, testé, et votre ancien appareil repris.</small></div>
         </div>
         <p class="sentence" id="sentence">
@@ -679,7 +682,7 @@ ol.tl{list-style:none;margin:0;padding:0}
     <div class="wrap">
       <div class="shead">
         <h2>Packs déménagement</h2>
-        <p>Trois formules prêtes à louer. Tout est livré, branché et testé chez vous, et vos anciens appareils repartent avec le livreur.</p>
+        <p>Trois formules prêtes à commander. Tout est livré, branché et testé chez vous, et vos anciens appareils repartent avec le livreur.</p>
       </div>
       <div class="pk-switch" role="group" aria-label="Taille du foyer" id="pkSwitch">
         <button type="button" data-f="petit" aria-pressed="true">Studio et T2</button>
@@ -694,7 +697,7 @@ ol.tl{list-style:none;margin:0;padding:0}
     <div class="wrap">
       <div class="shead">
         <h2>Catalogue</h2>
-        <p>Un seul appareil suffit. Prix affichés pour 24 mois. Cochez « Comparer » sur deux ou trois produits pour les voir côte à côte.</p>
+        <p>Un seul appareil suffit. Prix tout compris, livraison incluse. Cochez « Comparer » sur deux ou trois produits pour les voir côte à côte.</p>
       </div>
       <div class="filters" role="tablist" id="filters"></div>
       <div class="grid" id="grid"></div>
@@ -769,7 +772,7 @@ ol.tl{list-style:none;margin:0;padding:0}
       </div>
       <div class="trust">
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Une entreprise française</h3><p>Foyo est basée à Paris, dans le 15<sup>e</sup>. Toutes nos informations légales sont dans les <button class="linkbtn" type="button" data-legal="mentions">mentions légales</button>. <a href="/qui-sommes-nous/">Qui sommes-nous ?</a></p></div>
-        <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Un paiement sécurisé</h3><p>Le paiement se fait sur la page sécurisée de Stripe, en une fois ou en 3 ou 4 fois avec Klarna. Vos données bancaires ne passent jamais par notre site.</p></div>
+        <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Un paiement sécurisé</h3><p>Vous payez sur chezfoyo.fr, dans une fenêtre sécurisée par Stripe, en une fois ou en 3 ou 4 fois avec Klarna. Vos données bancaires sont traitées par Stripe et ne sont jamais stockées par Foyo.</p></div>
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Le prix final, tout compris</h3><p>Le prix affiché comprend la livraison, l'installation et la reprise de votre ancien appareil. Aucun frais caché : on a cherché, il n’y en a pas.</p></div>
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>14 jours pour changer d'avis</h3><p>Après la livraison, vous pouvez vous rétracter sans avoir à vous justifier, et être remboursé.</p></div>
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Des appareils neufs de grandes marques</h3><p>Samsung, Bosch, LG, Apple, Sony, Whirlpool… Garantie légale de conformité de 2 ans sur chaque appareil.</p></div>
@@ -1167,7 +1170,7 @@ const LEGAL={
   cgl:["Conditions de location",`<p>Les contrats de location avec option d'achat sont proposés par notre partenaire financier, sous réserve d'acceptation du dossier. Le contrat précise la durée, le montant des loyers, le coût total et le prix de rachat. Vous disposez d'un délai de rétractation de 14 jours à compter de la signature. À la fin du contrat, vous pouvez lever l'option d'achat, restituer le bien ou le renouveler.</p><p style="margin-top:12px">Les conditions générales complètes sont remises avec votre contrat avant signature.</p>`],
   cgv:["Conditions de vente",`<p><b>Vendeur.</b> Foyo, 200 rue de la Croix-Nivert, 75015 Paris, contact@chezfoyo.fr. Les présentes conditions s'appliquent aux achats d'appareils et de packs sur chezfoyo.fr.</p>
 <p style="margin-top:12px"><b>Prix.</b> Les prix sont indiqués en euros, toutes taxes comprises. Ils comprennent la livraison en France métropolitaine et, pour le gros électroménager, l'installation, le branchement et la reprise de l'ancien appareil équivalent.</p>
-<p style="margin-top:12px"><b>Paiement.</b> Le paiement se fait sur la page sécurisée de Stripe, par carte bancaire en une fois, ou en 3 ou 4 fois avec Klarna sous réserve d'acceptation par Klarna. La commande est ferme à la confirmation du paiement ; une facture vous est envoyée par e-mail.</p>
+<p style="margin-top:12px"><b>Paiement.</b> Le paiement se fait sur chezfoyo.fr, dans un formulaire sécurisé fourni par Stripe, par carte bancaire en une fois, ou en 3 ou 4 fois avec Klarna sous réserve d'acceptation par Klarna. La commande est ferme à la confirmation du paiement ; une facture vous est envoyée par e-mail.</p>
 <p style="margin-top:12px"><b>Livraison.</b> Nous vous contactons sous 24 heures ouvrées pour convenir de la date de livraison. Vérifiez l'état de l'appareil à la réception et signalez tout dommage sur le bon de livraison.</p>
 <p style="margin-top:12px"><b>Meubles.</b> Les meubles vendus sur chezfoyo.fr/meubles sont neufs et livrés à domicile par transporteur, sans frais, en 3 à 7 jours ouvrés en France métropolitaine ; le numéro de suivi vous est envoyé par e-mail. Ils sont livrés en kit avec notice et visserie, sauf mention contraire, et le montage est à votre charge. Un meuble abîmé à la livraison doit nous être signalé dans les 48 heures, photo à l’appui, à contact@chezfoyo.fr : la pièce ou le meuble est remplacé sans frais.</p>
 <p style="margin-top:12px"><b>Droit de rétractation.</b> Vous disposez de 14 jours à compter de la réception pour vous rétracter, sans avoir à vous justifier, en écrivant à contact@chezfoyo.fr. L'appareil doit être restitué complet ; les frais de retour sont à votre charge, et nous vous en indiquons le montant avant l'enlèvement pour le gros électroménager. Vous êtes remboursé dans les 14 jours suivant votre demande, au plus tard à la récupération de l'appareil.</p>
@@ -1671,5 +1674,6 @@ addEventListener("load",()=>{if(matchMedia("(prefers-reduced-motion: reduce)").m
   a.onload=()=>{im.src=a.src;im.classList.add("anim")};a.src=matchMedia("(max-width:559px)").matches?"img/conseiller-anim-m.webp":"img/conseiller-anim.webp"});
 </script>
 <script>(function(){var o=document.title;document.addEventListener("visibilitychange",function(){if(document.hidden){o=document.title;document.title="Psst… votre frigo vous attend"}else document.title=o})})();</script>
+<script>(function(){var f=document.querySelector(".fab"),y=scrollY;if(!f)return;addEventListener("scroll",function(){var n=scrollY;if(innerWidth<900)f.classList.toggle("away",n>y+4&&n>200);if(n<y-4||n<200)f.classList.remove("away");y=n},{passive:true})})();</script>
 </body>
 </html>
