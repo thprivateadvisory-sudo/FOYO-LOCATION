@@ -62,7 +62,7 @@ for (const [key, ids, label] of groups) {
     const fields = [{ key: "livraison", label: { type: "custom", custom: "Date de livraison souhaitée" }, type: "text", optional: true, text: { maximum_length: 60 } }];
     if (cols) fields.unshift({ key: "coloris", label: { type: "custom", custom: "Coloris" }, type: "dropdown",
       dropdown: { options: cols.map((c, i) => ({ label: c[0], value: "c" + i + c[0].normalize("NFD").replace(/[^A-Za-z0-9]/g, "").slice(0, 40) })) } });
-    const install = items.every(noInstall) ? "Livraison comprise" : "Livraison, installation et reprise de l'ancien appareil comprises";
+    const install = "Livraison comprise";
     const link = api("POST", "payment_links", {
       line_items: items.map((p) => ({ price: st.products[p.id].price, quantity: 1 })),
       after_completion: { type: "redirect", redirect: { url: `${SITE}/merci/?commande={CHECKOUT_SESSION_ID}` } },
