@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Annonces à valider | Foyo</title>
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/pages.css">
+<style>
+body{background:#F3F4F7}
+.wrap{max-width:980px}
+h1{font-size:26px;margin:22px 0 4px}
+.sub{color:var(--muted);margin:0 0 16px}
+.login{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:20px;max-width:420px;display:grid;gap:10px}
+.login input,.card input,.card textarea{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #CBD1DC;border-radius:10px;width:100%;box-sizing:border-box}
+.b{font:700 15px/1 var(--font-body);min-height:44px;padding:0 16px;border-radius:10px;border:0;cursor:pointer;background:#0F2A22;color:#fff}
+.b.ok{background:#1F8A5B}.b.no{background:#fff;color:#B42318;border:1.5px solid #F1B8B2}.b.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--rule)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
+.tabs button{font:700 14px/1 var(--font-body);min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--rule);background:#fff;cursor:pointer}
+.tabs button.on{background:#0F2A22;color:#fff;border-color:#0F2A22}
+.card{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:16px;margin-bottom:14px;display:grid;grid-template-columns:240px 1fr;gap:18px}
+@media(max-width:700px){.card{grid-template-columns:1fr}}
+.ph{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;align-content:start}
+.ph a:first-child{grid-column:1/-1}
+.ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#EEF0F4;display:block}
+.card h2{font-size:19px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.meta span{font-size:12.5px;font-weight:700;background:#F3F4F7;border-radius:99px;padding:3px 10px}
+.meta .ia{background:#E1F3E9;color:#155C3E}.meta .low{background:#FFF1D6;color:#7A5200}
+.card p{margin:6px 0;color:var(--ink-2);font-size:14.5px;white-space:pre-line}
+.card ul{margin:4px 0 8px;padding-left:18px;font-size:14px;color:var(--ink-2)}
+.who{background:#F7F8FA;border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
+.who a{font-weight:700}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.act label{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px}
+.act input{width:96px}
+.st{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:6px}
+.st.attente{background:#FFF1D6;color:#7A5200}.st.valide{background:#E1F3E9;color:#155C3E}.st.refuse{background:#FDE4E1;color:#912018}
+.login[hidden],#app[hidden]{display:none}
+.empty{background:#fff;border:1px dashed var(--rule);border-radius:14px;padding:30px;text-align:center;color:var(--muted)}
+.err{color:#B42318;font-weight:600}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Annonces « Vends ton produit »</h1>
+<p class="sub">Page privée Foyo. Vérifiez chaque annonce, puis validez ou refusez. Un bouton prépare l’e-mail au vendeur.</p>
+<form class="login" id="login" hidden><label for="tok"><b>Mot de passe de validation</b></label><input id="tok" type="password" autocomplete="current-password"><button class="b">Entrer</button><p class="err" id="lerr"></p></form>
+<div id="app" hidden>
+  <div class="tabs" id="tabs"><button data-t="attente" class="on">En attente</button><button data-t="valide">Validées</button><button data-t="refuse">Refusées</button><button data-t="">Toutes</button><button class="ghost" id="reload" style="margin-left:auto">Actualiser</button></div>
+  <div id="list"></div>
+</div>
+</main>
+<script>
+(function(){
+var API="https://foyo-vente.muddy-fog-dddb.workers.dev",K="foyo-vente-admin",tok="",all=[],tab="attente";
+var $=function(i){return document.getElementById(i)};
+var CAT={tv:"Télévision",phone:"Téléphone",console:"Console",tablette:"Tablette / ordi",electro:"Électroménager",autre:"Autre"};
+var ETAT={neuf:"Neuf, jamais servi",tbe:"Très bon état",be:"Bon état",correct:"État correct"};
+var LIV={colis:"Envoi colis",main:"Main propre",les2:"Colis ou main propre"};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+try{tok=localStorage.getItem(K)||""}catch(e){}
+function api(p,o){o=o||{};o.headers=Object.assign({"Authorization":"Bearer "+tok,"Content-Type":"application/json"},o.headers||{});return fetch(API+p,o).then(function(r){return r.json().then(function(j){if(r.status===401)throw{auth:1};if(!r.ok)throw new Error(j.error||"Erreur");return j})})}
+function load(){$("list").innerHTML='<div class="empty">Chargement…</div>';
+  api("/admin/annonces").then(function(j){all=j.annonces;$("login").hidden=true;$("app").hidden=false;render()})
+  .catch(function(e){if(e&&e.auth){$("app").hidden=true;$("login").hidden=false;$("lerr").textContent=tok?"Mot de passe incorrect.":""}else $("list").innerHTML='<div class="empty">Le service ne répond pas. Réessayez.</div>'})}
+function mail(a,ok){var s=ok?"Votre annonce est validée sur Foyo":"À propos de votre annonce sur Foyo";
+  var b=ok?"Bonjour "+a.prenom+",\n\nBonne nouvelle : votre annonce « "+a.titre+" » à "+a.prix+" € est validée par l’équipe Foyo. Elle sera visible dans la marketplace Foyo, et on vous écrit dès qu’elle est vendue.\n\nMerci de vendre sur Foyo !\nL’équipe Foyo"
+    :"Bonjour "+a.prenom+",\n\nMerci pour votre annonce « "+a.titre+" ». Nous ne pouvons pas la mettre en ligne en l’état"+(a.note?" : "+a.note:".")+"\n\nVous pouvez déposer une nouvelle annonce sur chezfoyo.fr/vendre.\n\nL’équipe Foyo";
+  return "mailto:"+encodeURIComponent(a.email)+"?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent(b)}
+function render(){var L=all.filter(function(a){return!tab||a.statut===tab});
+  [].forEach.call($("tabs").querySelectorAll("[data-t]"),function(b){var n=all.filter(function(a){return!b.dataset.t||a.statut===b.dataset.t}).length;b.textContent=b.textContent.replace(/ \(\d+\)$/,"")+" ("+n+")"});
+  if(!L.length){$("list").innerHTML='<div class="empty">Rien ici pour le moment.</div>';return}
+  $("list").innerHTML=L.map(function(a){var ph="";for(var i=0;i<a.photos;i++){var u=API+"/img/"+a.id+"/"+i+"?k="+encodeURIComponent(tok);ph+='<a href="'+u+'" target="_blank" rel="noopener"><img src="'+u+'" alt="Photo '+(i+1)+'" loading="lazy"></a>'}
+    var e=a.estimation||{};
+    return '<article class="card" data-id="'+a.id+'"><div class="ph">'+ph+'</div><div>'+
+      '<span class="st '+a.statut+'">'+({attente:"En attente",valide:"Validée",refuse:"Refusée"})[a.statut]+'</span>'+
+      '<h2>'+esc(a.titre)+'</h2><div class="meta"><span>'+esc(CAT[a.cat]||a.cat)+'</span><span>'+esc(ETAT[a.etat]||a.etat)+'</span><span>'+esc(LIV[a.livraison]||"")+'</span>'+
+      (e.ia?'<span class="ia">Prix IA : '+e.bas+'–'+e.haut+' € (conseillé '+e.conseille+' €)</span>'+(e.confiance&&e.confiance!=="haute"?'<span class="low">Reconnaissance '+esc(e.confiance)+'</span>':""):'<span class="low">Sans estimation IA</span>')+
+      '<span>Déposée le '+new Date(a.cree).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})+'</span></div>'+
+      (a.marque||a.modele?'<p><b>'+esc(a.marque)+'</b> '+esc(a.modele)+'</p>':"")+(a.description?'<p>'+esc(a.description)+'</p>':"")+
+      (a.caracteristiques&&a.caracteristiques.length?'<ul>'+a.caracteristiques.map(function(c){return"<li>"+esc(c)+"</li>"}).join("")+'</ul>':"")+
+      (a.accessoires&&a.accessoires.length?'<p>Fourni avec : '+esc(a.accessoires.join(", "))+'</p>':"")+
+      '<div class="who"><b>'+esc(a.prenom)+'</b> · '+esc(a.cp)+' '+esc(a.ville)+' · <a href="mailto:'+esc(a.email)+'">'+esc(a.email)+'</a>'+(a.tel?' · <a href="tel:'+esc(a.tel)+'">'+esc(a.tel)+'</a>':"")+'</div>'+
+      '<div class="act"><label>Prix <input type="number" min="1" value="'+a.prix+'" data-prix> €</label></div>'+
+      '<div class="act"><input placeholder="Motif (si refus) : photo floue, prix trop haut…" data-note value="'+esc(a.note||"")+'" style="flex:1;min-width:200px"></div>'+
+      '<div class="act">'+(a.statut!=="valide"?'<button class="b ok" data-s="valide">Valider</button>':"")+(a.statut!=="refuse"?'<button class="b no" data-s="refuse">Refuser</button>':"")+(a.statut!=="attente"?'<button class="b ghost" data-s="attente">Remettre en attente</button>':"")+
+      (a.statut!=="attente"?'<a class="b ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="'+mail(a,a.statut==="valide")+'">Écrire au vendeur</a>':"")+'</div></div></article>'}).join("")}
+$("list").addEventListener("click",function(e){var b=e.target.closest("[data-s]");if(!b)return;var c=b.closest(".card");
+  if(b.dataset.s==="refuse"&&!c.querySelector("[data-note]").value.trim()&&!confirm("Refuser sans motif ?"))return;
+  b.disabled=true;api("/admin/statut",{method:"POST",body:JSON.stringify({id:c.dataset.id,statut:b.dataset.s,prix:c.querySelector("[data-prix]").value,note:c.querySelector("[data-note]").value})})
+  .then(function(j){all=all.map(function(a){return a.id===j.annonce.id?j.annonce:a});render();
+    if(j.annonce.statut!=="attente"&&confirm("C’est noté. Préparer l’e-mail au vendeur ?"))location.href=mail(j.annonce,j.annonce.statut==="valide")})
+  .catch(function(x){alert(x.message||"Erreur");b.disabled=false})});
+$("tabs").addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(!b)return;tab=b.dataset.t;[].forEach.call(this.querySelectorAll("[data-t]"),function(x){x.classList.toggle("on",x===b)});render()});
+$("reload").addEventListener("click",load);
+$("login").addEventListener("submit",function(e){e.preventDefault();tok=$("tok").value.trim();try{localStorage.setItem(K,tok)}catch(x){}load()});
+if(tok)load();else $("login").hidden=false;
+})();
+</script>
+</body>
+</html>
