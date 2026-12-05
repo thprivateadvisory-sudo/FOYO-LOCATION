@@ -93,7 +93,6 @@ nav.main a:hover{color:var(--blue)}
 .vendband a:hover{background:#163D31}
 #reconditionne{scroll-margin-top:84px}
 .reco{background:#0F2A22;color:#EAF4EE;border-radius:14px;padding:28px 22px;position:relative;overflow:hidden}
-.reco::after{content:"";position:absolute;right:-50px;top:-50px;width:240px;height:240px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237CE0AA' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 0 1-15.5 6.2'/%3E%3Cpath d='M3 12A9 9 0 0 1 18.5 5.8'/%3E%3Cpath d='M18.5 2v3.8h-3.8'/%3E%3Cpath d='M5.5 22v-3.8h3.8'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.1;pointer-events:none}
 .reco>*{position:relative;z-index:1}
 .reco .k{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7CE0AA}
 .reco .k b{background:#7CE0AA;color:#0F2A22;border-radius:99px;padding:3px 9px;font-size:11px}
@@ -183,7 +182,7 @@ nav.main a:hover{color:var(--blue)}
 .slip{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);position:relative}
 .slip-head{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px dashed #C5CAD5}
 .slip-head .ref{font-family:var(--font-display);font-weight:600;font-size:15px;white-space:nowrap}
-.stamp{white-space:nowrap;border:1.5px solid var(--green);color:var(--green);font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:4px;transform:rotate(-3deg)}
+.stamp{white-space:nowrap;border:1.5px solid var(--green);color:var(--green);font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:4px}
 .stamp.over{border-color:var(--amber);color:var(--amber)}
 .slip-meta{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px dashed #C5CAD5}
 .slip-meta div{padding:14px 20px}
@@ -463,8 +462,8 @@ footer.ft a:hover{color:#fff}
 .pp-cta{display:grid;gap:10px;margin-top:20px}
 .pp-soon{margin-top:26px;padding:16px;border-radius:12px;background:var(--blue-wash,#E9EDFB);border:1px solid var(--blue);display:grid;gap:4px;font-size:14.5px;color:var(--ink-2)}.pp-soon b{color:var(--ink);font-size:16px}
 .tag-soon{justify-self:start;background:var(--blue);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
-.soon-pill{display:block;margin-top:10px;padding:8px 11px;border-radius:10px;background:var(--blue-wash,#E9EDFB);color:var(--ink-2);font-size:13px;line-height:1.35;font-weight:500}.soon-pill b{color:var(--blue);font-weight:800}
-.pk.feat .soon-pill{background:rgba(255,255,255,.12);color:#fff}.pk.feat .soon-pill b{color:#fff}
+.soon-pill{display:block;margin-top:6px;color:var(--muted);font-size:12.5px;line-height:1.35;font-weight:500}
+.pk.feat .soon-pill{color:rgba(255,255,255,.75)}
 .pay-grid{display:grid;gap:24px;margin-top:20px;align-items:start}@media (min-width:920px){.pay-grid{grid-template-columns:380px 1fr}}
 .pay-sum{background:var(--white);border:1px solid var(--rule);border-radius:14px;padding:20px}.pay-sum h2{font-size:18px;margin-bottom:12px}
 .pay-sum .ln{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}.pay-sum .ln .pic{width:48px;height:48px;display:grid;place-items:center;overflow:hidden}.pay-sum .ln .pic img{max-width:100%;max-height:100%}.pay-sum .ln b{display:block}
@@ -766,8 +765,8 @@ ol.tl{list-style:none;margin:0;padding:0}
     <div class="wrap">
       <a class="mbhome" href="/meubles/">
         <img src="img/meubles/canape-lin-pouf-2.webp" alt="Canapé 3 places et son pouf dans un salon lumineux" loading="lazy">
-        <div><span class="k">Nouveau chez Foyo · Oui, on a osé</span><h2>Les meubles aussi.</h2>
-        <p>Le frigo est livré la veille. Le canapé, en 3 à 7 jours. Votre ancien carton retourné peut prendre sa retraite. Livraison offerte, paiement en 4 fois.</p>
+        <div><span class="k">Nouveau chez Foyo</span><h2>Les meubles aussi.</h2>
+        <p>Canapés, lits, rangements et tables, livrés en 3 à 7 jours. Livraison offerte, paiement en 4 fois sans frais.</p>
         <span class="go">Voir les meubles →</span></div>
       </a>
     </div>
@@ -777,13 +776,11 @@ ol.tl{list-style:none;margin:0;padding:0}
   <section class="s" id="reconditionne" style="padding-top:0">
     <div class="wrap">
       <div class="reco">
-        <span class="k">Reconditionné <b>Bientôt</b></span>
-        <h2>Deuxième vie.<br><span>Premier prix.</span></h2>
-        <p>Téléphones, consoles, électroménager : bientôt aussi en reconditionné. Contrôlés, nettoyés, remis en état et garantis. Ils ont déjà eu une première vie. Ils vont adorer la vôtre.</p>
-        <ul><li>Contrôlés point par point</li><li>Nettoyés à fond</li><li>Garantis</li><li>Livrés et installés</li></ul>
-        <p class="wink">Une deuxième vie, pas une seconde zone.</p>
-        <a class="go" href="mailto:contact@chezfoyo.fr?subject=Pr%C3%A9venez-moi%20%3A%20reconditionn%C3%A9%20Foyo">Je veux être prévenu en premier</a>
-        <small>Un e-mail le jour de l’ouverture, et c’est tout. Conseil d’ami : ne traînez pas, demandez à GTA VI.</small>
+        <span class="k">Bientôt chez Foyo</span>
+        <h2>Le reconditionné <span>arrive.</span></h2>
+        <p>Des téléphones, consoles et appareils électroménagers reconditionnés : testés, nettoyés, garantis, et nettement moins chers que le neuf.</p>
+        <a class="go" href="mailto:contact@chezfoyo.fr?subject=Pr%C3%A9venez-moi%20%3A%20reconditionn%C3%A9%20Foyo">Être prévenu à l’ouverture</a>
+        <small>Un seul e-mail, le jour de l’ouverture.</small>
       </div>
         <div class="vendband"><div><b>Vous avez une télé qui dort dans un placard ?</b><span>Bientôt, vendez-la sur Foyo : une photo, l’IA trouve le modèle et le bon prix. Déposer sera gratuit.</span></div><a href="/vendre/">Découvrir →</a></div>
     </div>
@@ -813,7 +810,7 @@ ol.tl{list-style:none;margin:0;padding:0}
   <section class="s" id="fonctionnement" style="background:var(--white);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)">
     <div class="wrap">
       <div class="shead">
-        <h2>Votre calendrier, pas le nôtre</h2>
+        <h2>Les étapes, à vos dates</h2>
         <p>Les dates ci-dessous suivent la date d'emménagement choisie plus haut. Tout se fait en ligne, et vous êtes informé par e-mail à chaque étape.</p>
       </div>
       <div class="timeline" id="timeline"></div>
@@ -825,12 +822,12 @@ ol.tl{list-style:none;margin:0;padding:0}
     <div class="wrap">
       <div class="shead">
         <h2>Bientôt : la location avec option d'achat</h2>
-        <p>Vous pourrez bientôt aussi payer par mois. Vous ne louerez pas pour rendre : vous payez votre appareil petit à petit. Le dernier montant pour le garder est fixé dès la signature et affiché sur chaque produit. Pas de surprise au dernier mois.</p>
+        <p>Vous pourrez bientôt aussi payer par mois. Vous ne louerez pas pour rendre : vous payez votre appareil petit à petit. Le dernier montant pour le garder est fixé dès la signature et affiché sur chaque produit.</p>
       </div>
       <div class="ends">
-        <div class="end main"><span class="label">Le plus simple</span><h3>Vous le gardez</h3><p>Vous réglez le petit montant prévu au contrat (3 % du prix sur 36 mois) et l'appareil est à vous, définitivement.</p></div>
-        <div class="end"><span class="label">Si vous préférez</span><h3>Vous rendez</h3><p>Nous venons le récupérer chez vous. Vous ne payez plus rien.</p></div>
-        <div class="end"><span class="label">Ou bien</span><h3>Vous changez</h3><p>Vous passez au modèle récent avec un nouveau contrat, sans période sans appareil.</p></div>
+        <div class="end main"><h3>Vous le gardez</h3><p>Vous réglez le petit montant prévu au contrat (3 % du prix sur 36 mois) et l'appareil est à vous, définitivement.</p></div>
+        <div class="end"><h3>Vous rendez</h3><p>Nous venons le récupérer chez vous. Vous ne payez plus rien.</p></div>
+        <div class="end"><h3>Vous changez</h3><p>Vous passez au modèle récent avec un nouveau contrat, sans période sans appareil.</p></div>
       </div>
     </div>
   </section>
@@ -846,7 +843,7 @@ ol.tl{list-style:none;margin:0;padding:0}
       <div class="trust">
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Une entreprise française</h3><p>Foyo est basée à Paris, dans le 15<sup>e</sup>. Toutes nos informations légales sont dans les <button class="linkbtn" type="button" data-legal="mentions">mentions légales</button>. <a href="/qui-sommes-nous/">Qui sommes-nous ?</a></p></div>
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Un paiement sécurisé</h3><p>Vous payez sur chezfoyo.fr, dans une fenêtre sécurisée par Stripe, en une fois ou en 3 ou 4 fois avec Klarna. Vos données bancaires sont traitées par Stripe et ne sont jamais stockées par Foyo.</p></div>
-        <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Le prix final, tout compris</h3><p>Le prix affiché comprend la livraison, l'installation et la reprise de votre ancien appareil. Aucun frais caché : on a cherché, il n’y en a pas.</p></div>
+        <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Le prix final, tout compris</h3><p>Le prix affiché comprend la livraison, l'installation et la reprise de votre ancien appareil. Aucun frais caché.</p></div>
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>14 jours pour changer d'avis</h3><p>Après la livraison, vous pouvez vous rétracter sans avoir à vous justifier, et être remboursé.</p></div>
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Des appareils neufs de grandes marques</h3><p>Samsung, Bosch, LG, Apple, Sony, Whirlpool… Garantie légale de conformité de 2 ans sur chaque appareil.</p></div>
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Une vraie personne vous répond</h3><p>Écrivez à <a href="mailto:contact@chezfoyo.fr">contact@chezfoyo.fr</a> : réponse sous 24 heures ouvrées, du lundi au samedi.</p></div>
@@ -1121,7 +1118,7 @@ const KLARNA="En une fois, ou en 3 ou 4 fois avec Klarna";
 const PAY_ON=()=>!!(CONFIG.PAY_API&&CONFIG.STRIPE_PK);
 const canPay=ids=>ids.length>0&&(PAY_ON()||!!buyUrl(ids));
 const payHref=ids=>"#paiement/"+ids.join(",");
-const soonPill=ids=>`<span class="soon-pill"><b>Bientôt disponible</b> · location avec option d’achat dès ${eur(sumM(ids,36))}/mois</span>`;
+const soonPill=ids=>`<span class="soon-pill">Bientôt en location : dès ${eur(sumM(ids,36))}/mois</span>`;
 function renderPacks(){
   const f=PACKS[S.fmt];
   $("packsGrid").innerHTML=f.list.map(([n,pr,desc,ids],i)=>{
@@ -1745,7 +1742,7 @@ $("yr").textContent=new Date().getFullYear();
   const recoOk=()=>!recoSeen&&Date.now()-(+(ls("foyo_reco_tip")||0))>3*864e5;
   const B=[
     {at:8,txt:()=>`Une question ? Je vous aide à choisir.<small>Réponse immédiate, 7 j/7</small>`},
-    {at:50,txt:()=>`Prenez votre temps. Je me sers un café pendant que vous choisissez.<small>Pas de vendeur pressé ici. Juste moi et ma tasse.</small>`},
+    {at:50,txt:()=>`Prenez votre temps. Je me sers un café pendant que vous choisissez.<small>Si vous hésitez entre deux modèles, demandez-moi.</small>`},
     {at:110,id:"reco",ok:recoOk,txt:()=>`<span class="ft-k">Bientôt chez Foyo</span>Le reconditionné arrive. Testé, garanti, et franchement moins cher.<span class="ft-go">Je veux être prévenu →</span>`},
     {at:200,txt:()=>`On commence à bien se connaître, vous et moi. Comment va la famille ?<small>Si elle déménage aussi, j’ai des packs.</small>`},
     {at:320,txt:()=>S.cart.length?`Votre panier vous fait de l’œil. Livraison et installation incluses, je dis ça, je dis rien.<small>Une hésitation ? Demandez-moi.</small>`:`Toujours pas commandé ? Sérieux ?<small>Je plaisante. Dites-moi ce qu’il vous faut, je trouve en 30 secondes.</small>`}

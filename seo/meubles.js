@@ -17,11 +17,11 @@ module.exports = (ctx) => {
 
   const TICK = ["Livraison offerte. Même pour le canapé d’angle.", "Livré en 3 à 7 jours. Pas en 3 mois.", "4 fois sans frais avec Klarna", "14 jours pour changer d’avis", "Le prix affiché est le prix payé. Point.", "Notice et visserie fournies. Le tournevis, on vous fait confiance."];
   /* une phrase par rayon, affichée sous les filtres et sur les fiches */
-  const QUIP = { "": "Pas de délai de 3 mois. Pas de frais de livraison. Pas de piège.", canape: "Pour regarder une série. Ou trois. On ne compte pas.", "canape-angle": "Pour ceux qui ont des amis. Ou beaucoup de coussins.",
+  const QUIP = { "": "", canape: "Pour regarder une série. Ou trois. On ne compte pas.", "canape-angle": "Pour ceux qui ont des amis. Ou beaucoup de coussins.",
     fauteuil: "La meilleure place du salon. Négociez-la dès maintenant.", "meuble-tv": "Votre télé méritait mieux qu’un carton retourné.", "table-basse": "Pour poser la télécommande. Et l’apéro.",
     table: "Manger debout devant le frigo, c’est terminé.", lit: "Huit heures par nuit dessus. Autant qu’il soit beau.", armoire: "La chaise qui sert d’armoire va enfin redevenir une chaise.",
     commode: "Le tiroir à tout, en quatre exemplaires.", buffet: "La vaisselle de mamie mérite une vitrine.", chaussures: "Fini le slalom entre les baskets dans l’entrée.",
-    bureau: "Le télétravail sur le canapé ? Votre dos s’en souvient.", pack: "Le pack, c’est le menu : tout est assorti, et c’est moins cher qu’à la carte." };
+    bureau: "Le télétravail sur le canapé ? Votre dos s’en souvient.", pack: "Tout est assorti, et l’ensemble coûte moins cher que les meubles achetés un par un." };
   const perDay = (p) => (p / 1825).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
   const tabTitle = (t) => `<script>(function(){var o=document.title;document.addEventListener("visibilitychange",function(){document.title=document.hidden?${JSON.stringify(t)}:o})})();</script>`;
   const ticker = `<div class="mb-tick" aria-hidden="true"><div>${[...TICK, ...TICK].map((t) => `<span>${t}</span>`).join("")}</div></div>`;
@@ -33,7 +33,7 @@ module.exports = (ctx) => {
 
   const packCard = (p) => `<article class="mb-card mb-pk"><a href="${url(p)}">
 <div class="mb-pic"><img src="${img(p.img[0])}" alt="${esc(p.name)}" width="1200" height="1200" loading="lazy" decoding="async"><span class="mb-sticker">${esc(p.badge)}</span><span class="mb-save">−${eur(p.was - p.price)}</span></div>
-<div class="mb-b"><p class="mb-n">Le menu · ${p.items.length} meubles</p><h3>${esc(p.name)}</h3><p class="mb-tag">${esc(p.tag)}</p>
+<div class="mb-b"><p class="mb-n">Pack de ${p.items.length} meubles</p><h3>${esc(p.name)}</h3><p class="mb-tag">${esc(p.tag)}</p>
 <p class="mb-price"><b class="num">${eur(p.price)}</b><small><s>${eur(p.was)}</s> si achetés séparément</small></p>
 <p class="mb-ship">Livraison offerte · ou 4 × ${four(p.price)}</p></div></a></article>`;
   const FAQ = [
@@ -47,14 +47,14 @@ module.exports = (ctx) => {
     ["Que se passe-t-il si un meuble arrive abîmé ?", "Prenez une photo et écrivez-nous à contact@chezfoyo.fr dans les 48 heures : nous envoyons la pièce de remplacement ou un nouveau meuble, sans frais. Tous nos meubles sont neufs et couverts par la garantie légale de conformité de 2 ans."],
     ["Mon chat a-t-il le droit de monter dessus ?", "On ne peut pas l’en empêcher. Personne ne peut. La garantie couvre les défauts de fabrication, pas les griffes."],
   ];
-  const faq = (list) => `<section class="mb-s"><div class="wrap"><h2 class="mb-h">Vos questions. Nos réponses.</h2><div class="mb-faq">${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></div></section>`;
+  const faq = (list) => `<section class="mb-s"><div class="wrap"><h2 class="mb-h">Questions fréquentes</h2><div class="mb-faq">${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></div></section>`;
   const faqLd = (list) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: list.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
   const trust = `<section class="mb-trust"><div class="wrap">
-<div><b>0 €</b><span>de livraison. Le prix affiché est le prix payé.</span></div>
-<div><b>3 à 7 j</b><span>pour être livré. Pas 3 mois.</span></div>
+<div><b>0 €</b><span>de frais de livraison.</span></div>
+<div><b>3 à 7 j</b><span>pour être livré, partout en France.</span></div>
 <div><b>4×</b><span>sans frais avec Klarna.</span></div>
 <div><b>14 j</b><span>pour changer d’avis.</span></div></div></section>`;
-  const vs = `<section class="mb-s mb-vs"><div class="wrap"><h2 class="mb-h">Acheter un meuble, avant. Et maintenant.</h2>
+  const vs = `<section class="mb-s mb-vs"><div class="wrap"><h2 class="mb-h">Ce que vous évitez</h2>
 <div class="mb-vs-t" role="table"><div class="mb-vs-r mb-vs-hd" role="row"><span role="columnheader"></span><span role="columnheader">Souvent, ailleurs</span><span role="columnheader">Chez Foyo</span></div>
 ${[["Le délai", "« Livraison prévue semaine 14. Ou 16. »", "3 à 7 jours ouvrés, avec la date estimée avant de payer."], ["La livraison", "Des frais qui apparaissent à la dernière étape.", "0 €. Le prix affiché est le prix payé."], ["Le paiement", "Tout, tout de suite.", "En une fois, ou en 4 fois sans frais avec Klarna."], ["Le samedi", "Perdu dans un magasin, à suivre des flèches au sol.", "Commandé depuis votre canapé. Enfin, l’ancien."]]
   .map(([k, a, b]) => `<div class="mb-vs-r" role="row"><b role="rowheader">${k}</b><span role="cell">${a}</span><span role="cell">${b}</span></div>`).join("")}</div></div></section>`;
@@ -68,23 +68,22 @@ document.querySelectorAll("[data-eta]").forEach(function(e){e.textContent="entre
   write("/meubles/", page({ title: "Meubles livrés en 3 à 7 jours, livraison offerte | Foyo", desc: `Canapés, lits, armoires, meubles TV, bureaux : ${M.length} meubles neufs livrés chez vous en ${DELAI}, livraison offerte, paiement en 4 fois sans frais avec Klarna.`, url: "/meubles/", image: img(hero.img[0]),
     ld: [crumbsLd([["Accueil", "/"], ["Meubles", "/meubles/"]]), faqLd(FAQ), { "@context": "https://schema.org", "@type": "ItemList", itemListElement: M.map((m, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + url(m), name: m.name })) }] }) +
 `<section class="mb-hero"><div class="wrap">
-<div class="mb-hero-t"><p class="mb-kick">Nouveau chez Foyo : les meubles. Oui, on a osé.</p>
-<h1>Le canapé, c’est maintenant.<br><span>Pas dans 3 mois.</span></h1>
-<p class="mb-lead">${M.length} meubles neufs, livrés chez vous en ${DELAI}. Livraison offerte, paiement en 4 fois sans frais. Et rien d’autre à payer.</p>
+<div class="mb-hero-t"><p class="mb-kick">Nouveau chez Foyo</p>
+<h1>Des meubles neufs,<br><span>livrés en 3 à 7 jours.</span></h1>
+<p class="mb-lead">Canapés, lits, rangements, tables : ${M.length} meubles expédiés depuis la France. La livraison est offerte et vous pouvez payer en 4 fois sans frais.</p>
 <div class="mb-cta"><a class="mb-btn" href="#meubles">Voir les meubles</a><a class="mb-btn ghost" href="#packs">Voir les packs</a></div>
 <p class="mb-eta">Commandé aujourd’hui, livré <b data-eta>en ${DELAI}</b>.</p></div>
 <div class="mb-hero-i"><img src="${img(hero.img[1] || hero.img[0])}" alt="${esc(hero.name)}" width="1200" height="1200" fetchpriority="high"><span class="mb-burst"><b>${eur(hero.price)}</b>livré</span></div>
 </div></section>
-${ticker}
-${PK.length ? `<section class="mb-s mb-packs" id="packs"><div class="wrap"><h2 class="mb-h">Les menus. Plus copieux, moins chers.</h2><p class="mb-sub">Un pack, c’est comme un menu : tout ce qu’il faut pour une pièce, assorti, en une seule commande, et moins cher qu’à la carte. Jusqu’à ${eur(Math.max(...PK.map((p) => p.was - p.price)))} d’économie par rapport aux meubles achetés séparément.</p><div class="mb-grid mb-pgrid">${PK.map(packCard).join("")}</div></div></section>` : ""}
+${PK.length ? `<section class="mb-s mb-packs" id="packs"><div class="wrap"><h2 class="mb-h">Les packs</h2><p class="mb-sub">Les meubles d’une même pièce, assortis et livrés en une seule commande. Jusqu’à ${eur(Math.max(...PK.map((p) => p.was - p.price)))} d’économie par rapport aux meubles achetés séparément.</p><div class="mb-grid mb-pgrid">${PK.map(packCard).join("")}</div></div></section>` : ""}
 <section class="mb-s" id="meubles"><div class="wrap">
-<h2 class="mb-h">Choisissez. On livre.</h2>
+<h2 class="mb-h">Tous les meubles</h2>
 <div class="mb-chips" role="group" aria-label="Filtrer par type de meuble"><button class="on" type="button" data-f="">Tout <small>${M.length}</small></button>${ORDER.filter((c) => counts[c]).map((c) => `<button type="button" data-f="${c}">${esc(CATS[c])} <small>${counts[c]}</small></button>`).join("")}</div>
 <p class="mb-quip" id="mbQuip">${QUIP[""]}</p>
 <div class="mb-grid">${M.map(card).join("")}</div></div></section>
 ${trust}
 ${vs}
-<section class="mb-s mb-how" id="comment"><div class="wrap"><h2 class="mb-h">Trois étapes. Zéro prise de tête.</h2>
+<section class="mb-s mb-how" id="comment"><div class="wrap"><h2 class="mb-h">Comment se passe la livraison</h2>
 <ol><li><b>Aujourd’hui</b><span>Vous choisissez et vous payez sur le site, en une fois ou en 4 fois sans frais. Confirmation immédiate par e-mail.</span></li>
 <li><b>Expédition</b><span>Votre meuble est préparé et expédié depuis un entrepôt en France. Vous recevez le numéro de suivi par e-mail.</span></li>
 <li><b>Jour 3 à 7</b><span>Livraison chez vous. Notice et visserie fournies, montage simple. Un souci ? On vous répond sous 24 heures.</span></li></ol></div></section>
@@ -124,7 +123,6 @@ ${isP ? `<h2 class="mb-in">Dans ce pack</h2><ul class="mb-inc">${m.items.map((i)
 <p class="mb-note">${isP ? "Les meubles du pack sont livrés en plusieurs colis, qui peuvent arriver à des dates différentes dans le délai annoncé. " : ""}Livré en kit avec notice et visserie, sauf mention contraire. Photos non contractuelles : la décoration n’est pas incluse.</p>${inPk.length ? `<p class="mb-also">Existe aussi en pack : ${inPk.map((p) => `<a href="${url(p)}">${esc(p.name)}</a> (${eur(p.price)}, ${eur(p.was - p.price)} d’économie)`).join(" · ")}</p>` : ""}</div>
 </div></section>
 <div class="mb-ck" id="mbCk" hidden><div class="mb-ck-in" role="dialog" aria-modal="true" aria-label="Paiement sécurisé"><button class="mb-x" type="button" aria-label="Fermer">×</button><div class="mb-ck-h"><b>${esc(m.name)}</b><span>${eur(m.price)} · livraison offerte</span></div><div id="mbPay"><p class="mb-load">Chargement du paiement sécurisé…</p></div></div></div>
-${ticker}
 ${sim.length ? `<section class="mb-s"><div class="wrap"><h2 class="mb-h">${isP ? "Les autres packs." : "Ça irait bien avec."}</h2><div class="mb-grid${isP ? " mb-pgrid" : ""}">${sim.map(isP ? packCard : card).join("")}</div></div></section>` : ""}
 ${faq(FAQ.slice(0, 4))}
 <div class="mb-bar"><span><b>${eur(m.price)}</b><small>livraison offerte</small></span><button class="mb-btn" type="button" data-buyproxy>${isP ? "Je prends" : "Je le veux"}</button></div>
