@@ -38,7 +38,7 @@ export default {
         const date = /^\d{4}-\d{2}-\d{2}$/.test(body.date || "") ? body.date : "";
         const dateFr = date ? date.split("-").reverse().join("/") : "";
         const meta = { site: "chezfoyo.fr", articles: [...qty].map(([id, q]) => q > 1 ? `${id}x${q}` : id).join(",").slice(0, 500), coloris: colors.join(" | ").slice(0, 500), date_souhaitee: date };
-        const s = await stripe(env, "POST", "checkout/sessions", {
+        const params = {
           ui_mode: "embedded_page", mode: "payment", locale: "fr", adaptive_pricing: { enabled: false },
           return_url: `${SITE}/merci/?commande={CHECKOUT_SESSION_ID}`,
           line_items: [...qty].map(([id, q]) => ({ price: PRIX[id].price, quantity: q })),
@@ -50,7 +50,21 @@ export default {
           custom_text: { submit: { message: meubles ? "Livraison offerte à domicile en 3 à 7 jours ouvrés en France métropolitaine, avec suivi par e-mail. Meuble livré en kit avec notice. Droit de rétractation de 14 jours." : `Livraison comprise en France métropolitaine. Nous vous contactons sous 24 heures ouvrées pour fixer la date. Droit de rétractation de 14 jours.` } },
           payment_intent_data: { description: "Commande Foyo", metadata: meta },
           metadata: meta,
-        });
+        };
+        /* Habillage Foyo de la page de paiement (couleurs, logo, coins arrondis du site).
+           Par sécurité : si Stripe refuse un réglage, on réessaie plus simple, puis sans habillage. */
+        const LOOKS = [
+          { display_name: "Foyo", background_color: "#FFFFFF", button_color: "#183BCC", border_style: "rounded", font_family: "inter",
+            logo: { type: "url", url: SITE + "/img/logo-foyo.png" }, icon: { type: "url", url: SITE + "/icons/favicon-512.png" } },
+          { display_name: "Foyo", background_color: "#FFFFFF", button_color: "#183BCC", border_style: "rounded" },
+          null,
+        ];
+        let s, last;
+        for (const look of LOOKS) {
+          try { s = await stripe(env, "POST", "checkout/sessions", look ? { ...params, branding_settings: look } : params); break; }
+          catch (e) { last = e; console.log("Habillage refusé :", e.message); }
+        }
+        if (!s) throw last;
         return json(req, { clientSecret: s.client_secret });
       }
       if (req.method === "GET" && url.pathname === "/statut") {
