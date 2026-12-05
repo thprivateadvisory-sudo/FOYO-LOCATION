@@ -111,7 +111,7 @@ ${dates}${tabTitle("Psst… vos meubles vous attendent 🛋️")}
 <section class="mb-pp"><div class="wrap">
 <div class="mb-gal"><div class="mb-main"><img id="mbMain" src="${img(m.img[0])}" alt="${esc(m.name)}" width="1200" height="1200" fetchpriority="high">${m.badge ? `<span class="mb-sticker">${esc(m.badge)}</span>` : ""}</div>
 ${m.img.length > 1 ? `<div class="mb-thumbs">${m.img.map((f, i) => `<button type="button" data-src="${img(f)}"${i ? "" : ' class="on"'} aria-label="Photo ${i + 1}"><img src="${img(f, 1)}" alt="" width="120" height="120" loading="lazy"></button>`).join("")}</div>` : ""}</div>
-<div class="mb-info"><p class="mb-kick">${esc(CATS[m.cat])} · ${esc(QUIP[m.cat])}</p><h1>${esc(m.name)}</h1><p class="mb-punch">${esc(m.tag)}</p>
+<div class="mb-info"><p class="mb-kick">${esc(CATS[m.cat])}</p><p class="mb-q">${esc(QUIP[m.cat])}</p><h1>${esc(m.name)}</h1><p class="mb-punch">${esc(m.tag)}</p>
 <p class="mb-big num">${eur(m.price)}</p>${isP ? `<p class="mb-was">au lieu de <s>${eur(m.was)}</s> si achetés séparément · <b>${eur(m.was - m.price)} d’économie</b></p>` : ""}<p class="mb-klarna">ou <b>4 × ${four(m.price)}</b> sans frais avec Klarna</p>
 <p class="mb-when"><b>Livraison offerte</b>, livré chez vous <b data-eta>en ${DELAI}</b></p>
 <button class="mb-btn mb-buy" type="button" data-id="${m.id}" data-link="${esc(link)}">${isP ? "Je prends le pack" : "Je le veux"} · ${eur(m.price)}</button>

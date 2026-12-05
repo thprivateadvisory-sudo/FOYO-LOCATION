@@ -146,8 +146,8 @@ ${LOA ? "" : `<div class="soon"><div class="wrap">Achetez au prix affiché, en u
 const crumbs = (items) => `<nav class="crumbs wrap" aria-label="Fil d'Ariane"><ol>${items.map(([n, u], i) => i < items.length - 1 ? `<li><a href="${u}">${esc(n)}</a></li>` : `<li aria-current="page">${esc(n)}</li>`).join("")}</ol></nav>`;
 const crumbsLd = (items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + u })) });
 
-const perks = (cats) => LOA ? `<ul class="perks"><li>Sans apport</li><li>Livraison${cats.every((c) => NOINSTALL.includes(c)) ? "" : " et installation"} comprises</li><li>Pannes couvertes tout le contrat</li><li>À vous à la fin si vous le voulez</li></ul>`
-  : `<ul class="perks"><li>Livraison${cats.every((c) => NOINSTALL.includes(c)) ? "" : " et installation"} comprises</li><li>En 3 ou 4 fois avec Klarna</li><li>Neuf, garantie 2 ans</li><li>Location avec option d'achat bientôt</li></ul>`;
+const perks = (cats) => LOA ? `<ul class="perks"><li>Sans apport</li><li>Livraison${cats.every((c) => NOINSTALL.includes(c)) ? " comprise" : " et installation comprises"}</li><li>Pannes couvertes tout le contrat</li><li>À vous à la fin si vous le voulez</li></ul>`
+  : `<ul class="perks"><li>Livraison${cats.every((c) => NOINSTALL.includes(c)) ? " comprise" : " et installation comprises"}</li><li>En 3 ou 4 fois avec Klarna</li><li>Neuf, garantie 2 ans</li><li>Location avec option d'achat bientôt</li></ul>`;
 
 const faqBlock = () => `<section class="s"><div class="wrap"><h2>Questions fréquentes</h2><div class="faq">${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></div></section>`;
 
@@ -186,14 +186,14 @@ for (const c of CATS) {
   const min = Math.min(...items.map(from));
   const url = `/${c.slug}/`;
   const trail = [["Accueil", "/"], ...(c.parent ? [[CATS.find((x) => x.slug === c.parent).nav, `/${c.parent}/`]] : []), [c.nav, url]];
-  const desc = !LOA ? `${c.h1.replace(/ avec option d'achat/, "")} : appareils neufs dès ${eur(Math.min(...items.map((p) => p.price)))}, livraison${c.cats.every((x) => NOINSTALL.includes(x)) ? "" : " et installation"} comprises, en 3 ou 4 fois avec Klarna. Location avec option d'achat bientôt.` : `${c.h1} : dès ${eur(min)}/mois, sans apport. Livraison${c.cats.every((x) => NOINSTALL.includes(x)) ? "" : " et installation"} comprises, pannes couvertes, à vous à la fin.`;
+  const desc = !LOA ? `${c.h1.replace(/ avec option d'achat/, "")} : appareils neufs dès ${eur(Math.min(...items.map((p) => p.price)))}, livraison${c.cats.every((x) => NOINSTALL.includes(x)) ? " comprise" : " et installation comprises"}, en 3 ou 4 fois avec Klarna. Location avec option d'achat bientôt.` : `${c.h1} : dès ${eur(min)}/mois, sans apport. Livraison${c.cats.every((x) => NOINSTALL.includes(x)) ? " comprise" : " et installation comprises"}, pannes couvertes, à vous à la fin.`;
   const ld = [crumbsLd(trail), { "@context": "https://schema.org", "@type": "ItemList", name: c.h1, itemListElement: items.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + prodUrl(p), name: full(p) })) }];
   const subs = c.hub ? CATS.filter((x) => x.parent === c.slug) : [];
   const html = head({ title: c.title + " | Foyo", desc, url, image: imgOf(items[0]) ? "/" + imgOf(items[0]) : null, ld }) +
     crumbs(trail) +
     `<section class="hero"><div class="wrap"><p class="kick">${esc(c.quip)}</p><h1>${esc(c.h1)}</h1><p class="lead">${esc(c.lead)}</p>${perks(c.cats)}</div></section>` +
     (subs.length ? `<section class="s w"><div class="wrap"><h2>Choisissez un type d'appareil</h2><ul class="cats">${subs.map((x) => `<li><a href="/${x.slug}/">${esc(x.nav)}</a></li>`).join("")}</ul></div></section>` : "") +
-    `<section class="s${subs.length ? "" : " w"}"><div class="wrap"><h2>${items.length} modèle${items.length > 1 ? "s" : ""} disponible${items.length > 1 ? "s" : ""}, dès ${eur(min)} par mois</h2><div class="grid">${items.map(card).join("")}${c.cats.includes("console") ? SOLD_CARD : ""}</div></div></section>` +
+    `<section class="s${subs.length ? "" : " w"}"><div class="wrap"><h2>${items.length} modèle${items.length > 1 ? "s" : ""} disponible${items.length > 1 ? "s" : ""}, dès ${LOA ? eur(min) + " par mois" : eur(Math.min(...items.map((p) => p.price)))}</h2><div class="grid">${items.map(card).join("")}${c.cats.includes("console") ? SOLD_CARD : ""}</div></div></section>` +
     `<section class="s w"><div class="wrap prose">${c.body.map(([h, t]) => `<h3>${esc(h)}</h3><p>${esc(t)}</p>`).join("")}</div></section>` +
     faqBlock() + foot();
   write(url, html); urls.push([url, c.parent ? "0.7" : "0.8"]);
@@ -213,13 +213,13 @@ for (const p of P) {
   specs.push(["Prix de l'appareil neuf", eur(p.price)]);
   const sim = P.filter((x) => x.cat === p.cat && x.id !== p.id).concat(P.filter((x) => c.cats.includes(x.cat) && x.cat !== p.cat)).slice(0, 4);
   const title = `Location ${name} dès ${eur(m36)}/mois | Foyo`;
-  const desc = !LOA ? `${name} neuf à ${eur(p.price)}, livraison${NOINSTALL.includes(p.cat) ? "" : " et installation"} comprises, en une fois ou en 3 ou 4 fois avec Klarna. Location avec option d'achat bientôt.` : `Louez ${name} dès ${eur(m36)}/mois sur 36 mois, sans apport. Livraison${NOINSTALL.includes(p.cat) ? "" : " et installation"} comprises, pannes couvertes, à vous à la fin.`;
+  const desc = !LOA ? `${name} neuf à ${eur(p.price)}, livraison${NOINSTALL.includes(p.cat) ? " comprise" : " et installation comprises"}, en une fois ou en 3 ou 4 fois avec Klarna. Location avec option d'achat bientôt.` : `Louez ${name} dès ${eur(m36)}/mois sur 36 mois, sans apport. Livraison${NOINSTALL.includes(p.cat) ? " comprise" : " et installation comprises"}, pannes couvertes, à vous à la fin.`;
   const ld = [crumbsLd(trail)];
   const html = head({ title, desc, url, image: u ? "/" + u : null, ld }) +
     crumbs(trail) +
     `<div class="wrap pmain"><div class="pimg">${u ? `<img src="/${u}" alt="${esc(name)}" width="1600" height="1600" fetchpriority="high">` : ""}</div>
 <div class="pbuy"><div class="br">${esc(p.brand)}</div><h1>Location ${esc(p.name)}</h1><p class="sp">${esc(p.spec)}.</p>
-${LOA ? `<span class="big num">${eur(m36)}</span><span>par mois pendant 36 mois, ou ${eur(rows[0].m)} par mois sur 12 mois</span>` : `<span class="big num">${eur(p.price)}</span><span>livraison${NOINSTALL.includes(p.cat) ? "" : " et installation"} comprises. ${KLARNA}, selon éligibilité.</span>`}
+${LOA ? `<span class="big num">${eur(m36)}</span><span>par mois pendant 36 mois, ou ${eur(rows[0].m)} par mois sur 12 mois</span>` : `<span class="big num">${eur(p.price)}</span><span>livraison${NOINSTALL.includes(p.cat) ? " comprise" : " et installation comprises"}. ${KLARNA}, selon éligibilité.</span>`}
 ${LOA ? "" : soonPill(m36)}
 ${perks([p.cat])}
 <div class="cta">${LOA || !buyOf([p.id]) ? `<a class="btn btn-blue" href="/#produit/${p.id}">${LOA ? "Louer ce modèle" : "Commander"}</a>` : `<a class="btn btn-blue" href="${payLink([p.id])}">Acheter · ${eur(p.price)}</a>`}<a class="btn btn-line" href="/${c.slug}/">Voir les autres modèles</a></div>
@@ -273,7 +273,7 @@ ${LOA ? `<p class="pr"><b class="num">${eur(a)}</b> <small>/mois sur ${d} mois</
 const steps = `<section class="s w"><div class="wrap"><h2>Comment ça marche</h2><ol class="steps">
 <li><b>Choisissez votre date</b>La date de votre emménagement, tout simplement.</li>
 <li><b>Composez votre pack</b>Partez d'un pack et retirez ou changez les appareils.</li>
-${LOA ? "<li><b>Validez votre dossier</b>Sans apport : seul le premier loyer est prélevé à la signature.</li>" : "<li><b>Payez en ligne</b>En une fois, ou en 3 ou 4 fois avec Klarna, sur la page sécurisée de Stripe.</li>"}
+${LOA ? "<li><b>Validez votre dossier</b>Sans apport : seul le premier loyer est prélevé à la signature.</li>" : "<li><b>Payez en ligne</b>En une fois, ou en 3 ou 4 fois avec Klarna, sans quitter le site.</li>"}
 <li><b>Livré la veille</b>Installé, branché, testé, et vos anciens appareils repris.</li></ol></div></section>`;
 const faqOf = (list) => `<section class="s"><div class="wrap"><h2>Questions fréquentes</h2><div class="faq">${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></div></section>`;
 const faqLd = (list) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: list.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
