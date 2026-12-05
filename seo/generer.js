@@ -24,11 +24,11 @@ const CATS = [
   { slug: "location-television", quip: "Le match sur un écran de 6 pouces, c’est terminé.", cats: ["tv"], nav: "Télévisions",
     title: "Location TV 4K, OLED et QLED avec option d'achat",
     h1: "Location de télévision 4K avec option d'achat",
-    lead: "Samsung, LG, Sony, TCL, Hisense : une TV 4K de 43 à 65 pouces, livrée et installée, à payer par mois. À la fin, vous la gardez pour un petit montant fixé dès le départ.",
+    lead: "Samsung, LG, Sony, TCL, Hisense : une TV 4K de 43 à 65 pouces, livrée chez vous, à payer par mois. À la fin, vous la gardez pour un petit montant fixé dès le départ.",
     body: [
       ["Quelle taille de TV pour votre salon ?", "Comptez environ 1,5 fois la diagonale entre l'écran et le canapé : une 43 pouces convient à 1,6 m, une 55 pouces à 2,1 m, une 65 pouces à 2,5 m. En studio ou en chambre, une 43 ou 50 pouces suffit largement."],
       ["Une TV adaptée à la PS5 ou à la Xbox", "Pour jouer en 4K à 120 images par seconde, choisissez un modèle 120 Hz ou 144 Hz avec HDMI 2.1, signalé par le badge « Jeu ». La TCL QLED 144 Hz est la plus abordable, la LG OLED série C est la référence des joueurs."],
-      ["Livrée, installée, réglée", "Nous livrons la veille de votre arrivée si vous emménagez, installons la TV et reprenons l'ancienne le même jour. Les pannes sont couvertes pendant tout le contrat."]],
+      ["Livrée la veille de votre arrivée", "Si vous emménagez, commandez au moins 15 jours avant : nous livrons la veille. Les pannes sont couvertes pendant tout le contrat."]],
   },
   { slug: "location-console", quip: "« Encore une partie. » On ne juge pas.", cats: ["console"], nav: "Consoles",
     title: "Location console PS5, Xbox Series X et Switch 2 avec option d'achat",
@@ -48,37 +48,37 @@ const CATS = [
       ["Un budget maîtrisé", "Pas d'apport : seul le premier loyer est prélevé à la signature. Le coût total et le prix pour garder l'ordinateur sont affichés avant de vous engager."]],
   },
   { slug: "location-electromenager", quip: "Le premier soir, on veut un frigo. Pas une glacière.", cats: ["frigo", "lavelinge", "sechelinge", "lavevaisselle", "cuisson", "four", "microondes", "aspirateur"], nav: "Électroménager", hub: true,
-    title: "Location d'électroménager avec option d'achat, livré et installé",
+    title: "Location d'électroménager avec option d'achat, livré chez vous",
     h1: "Location d'électroménager avec option d'achat",
-    lead: "Réfrigérateur, lave-linge, lave-vaisselle, four, plaque, micro-ondes, aspirateur : équipez votre logement sans avancer le prix, avec livraison, installation et reprise de l'ancien appareil.",
+    lead: "Réfrigérateur, lave-linge, lave-vaisselle, four, plaque, micro-ondes, aspirateur : équipez votre logement sans avancer le prix, livraison comprise.",
     body: [
-      ["Idéal pour un emménagement", "Vous emménagez et le logement est vide ? Choisissez votre date d'arrivée : nous livrons et branchons tout la veille. Vous entrez dans un logement prêt à vivre, sans courir les magasins ni louer de camion."],
+      ["Idéal pour un emménagement", "Vous emménagez et le logement est vide ? Choisissez votre date d'arrivée : nous livrons tout la veille. Vous entrez dans un logement équipé, sans courir les magasins ni louer de camion."],
       ["Comment fonctionne la location avec option d'achat ?", "Vous payez une mensualité fixe pendant 12, 24 ou 36 mois. À la fin, vous gardez l'appareil en réglant un dernier montant fixé dès la signature, vous le rendez, ou vous passez à un modèle récent. Les pannes sont couvertes pendant toute la durée du contrat."],
       ["Des marques reconnues", "Bosch, Samsung, LG, Whirlpool, Beko, Dyson : nous ne proposons que des appareils neufs de marques connues, avec leur classe énergétique indiquée."]],
   },
   { slug: "location-refrigerateur", quip: "Un frigo vide, ça arrive. Pas de frigo du tout, c’est autre chose.", cats: ["frigo"], nav: "Réfrigérateurs", parent: "location-electromenager",
-    title: "Location de réfrigérateur avec option d'achat, livré et installé",
+    title: "Location de réfrigérateur avec option d'achat, livré chez vous",
     h1: "Location de réfrigérateur avec option d'achat",
-    lead: "Combiné ou américain, de 300 à 635 litres : un réfrigérateur neuf livré, installé et branché, à payer par mois.",
+    lead: "Combiné ou américain, de 300 à 635 litres : un réfrigérateur neuf livré chez vous, à payer par mois.",
     body: [
       ["Quelle capacité choisir ?", "Comptez environ 150 litres pour une personne et 100 litres par personne en plus. Un combiné 300 L suffit pour un couple, un 390 L pour une famille de 3 ou 4, et un américain 635 L pour les grandes familles."],
-      ["Livraison, installation et reprise", "Nous installons le réfrigérateur et reprenons l'ancien le même jour pour qu'il soit recyclé. Les pannes sont couvertes pendant tout le contrat."]],
+      ["Livraison et reprise", "Votre réfrigérateur est livré à la date choisie. La reprise gratuite de l'ancien, pour qu'il soit recyclé, s'organise avec nous. Les pannes sont couvertes pendant tout le contrat."]],
   },
   { slug: "location-lave-linge", quip: "La laverie du dimanche soir, c’est fini.", cats: ["lavelinge", "sechelinge"], nav: "Lave-linge", parent: "location-electromenager",
     title: "Location de lave-linge et sèche-linge avec option d'achat",
     h1: "Location de lave-linge et sèche-linge avec option d'achat",
-    lead: "Lave-linge 8 à 10 kg, lave-linge séchant ou sèche-linge pompe à chaleur : livré, raccordé et prêt à tourner, payé par mois.",
+    lead: "Lave-linge 8 à 10 kg, lave-linge séchant ou sèche-linge pompe à chaleur : livré chez vous, payé par mois.",
     body: [
       ["Quelle capacité pour votre foyer ?", "Un 8 kg convient à 1 ou 2 personnes, un 9 kg à une famille de 3 ou 4, et un 10 kg aux grandes familles. Pas de place pour deux appareils ? Le lave-linge séchant fait les deux."],
-      ["Raccordé le jour de la livraison", "Nous branchons l'arrivée et l'évacuation d'eau, vérifions le fonctionnement et reprenons l'ancien appareil. Les pannes sont couvertes pendant toute la durée du contrat."]],
+      ["Livré à la date choisie", "Votre lave-linge arrive la veille de votre emménagement si vous commandez au moins 15 jours avant. Les pannes sont couvertes pendant toute la durée du contrat."]],
   },
   { slug: "location-lave-vaisselle", quip: "Qui fait la vaisselle ce soir ? Lui.", cats: ["lavevaisselle"], nav: "Lave-vaisselle", parent: "location-electromenager",
-    title: "Location de lave-vaisselle avec option d'achat, livré et installé",
+    title: "Location de lave-vaisselle avec option d'achat, livré chez vous",
     h1: "Location de lave-vaisselle avec option d'achat",
-    lead: "Un lave-vaisselle 13 ou 14 couverts, silencieux, livré et raccordé, à payer par mois.",
+    lead: "Un lave-vaisselle 13 ou 14 couverts, silencieux, livré chez vous, à payer par mois.",
     body: [
       ["13 ou 14 couverts ?", "Les deux conviennent à une famille. Le modèle Bosch 14 couverts est plus silencieux (42 dB), classé B et se pilote depuis le téléphone."],
-      ["Installation comprise", "Nous raccordons l'appareil à l'arrivée d'eau et à l'évacuation et reprenons l'ancien le même jour."]],
+      ["Livraison comprise", "Le lave-vaisselle est livré à la date choisie, partout en France métropolitaine."]],
   },
   { slug: "location-four-plaque-micro-ondes", quip: "Les pâtes au micro-ondes, c’est un choix. Plus une obligation.", cats: ["cuisson", "four", "microondes"], nav: "Cuisson", parent: "location-electromenager",
     title: "Location de four, plaque induction et micro-ondes avec option d'achat",
@@ -86,7 +86,7 @@ const CATS = [
     lead: "Plaque induction, four multifonction ou vapeur, micro-ondes grill ou combiné : équipez votre cuisine et payez par mois.",
     body: [
       ["Équiper une cuisine vide", "Pour cuisiner au quotidien, une plaque induction et un micro-ondes suffisent souvent. Ajoutez un four multifonction à pyrolyse si vous aimez les plats mijotés et les gâteaux, ou un four vapeur pour une cuisine plus saine."],
-      ["Installation par nos soins", "Les plaques et fours sont installés et branchés à la livraison. Les pannes sont couvertes pendant toute la durée du contrat."]],
+      ["Livraison comprise", "Plaques, fours et micro-ondes sont livrés à la date choisie. Le raccordement électrique d'une plaque ou d'un four encastrable se confie à un électricien. Les pannes sont couvertes pendant toute la durée du contrat."]],
   },
 ];
 
@@ -150,8 +150,8 @@ ${LOA ? "" : `<div class="soon"><div class="wrap">Achetez au prix affiché, en u
 const crumbs = (items) => `<nav class="crumbs wrap" aria-label="Fil d'Ariane"><ol>${items.map(([n, u], i) => i < items.length - 1 ? `<li><a href="${u}">${esc(n)}</a></li>` : `<li aria-current="page">${esc(n)}</li>`).join("")}</ol></nav>`;
 const crumbsLd = (items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + u })) });
 
-const perks = (cats) => LOA ? `<ul class="perks"><li>Sans apport</li><li>Livraison${cats.every((c) => NOINSTALL.includes(c)) ? " comprise" : " et installation comprises"}</li><li>Pannes couvertes tout le contrat</li><li>À vous à la fin si vous le voulez</li></ul>`
-  : `<ul class="perks"><li>Livraison${cats.every((c) => NOINSTALL.includes(c)) ? " comprise" : " et installation comprises"}</li><li>En 3 ou 4 fois avec Klarna</li><li>Neuf, garantie 2 ans</li><li>Location avec option d'achat bientôt</li></ul>`;
+const perks = (cats) => LOA ? `<ul class="perks"><li>Sans apport</li><li>Livraison${cats.every((c) => NOINSTALL.includes(c)) ? " comprise" : " comprise"}</li><li>Pannes couvertes tout le contrat</li><li>À vous à la fin si vous le voulez</li></ul>`
+  : `<ul class="perks"><li>Livraison${cats.every((c) => NOINSTALL.includes(c)) ? " comprise" : " comprise"}</li><li>En 3 ou 4 fois avec Klarna</li><li>Neuf, garantie 2 ans</li><li>Location avec option d'achat bientôt</li></ul>`;
 
 const faqBlock = () => `<section class="s"><div class="wrap"><h2>Questions fréquentes</h2><div class="faq">${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></div></section>`;
 
@@ -190,7 +190,7 @@ for (const c of CATS) {
   const min = Math.min(...items.map(from));
   const url = `/${c.slug}/`;
   const trail = [["Accueil", "/"], ...(c.parent ? [[CATS.find((x) => x.slug === c.parent).nav, `/${c.parent}/`]] : []), [c.nav, url]];
-  const desc = !LOA ? `${c.h1.replace(/ avec option d'achat/, "")} : appareils neufs dès ${eur(Math.min(...items.map((p) => p.price)))}, livraison${c.cats.every((x) => NOINSTALL.includes(x)) ? " comprise" : " et installation comprises"}, en 3 ou 4 fois avec Klarna. Location avec option d'achat bientôt.` : `${c.h1} : dès ${eur(min)}/mois, sans apport. Livraison${c.cats.every((x) => NOINSTALL.includes(x)) ? " comprise" : " et installation comprises"}, pannes couvertes, à vous à la fin.`;
+  const desc = !LOA ? `${c.h1.replace(/ avec option d'achat/, "")} : appareils neufs dès ${eur(Math.min(...items.map((p) => p.price)))}, livraison${c.cats.every((x) => NOINSTALL.includes(x)) ? " comprise" : " comprise"}, en 3 ou 4 fois avec Klarna. Location avec option d'achat bientôt.` : `${c.h1} : dès ${eur(min)}/mois, sans apport. Livraison${c.cats.every((x) => NOINSTALL.includes(x)) ? " comprise" : " comprise"}, pannes couvertes, à vous à la fin.`;
   const ld = [crumbsLd(trail), { "@context": "https://schema.org", "@type": "ItemList", name: c.h1, itemListElement: items.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + prodUrl(p), name: full(p) })) }];
   const subs = c.hub ? CATS.filter((x) => x.parent === c.slug) : [];
   const html = head({ title: c.title + " | Foyo", desc, url, image: imgOf(items[0]) ? "/" + imgOf(items[0]) : null, ld }) +
@@ -217,13 +217,13 @@ for (const p of P) {
   specs.push(["Prix de l'appareil neuf", eur(p.price)]);
   const sim = P.filter((x) => x.cat === p.cat && x.id !== p.id).concat(P.filter((x) => c.cats.includes(x.cat) && x.cat !== p.cat)).slice(0, 4);
   const title = `Location ${name} dès ${eur(m36)}/mois | Foyo`;
-  const desc = !LOA ? `${name} neuf à ${eur(p.price)}, livraison${NOINSTALL.includes(p.cat) ? " comprise" : " et installation comprises"}, en une fois ou en 3 ou 4 fois avec Klarna. Location avec option d'achat bientôt.` : `Louez ${name} dès ${eur(m36)}/mois sur 36 mois, sans apport. Livraison${NOINSTALL.includes(p.cat) ? " comprise" : " et installation comprises"}, pannes couvertes, à vous à la fin.`;
+  const desc = !LOA ? `${name} neuf à ${eur(p.price)}, livraison${NOINSTALL.includes(p.cat) ? " comprise" : " comprise"}, en une fois ou en 3 ou 4 fois avec Klarna. Location avec option d'achat bientôt.` : `Louez ${name} dès ${eur(m36)}/mois sur 36 mois, sans apport. Livraison${NOINSTALL.includes(p.cat) ? " comprise" : " comprise"}, pannes couvertes, à vous à la fin.`;
   const ld = [crumbsLd(trail)];
   const html = head({ title, desc, url, image: u ? "/" + u : null, ld }) +
     crumbs(trail) +
     `<div class="wrap pmain"><div class="pimg">${u ? `<img src="/${u.replace(/\.jpg$/, ".webp")}" srcset="/${u.replace("img/", "img/sm/").replace(/\.jpg$/, ".webp")} 800w, /${u.replace(/\.jpg$/, ".webp")} 1600w" sizes="(min-width:900px) 560px, 100vw" alt="${esc(name)}" width="1600" height="1600" fetchpriority="high">` : ""}</div>
 <div class="pbuy"><div class="br">${esc(p.brand)}</div><h1>Location ${esc(p.name)}</h1><p class="sp">${esc(p.spec)}.</p>${p.dl ? `<p class="sp" style="color:#9A4A06;font-weight:700">Livraison jusqu’à 2 semaines : forte demande, réassort en cours.</p>` : ""}
-${LOA ? `<span class="big num">${eur(m36)}</span><span>par mois pendant 36 mois, ou ${eur(rows[0].m)} par mois sur 12 mois</span>` : `<span class="big num">${eur(p.price)}</span><span>livraison${NOINSTALL.includes(p.cat) ? " comprise" : " et installation comprises"}. ${KLARNA}, selon éligibilité.</span>`}
+${LOA ? `<span class="big num">${eur(m36)}</span><span>par mois pendant 36 mois, ou ${eur(rows[0].m)} par mois sur 12 mois</span>` : `<span class="big num">${eur(p.price)}</span><span>livraison${NOINSTALL.includes(p.cat) ? " comprise" : " comprise"}. ${KLARNA}, selon éligibilité.</span>`}
 ${LOA ? "" : soonPill(m36)}
 ${perks([p.cat])}
 <div class="cta">${LOA || !buyOf([p.id]) ? `<a class="btn btn-blue" href="/#produit/${p.id}">${LOA ? "Louer ce modèle" : "Commander"}</a>` : `<a class="btn btn-blue" href="${payLink([p.id])}">Acheter · ${eur(p.price)}</a>`}<a class="btn btn-line" href="/${c.slug}/">Voir les autres modèles</a></div>
@@ -242,7 +242,7 @@ const FMT = {
   petit: { slug: "pack-demenagement-studio-t2", quip: "Le premier appart. Sans la glacière ni la laverie.", nav: "Studio et T2", label: "Pour un studio ou un T2", more: "Tout savoir sur les packs studio et T2",
     title: "Pack déménagement studio et T2 : électroménager et TV en location",
     h1: "Pack déménagement studio et T2",
-    lead: "Étudiant, jeune actif ou couple : l'électroménager de votre studio ou de votre T2, livré et branché la veille de votre arrivée, à payer par mois.",
+    lead: "Étudiant, jeune actif ou couple : l'électroménager de votre studio ou de votre T2, livré la veille de votre arrivée, à payer par mois.",
     body: [
       ["Pour qui ?", "Ces packs sont pensés pour un logement d'une ou deux pièces, pour une ou deux personnes : premier appartement, studio étudiant, mutation, installation en couple."],
       ["Un pack qui s'adapte", "Chaque pack se personnalise : vous retirez un appareil que vous avez déjà, ou vous en changez un pour un autre modèle. La mensualité se recalcule aussitôt."]],
@@ -251,16 +251,16 @@ const FMT = {
   famille: { slug: "pack-demenagement-famille", quip: "Toute la maison équipée. Le chien, on vous le laisse.", nav: "Famille et maison", label: "Pour une famille, en maison ou grand appartement", more: "Tout savoir sur les packs famille et maison",
     title: "Pack déménagement famille et maison : électroménager en location",
     h1: "Pack déménagement famille et maison",
-    lead: "Lave-vaisselle, sèche-linge, four, grande TV : équipez toute la maison d'un coup, avec des packs pensés pour une famille, livrés et installés la veille de votre arrivée.",
+    lead: "Lave-vaisselle, sèche-linge, four, grande TV : équipez toute la maison d'un coup, avec des packs pensés pour une famille, livrés la veille de votre arrivée.",
     body: [
       ["Pour qui ?", "Ces packs sont pensés pour une famille de 3 personnes ou plus, en maison ou en appartement de trois pièces et plus : le lave-vaisselle est inclus dès le premier pack, et le sèche-linge à partir du Confort."],
-      ["Tout le même jour", "Un seul rendez-vous : nous livrons, installons, branchons et testons chaque appareil, puis repartons avec les anciens. Vous gagnez des jours de démarches et de magasins."]],
-    faq: [["Pouvez-vous reprendre nos anciens appareils ?", "Oui, la reprise est comprise le jour de la livraison. Les appareils repris sont confiés à une filière de recyclage."],
+      ["Tout le même jour", "Une seule livraison : tous les appareils arrivent ensemble, la veille de votre arrivée. Vous gagnez des jours de démarches et de magasins."]],
+    faq: [["Pouvez-vous reprendre nos anciens appareils ?", "Oui, la reprise de vos anciens appareils équivalents est gratuite. On l'organise avec vous après la commande, et les appareils repris partent dans une filière de recyclage."],
           ["Peut-on ajouter un appareil plus tard ?", "Oui, vous pouvez louer un appareil supplémentaire à tout moment, avec son propre contrat."]] },
 };
 const PACK_FAQ = [
-  ["Quand le pack est-il livré ?", "Vous choisissez votre date d'emménagement : nous livrons et installons tout la veille, pour que le logement soit prêt à vivre dès votre arrivée."],
-  ["L'installation est-elle comprise ?", "Oui. Le gros électroménager est installé, branché et testé, et vos anciens appareils sont repris le même jour."],
+  ["Quand le pack est-il livré ?", "Vous choisissez votre date d'emménagement : nous livrons tout la veille, pour que le logement soit équipé dès votre arrivée. Commandez au moins 15 jours avant."],
+  ["L'installation est-elle comprise ?", "Pas pour le moment : nous livrons, le branchement reste à faire. Un frigo se branche en 2 minutes, un lave-linge en 15. Pour une plaque ou un four encastrable, faites appel à un électricien."],
   ...FAQ.slice(0, 3),
 ];
 const listFr = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " et " + a[a.length - 1];
@@ -271,14 +271,14 @@ const packsOf = (fmt) => PACKS[fmt].list.map(([name, prio, desc, ids], i) => {
 const packCard = (k, d = 24) => { const a = d === 36 ? k.m36 : k.m24, b = d === 36 ? k.m24 : k.m36, e = d === 36 ? 24 : 36;
   return `<article class="pk${k.feat ? " feat" : ""}">${k.feat ? '<span class="tag">Recommandé</span>' : ""}<h3>${esc(k.name)}</h3><p class="sp">${esc(k.desc)}</p>
 ${LOA ? `<p class="pr"><b class="num">${eur(a)}</b> <small>/mois sur ${d} mois</small></p><p class="fine" style="margin-top:2px">ou ${eur(b)}/mois sur ${e} mois · ${k.items.length} appareils</p>`
-  : `<p class="pr"><b class="num">${eur(k.neuf)}</b> <small>livraison et installation comprises</small></p><p class="fine" style="margin-top:2px">${KLARNA} · ${k.items.length} appareils</p>${soonPill(k.m36)}`}
+  : `<p class="pr"><b class="num">${eur(k.neuf)}</b> <small>livraison comprise</small></p><p class="fine" style="margin-top:2px">${KLARNA} · ${k.items.length} appareils</p>${soonPill(k.m36)}`}
 <ul>${k.items.map((p) => `<li><a href="${prodUrl(p)}">${esc(full(p))}</a></li>`).join("")}</ul>
 <a class="btn ${k.feat ? "btn-blue" : "btn-line"}" href="${!LOA && buyOf(k.items.map((p) => p.id)) ? payLink(k.items.map((p) => p.id)) : `/#louer/${k.items.map((p) => p.id).join(",")}/${d}`}">${LOA ? "Louer ce pack" : "Acheter ce pack"}</a></article>`; };
 const steps = `<section class="s w"><div class="wrap"><h2>Comment ça marche</h2><ol class="steps">
 <li><b>Choisissez votre date</b>La date de votre emménagement, tout simplement.</li>
 <li><b>Composez votre pack</b>Partez d'un pack et retirez ou changez les appareils.</li>
 ${LOA ? "<li><b>Validez votre dossier</b>Sans apport : seul le premier loyer est prélevé à la signature.</li>" : "<li><b>Payez en ligne</b>En une fois, ou en 3 ou 4 fois avec Klarna, sans quitter le site.</li>"}
-<li><b>Livré la veille</b>Installé, branché, testé, et vos anciens appareils repris.</li></ol></div></section>`;
+<li><b>Livré la veille</b>Tous les appareils arrivent ensemble, avant vous.</li></ol></div></section>`;
 const faqOf = (list) => `<section class="s"><div class="wrap"><h2>Questions fréquentes</h2><div class="faq">${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></div></section>`;
 const faqLd = (list) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: list.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
 
@@ -287,9 +287,9 @@ const faqLd = (list) => ({ "@context": "https://schema.org", "@type": "FAQPage",
   const all = { petit: packsOf("petit"), famille: packsOf("famille") };
   const min = Math.min(...all.petit.map((k) => k.m36)), ess = all.petit[0], fam = all.famille[0];
   const html = head({ title: "Pack déménagement : électroménager et TV livrés la veille | Foyo", url, ld: [crumbsLd(trail), faqLd(PACK_FAQ)],
-      desc: `Équipez votre logement avant d'y entrer : électroménager et TV en pack, livrés et installés la veille de votre arrivée. Dès ${eur(min)}/mois, sans apport.` }) +
+      desc: `Équipez votre logement avant d'y entrer : électroménager et TV en pack, livrés la veille de votre arrivée. Dès ${eur(min)}/mois, sans apport.` }) +
     crumbs(trail) +
-    `<section class="hero"><div class="wrap"><p class="kick">Le jour J, vous portez les cartons. Pas le frigo.</p><h1>Pack déménagement : votre logement équipé la veille de votre arrivée</h1><p class="lead">Réfrigérateur, lave-linge, plaque, micro-ondes, TV et plus : choisissez un pack, indiquez votre date, et tout est livré, installé et branché avant que vous ne posiez vos cartons. Vous payez par mois, sans apport.</p>${perks(["frigo"])}</div></section>` +
+    `<section class="hero"><div class="wrap"><p class="kick">Le jour J, vous portez les cartons. Pas le frigo.</p><h1>Pack déménagement : votre logement équipé la veille de votre arrivée</h1><p class="lead">Réfrigérateur, lave-linge, plaque, micro-ondes, TV et plus : choisissez un pack, indiquez votre date, et tout est livré avant que vous ne posiez vos cartons. Vous payez par mois, sans apport.</p>${perks(["frigo"])}</div></section>` +
     Object.entries(all).map(([f, ks], i) => `<section class="s${i ? "" : " w"}"><div class="wrap"><h2>${FMT[f].label}</h2><div class="packs">${ks.map((k) => packCard(k)).join("")}</div><p style="margin-top:18px"><a href="/${FMT[f].slug}/">${esc(FMT[f].more)} →</a></p></div></section>`).join("") +
     steps +
     `<section class="s"><div class="wrap prose"><h2>Pourquoi louer plutôt qu'acheter en déménageant ?</h2>
@@ -304,7 +304,7 @@ for (const [f, F] of Object.entries(FMT)) { // pages par format de logement
   const cats = [...new Set(ks.flatMap((k) => k.items.map((p) => p.cat)))];
   const fq = [...F.faq, ...PACK_FAQ.slice(0, 2)];
   const html = head({ title: F.title + " | Foyo", url, ld: [crumbsLd(trail), faqLd(fq)], image: imgOf(ks[1].items.find((p) => p.cat === "tv") || ks[1].items[0]) ? "/" + imgOf(ks[1].items.find((p) => p.cat === "tv") || ks[1].items[0]) : null,
-      desc: `${F.h1} : électroménager et TV livrés et installés la veille de votre arrivée. Dès ${eur(Math.min(...ks.map((k) => k.m36)))}/mois, sans apport, pannes couvertes.` }) +
+      desc: `${F.h1} : électroménager et TV livrés la veille de votre arrivée. Dès ${eur(Math.min(...ks.map((k) => k.m36)))}/mois, sans apport, pannes couvertes.` }) +
     crumbs(trail) +
     `<section class="hero"><div class="wrap"><p class="kick">${esc(F.quip)}</p><h1>${esc(F.h1)}</h1><p class="lead">${esc(F.lead)}</p>${perks(["frigo"])}</div></section>` +
     `<section class="s w"><div class="wrap"><h2>Trois packs, dès ${eur(Math.min(...ks.map((k) => k.m24)))} par mois sur 24 mois</h2><div class="packs">${ks.map((k) => packCard(k)).join("")}</div></div></section>` +
@@ -327,15 +327,15 @@ for (const [f, F] of Object.entries(FMT)) { // pages par format de logement
   const html = head({ title: "Qui sommes-nous : Foyo, l'équipement du logement payé par mois | Foyo", url, ld,
       desc: "Foyo est une entreprise française basée à Paris. Nous équipons votre logement en électroménager, TV et high-tech, payés par mois et à vous à la fin du contrat." }) +
     crumbs(trail) +
-    `<section class="hero"><div class="wrap"><h1>Équiper son logement ne devrait pas coûter un mois de salaire d'un coup</h1><p class="lead">Foyo est une entreprise française, basée à Paris. Nous livrons et installons l'électroménager, la TV et le high-tech de votre logement, que vous payez par mois. À la fin du contrat, tout est à vous.</p></div></section>
+    `<section class="hero"><div class="wrap"><h1>Équiper son logement ne devrait pas coûter un mois de salaire d'un coup</h1><p class="lead">Foyo est une entreprise française, basée à Paris. Nous livrons l'électroménager, la TV et le high-tech de votre logement, que vous payez par mois. À la fin du contrat, tout est à vous.</p></div></section>
 <section class="s w"><div class="wrap prose"><h2>Pourquoi Foyo existe</h2>
 <p>Un emménagement arrive toujours avec une pile de dépenses : dépôt de garantie, premier loyer, frais d'agence, camion. Et le logement est vide. Équiper un studio du strict nécessaire coûte déjà ${eur(st.neuf)} en magasin ; une maison familiale bien équipée, plus de ${eur(Math.floor(fa.neuf / 100) * 100)}.</p>
-<p>Beaucoup se rabattent alors sur des appareils d'occasion sans garantie, ou sur un crédit à la consommation compliqué à comprendre. Nous avons créé Foyo pour une solution plus simple : des appareils neufs, livrés et branchés avant votre arrivée, une mensualité fixe, et l'appareil qui vous appartient à la fin.</p></div></section>
+<p>Beaucoup se rabattent alors sur des appareils d'occasion sans garantie, ou sur un crédit à la consommation compliqué à comprendre. Nous avons créé Foyo pour une solution plus simple : des appareils neufs, livrés avant votre arrivée, une mensualité fixe, et l'appareil qui vous appartient à la fin.</p></div></section>
 <section class="s steps-w"><div class="wrap"><h2>Comment nous travaillons</h2><ol class="steps">
 <li><b>Des appareils neufs</b>Uniquement des marques reconnues : ${esc(listFr(brands.slice(0, 8)))}… Jamais de reconditionné présenté comme neuf.</li>
 <li><b>Des prix lisibles</b>Mensualité, total des loyers et prix pour garder l'appareil sont affichés sur chaque produit, avant toute démarche.</li>
 <li><b>Un partenaire financier</b>Votre dossier est étudié par notre partenaire financier, qui gère le contrat et les prélèvements. Rien n'est prélevé avant l'accord et la signature.</li>
-<li><b>Un service jusque chez vous</b>Livraison, installation, branchement et reprise de vos anciens appareils, puis pannes couvertes pendant tout le contrat.</li></ol></div></section>
+<li><b>Un service jusque chez vous</b>Livraison à la date choisie, reprise gratuite de vos anciens appareils, puis pannes couvertes pendant tout le contrat.</li></ol></div></section>
 <section class="s w"><div class="wrap"><h2>Nos engagements</h2><div class="packs">
 <article class="pk"><h3>La transparence</h3><p class="sp">Le coût total est affiché avant de signer. Pas de frais cachés, pas de surprise au dernier mois : le prix pour garder l'appareil est fixé dès le départ.</p></article>
 <article class="pk"><h3>Le droit de changer d'avis</h3><p class="sp">Vous disposez de 14 jours après la signature pour vous rétracter, sans avoir à vous justifier.</p></article>
@@ -363,7 +363,7 @@ require("./meubles.js")({ fs, path, ROOT, SITE, head, foot, crumbs, crumbsLd, wr
 /* --- Page de confirmation après paiement (non indexée) --- */
 write("/merci/", head({ title: "Merci pour votre commande | Foyo", desc: "Votre paiement est confirmé.", url: "/merci/", ld: [] }).replace('content="index, follow, max-image-preview:large, max-snippet:-1"', 'content="noindex, nofollow"') +
   `<section class="hero"><div class="wrap"><p class="kick">Excellent choix. Vraiment.</p><h1>Merci, votre commande est confirmée</h1><p class="lead">Votre paiement est bien reçu et votre facture vous est envoyée par e-mail. Une personne de l'équipe vous contacte sous 24 heures ouvrées pour fixer la date de livraison.</p></div></section>
-<section class="s w"><div class="wrap prose"><h2>Et maintenant ?</h2><ol class="check" style="list-style:none"><li><b>Confirmation par e-mail</b> : vérifiez vos courriers indésirables si vous ne la voyez pas.</li><li><b>Prise de rendez-vous</b> : nous vous appelons ou vous écrivons pour convenir du jour de livraison.</li><li><b>Livraison et installation</b> : l'appareil est livré, installé et testé, et votre ancien appareil repris s'il y a lieu.</li></ol>
+<section class="s w"><div class="wrap prose"><h2>Et maintenant ?</h2><ol class="check" style="list-style:none"><li><b>Confirmation par e-mail</b> : vérifiez vos courriers indésirables si vous ne la voyez pas.</li><li><b>Prise de rendez-vous</b> : nous vous appelons ou vous écrivons pour convenir du jour de livraison.</li><li><b>Livraison</b> : l'appareil est livré à la date convenue. La reprise de votre ancien appareil s'organise avec nous, s'il y a lieu.</li></ol>
 <p style="margin-top:18px">Une question sur votre commande ? Écrivez à <a href="mailto:contact@chezfoyo.fr">contact@chezfoyo.fr</a> en indiquant votre nom.</p><p style="margin-top:18px"><a class="btn btn-blue" href="/">Retour à l'accueil</a></p></div></section>
 ${CONF.PAY_API ? `<script>(function(){var id=new URLSearchParams(location.search).get("commande");if(!id||id.indexOf("{")>-1)return;
 fetch(${JSON.stringify(CONF.PAY_API.replace(/\/$/, ""))}+"/statut?id="+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(j){if(j.paid!=="paid"&&j.status!=="complete"){var h=document.querySelector(".hero h1"),l=document.querySelector(".hero .lead");h.textContent="Votre paiement n'est pas encore confirmé";l.textContent="Si vous avez payé avec Klarna, la confirmation peut prendre quelques minutes. Sinon, revenez sur le site pour finaliser votre commande, ou écrivez-nous à contact@chezfoyo.fr.";}else if(j.email){document.querySelector(".hero .lead").textContent+=" Confirmation envoyée à "+j.email+"."}}).catch(function(){})})();</script>` : ""}` + foot());

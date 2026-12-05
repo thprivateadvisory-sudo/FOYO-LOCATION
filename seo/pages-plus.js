@@ -27,14 +27,14 @@ module.exports = (ctx) => {
     const html = head({ title: "Pack rentrée étudiant : studio équipé dès " + eur(min) + "/mois | Foyo", url, image: img(by("pc1")), ld: [crumbsLd(trail), faqLd(STU_FAQ)],
         desc: `Pack rentrée étudiant : réfrigérateur, plaque, micro-ondes, PC portable et lave-linge livrés la veille de votre arrivée. Dès ${eur(min)}/mois, sans apport.` }) +
       crumbs(trail) +
-      `<section class="hero"><div class="wrap"><h1>Pack rentrée étudiant : votre studio équipé avant le premier cours</h1><p class="lead">Un studio vide, un budget serré et la rentrée qui approche. Choisissez un pack, indiquez votre date d'arrivée : tout est livré et branché la veille, et vous payez par mois, sans apport.</p>${perks(["frigo"])}</div></section>` +
+      `<section class="hero"><div class="wrap"><h1>Pack rentrée étudiant : votre studio équipé avant le premier cours</h1><p class="lead">Un studio vide, un budget serré et la rentrée qui approche. Choisissez un pack, indiquez votre date d'arrivée : tout est livré la veille, et vous payez par mois, sans apport.</p>${perks(["frigo"])}</div></section>` +
       `<section class="s w"><div class="wrap"><h2>Trois packs étudiants, dès ${eur(min)} par mois</h2><div class="packs">${STU.map((k) => packCard(k, 36)).join("")}</div>
 <p class="fine" style="margin-top:16px">Mensualités sur 36 mois, hors assurance facultative, calculées sur le prix des appareils neufs. Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p></div></section>` +
       `<section class="s"><div class="wrap"><h2>Déjà dans un meublé ? Louez seulement ce qui manque</h2><p style="max-width:760px;margin-bottom:20px">Un logement loué meublé doit déjà comporter de quoi cuisiner et conserver les aliments. Ce qui manque le plus souvent : un ordinateur, un lave-linge, une TV ou un aspirateur.</p><div class="grid">${extra.map(card).join("")}</div></div></section>` +
       steps +
       `<section class="s"><div class="wrap prose"><h2>Pourquoi un pack étudiant plutôt que d'acheter ?</h2>
 <p>Le pack Études représente ${eur(STU[1].neuf)} d'achats en magasin, à payer au moment où tombent aussi le dépôt de garantie, le premier loyer et les frais d'inscription. Avec Foyo, vous le payez ${eur(STU[1].m36)} par mois sur 36 mois, et vous n'avancez que le premier loyer.</p>
-<p>Payer par mois coûte plus cher au total qu'un achat comptant : c'est le prix de l'étalement, de la livraison, de l'installation et des pannes couvertes pendant tout le contrat. Le coût total est affiché avant de vous engager, et vous disposez de 14 jours pour vous rétracter.</p>
+<p>Payer par mois coûte plus cher au total qu'un achat comptant : c'est le prix de l'étalement, de la livraison et des pannes couvertes pendant tout le contrat. Le coût total est affiché avant de vous engager, et vous disposez de 14 jours pour vous rétracter.</p>
 <p>Pour préparer votre installation, lisez notre guide <a href="/guides/equiper-studio-etudiant/">équiper un studio étudiant</a> et notre <a href="/guides/checklist-emmenagement/">checklist d'emménagement</a>.</p></div></section>` +
       faqOf(STU_FAQ) + foot();
     write(url, html); urls.push([url, "0.8"]);
@@ -59,7 +59,7 @@ module.exports = (ctx) => {
         ["Un mois avant", ul([
           "<b>Souscrivez l'assurance habitation</b> du nouveau logement : elle est obligatoire pour un locataire, et l'attestation est demandée à la remise des clés.",
           "<b>Prévenez votre fournisseur internet</b> : un transfert de ligne ou un nouveau raccordement peut demander plusieurs jours, voire quelques semaines.",
-          "<b>Prévoyez l'équipement du logement</b> : réfrigérateur, lave-linge, plaque. Avec un <a href=\"/pack-demenagement/\">pack Foyo</a>, vous choisissez votre date et tout est livré et installé la veille."])],
+          "<b>Prévoyez l'équipement du logement</b> : réfrigérateur, lave-linge, plaque. Avec un <a href=\"/pack-demenagement/\">pack Foyo</a>, vous choisissez votre date et tout est livré la veille."])],
         ["Deux semaines avant", ul([
           "<b>Ouvrez les contrats d'électricité et de gaz</b> au nouveau logement, et résiliez ceux de l'ancien à la date de départ.",
           "<b>Déclarez votre changement d'adresse</b> en une seule fois sur service-public.fr : impôts, caisses de sécurité sociale, CAF, France Travail et fournisseurs d'énergie sont prévenus.",
@@ -72,7 +72,7 @@ module.exports = (ctx) => {
         ["Le jour de l'emménagement", ul([
           "<b>Faites l'état des lieux d'entrée</b> avec soin, pièce par pièce, et prenez des photos datées. Vous pourrez le compléter dans les 10 jours si vous découvrez un défaut.",
           "<b>Relevez les compteurs</b> d'électricité, de gaz et d'eau, et transmettez les index à vos fournisseurs.",
-          "<b>Vérifiez les appareils</b> : avec Foyo, ils ont été installés et testés la veille, vous n'avez plus qu'à ranger vos courses."])],
+          "<b>Vérifiez les appareils</b> : avec Foyo, ils ont été livrés la veille : branchez le frigo, rangez vos courses."])],
         ["Dans le mois qui suit", ul([
           "<b>Mettez à jour la carte grise</b> sur le site de l'ANTS : c'est obligatoire dans le mois qui suit le déménagement, et gratuit.",
           "<b>Faites votre demande d'aide au logement</b> auprès de la CAF dès votre entrée dans les lieux.",
@@ -80,7 +80,7 @@ module.exports = (ctx) => {
       ],
       faq: [["Quand faut-il commencer à préparer un déménagement ?", "Idéalement deux mois avant : c'est le temps de donner son préavis, de réserver un déménageur et d'anticiper le raccordement internet."],
             ["L'assurance habitation est-elle obligatoire ?", "Oui, pour un locataire. Le propriétaire peut vous demander l'attestation à la remise des clés, puis chaque année."],
-            ["Comment avoir l'électroménager dès le premier jour ?", "Commandez-le avant votre arrivée. Avec un pack Foyo, vous indiquez votre date d'emménagement et tout est livré, installé et branché la veille."]] },
+            ["Comment avoir l'électroménager dès le premier jour ?", "Commandez-le avant votre arrivée. Avec un pack Foyo, vous indiquez votre date d'emménagement et tout est livré la veille."]] },
     { slug: "budget-equiper-premier-appartement", nav: "Budget premier appartement",
       title: "Budget pour équiper un premier appartement",
       desc: `Combien coûte l'équipement d'un premier appartement ? Prix réels de l'électroménager essentiel, des autres frais d'installation et des solutions pour étaler la dépense.`,
@@ -98,7 +98,7 @@ module.exports = (ctx) => {
           "<b>Le déménagement</b> : camion, carburant, cartons, ou devis d'un déménageur.",
           "<b>Les ouvertures de contrats</b> : électricité, internet, parfois des frais de mise en service."])],
         ["Acheter ou payer par mois ?", `<p>Acheter comptant reste la solution la moins chère au total, si vous avez la somme de côté. Payer par mois permet de garder votre épargne pour le reste de l'installation, mais coûte plus cher au total. Exemple avec le réfrigérateur ${esc(full(BUD[0]))} : ${eur(BUD[0].price)} comptant, ou ${eur(monthly(BUD[0].price, 24))} par mois pendant 24 mois puis ${eur(Math.round(BUD[0].price * RES[24]))} pour le garder, soit ${eur(Math.round(own24(BUD[0])))} au total.</p>
-<p>Avec Foyo, cette différence couvre la livraison, l'installation, la reprise de vos anciens appareils et les pannes pendant tout le contrat. Le coût total est toujours affiché avant de vous engager, pour que vous puissiez comparer.</p>`],
+<p>Avec Foyo, cette différence couvre la livraison, la reprise de vos anciens appareils et les pannes pendant tout le contrat. Le coût total est toujours affiché avant de vous engager, pour que vous puissiez comparer.</p>`],
         ["Nos conseils pour ne pas exploser le budget", ul([
           "<b>Commencez par l'essentiel</b> : le lave-vaisselle et la TV peuvent attendre quelques mois.",
           "<b>Mesurez avant de choisir</b> : la niche du réfrigérateur, l'arrivée d'eau du lave-linge, la largeur des portes.",
@@ -107,7 +107,7 @@ module.exports = (ctx) => {
       ],
       faq: [["Combien coûte l'équipement d'un premier appartement ?", `Comptez environ ${eur(Math.round(ess.neuf / 10) * 10)} pour les quatre appareils indispensables neufs (réfrigérateur, lave-linge, plaque et micro-ondes), hors meubles et literie.`],
             ["Peut-on équiper son appartement sans apport ?", `Oui. Avec Foyo, seul le premier loyer est prélevé à la signature : le pack Essentiel coûte ${eur(ess.m24)} par mois sur 24 mois, sous réserve d'acceptation du dossier.`],
-            ["Est-ce plus cher de payer par mois ?", "Oui, au total. En échange, la livraison, l'installation, la reprise et les pannes sont comprises, et vous gardez votre trésorerie. Le coût total est affiché avant de vous engager."]] },
+            ["Est-ce plus cher de payer par mois ?", "Oui, au total. En échange, la livraison, la reprise et les pannes sont comprises, et vous gardez votre trésorerie. Le coût total est affiché avant de vous engager."]] },
     { slug: "equiper-studio-etudiant", nav: "Équiper un studio étudiant",
       title: "Équiper un studio étudiant : la liste et le budget",
       desc: "Que faut-il pour équiper un studio étudiant ? La liste de l'équipement, ce que doit fournir un meublé, les aides au logement et comment étaler le budget.",
@@ -161,24 +161,24 @@ module.exports = (ctx) => {
   {
     const url = "/partenaires/", trail = [["Accueil", "/"], ["Partenaires", url]];
     const SEG = [
-      ["Agences immobilières et gestionnaires", "Proposez à vos locataires un logement prêt à vivre dès la remise des clés : l'électroménager est livré et installé la veille, sans démarche de votre côté.", "agence"],
+      ["Agences immobilières et gestionnaires", "Proposez à vos locataires un logement prêt à vivre dès la remise des clés : l'électroménager est livré la veille, sans démarche de votre côté.", "agence"],
       ["Résidences étudiantes et écoles", "Vos étudiants arrivent de loin, souvent sans équipement. Orientez-les vers un pack rentrée livré avant leur arrivée, payé par mois et sans apport.", "residence"],
-      ["Déménageurs", "Complétez votre offre : vos clients trouvent leur nouveau logement équipé le jour où vous livrez les cartons, et repartent sans leurs vieux appareils.", "demenageur"],
+      ["Déménageurs", "Complétez votre offre : vos clients trouvent leur nouveau logement équipé le jour où vous livrez les cartons, sans courir les magasins.", "demenageur"],
       ["Entreprises, RH et relocation", "Facilitez la mobilité de vos salariés, alternants et nouvelles recrues : un logement équipé à l'arrivée, sans avance de frais pour eux.", "entreprise"],
     ];
     const FS = (CONFIG && CONFIG.FORMSPREE) || "";
     const desc = "Agences immobilières, résidences étudiantes, déménageurs, entreprises : proposez un logement équipé dès l'arrivée avec Foyo. Écrivez-nous pour en parler.";
     const html = head({ title: "Devenir partenaire : agences, résidences, entreprises | Foyo", desc, url, ld: [crumbsLd(trail)] }) +
       crumbs(trail) +
-      `<section class="hero"><div class="wrap"><h1>Partenaires : offrez un logement prêt à vivre dès l'arrivée</h1><p class="lead">Vous accompagnez des personnes qui emménagent ? Avec Foyo, elles trouvent leur électroménager livré, installé et branché la veille de leur arrivée, payé par mois et sans apport. Vous, vous n'avez rien à gérer.</p></div></section>` +
+      `<section class="hero"><div class="wrap"><h1>Partenaires : offrez un logement prêt à vivre dès l'arrivée</h1><p class="lead">Vous accompagnez des personnes qui emménagent ? Avec Foyo, elles trouvent leur électroménager livré la veille de leur arrivée, payé par mois et sans apport. Vous, vous n'avez rien à gérer.</p></div></section>` +
       `<section class="s w"><div class="wrap"><h2>Pour qui ?</h2><div class="packs seg">${SEG.map(([h, t, v]) => `<article class="pk"><h3>${esc(h)}</h3><p class="sp">${esc(t)}</p><a class="btn btn-line" href="#contact" data-seg="${v}" style="margin-top:auto">Nous écrire</a></article>`).join("")}</div></div></section>` +
       `<section class="s steps-w"><div class="wrap"><h2>Comment ça se passe</h2><ol class="steps">
 <li><b>Vous nous écrivez</b>Quelques mots sur votre activité et le nombre de personnes que vous accompagnez.</li>
 <li><b>On en parle</b>Nous définissons ensemble le fonctionnement : lien dédié, documentation à remettre, suivi des demandes.</li>
 <li><b>Vous recommandez Foyo</b>Vos clients, étudiants ou salariés choisissent leur pack et leur date en ligne.</li>
-<li><b>Nous gérons le reste</b>Dossier, livraison, installation, reprise et service après-vente pendant tout le contrat.</li></ol></div></section>` +
+<li><b>Nous gérons le reste</b>Dossier, livraison, reprise et service après-vente pendant tout le contrat.</li></ol></div></section>` +
       `<section class="s"><div class="wrap prose"><h2>Ce que vos clients y gagnent</h2>${ul([
-        "<b>Un logement équipé dès le premier soir</b>, livré et installé la veille de l'arrivée.",
+        "<b>Un logement équipé dès le premier soir</b>, livré la veille de l'arrivée.",
         "<b>Aucune avance de frais</b> : seul le premier loyer est prélevé à la signature.",
         "<b>Des appareils neufs</b> de grandes marques, avec les pannes couvertes pendant tout le contrat.",
         "<b>Des prix affichés</b> : mensualité, coût total et prix pour garder l'appareil, avant tout engagement."])}</div></section>` +

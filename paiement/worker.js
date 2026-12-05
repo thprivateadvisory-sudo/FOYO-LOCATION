@@ -47,7 +47,7 @@ export default {
           billing_address_collection: "auto",
           custom_fields: meubles ? [] : [{ key: "livraison", label: { type: "custom", custom: "Date de livraison souhaitée" }, type: "text", optional: true, text: { maximum_length: 60, default_value: dateFr || undefined } }],
           invoice_creation: { enabled: true, invoice_data: { description: "Commande Foyo", footer: "Foyo · chezfoyo.fr · contact@chezfoyo.fr", metadata: { site: "chezfoyo.fr" } } },
-          custom_text: { submit: { message: meubles ? "Livraison offerte à domicile en 3 à 7 jours ouvrés en France métropolitaine, avec suivi par e-mail. Meuble livré en kit avec notice. Droit de rétractation de 14 jours." : `${install ? "Livraison, installation et reprise de l'ancien appareil comprises" : "Livraison comprise"} en France métropolitaine. Nous vous contactons sous 24 heures ouvrées pour fixer la date. Droit de rétractation de 14 jours.` } },
+          custom_text: { submit: { message: meubles ? "Livraison offerte à domicile en 3 à 7 jours ouvrés en France métropolitaine, avec suivi par e-mail. Meuble livré en kit avec notice. Droit de rétractation de 14 jours." : `Livraison comprise en France métropolitaine. Nous vous contactons sous 24 heures ouvrées pour fixer la date. Droit de rétractation de 14 jours.` } },
           payment_intent_data: { description: "Commande Foyo", metadata: meta },
           metadata: meta,
         });
