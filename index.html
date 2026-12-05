@@ -856,7 +856,7 @@ ol.tl{list-style:none;margin:0;padding:0}
       </div>
       <div class="trust">
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Une entreprise française</h3><p>Foyo est basée à Paris, dans le 15<sup>e</sup>. Toutes nos informations légales sont dans les <button class="linkbtn" type="button" data-legal="mentions">mentions légales</button>. <a href="/qui-sommes-nous/">Qui sommes-nous ?</a></p></div>
-        <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Un paiement sécurisé</h3><p>Vous payez sur chezfoyo.fr, dans une fenêtre sécurisée par Stripe, en une fois ou en 3 ou 4 fois avec Klarna. Vos données bancaires sont traitées par Stripe et ne sont jamais stockées par Foyo.</p></div>
+        <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Un paiement sécurisé</h3><p>Vous payez sur chezfoyo.fr, dans une fenêtre sécurisée par Stripe : carte bancaire, Apple Pay, Google Pay, ou en 3 ou 4 fois avec Klarna. Vos données bancaires sont traitées par Stripe et ne sont jamais stockées par Foyo.</p></div>
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Le prix final, tout compris</h3><p>Le prix affiché comprend la livraison. Aucun frais caché : on a cherché, il n’y en a pas.</p></div>
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>14 jours pour changer d'avis</h3><p>Après la livraison, vous pouvez vous rétracter sans avoir à vous justifier, et être remboursé.</p></div>
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Des appareils neufs de grandes marques</h3><p>Samsung, Bosch, LG, Apple, Sony, Whirlpool… Garantie légale de conformité de 2 ans sur chaque appareil.</p></div>
@@ -1207,7 +1207,7 @@ async function renderPaiement(ids){
   if(!ids.length){el.innerHTML=`<div class="wrap fl-wrap"><h1 class="fl-title">Rien à payer</h1><p class="fl-sub">Pour l’instant. Choisissez un appareil ou un pack pour commencer.</p><a class="btn btn-blue" href="#packs">Voir les packs</a></div>`;return}
   if(!PAY_ON()){const u=buyUrl(ids);if(u){location.replace(u);return}S.cart=[...ids];saveCart();renderCartBtn();history.replaceState(null,"","#top");route();openCart();return}
   const inst=ids.some(id=>!["phone","console","pc","aspirateur"].includes(BY[id].cat));
-  el.innerHTML=`<div class="wrap fl-wrap"><h1 class="fl-title">Paiement sécurisé</h1><p class="fl-sub">${KLARNA}. Vos données bancaires sont traitées par Stripe et ne passent jamais par notre site.</p>
+  el.innerHTML=`<div class="wrap fl-wrap"><h1 class="fl-title">Paiement sécurisé</h1><p class="fl-sub">Carte bancaire, Apple Pay, Google Pay ou Klarna (en 3 ou 4 fois). Vos données bancaires sont traitées par Stripe et ne passent jamais par notre site.</p>
   <div class="pay-grid"><aside class="pay-sum"><h2>Votre commande</h2>
   ${ids.map(id=>{const p=BY[id];return `<div class="ln"><span class="pic">${pic(p)}</span><span><b>${esc(p.brand+" "+p.name)}</b><span class="fine">${S.col[id]?esc(S.col[id]):esc(CAT[p.cat])}</span></span><span class="num">${eur(p.price)}</span></div>`}).join("")}
   <div class="pay-tot"><span>Total</span><b class="num">${eur(sumP(ids))}</b></div>
@@ -1246,7 +1246,7 @@ function openCart(){
   ${S.cart.map((id,i)=>{const p=BY[id];return `<div class="cline"><span class="pic">${pic(p)}</span><span><b style="display:block">${esc(p.name)}</b><span class="fine num">${S.col[id]?esc(S.col[id])+" · ":""}${LOA?eur(monthly(p.price,24))+" /mois":eur(p.price)}</span></span><button class="rm" type="button" data-rm="${i}">Retirer</button></div>`}).join("")}
   ${LOA?`<div class="sumbox"><div><span class="label">Total sur 24 mois</span><div class="big num">${eur(sumM(S.cart,24))}</div></div></div>
   <button class="btn btn-blue btn-full" type="button" data-checkout>Commander</button>`:`${dlNote(S.cart)?`<p class="fine dl-box">${dlNote(S.cart).trim()}</p>`:""}<div class="sumbox"><div><span class="label">Total, livraison comprise</span><div class="big num">${eur(sumP(S.cart))}</div></div></div>
-  ${canPay(S.cart)?`<a class="btn btn-blue btn-full" href="${payHref(S.cart)}" data-close>Payer ${eur(sumP(S.cart))}</a><p class="fine" style="margin-top:10px;text-align:center">${KLARNA}, paiement sécurisé par Stripe.</p>`:`<button class="btn btn-blue btn-full" type="button" data-askpay>Recevoir mon lien de paiement</button><p class="fine" style="margin-top:10px">Pour une sélection sur mesure, nous vous envoyons par e-mail un lien de paiement sécurisé unique sous 24 heures ouvrées. ${KLARNA}.</p>`}`}</div>`);
+  ${canPay(S.cart)?`<a class="btn btn-blue btn-full" href="${payHref(S.cart)}" data-close>Payer ${eur(sumP(S.cart))}</a><p class="fine" style="margin-top:10px;text-align:center">Carte, Apple Pay, Google Pay ou Klarna. Paiement sécurisé par Stripe.</p>`:`<button class="btn btn-blue btn-full" type="button" data-askpay>Recevoir mon lien de paiement</button><p class="fine" style="margin-top:10px">Pour une sélection sur mesure, nous vous envoyons par e-mail un lien de paiement sécurisé unique sous 24 heures ouvrées. ${KLARNA}.</p>`}`}</div>`);
 }
 
 /* ---------- Commande ---------- */
