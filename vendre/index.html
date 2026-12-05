@@ -57,6 +57,14 @@
 .v-demo .p{display:flex;justify-content:space-between;align-items:baseline;margin:10px 4px 4px}
 .v-demo .p b{font-family:var(--font-display);font-size:30px}
 .v-demo .p span{font-size:13px;color:var(--muted)}
+.wz.bientot .wz-body{position:relative}
+.wz.bientot .wz-top,.wz.bientot .step{filter:grayscale(1);opacity:.5;pointer-events:none;user-select:none}
+.soon-tag{display:none}
+.wz.bientot .soon-tag{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2deg);width:min(88%,420px);background:#fff;border:2px solid #0F2A22;border-radius:16px;padding:20px 18px;box-shadow:0 18px 40px rgba(16,26,44,.18)}
+.soon-tag b{background:var(--sun);color:#3A2A00;font-size:13px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;border-radius:8px;padding:6px 12px}
+.soon-tag strong{font-family:var(--font-display);font-size:22px;line-height:1.15}
+.soon-tag span{color:var(--ink-2);font-size:15px}
+.soon-tag a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:#0F2A22;color:#fff;font-weight:800;text-decoration:none;margin-top:4px}
 /* assistant */
 .wz{background:#fff;border:1px solid var(--rule);border-radius:18px;max-width:760px;margin:0 auto;overflow:hidden;box-shadow:0 18px 40px rgba(16,26,44,.07)}
 .wz-top{padding:16px 22px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:14px}
@@ -149,16 +157,16 @@
 </head>
 <body>
 <header class="top"><div class="wrap"><a href="/" aria-label="Foyo, accueil"><img src="/img/logo-foyo.png" alt="Foyo" width="67" height="30"></a>
-<nav aria-label="Navigation principale"><a href="/pack-demenagement/">Packs</a><a href="/meubles/">Meubles</a><a href="/location-telephone/">Téléphones</a><a href="/location-television/">Télévisions</a><a href="/location-console/">Consoles</a><a href="/location-electromenager/">Électroménager</a><a class="btn btn-blue cta" href="#vendre">Vendre mon produit</a></nav></div></header>
+<nav aria-label="Navigation principale"><a href="/pack-demenagement/">Packs</a><a href="/meubles/">Meubles</a><a href="/location-telephone/">Téléphones</a><a href="/location-television/">Télévisions</a><a href="/location-console/">Consoles</a><a href="/location-electromenager/">Électroménager</a><a class="btn btn-blue cta" href="#vendre">Vendre (bientôt)</a></nav></div></header>
 <main>
 <section class="v-hero"><div class="wrap">
   <div class="v-grid"><div>
-  <span class="v-new"><b>Nouveau</b> La marketplace Foyo ouvre : déposez vos annonces en avant-première</span>
+  <span class="v-new"><b>Bientôt</b> La marketplace Foyo arrive très bientôt</span>
   <p class="v-kick">Vends ton produit</p>
   <h1>Votre ancienne télé mérite mieux <span>qu’un placard.</span></h1>
   <p class="lead">Une photo, l’IA reconnaît votre produit et vous propose le bon prix. Foyo vérifie l’annonce, la met en vente et s’occupe du reste. Vous, vous encaissez.</p>
-  <div class="v-cta"><a class="v-btn go" href="#vendre">Vendre mon produit</a><a class="v-btn ghost" href="#comment">Comment ça marche</a></div>
-  <p class="v-free">Déposer une annonce est gratuit. Deux minutes, montre en main.</p>
+  <div class="v-cta"><a class="v-btn go" href="#vendre">Découvrir</a><a class="v-btn ghost" href="#comment">Comment ça marche</a></div>
+  <p class="v-free">Bientôt disponible. Déposer une annonce sera gratuit.</p>
 </div>
   <div class="v-demo" aria-hidden="true"><span class="tag">Exemple</span><div class="card"><img src="/img/tv55o.jpg" alt=""><p class="t">LG OLED 55 pouces</p><p class="m">Télévision · Très bon état · Lyon</p>
   <div class="ai">✓ Fiche remplie par l’IA, prix conseillé</div><div class="p"><b>650 €</b><span>Marché : 550 à 750 €</span></div></div></div></div>
@@ -178,9 +186,10 @@
 </div></section>
 
 <section class="s w" id="vendre"><div class="wrap">
-<div class="wz" id="wz">
+<div class="wz bientot" id="wz">
   <div class="wz-top"><div class="wz-bar" aria-hidden="true"><i id="bar"></i></div><span class="wz-n" id="stepn">Étape 1 sur 5</span></div>
   <div class="wz-body">
+  <div class="soon-tag" role="note"><b>Bientôt disponible</b><strong>La marketplace Foyo arrive.</strong><span>On peaufine les derniers détails. Votre télé peut patienter encore un peu dans son placard.</span><a href="mailto:contact@chezfoyo.fr?subject=Pr%C3%A9venez-moi%20%3A%20marketplace%20Foyo">Prévenez-moi à l’ouverture</a></div>
 
   <!-- 1. Catégorie -->
   <div class="step" data-s="1">
@@ -329,7 +338,7 @@ document.querySelectorAll("[data-back]").forEach(function(b){b.addEventListener(
 function pick(box,fn){box.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled)return;box.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});fn(b)})}
 
 /* 1. catégorie */
-pick($("cats"),function(b){D.cat=b.dataset.cat;setTimeout(function(){go("2")},180)});
+pick($("cats"),function(b){if($("wz").classList.contains("bientot"))return;D.cat=b.dataset.cat;setTimeout(function(){go("2")},180)});
 
 /* 2. photos : réduites dans le navigateur avant l'envoi */
 function shrink(file){return new Promise(function(ok,ko){var u=URL.createObjectURL(file),im=new Image();
