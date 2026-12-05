@@ -1867,7 +1867,8 @@ var J=["Pourquoi le frigo est toujours invité au réveillon ? Parce qu’il gar
 "Le Père Noël travaille une nuit par an. Notre conseiller, lui, boit son café toute l’année.",
 "Un renne au nez rouge, c’est mignon. Une facture d’électricité rouge à cause d’un vieux frigo, beaucoup moins.",
 "Offrir une PS5 : facile. La cacher jusqu’au 25 dans un studio de 18 m² : mission impossible.",
-"Pourquoi les boules de Noël sont toujours de bonne humeur ? Parce qu’elles ne prennent rien au sérieux. Sauf la gravité."];
+"Pourquoi les boules de Noël sont toujours de bonne humeur ? Parce qu’elles ne prennent rien au sérieux. Sauf la gravité.",
+"Aïe ! Ne touche pas mes boules !"];
 var tree=document.getElementById("spTree"),box=document.getElementById("spJoke"),n=document.getElementById("spN"),t=document.getElementById("spTxt"),rs=document.getElementById("spReset");
 var balls=[].slice.call(tree.querySelectorAll(".sp-ball")),left=balls.slice(),jokes=[],k=0;
 function shuffle(){jokes=J.slice();for(var i=jokes.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=jokes[i];jokes[i]=jokes[j];jokes[j]=x}k=0}shuffle();
