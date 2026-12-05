@@ -1,7 +1,7 @@
 /* Verrou temporaire du site (rideau, pas une vraie sécurité : GitHub Pages n'a pas de serveur).
    POUR OUVRIR LE SITE À TOUT LE MONDE : remplacez "true" par "false" ci-dessous. */
 (function () {
-  var ACTIF = false;
+  var ACTIF = true;
   if (!ACTIF) return;
   var H = "78388ccbf3f76dd82dcc2d9b4ebb7f75549f61647cb49bc488bd4f683330c2b4", K = "foyo-acces";
   try { if (localStorage.getItem(K) === H) return; } catch (e) {}
