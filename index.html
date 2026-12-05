@@ -113,8 +113,9 @@ nav.main a:hover{color:var(--blue)}
 .sp-ball::before{content:"";position:absolute;left:50%;top:-5px;width:8px;height:6px;margin-left:-4px;background:#C9A227;border-radius:2px}
 .sp-ball.fall{transition:transform .8s cubic-bezier(.55,.05,.85,.35)}
 .sp-floor{position:absolute;left:8%;right:8%;bottom:2px;height:10px;border-radius:50%;background:rgba(255,255,255,.12)}
-#sapin.sp-ov{position:fixed;inset:0;z-index:2147482000;margin:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:center;padding:calc(env(safe-area-inset-top) + 72px) 0 calc(env(safe-area-inset-bottom) + 24px);transition:opacity .4s}
+#sapin.sp-ov{position:fixed;inset:0;z-index:2147482000;margin:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;display:flex;align-items:center;padding:calc(env(safe-area-inset-top) + 72px) 0 calc(env(safe-area-inset-bottom) + 24px);transition:opacity .4s}
 #sapin.sp-ov>.wrap{width:100%}
+#sapin,#sapin button{touch-action:manipulation}.sp-stage,.sp-tree{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #sapin.off{opacity:0;pointer-events:none}
 .sp-skip{position:fixed;top:max(16px,env(safe-area-inset-top));right:16px;z-index:2;font:700 15px/1 var(--font-body);min-height:44px;padding:0 18px;border-radius:99px;border:0;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:flex;align-items:center;gap:8px}
 .sp-skip:hover{background:rgba(255,255,255,.26)}
@@ -1899,26 +1900,25 @@ tree.addEventListener("click",function(e){var b=e.target.closest(".sp-ball");tre
   drop(b&&left.indexOf(b)>=0?b:left[Math.floor(Math.random()*left.length)])});
 rs.addEventListener("click",function(){balls.forEach(function(b){b.classList.remove("fall");b.style.transform=""});left=balls.slice();shuffle();rs.hidden=true;go.hidden=true;say("8 boules à faire tomber","C’est reparti. Le sapin a retrouvé le moral.")});
 })();</script>
-<!-- INTRO VIDÉO : une fois par visite, bouton Passer, jamais pour les robots -->
+<!-- INTRO VIDÉO : à chaque arrivée, bouton Passer, jamais pour les robots -->
 <style>#intro{position:fixed;inset:0;z-index:2147483000;background:#fff;transition:opacity .45s}#intro.off{opacity:0;pointer-events:none}#intro video{width:100%;height:100%;object-fit:cover;display:block}
 #intro .intro-x{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;font:700 15px/1 var(--font-body,sans-serif);min-height:44px;padding:0 18px;border-radius:99px;border:0;background:rgba(16,26,44,.82);color:#fff;cursor:pointer;display:flex;align-items:center;gap:8px}
 #intro .intro-x:hover{background:#101A2C}
-#intro .intro-play{position:absolute;left:50%;top:66%;white-space:nowrap;transform:translate(-50%,-50%);display:none;align-items:center;gap:10px;font:800 18px/1 var(--font-body,sans-serif);min-height:60px;padding:0 28px;border-radius:99px;border:0;background:#183BCC;color:#fff;cursor:pointer;box-shadow:0 10px 30px rgba(16,26,44,.3)}
-#intro.tap .intro-play{display:flex}</style>
+#intro img{width:100%;height:100%;object-fit:cover;display:block}</style>
 <script>(function(){var force=/[?&]intro\b/.test(location.search);/* À chaque arrivée sur le site (adresse tapée, Google, lien) ; pas quand on navigue déjà dans Foyo */
 var ref="";try{ref=new URL(document.referrer).host}catch(e){}
 try{if(!force&&(ref===location.host||location.hash.length>1||/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)))return}catch(e){return}
 var nd=new Date(),noel=(nd.getMonth()===11)||(nd.getMonth()===0&&nd.getDate()<=6),f=(noel?"noel-":"")+(innerWidth<innerHeight?"v":"h"),o=document.createElement("div"),d=document.documentElement,done=0;o.id="intro";o.setAttribute("role","dialog");o.setAttribute("aria-label","Présentation de Foyo");
 var v=document.createElement("video");v.muted=true;v.defaultMuted=true;v.playsInline=true;v.autoplay=true;v.preload="auto";["muted","playsinline","webkit-playsinline","autoplay"].forEach(function(a){v.setAttribute(a,"")});v.poster="/video/intro-"+f+".webp";v.src="/video/intro-"+f+".mp4";
-var b=document.createElement("button");b.type="button";b.className="intro-x";b.innerHTML='Passer l’intro <span aria-hidden="true">✕</span>';var pb=document.createElement("button");pb.type="button";pb.className="intro-play";pb.innerHTML='<span aria-hidden="true">▶</span> Lancer l’intro';o.appendChild(v);o.appendChild(pb);o.appendChild(b);
+var b=document.createElement("button");b.type="button";b.className="intro-x";b.innerHTML='Passer l’intro <span aria-hidden="true">✕</span>';o.appendChild(v);o.appendChild(b);
 document.body.appendChild(o);d.style.overflow="hidden";
 function close(){if(done)return;done=1;o.classList.add("off");d.style.overflow="";if(noel&&window.foyoSapin)window.foyoSapin();document.removeEventListener("keydown",k);setTimeout(function(){o.remove()},500)}
 function k(e){if(e.key==="Escape")close()}
-/* Si la lecture auto est bloquée (mode économie d'énergie, appli Google, réseau lent) : on ne ferme pas, on propose « Lancer l'intro » */
-var started=0,tapped=0;function needTap(){if(!done&&!started)o.classList.add("tap")}
-pb.onclick=function(){tapped=1;o.classList.remove("tap");var q=v.play();if(q&&q.catch)q.catch(close)};
-b.onclick=close;v.onended=close;v.onerror=function(){if(noel&&v.src.indexOf("noel-")>0){v.poster=v.poster.replace("noel-","");v.src=v.src.replace("noel-","");var q=v.play();if(q&&q.catch)q.catch(needTap)}else close()};document.addEventListener("keydown",k);var pl=v.play();if(pl&&pl.catch)pl.catch(needTap);
-v.addEventListener("playing",function(){o.classList.remove("tap");if(started)return;started=1;setTimeout(close,16000)});
-setTimeout(function(){if(!(v.currentTime>0))needTap()},3500);setTimeout(function(){if(!started&&!tapped)close()},25000)})();</script>
+/* Si le téléphone bloque la vidéo (mode économie d'énergie, appli Google, réseau lent) : on joue la même intro en image animée, qui démarre toujours toute seule */
+var started=0,anim=0;function fallback(){if(done||started||anim)return;anim=1;try{v.pause()}catch(e){}
+  var im=new Image();im.alt="";im.onload=function(){if(done)return;o.replaceChild(im,v);setTimeout(close,8800)};im.onerror=close;im.src="/video/intro-"+f+"-anim.webp";setTimeout(close,16000)}
+b.onclick=close;v.onended=close;v.onerror=fallback;document.addEventListener("keydown",k);var pl=v.play();if(pl&&pl.catch)pl.catch(fallback);
+v.addEventListener("playing",function(){if(started||anim)return;started=1;setTimeout(close,16000)});
+setTimeout(function(){if(!(v.currentTime>0))fallback()},2500);setTimeout(close,25000)})();</script>
 </body>
 </html>
