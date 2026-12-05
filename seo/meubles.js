@@ -9,6 +9,7 @@ module.exports = (ctx) => {
   M.sort((a, b) => ORDER.indexOf(a.cat) - ORDER.indexOf(b.cat));
   const url = (m) => `/meubles/${m.id}/`;
   const img = (f, sm) => `/img/meubles/${sm ? "sm/" : ""}${f}`;
+  const ss = (f) => `srcset="/img/meubles/xs/${f} 320w, /img/meubles/sm/${f} 600w" sizes="(min-width:1000px) 300px, 50vw"`;
   const four = (p) => eur(Math.ceil(p * 100 / 4) / 100);
   const PAY = { api: (CONFIG.PAY_API || "").replace(/\/$/, ""), pk: CONFIG.STRIPE_PK || "" };
   const css = `<link rel="stylesheet" href="/meubles/meubles.css">`;
@@ -26,13 +27,13 @@ module.exports = (ctx) => {
   const tabTitle = (t) => `<script>(function(){var o=document.title;document.addEventListener("visibilitychange",function(){document.title=document.hidden?${JSON.stringify(t)}:o})})();</script>`;
   const ticker = `<div class="mb-tick" aria-hidden="true"><div>${[...TICK, ...TICK].map((t) => `<span>${t}</span>`).join("")}</div></div>`;
   const card = (m) => `<article class="mb-card" data-cat="${m.cat}"><a href="${url(m)}">
-<div class="mb-pic"><img src="${img(m.img[0], 1)}" alt="${esc(m.name)}" width="600" height="600" loading="lazy" decoding="async">${m.img[1] ? `<img class="mb-alt" src="${img(m.img[1], 1)}" alt="" width="600" height="600" loading="lazy" decoding="async">` : ""}${m.badge ? `<span class="mb-sticker">${esc(m.badge)}</span>` : ""}</div>
+<div class="mb-pic"><img src="${img(m.img[0], 1)}" ${ss(m.img[0])} alt="${esc(m.name)}" width="600" height="600" loading="lazy" decoding="async">${m.img[1] ? `<img class="mb-alt" src="${img(m.img[1], 1)}" ${ss(m.img[1])} alt="" width="600" height="600" loading="lazy" decoding="async">` : ""}${m.badge ? `<span class="mb-sticker">${esc(m.badge)}</span>` : ""}</div>
 <div class="mb-b"><h3>${esc(m.name)}</h3><p class="mb-tag">${esc(m.tag)}</p>
 <p class="mb-price"><b class="num">${eur(m.price)}</b><small>ou 4 × ${four(m.price)}</small></p>
 <p class="mb-ship">Livraison offerte · ${DELAI}</p></div></a></article>`;
 
   const packCard = (p) => `<article class="mb-card mb-pk"><a href="${url(p)}">
-<div class="mb-pic"><img src="${img(p.img[0])}" alt="${esc(p.name)}" width="1200" height="1200" loading="lazy" decoding="async"><span class="mb-sticker">${esc(p.badge)}</span><span class="mb-save">−${eur(p.was - p.price)}</span></div>
+<div class="mb-pic"><img src="${img(p.img[0], 1)}" srcset="/img/meubles/sm/${p.img[0]} 600w, /img/meubles/${p.img[0]} 1200w" sizes="(min-width:1000px) 360px, 100vw" alt="${esc(p.name)}" width="1200" height="1200" loading="lazy" decoding="async"><span class="mb-sticker">${esc(p.badge)}</span><span class="mb-save">−${eur(p.was - p.price)}</span></div>
 <div class="mb-b"><p class="mb-n">Le menu · ${p.items.length} meubles</p><h3>${esc(p.name)}</h3><p class="mb-tag">${esc(p.tag)}</p>
 <p class="mb-price"><b class="num">${eur(p.price)}</b><small><s>${eur(p.was)}</s> si achetés séparément</small></p>
 <p class="mb-ship">Livraison offerte · ou 4 × ${four(p.price)}</p></div></a></article>`;
@@ -105,7 +106,7 @@ ${dates}${tabTitle("Psst… vos meubles vous attendent 🛋️")}
         shippingDetails: { "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "EUR" }, shippingDestination: { "@type": "DefinedRegion", addressCountry: "FR" },
           deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitCode: "DAY" }, transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 5, unitCode: "DAY" } } },
         hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: "FR", returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: 14, returnFees: "https://schema.org/ReturnFeesCustomerResponsibility" } } };
-    write(url(m), page({ title: `${m.name} : ${eur(m.price)} livré en 3 à 7 jours | Foyo`, desc: `${m.name}. ${m.desc} ${eur(m.price)}, livraison offerte en ${DELAI}, ou 4 × ${four(m.price)} sans frais avec Klarna.`.slice(0, 300), url: url(m), image: img(m.img[0]),
+    write(url(m), page({ title: (`${m.name} : ${eur(m.price)} livré en 3 à 7 jours | Foyo`.length > 65 ? `${m.name} : ${eur(m.price)}, livraison offerte | Foyo` : `${m.name} : ${eur(m.price)} livré en 3 à 7 jours | Foyo`), desc: `${m.name} à ${eur(m.price)}, livraison offerte en ${DELAI}, ou 4 × ${four(m.price)} sans frais avec Klarna. ${m.desc}`, url: url(m), image: img(m.img[0]),
       ld: [crumbsLd([["Accueil", "/"], ["Meubles", "/meubles/"], [m.name, url(m)]]), ld] }) +
 `${crumbs([["Accueil", "/"], ["Meubles", "/meubles/"], [m.name, url(m)]])}
 <section class="mb-pp"><div class="wrap">
