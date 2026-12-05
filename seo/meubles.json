@@ -1056,7 +1056,7 @@
   {
    "id": "pack-salon-cosy",
    "name": "Pack Salon Cosy",
-   "tag": "Le salon complet. Il ne manque que vous.",
+   "tag": "Le salon complet, en une commande.",
    "desc": "Le canapé 3 places avec son pouf coffre, la table basse relevable et le meuble TV en rotin : un salon clair et chaleureux, livré en une seule commande.",
    "items": [
     "canape-lin-pouf",
@@ -1076,7 +1076,7 @@
   {
    "id": "pack-salon-grand-format",
    "name": "Pack Salon Grand Format",
-   "tag": "Pour ceux qui reçoivent. Beaucoup.",
+   "tag": "Pour ceux qui reçoivent souvent.",
    "desc": "Le grand canapé d’angle en velours côtelé, le duo de tables gigognes effet marbre et le buffet aux façades ondulées : le salon qui fait de l’effet dès l’entrée.",
    "items": [
     "canape-angle-come",
@@ -1096,7 +1096,7 @@
   {
    "id": "pack-chambre-douceur",
    "name": "Pack Chambre Douceur",
-   "tag": "Bouclé, rotin, rangement. Bonne nuit.",
+   "tag": "Bouclé, rotin et beaucoup de rangement.",
    "desc": "Le lit coffre en tissu bouclé, l’armoire blanche et rotin sur pieds dorés et la commode cannage : une chambre douce, assortie et pleine de rangements.",
    "items": [
     "lit-douceur",
@@ -1116,7 +1116,7 @@
   {
    "id": "pack-chambre-malin",
    "name": "Pack Chambre Malin",
-   "tag": "Tout ranger. Sans se ruiner.",
+   "tag": "Un maximum de rangement, petit budget.",
    "desc": "Le lit à tiroirs et LED, la penderie mobile et la commode quatre tiroirs : le maximum de rangement pour une chambre à petit budget.",
    "items": [
     "lit-neon",
