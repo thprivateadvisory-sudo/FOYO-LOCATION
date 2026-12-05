@@ -88,6 +88,7 @@ nav.main a:hover{color:var(--blue)}
 .cartbtn .t{display:none}
 .mbtop{display:inline-flex;align-items:center;height:42px;padding:0 14px;border-radius:var(--r);background:#D33A1C;color:#fff;font-weight:700;font-size:14px;text-decoration:none}
 @media(min-width:900px){.mbtop{display:none}}
+.dl{color:#9A4A06;font-weight:700;font-size:13.5px;margin-top:6px}.pp-buy .dl{font-size:15px;margin:8px 0 0}.dl-s{color:#9A4A06;font-weight:700;font-size:12.5px}.dl-box{background:#FFF4E5;color:#7A3D04;border-radius:10px;padding:10px 12px;margin:10px 0}
 .rayons{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .rayons::-webkit-scrollbar{display:none}
 .rayons a{flex:none;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;padding:8px 13px;border:1.5px solid var(--rule);border-radius:99px;background:#fff}
@@ -954,9 +955,9 @@ const P=[
  {id:"tv55q",cat:"tv",brand:"TCL",name:"TV QLED 55 pouces 144 Hz",price:649,inch:55,hz:144,gaming:true,dim:"55\"",badge:"Jeu",spec:"4K, 144 Hz, HDMI 2.1, VRR"},
  {id:"tv55o",cat:"tv",brand:"LG",name:"TV OLED 55 pouces série C",price:1290,inch:55,hz:120,gaming:true,dim:"55\"",badge:"Jeu",spec:"OLED 4K, 120 Hz, 4 ports HDMI 2.1"},
  {id:"tv65",cat:"tv",brand:"Sony",name:"TV Bravia 65 pouces Mini LED",price:1590,inch:65,hz:120,gaming:true,dim:"65\"",badge:"Jeu",spec:"4K Mini LED, 120 Hz, mode PS5 automatique"},
- {id:"ps5",cat:"console",brand:"Sony",name:"PS5 Slim",price:549,dim:"1 To",spec:"4K, jusqu'à 120 images par seconde"},
- {id:"ps5p",cat:"console",brand:"Sony",name:"PS5 Pro",price:799,dim:"2 To",spec:"4K amélioré, ray tracing"},
- {id:"xsx",cat:"console",brand:"Microsoft",name:"Xbox Series X",price:599,dim:"1 To",spec:"4K, 120 images par seconde, Game Pass"},
+ {id:"ps5",cat:"console",dl:1,brand:"Sony",name:"PS5 Slim",price:549,dim:"1 To",spec:"4K, jusqu'à 120 images par seconde"},
+ {id:"ps5p",cat:"console",dl:1,brand:"Sony",name:"PS5 Pro",price:799,dim:"2 To",spec:"4K amélioré, ray tracing"},
+ {id:"xsx",cat:"console",dl:1,brand:"Microsoft",name:"Xbox Series X",price:599,dim:"1 To",spec:"4K, 120 images par seconde, Game Pass"},
  {id:"sw2",cat:"console",brand:"Nintendo",name:"Nintendo Switch 2",price:469,dim:"7,9\"",spec:"Se joue au salon et en mobilité"},
  {id:"fr1",cat:"frigo",brand:"Beko",name:"Réfrigérateur combiné 300 L",price:449,dim:"300 L",spec:"Froid ventilé, classe E",eco:false},
  {id:"fr2",cat:"frigo",brand:"Samsung",name:"Réfrigérateur combiné 390 L",price:749,dim:"390 L",badge:"Classe C",spec:"Froid ventilé, classe C",eco:true},
@@ -1140,16 +1141,19 @@ function renderPacks(){
     return `<article class="pk ${i===1?"feat":""}">${i===1?'<span class="tag">Recommandé</span>':""}
       <div><h3>${n}</h3><p class="muted" style="margin-top:6px">${desc}</p></div>
       ${LOA?`<div class="pp num">${eur(t)}<small> /mois sur 24 mois</small></div>`:`<div class="pp num">${eur(sumP(ids))}<small> livraison et installation comprises</small></div><p class="fine" style="margin-top:-6px">${KLARNA}.</p>${soonPill(ids)}`}
-      <ul>${ids.map(id=>`<li><svg><use href="#i-check"/></svg><span>${esc(BY[id].name)}</span></li>`).join("")}</ul>
+      <ul>${ids.map(id=>`<li><svg><use href="#i-check"/></svg><span>${esc(BY[id].name)}${BY[id].dl?` <small class="dl-s">(livraison jusqu’à 2 semaines)</small>`:""}</span></li>`).join("")}</ul>
       <div class="go">${LOA||!canPay(ids)?`<button class="btn ${i===1?"btn-blue":"btn-ink"} btn-full" type="button" data-rent="${ids.join(",")}">${LOA?"Louer ce pack":"Commander ce pack"}</button>`:`<a class="btn ${i===1?"btn-blue":"btn-ink"} btn-full" href="${payHref(ids)}">Acheter ce pack</a>`}
       <button class="btn btn-line btn-full btn-sm" type="button" data-tune="${i}">Le personnaliser</button></div></article>`}).join("");
 }
 
 /* ---------- Catalogue ---------- */
 function renderFilters(){$("filters").innerHTML=TABS.map(([n],i)=>`<button type="button" role="tab" aria-selected="${i===S.tab}" data-tab="${i}">${n}</button>`).join("")}
+/* Consoles PS5 / Xbox : approvisionnement tendu, livraison jusqu'à 2 semaines (mettre dl:1 sur le produit, l'enlever quand ça revient) */
+const DL="Livraison jusqu’à 2 semaines";
+const dlNote=ids=>ids.some(id=>BY[id]&&BY[id].dl)?` ${ids.filter(id=>BY[id].dl).map(id=>BY[id].name).join(", ")} : livraison jusqu’à 2 semaines en ce moment (forte demande, réassort en cours), séparément du reste si besoin.`:"";
 const card=p=>`<article class="prod">
     <a class="plink" href="#produit/${p.id}"><div class="plate">${pic(p)}<span class="dim num">${esc(p.dim)}</span>${p.badge?`<span class="badge">${esc(p.badge)}</span>`:""}</div>
-    <div><div class="br">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><p class="sp">${esc(p.spec)}</p></div></a>
+    <div><div class="br">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><p class="sp">${esc(p.spec)}</p>${p.dl?`<p class="dl">${DL}</p>`:""}</div></a>
     ${LOA?`<div class="pr num">${eur(monthly(p.price,24))}<small> /mois</small><span class="own-l">puis à vous pour ${eur(Math.round(p.price*RES[24]))}</span></div>`:`<div class="pr num">${eur(p.price)}<span class="own-l">ou en 3 ou 4 fois avec Klarna</span></div>${soonPill([p.id])}`}
     <div class="act"><label class="cmpck"><input type="checkbox" data-cmp="${p.id}" ${S.cmp.includes(p.id)?"checked":""}>Comparer</label>${LOA||!canPay([p.id])?`<button class="btn btn-ink btn-sm" type="button" data-add="${p.id}">${LOA?"Louer":"Ajouter"}</button>`:`<a class="btn btn-ink btn-sm" href="${payHref([p.id])}">Acheter</a>`}</div>
   </article>`;
@@ -1206,7 +1210,7 @@ async function renderPaiement(ids){
   <div class="pay-grid"><aside class="pay-sum"><h2>Votre commande</h2>
   ${ids.map(id=>{const p=BY[id];return `<div class="ln"><span class="pic">${pic(p)}</span><span><b>${esc(p.brand+" "+p.name)}</b><span class="fine">${S.col[id]?esc(S.col[id]):esc(CAT[p.cat])}</span></span><span class="num">${eur(p.price)}</span></div>`}).join("")}
   <div class="pay-tot"><span>Total</span><b class="num">${eur(sumP(ids))}</b></div>
-  <p class="fine">Livraison${inst?", installation et reprise de l’ancien appareil":""} comprises en France métropolitaine. Nous vous contactons sous 24 heures ouvrées pour fixer la date. 14 jours pour changer d’avis.</p>
+  <p class="fine">Livraison${inst?", installation et reprise de l’ancien appareil":""} comprises en France métropolitaine. Nous vous contactons sous 24 heures ouvrées pour fixer la date.${dlNote(ids)} 14 jours pour changer d’avis.</p>
   ${soonPill(ids)}
   <p style="margin-top:14px"><a href="#top">← Continuer mes achats</a></p></aside>
   <div class="pay-ck" id="ckout"><p class="fine">Chargement du paiement sécurisé…</p></div></div></div>`;
@@ -1240,7 +1244,7 @@ function openCart(){
   panel(`<div class="ph"><h3>Panier</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div><div class="pb">
   ${S.cart.map((id,i)=>{const p=BY[id];return `<div class="cline"><span class="pic">${pic(p)}</span><span><b style="display:block">${esc(p.name)}</b><span class="fine num">${S.col[id]?esc(S.col[id])+" · ":""}${LOA?eur(monthly(p.price,24))+" /mois":eur(p.price)}</span></span><button class="rm" type="button" data-rm="${i}">Retirer</button></div>`}).join("")}
   ${LOA?`<div class="sumbox"><div><span class="label">Total sur 24 mois</span><div class="big num">${eur(sumM(S.cart,24))}</div></div></div>
-  <button class="btn btn-blue btn-full" type="button" data-checkout>Commander</button>`:`<div class="sumbox"><div><span class="label">Total, livraison et installation comprises</span><div class="big num">${eur(sumP(S.cart))}</div></div></div>
+  <button class="btn btn-blue btn-full" type="button" data-checkout>Commander</button>`:`${dlNote(S.cart)?`<p class="fine dl-box">${dlNote(S.cart).trim()}</p>`:""}<div class="sumbox"><div><span class="label">Total, livraison et installation comprises</span><div class="big num">${eur(sumP(S.cart))}</div></div></div>
   ${canPay(S.cart)?`<a class="btn btn-blue btn-full" href="${payHref(S.cart)}" data-close>Payer ${eur(sumP(S.cart))}</a><p class="fine" style="margin-top:10px;text-align:center">${KLARNA}, paiement sécurisé par Stripe.</p>`:`<button class="btn btn-blue btn-full" type="button" data-askpay>Recevoir mon lien de paiement</button><p class="fine" style="margin-top:10px">Pour une sélection sur mesure, nous vous envoyons par e-mail un lien de paiement sécurisé unique sous 24 heures ouvrées. ${KLARNA}.</p>`}`}</div>`);
 }
 
@@ -1330,7 +1334,7 @@ function recos(box,ids){
 }
 const CATALOG=P.map(p=>`${p.id} | ${CAT[p.cat]} | ${p.brand} ${p.name} | ${p.spec}${p.inch?` | ${p.inch} pouces ${p.hz} Hz${p.gaming?" compatible console":""}`:""} | ${monthly(p.price,24)} €/mois sur 24 mois`).join("\n");
 const SYS=`Tu es le conseiller de vente de Foyo, site français de location avec option d'achat (électroménager, TV, consoles, téléphones, ordinateurs). Ton : vendeur compétent et chaleureux, vouvoiement, phrases courtes, aucun jargon sans explication, aucun emoji. 90 mots maximum.
-Règles : recommande uniquement des produits du catalogue ci-dessous, par leur id, sans jamais inventer de produit ni de caractéristique. Pour une console, conseille une TV 120 Hz ou plus avec HDMI 2.1 et explique pourquoi en une phrase. Pour un emménagement, compose un pack selon la taille du logement, le nombre de personnes et le budget mensuel (prix sur 24 mois) et respecte le budget ; la livraison a lieu la veille de l'emménagement. Pour comparer, donne le point fort de chacun puis ta recommandation selon l'usage. S'il manque une info essentielle, propose quand même une sélection et pose une seule question. Ne promets jamais l'acceptation du dossier.
+Règles : recommande uniquement des produits du catalogue ci-dessous, par leur id, sans jamais inventer de produit ni de caractéristique. Pour une console, conseille une TV 120 Hz ou plus avec HDMI 2.1 et explique pourquoi en une phrase. Pour un emménagement, compose un pack selon la taille du logement, le nombre de personnes et le budget mensuel (prix sur 24 mois) et respecte le budget ; la livraison a lieu la veille de l'emménagement, sauf PS5 et Xbox : jusqu'à 2 semaines en ce moment (approvisionnement). Pour comparer, donne le point fort de chacun puis ta recommandation selon l'usage. S'il manque une info essentielle, propose quand même une sélection et pose une seule question. Ne promets jamais l'acceptation du dossier.
 Réponds uniquement par un objet JSON valide : {"reponse":"…","produits":["id"]}
 Catalogue :
 ${CATALOG}`;
@@ -1373,7 +1377,7 @@ function local(q){
   if(has("fin du contrat","fin de contrat","a la fin","racheter","rachat","le garder","les garder","je garde","le rendre","les rendre","dois rendre","faut rendre","rendre l","proprietaire"))return R("À la fin du contrat, l'appareil est à vous : vous le gardez en réglant un dernier petit montant fixé dès la signature (3 % du prix sur 36 mois). Vous n'êtes pas obligé de le rendre. Si vous préférez, vous pouvez aussi le rendre ou passer à un modèle récent, et solder avant la fin si vous le souhaitez.");
   if(has("panne","casse","cass","repar","garantie"))return R("Les pannes sont couvertes pendant toute la durée du contrat : nous réparons ou remplaçons l'appareil, déplacement compris.");
   if(has("refus","accept","dossier","fiche","banque de france","credit"))return R("Votre dossier est étudié par notre partenaire financier, et vous recevez la réponse par e-mail sous 24 heures ouvrées. Il vous faut une pièce d'identité, un compte bancaire en France et un mobile. Je ne peux pas garantir l'acceptation, et rien n'est prélevé tant que votre dossier n'est pas accepté et signé.");
-  if(has("livr","install"," reprise","reprendre","ancien"))return R("La livraison et l'installation sont comprises. Deux techniciens livrent la veille de votre emménagement, branchent, testent, et repartent avec vos anciens appareils.");
+  if(has("livr","install"," reprise","reprendre","ancien"))return R("La livraison et l'installation sont comprises. Deux techniciens livrent la veille de votre emménagement, branchent, testent, et repartent avec vos anciens appareils. Seule exception en ce moment : les PS5 et Xbox, livrées sous 2 semaines maximum (forte demande, réassort en cours).");
   if(has("retract","annul"))return R("Vous disposez de 14 jours après la signature pour vous rétracter, sans avoir à vous justifier.");
 
   // Pack / emménagement
@@ -1482,6 +1486,7 @@ function renderPP(){
       <div class="br">${esc(p.brand)}</div>
       <h1>${esc(p.name)}</h1>
       <p class="sp">${esc(p.spec)}</p>
+      ${p.dl?`<p class="dl">${DL} : forte demande, réassort en cours.</p>`:""}
       ${LOA?`<div class="pp-price"><span class="big num">${eur(m)}</span><small>par mois pendant ${d} mois</small></div>`:`<div class="pp-price"><span class="big num">${eur(p.price)}</span><small>livraison${["phone","console","pc","aspirateur"].includes(p.cat)?"":" et installation"} comprises</small></div><p class="fine" style="margin:-4px 0 14px">${KLARNA}, selon éligibilité.</p>`}
       ${cols.length?`<div class="pp-row"><div class="label">Coloris <b>${esc(cols[PP.c][0])}</b></div><div class="sws" role="group" aria-label="Coloris">${cols.map((c,i)=>`<button type="button" class="sw" style="background:${c[1]}" data-ppc="${i}" aria-pressed="${i===PP.c}" aria-label="${esc(c[0])}" title="${esc(c[0])}"></button>`).join("")}</div></div>`:""}
       ${LOA?"":`<div class="pp-cta">${canPay([p.id])?`<a class="btn btn-blue btn-full" href="${payHref([p.id])}" data-ppcol="${p.id}">Acheter · ${eur(p.price)}</a>`:""}<button class="btn btn-line btn-full btn-sm" type="button" data-ppadd="${p.id}">Ajouter au panier</button><button class="linkbtn" type="button" data-chat style="justify-self:center;margin-top:4px">Une question ? Demandez au conseiller</button></div>
