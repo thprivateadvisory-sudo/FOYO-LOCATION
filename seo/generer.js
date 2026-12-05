@@ -176,6 +176,10 @@ const SOON = [["à payer par mois", "à payer en une fois ou en 3 ou 4 fois"], [
 const write = (url, content) => { if (!LOA) for (const [a, b] of SOON) content = content.split(a).join(b); const f = path.join(ROOT, url, "index.html"); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content); };
 const urls = [["/", "1.0"]];
 
+/* Produit épuisé affiché sur la page Consoles (sans achat) */
+const SOLD_CARD = `<article class="prod sold"><a href="mailto:contact@chezfoyo.fr?subject=${encodeURIComponent("Prévenez-moi : GTA VI")}"><div class="pic" style="position:relative"><img src="/img/sm/gta6.jpg" alt="GTA VI PS5 et Xbox Series, épuisé" loading="lazy" decoding="async" width="800" height="640" style="filter:grayscale(.55);opacity:.75"><span class="sold-stamp">Épuisé</span></div>
+<div class="b"><div class="br">Rockstar Games</div><h3>GTA VI · PS5 et Xbox Series</h3><p class="pr"><b class="num">40 €</b> <small style="color:#D33A1C">rupture de stock</small></p><p class="sold-joke">Il était là. À 40 €. Il est parti.<small>Moralité : la prochaine fois, on commande avant de « réfléchir encore un peu ».</small></p><p class="sp" style="margin-top:6px;text-decoration:underline">Prévenez-moi s’il revient</p></div></a></article>`;
+
 /* --- Pages catégories --- */
 for (const c of CATS) {
   const items = P.filter((p) => c.cats.includes(p.cat));
@@ -189,7 +193,7 @@ for (const c of CATS) {
     crumbs(trail) +
     `<section class="hero"><div class="wrap"><p class="kick">${esc(c.quip)}</p><h1>${esc(c.h1)}</h1><p class="lead">${esc(c.lead)}</p>${perks(c.cats)}</div></section>` +
     (subs.length ? `<section class="s w"><div class="wrap"><h2>Choisissez un type d'appareil</h2><ul class="cats">${subs.map((x) => `<li><a href="/${x.slug}/">${esc(x.nav)}</a></li>`).join("")}</ul></div></section>` : "") +
-    `<section class="s${subs.length ? "" : " w"}"><div class="wrap"><h2>${items.length} modèle${items.length > 1 ? "s" : ""} disponible${items.length > 1 ? "s" : ""}, dès ${eur(min)} par mois</h2><div class="grid">${items.map(card).join("")}</div></div></section>` +
+    `<section class="s${subs.length ? "" : " w"}"><div class="wrap"><h2>${items.length} modèle${items.length > 1 ? "s" : ""} disponible${items.length > 1 ? "s" : ""}, dès ${eur(min)} par mois</h2><div class="grid">${items.map(card).join("")}${c.cats.includes("console") ? SOLD_CARD : ""}</div></div></section>` +
     `<section class="s w"><div class="wrap prose">${c.body.map(([h, t]) => `<h3>${esc(h)}</h3><p>${esc(t)}</p>`).join("")}</div></section>` +
     faqBlock() + foot();
   write(url, html); urls.push([url, c.parent ? "0.7" : "0.8"]);
