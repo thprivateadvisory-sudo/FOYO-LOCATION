@@ -110,6 +110,24 @@ nav.main a:hover{color:var(--blue)}
 .arrow{width:18px;height:18px}
 
 /* Hero */
+.oups{background:linear-gradient(100deg,#1d0b33 0%,#3a0f4f 55%,#7a1f4a 100%);color:#fff;position:relative;overflow:hidden}
+.oups .wrap{display:grid;grid-template-columns:96px 1fr;gap:14px 16px;align-items:center;padding-top:14px;padding-bottom:14px}
+.oups-pic{position:relative;width:96px;height:96px;border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.oups-pic img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35)}
+.oups-pic span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-14deg);background:#D33A1C;color:#fff;font-weight:800;font-size:11px;letter-spacing:.05em;padding:3px 7px;border-radius:4px;text-transform:uppercase;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.oups-k{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#FFC83D}
+.oups h2{font-family:var(--font-display);font-size:clamp(20px,3.2vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:4px 0 4px}
+.oups h2 em{font-style:normal;color:#FF8FB8}
+.oups p{margin:0;font-size:14px;color:#E9D9F2;line-height:1.4}
+.oups-act{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:759px){.oups-act a{height:40px;padding:0 10px;font-size:13px;justify-content:center;text-align:center;line-height:1.15}.oups h2{padding-right:26px}}
+.oups-act a,.oups-act button{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:var(--r);font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;border:0;font-family:inherit}
+.oups-act a{justify-content:center}
+@media(max-width:759px){.oups-m{display:none}}
+.oups-go{background:#FFC83D;color:#1d0b33}.oups-go:hover{background:#ffd76b}
+.oups-me{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.oups-x{position:absolute;right:8px;top:8px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+@media(min-width:760px){.oups .wrap{grid-template-columns:120px 1fr auto;gap:24px;padding-top:18px;padding-bottom:18px;padding-right:56px}.oups-pic{width:120px;height:120px}.oups-act{grid-column:auto;flex-direction:column;align-items:stretch}}
 .hero{background:var(--white);border-bottom:1px solid var(--rule)}
 .hero .wrap{display:grid;gap:36px;padding-top:40px;padding-bottom:48px}
 @media(min-width:980px){.hero .wrap{grid-template-columns:7fr 5fr;gap:56px;padding-top:72px;padding-bottom:80px;align-items:start}}
@@ -599,6 +617,17 @@ ol.tl{list-style:none;margin:0;padding:0}
 </header>
 
 <main id="top">
+  <!-- PRODUIT D'APPEL : GTA VI épuisé -->
+  <section class="oups" id="oups" aria-label="GTA VI épuisé">
+    <div class="wrap">
+      <a class="oups-pic" href="#gta6" data-oups-go><img src="img/sm/gta6-sq.jpg" alt="GTA VI, PS5 et Xbox Series" width="360" height="360" fetchpriority="high"><span>Épuisé</span></a>
+      <div><span class="oups-k">GTA VI à 40 € · Épuisé</span>
+        <h2>Oups. Vous le vouliez&nbsp;? <em>C’est trop tard.</em></h2>
+        <p>Parti plus vite qu’une voiture volée à Vice City. Désolé. Enfin… pas trop.<span class="oups-m"> La prochaine fois, on commande avant de réfléchir.</span></p></div>
+      <div class="oups-act"><a class="oups-go" href="#catalogue" data-oups-go>Les consoles en stock</a><a class="oups-me" href="mailto:contact@chezfoyo.fr?subject=Pr%C3%A9venez-moi%20%3A%20GTA%20VI">Prévenez-moi</a></div>
+    </div>
+    <button class="oups-x" type="button" aria-label="Fermer">×</button>
+  </section>
   <!-- HERO = configurateur -->
   <div class="hero">
     <div class="wrap">
@@ -1675,5 +1704,9 @@ addEventListener("load",()=>{if(matchMedia("(prefers-reduced-motion: reduce)").m
 </script>
 <script>(function(){var o=document.title;document.addEventListener("visibilitychange",function(){if(document.hidden){o=document.title;document.title="Psst… votre frigo vous attend"}else document.title=o})})();</script>
 <script>(function(){var f=document.querySelector(".fab"),y=scrollY;if(!f)return;addEventListener("scroll",function(){var n=scrollY;if(innerWidth<900)f.classList.toggle("away",n>y+4&&n>200);if(n<y-4||n<200)f.classList.remove("away");y=n},{passive:true})})();</script>
+<script>(function(){var o=document.getElementById("oups");if(!o)return;
+try{if(sessionStorage.getItem("oups-x"))o.hidden=true}catch(e){}
+o.querySelector(".oups-x").addEventListener("click",function(){o.hidden=true;try{sessionStorage.setItem("oups-x","1")}catch(e){}});
+o.querySelectorAll("[data-oups-go]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var t=document.querySelector('#filters [data-tab="3"]');if(t)t.click();setTimeout(function(){var g=document.getElementById(a.getAttribute("href")==="#gta6"?"gta6":"catalogue");if(g)g.scrollIntoView({behavior:"smooth",block:a.getAttribute("href")==="#gta6"?"center":"start"})},60)})})})();</script>
 </body>
 </html>
