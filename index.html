@@ -1790,5 +1790,16 @@ addEventListener("load",()=>{if(matchMedia("(prefers-reduced-motion: reduce)").m
 try{if(sessionStorage.getItem("oups-x"))o.hidden=true}catch(e){}
 o.querySelector(".oups-x").addEventListener("click",function(){o.hidden=true;try{sessionStorage.setItem("oups-x","1")}catch(e){}});
 o.querySelectorAll("[data-oups-go]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var t=document.querySelector('#filters [data-tab="3"]');if(t)t.click();setTimeout(function(){var g=document.getElementById(a.getAttribute("href")==="#gta6"?"gta6":"catalogue");if(g)g.scrollIntoView({behavior:"smooth",block:a.getAttribute("href")==="#gta6"?"center":"start"})},60)})})})();</script>
+<!-- INTRO VIDÉO : une fois par visite, bouton Passer, jamais pour les robots -->
+<style>#intro{position:fixed;inset:0;z-index:2147483000;background:#fff;transition:opacity .45s}#intro.off{opacity:0;pointer-events:none}#intro video{width:100%;height:100%;object-fit:cover;display:block}
+#intro .intro-x{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;font:700 15px/1 var(--font-body,sans-serif);min-height:44px;padding:0 18px;border-radius:99px;border:0;background:rgba(16,26,44,.82);color:#fff;cursor:pointer;display:flex;align-items:center;gap:8px}
+#intro .intro-x:hover{background:#101A2C}</style>
+<script>(function(){try{if(sessionStorage.getItem("foyo_intro")||matchMedia("(prefers-reduced-motion: reduce)").matches||location.hash.length>1||/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent))return;sessionStorage.setItem("foyo_intro","1")}catch(e){return}
+var f=innerWidth<innerHeight?"v":"h",o=document.createElement("div"),d=document.documentElement,done=0;o.id="intro";o.setAttribute("role","dialog");o.setAttribute("aria-label","Présentation de Foyo");
+o.innerHTML='<video muted playsinline autoplay preload="auto" poster="/video/intro-'+f+'.webp"><source src="/video/intro-'+f+'.mp4" type="video/mp4"></video><button type="button" class="intro-x">Passer l’intro <span aria-hidden="true">✕</span></button>';
+document.body.appendChild(o);d.style.overflow="hidden";var v=o.querySelector("video"),b=o.querySelector(".intro-x");
+function close(){if(done)return;done=1;o.classList.add("off");d.style.overflow="";document.removeEventListener("keydown",k);setTimeout(function(){o.remove()},500)}
+function k(e){if(e.key==="Escape")close()}
+b.onclick=close;v.onended=close;v.onerror=close;document.addEventListener("keydown",k);var pl=v.play();if(pl&&pl.catch)pl.catch(close);setTimeout(close,12000)})();</script>
 </body>
 </html>
