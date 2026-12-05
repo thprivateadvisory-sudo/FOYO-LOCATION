@@ -31,7 +31,7 @@
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Foyo","url":"https://chezfoyo.fr/","logo":"https://chezfoyo.fr/img/logo-foyo.png","email":"contact@chezfoyo.fr","contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"contact@chezfoyo.fr","areaServed":"FR","availableLanguage":"French"},"description":"Location avec option d'achat d'électroménager, TV, consoles et téléphones, packs déménagement sur mesure.","areaServed":"FR"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Foyo", "alternateName": "Chez Foyo", "url": "https://chezfoyo.fr/", "inLanguage": "fr-FR"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Puis-je acheter comptant ou payer en plusieurs fois ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Chaque appareil et chaque pack s'achète au prix affiché, livraison comprise : en une fois par carte, ou en 3 ou 4 fois avec Klarna, selon éligibilité. Le paiement se fait sur la page sécurisée de Stripe. La location avec option d'achat, payée par mois, arrive bientôt."}}, {"@type": "Question", "name": "Est-ce que je dois rendre l'appareil à la fin ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Foyo est une location avec option d'achat : vous payez l'appareil en mensualités, et à la fin vous le gardez en réglant un dernier petit montant, fixé dès la signature (par exemple 3 % du prix sur 36 mois). Le rendre reste possible si vous le souhaitez, mais ce n'est jamais une obligation."}}, {"@type": "Question", "name": "Qui peut louer chez Foyo ?", "acceptedAnswer": {"@type": "Answer", "text": "Toute personne majeure résidant en France métropolitaine, avec une pièce d'identité valide et un compte bancaire en France pour les prélèvements. Le dossier est étudié par notre partenaire financier, qui peut l'accepter ou le refuser."}}, {"@type": "Question", "name": "Combien de temps pour avoir une réponse ?", "acceptedAnswer": {"@type": "Answer", "text": "Vous envoyez votre demande en quelques minutes, depuis votre téléphone. Notre partenaire financier étudie votre dossier et vous recevez la réponse par e-mail sous 24 heures ouvrées, souvent bien plus vite."}}, {"@type": "Question", "name": "Que se passe-t-il si un appareil tombe en panne ?", "acceptedAnswer": {"@type": "Answer", "text": "Les pannes sont couvertes pendant toute la durée du contrat. Nous réparons ou remplaçons l'appareil, déplacement compris."}}, {"@type": "Question", "name": "Puis-je racheter avant la fin du contrat ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Le montant restant dû est indiqué dans votre espace client et vous pouvez solder à tout moment."}}, {"@type": "Question", "name": "La livraison est-elle comprise ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, partout en France métropolitaine. Commandez au moins 15 jours avant votre arrivée et nous livrons la veille. La reprise gratuite de votre ancien appareil équivalent s'organise avec nous après la commande."}}, {"@type": "Question", "name": "Je déménage pendant le contrat, comment faire ?", "acceptedAnswer": {"@type": "Answer", "text": "Vous gardez vos appareils et votre contrat continue. Indiquez votre nouvelle adresse dans votre espace client."}}]}]}</script>
-<style>
+<style>[hidden]{display:none!important}
 /* Mise en page : une seule colonne sur téléphone qui s'ouvre en grille 12 colonnes ; la phrase du hero est le configurateur, le "bon de livraison" à droite montre le pack en direct. */
 :root{
   --paper:#F3F4F7;
@@ -69,7 +69,9 @@ img{max-width:100%;display:block}
 /* Bandeau + header */
 .band{background:var(--ink);color:#C9D0DE;font-size:13px}
 .band .wrap{display:flex;gap:28px;justify-content:center;padding-top:8px;padding-bottom:8px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
-.band b{color:#fff;font-weight:600}@media(max-width:1440px){.band span:nth-child(5){display:none}}@media(min-width:1441px){.band span:nth-child(4){display:none}}@media(max-width:1180px){.band span:nth-child(4){display:none}}@media(max-width:900px){.band span:nth-child(3){display:none}}@media(max-width:700px){.band span:not(:first-child){display:none}}
+.band b{color:#fff;font-weight:600}@media(max-width:1440px){.band span:nth-child(5){display:none}}@media(max-width:1180px){.band span:nth-child(3){display:none}}
+@media(max-width:900px){.band .wrap{display:block;text-align:center;overflow:hidden}.band span{display:none!important}.band span.on{display:inline!important;animation:bandIn .45s ease}}
+@keyframes bandIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 header.top{position:sticky;top:0;z-index:40;background:var(--white);border-bottom:1px solid var(--rule)}
 .hbar{display:flex;align-items:center;height:68px;gap:28px}
 .hbar .logo img{height:34px;width:auto}
@@ -134,6 +136,7 @@ nav.main a:hover{color:var(--blue)}
 .vendband b{display:block;font-size:17px}.vendband span{color:var(--ink-2);font-size:15px}
 .vendband a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:#0F2A22;color:#fff;font-weight:800;text-decoration:none;white-space:nowrap}
 .vendband a:hover{background:#163D31}
+.vendtop{padding-top:22px}.vendtop .vendband{margin-top:0;background:#F1F7F3;border-color:#CFE3D6}.vendband .vk{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0F7A55;margin-bottom:4px}
 #reconditionne{scroll-margin-top:84px}
 .reco{background:#0F2A22;color:#EAF4EE;border-radius:14px;padding:28px 22px;position:relative;overflow:hidden}
 .reco>*{position:relative;z-index:1}
@@ -219,6 +222,7 @@ nav.main a:hover{color:var(--blue)}
 .end.main .label{color:var(--green)}
 .hero-note{margin-top:18px;font-size:14px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
 .hero-note span{display:flex;gap:7px;align-items:center}
+@media(max-width:899px){.hero .own{order:1}.hero h1{order:2}.hero .lead{order:3}.hero .hero-note{order:4;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:2px 0 22px;color:var(--ink-2);font-weight:600;font-size:13.5px}.hero .sentence{order:5}.hero .hero-cta{order:6}}
 .tick{width:16px;height:16px;color:var(--green);flex:none}
 
 /* Bon de livraison */
@@ -654,12 +658,12 @@ ol.tl{list-style:none;margin:0;padding:0}
   <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z M9 8a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 </svg>
 
-<div class="band"><div class="wrap">
+<div class="band"><div class="wrap" id="bandW">
+  <span><b>Livraison offerte</b> la veille de votre arrivée</span>
+  <span><b>Paiement sécurisé</b> · Apple Pay, carte, Klarna</span>
   <span><b>Payez en 3 ou 4 fois</b> avec Klarna</span>
-  <span><b>Paiement sécurisé</b> sur le site</span>
-  <span><b>Livraison</b> la veille de votre arrivée</span>
+  <span><b>14 jours</b> pour changer d’avis</span>
   <span><b>Reprise</b> de vos anciens appareils</span>
-  <span><b>Les cartons</b>, c’est vous. Le reste, c’est nous.</span>
 </div></div>
 
 <header class="top">
@@ -685,7 +689,7 @@ ol.tl{list-style:none;margin:0;padding:0}
     </div>
   </div>
   <nav class="rayons" aria-label="Rayons">
-    <a href="#packs">Packs</a><a href="#catalogue" data-tab="2">Télévisions</a><a href="#catalogue" data-tab="1">Téléphones</a><a href="#catalogue" data-tab="3">Consoles</a><a href="#catalogue" data-tab="4">Cuisine</a><a href="#catalogue" data-tab="5">Linge</a><a href="/meubles/">Meubles</a><a href="/vendre/">Vendre</a>
+    <a href="#packs">Packs</a><a href="/vendre/">Vendre</a><a href="#catalogue" data-tab="2">Télévisions</a><a href="#catalogue" data-tab="1">Téléphones</a><a href="#catalogue" data-tab="3">Consoles</a><a href="#catalogue" data-tab="4">Cuisine</a><a href="#catalogue" data-tab="5">Linge</a><a href="/meubles/">Meubles</a>
   </nav>
 </header>
 
@@ -724,16 +728,18 @@ ol.tl{list-style:none;margin:0;padding:0}
           nous serons
           <label class="slot"><span id="vPeople">deux</span><svg><use href="#i-down"/></svg>
             <select id="fPeople" aria-label="Nombre de personnes"><option value="1">une personne</option><option value="2" selected>deux</option><option value="3">trois</option><option value="4">quatre ou plus</option></select></label>
-          et je veux payer
+          <span id="bPre">et je veux payer</span>
           <label class="slot"><span id="vBudget" class="num">130 €</span><svg><use href="#i-down"/></svg>
             <select id="fBudget" aria-label="Budget mensuel"></select></label>
-          par mois.
+          <span id="bPost">par mois.</span>
         </p>
         <div class="hero-cta">
           <a class="btn btn-blue" href="#slip" id="seePack">Voir mon pack <svg class="arrow"><use href="#i-arrow"/></svg></a>
           <button class="btn btn-line" type="button" data-chat>Poser une question</button>
         </div>
         <div class="hero-note">
+          <span><svg class="tick"><use href="#i-check"/></svg>Livraison offerte</span>
+          <span><svg class="tick"><use href="#i-check"/></svg>Paiement sécurisé</span>
           <span><svg class="tick"><use href="#i-check"/></svg>Prix tout compris, sans frais cachés</span>
           <span><svg class="tick"><use href="#i-check"/></svg>14 jours pour changer d'avis</span>
         </div>
@@ -774,10 +780,13 @@ ol.tl{list-style:none;margin:0;padding:0}
 
   <div class="facts"><div class="wrap">
     <div class="fact"><b>Neuf</b><span>grandes marques, garantie légale de 2 ans</span></div>
-    <div class="fact"><b>J-1</b><span>livraison la veille de votre arrivée</span></div>
-    <div class="fact"><b class="num">3 ou 4 fois</b><span>avec Klarna, selon éligibilité</span></div>
-    <div class="fact"><b>Bientôt</b><span>la location avec option d'achat</span></div>
+    <div class="fact"><b>J-1</b><span>livraison offerte, la veille de votre arrivée</span></div>
+    <div class="fact"><b class="num">3 ou 4 fois</b><span>avec Klarna, paiement sécurisé par Stripe</span></div>
+    <div class="fact"><b class="num">14 jours</b><span>pour changer d’avis et être remboursé</span></div>
   </div></div>
+
+  <!-- VENDRE (bientôt) : visible dès le haut de page -->
+  <div class="wrap vendtop"><div class="vendband"><div><span class="vk">Bientôt · Vendre sur Foyo</span><b>Vous avez une télé qui dort dans un placard ?</b><span>Bientôt, vendez-la sur Foyo : une photo, l’IA trouve le modèle et le bon prix. Déposer sera gratuit.</span></div><a href="/vendre/">Découvrir →</a></div></div>
 
   <!-- PACKS -->
   <section class="s" id="packs">
@@ -865,7 +874,6 @@ ol.tl{list-style:none;margin:0;padding:0}
         <a class="go" href="mailto:contact@chezfoyo.fr?subject=Pr%C3%A9venez-moi%20%3A%20reconditionn%C3%A9%20Foyo">Je veux être prévenu en premier</a>
         <small>Un e-mail le jour de l’ouverture, et c’est tout. Conseil d’ami : ne traînez pas, demandez à GTA VI.</small>
       </div>
-        <div class="vendband"><div><b>Vous avez une télé qui dort dans un placard ?</b><span>Bientôt, vendez-la sur Foyo : une photo, l’IA trouve le modèle et le bon prix. Déposer sera gratuit.</span></div><a href="/vendre/">Découvrir →</a></div>
     </div>
   </section>
 
@@ -920,8 +928,8 @@ ol.tl{list-style:none;margin:0;padding:0}
   <section class="s" id="confiance">
     <div class="wrap">
       <div class="shead">
-        <h2>Louer en toute confiance</h2>
-        <p>Vous équipez votre logement avec un contrat qui vous engage : vous devez savoir à qui vous avez affaire et ce que vous signez. Voici nos engagements.</p>
+        <h2>Acheter en toute confiance</h2>
+        <p>Vous équipez votre logement : vous devez savoir à qui vous avez affaire et ce que vous achetez. Voici nos engagements.</p>
       </div>
       <div class="trust">
         <div class="tr"><svg aria-hidden="true"><use href="#i-check"/></svg><h3>Une entreprise française</h3><p>Foyo est basée à Paris, dans le 15<sup>e</sup>. Toutes nos informations légales sont dans les <button class="linkbtn" type="button" data-legal="mentions">mentions légales</button>. <a href="/qui-sommes-nous/">Qui sommes-nous ?</a></p></div>
@@ -939,14 +947,14 @@ ol.tl{list-style:none;margin:0;padding:0}
       <div class="shead"><h2>Questions fréquentes</h2><p>Si votre question n'y est pas, le conseiller y répond à toute heure.</p></div>
       <div class="faq">
         <details open><summary>Puis-je acheter comptant ou payer en plusieurs fois ?</summary><p>Oui. Chaque appareil et chaque pack s'achète au prix affiché, livraison comprise : en une fois par carte, ou en 3 ou 4 fois avec Klarna, selon éligibilité. Le paiement se fait sur la page sécurisée de Stripe. La location avec option d'achat, payée par mois, arrive bientôt.</p></details>
-        <details><summary>Est-ce que je dois rendre l'appareil à la fin ?</summary><p>Non. Foyo est une location avec option d'achat : vous payez l'appareil en mensualités, et à la fin vous le gardez en réglant un dernier petit montant, fixé dès la signature (par exemple 3 % du prix sur 36 mois). Le rendre reste possible si vous le souhaitez, mais ce n'est jamais une obligation.</p></details>
-        <details><summary>Qui peut louer chez Foyo ?</summary><p>Toute personne majeure résidant en France métropolitaine, avec une pièce d'identité valide et un compte bancaire en France pour les prélèvements. Le dossier est étudié par notre partenaire financier, qui peut l'accepter ou le refuser.</p></details>
-        <details><summary>Combien de temps pour avoir une réponse ?</summary><p>Vous envoyez votre demande en quelques minutes, depuis votre téléphone. Notre partenaire financier étudie votre dossier et vous recevez la réponse par e-mail sous 24 heures ouvrées, souvent bien plus vite.</p></details>
-        <details><summary>Que se passe-t-il si un appareil tombe en panne ?</summary><p>Les pannes sont couvertes pendant toute la durée du contrat. Nous réparons ou remplaçons l'appareil, déplacement compris.</p></details>
-        <details><summary>Puis-je racheter avant la fin du contrat ?</summary><p>Oui. Le montant restant dû est indiqué dans votre espace client et vous pouvez solder à tout moment.</p></details>
+        <details><summary>Que se passe-t-il si un appareil tombe en panne ?</summary><p>Vos appareils sont neufs et couverts par la garantie légale de conformité de 2 ans. En cas de panne, écrivez-nous à <a href="mailto:contact@chezfoyo.fr">contact@chezfoyo.fr</a> : nous organisons la réparation ou le remplacement.</p></details>
         <details><summary>Vous montez aussi les cartons ?</summary><p>Non. On livre vos appareils à la bonne adresse, à la bonne date. Les cartons, on vous laisse ce plaisir.</p></details>
         <details><summary>La livraison est-elle comprise ?</summary><p>Oui, partout en France métropolitaine. Commandez au moins 15 jours avant votre arrivée et nous livrons la veille. La reprise gratuite de votre ancien appareil équivalent s'organise avec nous après la commande.</p></details>
-        <details><summary>Je déménage pendant le contrat, comment faire ?</summary><p>Vous gardez vos appareils et votre contrat continue. Indiquez votre nouvelle adresse dans votre espace client.</p></details>
+        <details><summary>Location (bientôt) : est-ce que je dois rendre l'appareil à la fin ?</summary><p>Non. Foyo est une location avec option d'achat : vous payez l'appareil en mensualités, et à la fin vous le gardez en réglant un dernier petit montant, fixé dès la signature (par exemple 3 % du prix sur 36 mois). Le rendre reste possible si vous le souhaitez, mais ce n'est jamais une obligation.</p></details>
+        <details><summary>Location (bientôt) : qui peut louer chez Foyo ?</summary><p>Toute personne majeure résidant en France métropolitaine, avec une pièce d'identité valide et un compte bancaire en France pour les prélèvements. Le dossier est étudié par notre partenaire financier, qui peut l'accepter ou le refuser.</p></details>
+        <details><summary>Location (bientôt) : combien de temps pour avoir une réponse ?</summary><p>Vous envoyez votre demande en quelques minutes, depuis votre téléphone. Notre partenaire financier étudie votre dossier et vous recevez la réponse par e-mail sous 24 heures ouvrées, souvent bien plus vite.</p></details>
+        <details><summary>Location (bientôt) : puis-je racheter avant la fin du contrat ?</summary><p>Oui. Le montant restant dû est indiqué dans votre espace client et vous pouvez solder à tout moment.</p></details>
+        <details><summary>Location (bientôt) : je déménage pendant le contrat, comment faire ?</summary><p>Vous gardez vos appareils et votre contrat continue. Indiquez votre nouvelle adresse dans votre espace client.</p></details>
       </div>
     </div>
   </section>
@@ -1137,7 +1145,10 @@ function buildPack(o){
 const SIZE_TXT={1:"studio",2:"T2",3:"T3",4:"T4 et plus"};
 const PEOPLE_TXT={1:"une personne",2:"deux",3:"trois",4:"quatre ou plus"};
 function initHero(){
-  const b=$("fBudget");for(let v=40;v<=250;v+=10){const o=document.createElement("option");o.value=v;o.textContent=v+" €";if(v===130)o.selected=true;b.appendChild(o)}
+  const b=$("fBudget");
+  if(!CONFIG.LOA){$("bPre").textContent="avec un budget de";$("bPost").textContent="au total.";b.setAttribute("aria-label","Budget total");
+    for(let v=500;v<=6000;v+=250){const o=document.createElement("option");o.value=v;o.textContent=eur(v);if(v===2500)o.selected=true;b.appendChild(o)}}
+  else for(let v=40;v<=250;v+=10){const o=document.createElement("option");o.value=v;o.textContent=v+" €";if(v===130)o.selected=true;b.appendChild(o)}
   const d=addDays(new Date(),24);S.date=d;$("fDate").value=d.toISOString().slice(0,10);
   $("fDate").min=addDays(new Date(),LEAD+1).toISOString().slice(0,10);
   const on=()=>{S.locked=false;readHero();renderSlip();renderTimeline()};
@@ -1146,14 +1157,14 @@ function initHero(){
 }
 function readHero(){
   const dv=$("fDate").value;if(dv){const d=new Date(dv+"T12:00:00");if(!isNaN(d))S.date=d}
-  S.type=$("fType").value;S.size=+$("fSize").value;S.people=+$("fPeople").value;S.budget=+$("fBudget").value;
+  S.type=$("fType").value;S.size=+$("fSize").value;S.people=+$("fPeople").value;S.budget=CONFIG.LOA?+$("fBudget").value:+$("fBudget").value*COEF[24];
   $("vDate").textContent=fdate(S.date,{day:"numeric",month:"long"});
   $("vType").textContent=S.type==="maison"?"une maison":"un appartement";
-  $("vSize").textContent=SIZE_TXT[S.size];$("vPeople").textContent=PEOPLE_TXT[S.people];$("vBudget").textContent=S.budget+" €";
+  $("vSize").textContent=SIZE_TXT[S.size];$("vPeople").textContent=PEOPLE_TXT[S.people];$("vBudget").textContent=eur(+$("fBudget").value);
 }
 function syncHero(){
   $("fType").value=S.type;$("fSize").value=S.size;$("fPeople").value=S.people;
-  const b=$("fBudget");if(![...b.options].some(o=>+o.value===S.budget)){const o=document.createElement("option");o.value=S.budget;o.textContent=S.budget+" €";b.appendChild(o)}b.value=S.budget;
+  const b=$("fBudget"),bv=CONFIG.LOA?S.budget:Math.max(250,Math.round(S.budget/COEF[24]/250)*250);if(![...b.options].some(o=>+o.value===bv)){const o=document.createElement("option");o.value=bv;o.textContent=CONFIG.LOA?bv+" €":eur(bv);b.appendChild(o)}b.value=bv;
   if(S.date)$("fDate").value=S.date.toISOString().slice(0,10);
   document.querySelectorAll("#prio .chip").forEach(c=>c.setAttribute("aria-pressed",S.prio.includes(c.dataset.p)));
   readHero();
@@ -1166,10 +1177,10 @@ function renderSlip(){
   const st=$("slipStamp"),ok=t<=S.budget+.01;st.className="stamp"+(ok?"":" over");st.textContent=ok?"Dans votre budget":`Dès ${Math.ceil(t)} €`;
   $("slipDeliv").textContent=fdate(livr(S.date));
   $("slipHome").textContent=`${S.type==="maison"?"Maison":"Appartement"} ${SIZE_TXT[S.size]}, ${S.people>=4?"4+":S.people} pers.`;
-  $("slipLines").innerHTML=S.pack.map(id=>{const p=BY[id];return `<div class="sl"><span class="pic">${pic(p)}</span><span class="n">${esc(p.name)}<small>${CAT[p.cat]} · <button class="chg" type="button" data-swap="${id}">Changer</button></small></span><span class="p num">${eur(monthly(p.price,d))}</span></div>`}).join("");
+  $("slipLines").innerHTML=S.pack.map(id=>{const p=BY[id];return `<div class="sl"><span class="pic">${pic(p)}</span><span class="n">${esc(p.name)}<small>${CAT[p.cat]} · <button class="chg" type="button" data-swap="${id}">Changer</button></small></span><span class="p num">${eur(LOA?monthly(p.price,d):p.price)}</span></div>`}).join("");
   $("slipTotal").innerHTML=`${eur(t)}<small> /mois</small>`;
   $("slipCost").innerHTML=`${S.pack.length} appareils · total ${eur(Math.round(t*d))} sur ${d} mois<br>puis tout est à vous pour ${eur(Math.round(r))}`;
-  if(!LOA){$("slipTotal").innerHTML=eur(sumP(S.pack));$("slipCost").innerHTML=`${S.pack.length} appareils, livraison comprise<br>en 3 ou 4 fois avec Klarna · location dès ${eur(sumM(S.pack,36))}/mois bientôt`}
+  if(!LOA){const T=sumP(S.pack),B=+$("fBudget").value;st.className="stamp"+(T<=B?"":" over");st.textContent=T<=B?"Dans votre budget":`Dès ${eur(T)}`;$("slipTotal").innerHTML=eur(T);$("slipCost").innerHTML=`${S.pack.length} appareils, livraison comprise<br>en 3 ou 4 fois avec Klarna · location dès ${eur(sumM(S.pack,36))}/mois bientôt`}
 }
 function swapPanel(id){
   const p=BY[id],alts=P.filter(x=>x.cat===p.cat).sort((a,b)=>a.price-b.price);
@@ -1377,7 +1388,7 @@ $("cmpGo").onclick=()=>compare(S.cmp);
 $("cartBtn").onclick=openCart;
 $("rentPack").onclick=()=>{S.cart=[];addCart(S.pack,true);if(!LOA){if(canPay(S.cart)){location.hash=payHref(S.cart);return}openCart();return}checkout()};
 if(!LOA){$("rentPack").textContent="Acheter ce pack";$("durs").hidden=true;$("slipTotal").previousElementSibling.textContent="À l’achat"}
-$("askPack").onclick=()=>{openChat();send(`J'emménage le ${fdate(S.date,{day:"numeric",month:"long"})} dans ${S.type==="maison"?"une maison":"un appartement"} ${S.size===1?"studio":"T"+S.size}, ${S.people} personnes, budget ${S.budget} € par mois. Que me conseillez-vous ?`)};
+$("askPack").onclick=()=>{openChat();send(`J'emménage le ${fdate(S.date,{day:"numeric",month:"long"})} dans ${S.type==="maison"?"une maison":"un appartement"} ${S.size===1?"studio":"T"+S.size}, ${S.people} personnes, budget ${LOA?S.budget+" € par mois":eur(+$("fBudget").value)+" au total"}. Que me conseillez-vous ?`)};
 
 /* =========================================================
    CONSEILLER
@@ -1804,7 +1815,7 @@ function route(){
   const mm=location.hash.match(/^#produit\/([\w-]+)$/);const p=mm&&BY[mm[1]];
   $("top").hidden=!!p;$("pp").hidden=!p;
   if(p){if(PP.id!==p.id){PP.id=p.id;PP.c=0;const sc=S.col[p.id];if(sc&&COL[p.id]){const k=COL[p.id].findIndex(c=>c[0]===sc);if(k>-1)PP.c=k}}
-    renderPP();document.title=`${p.brand} ${p.name} en location | Foyo`;window.scrollTo(0,0);return}
+    renderPP();document.title=`${p.brand} ${p.name}${LOA?" en location":""} | Foyo`;window.scrollTo(0,0);return}
   document.title=TITLE0;PP.id=null;
   const lg={"#mentions-legales":"mentions","#conditions-de-vente":"cgv","#conditions-de-location":"cgl","#confidentialite":"rgpd"}[location.hash];if(lg){legal(lg);return} // liens directs depuis les autres pages
   const t=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();
@@ -1904,6 +1915,8 @@ tree.addEventListener("click",act);function act(e){var b=e.target.closest(".sp-b
 var lt=0;sec.addEventListener("touchend",function(e){var n=Date.now();if(n-lt<450&&!e.target.closest("button"))e.preventDefault();lt=n},{passive:false});
 rs.addEventListener("click",function(){balls.forEach(function(b){b.classList.remove("fall");b.style.transform=""});left=balls.slice();shuffle();rs.hidden=true;go.hidden=true;say("8 boules à faire tomber","C’est reparti. Le sapin a retrouvé le moral.")});
 })();</script>
+<script>(function(){var w=document.getElementById("bandW");if(!w)return;var a=w.querySelectorAll("span"),i=0;a[0].classList.add("on");
+setInterval(function(){if(innerWidth>900||document.hidden)return;a[i].classList.remove("on");i=(i+1)%a.length;a[i].classList.add("on")},3200)})();</script>
 <!-- INTRO VIDÉO : à chaque arrivée, bouton Passer, jamais pour les robots -->
 <style>#intro{position:fixed;inset:0;z-index:2147483000;background:#fff;transition:opacity .45s}#intro.off{opacity:0;pointer-events:none}#intro video{width:100%;height:100%;object-fit:cover;display:block}
 #intro .intro-x{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;font:700 15px/1 var(--font-body,sans-serif);min-height:44px;padding:0 18px;border-radius:99px;border:0;background:rgba(16,26,44,.82);color:#fff;cursor:pointer;display:flex;align-items:center;gap:8px}
