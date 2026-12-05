@@ -113,6 +113,14 @@ nav.main a:hover{color:var(--blue)}
 .sp-ball::before{content:"";position:absolute;left:50%;top:-5px;width:8px;height:6px;margin-left:-4px;background:#C9A227;border-radius:2px}
 .sp-ball.fall{transition:transform .8s cubic-bezier(.55,.05,.85,.35)}
 .sp-floor{position:absolute;left:8%;right:8%;bottom:2px;height:10px;border-radius:50%;background:rgba(255,255,255,.12)}
+#sapin.sp-ov{position:fixed;inset:0;z-index:2147482000;margin:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:center;padding:calc(env(safe-area-inset-top) + 72px) 0 calc(env(safe-area-inset-bottom) + 24px);transition:opacity .4s}
+#sapin.sp-ov>.wrap{width:100%}
+#sapin.off{opacity:0;pointer-events:none}
+.sp-skip{position:fixed;top:max(16px,env(safe-area-inset-top));right:16px;z-index:2;font:700 15px/1 var(--font-body);min-height:44px;padding:0 18px;border-radius:99px;border:0;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:flex;align-items:center;gap:8px}
+.sp-skip:hover{background:rgba(255,255,255,.26)}
+.sp-go{margin:14px 0 0 10px;font:700 15px/1 var(--font-body);min-height:44px;padding:0 20px;border-radius:99px;border:0;background:#FFC93C;color:#101A2C;cursor:pointer}
+@media(max-width:899px){#sapin.sp-ov{align-items:flex-start}#sapin .sp-grid{gap:16px}#sapin h2{font-size:26px;margin:6px 0 8px}#sapin .sp-txt>p{font-size:15px;margin:0}.sp-stage{height:min(380px,42vh)}.sp-tree{height:min(360px,40vh);width:min(300px,33.3vh)}.sp-joke{min-height:96px;padding:14px 16px}.sp-joke p{font-size:16px}}
+@media(max-width:899px) and (max-height:760px){#sapin.sp-ov{padding-top:calc(env(safe-area-inset-top) + 64px)}#sapin h2{font-size:22px}#sapin .sp-txt>p{font-size:13.5px;line-height:1.4}.sp-stage{height:34vh}.sp-tree{height:32vh;width:26.7vh}.sp-joke{min-height:84px;padding:12px 14px}.sp-joke p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.sp-tree.shake{animation:none}.sp-ball,.sp-ball.fall{transition:none}}
 .rayons{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .rayons::-webkit-scrollbar{display:none}
@@ -787,7 +795,8 @@ ol.tl{list-style:none;margin:0;padding:0}
 
   <!-- CATALOGUE -->
   <!-- SAPIN DE NOËL : jeu saisonnier (1er décembre au 6 janvier), une blague par boule -->
-  <section class="s sapin" id="sapin" hidden aria-labelledby="sapinT">
+  <section class="s sapin" id="sapin" hidden role="dialog" aria-modal="true" aria-labelledby="sapinT">
+    <button class="sp-skip" type="button" id="spSkip">Flemme de jouer <span aria-hidden="true">✕</span></button>
     <div class="wrap sp-grid">
       <div class="sp-txt">
         <span class="sp-k">Le sapin Foyo</span>
@@ -796,7 +805,7 @@ ol.tl{list-style:none;margin:0;padding:0}
       </div>
       <div class="sp-out">
         <div class="sp-joke" id="spJoke" aria-live="polite"><span class="sp-n" id="spN">8 boules à faire tomber</span><p id="spTxt">Allez-y, il ne mord pas.</p></div>
-        <button class="sp-reset" type="button" id="spReset" hidden>Raccrocher les boules</button>
+        <button class="sp-reset" type="button" id="spReset" hidden>Raccrocher les boules</button><button class="sp-go" type="button" id="spGo" hidden>Aller sur le site</button>
       </div>
       <div class="sp-stage">
         <button class="sp-tree" type="button" id="spTree" aria-label="Secouer le sapin">
@@ -1856,8 +1865,14 @@ try{if(sessionStorage.getItem("oups-x"))o.hidden=true}catch(e){}
 o.querySelector(".oups-x").addEventListener("click",function(){o.hidden=true;try{sessionStorage.setItem("oups-x","1")}catch(e){}});
 o.querySelectorAll("[data-oups-go]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var t=document.querySelector('#filters [data-tab="3"]');if(t)t.click();setTimeout(function(){var g=document.getElementById(a.getAttribute("href")==="#gta6"?"gta6":"catalogue");if(g)g.scrollIntoView({behavior:"smooth",block:a.getAttribute("href")==="#gta6"?"center":"start"})},60)})})})();</script>
 <script>/* Sapin de Noël : une blague par boule, visible du 1er décembre au 6 janvier */
-(function(){var d=new Date(),on=d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6);if(!on&&!/[?&]sapin\b/.test(location.search))return;
-var sec=document.getElementById("sapin");if(!sec)return;sec.hidden=false;
+(function(){var d=new Date(),on=d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6),force=/[?&]sapin\b/.test(location.search);if(!on&&!force)return;
+var sec=document.getElementById("sapin");if(!sec)return;var de=document.documentElement,shown=0;
+function hide(){sec.classList.add("off");de.style.overflow="";document.removeEventListener("keydown",esc);setTimeout(function(){sec.hidden=true},400)}
+function esc(e){if(e.key==="Escape")hide()}
+/* Le sapin arrive juste après l'intro (une fois par visite), ou directement avec ?sapin */
+window.foyoSapin=function(){if(shown)return;shown=1;document.body.appendChild(sec);sec.classList.add("sp-ov");sec.hidden=false;de.style.overflow="hidden";document.addEventListener("keydown",esc);document.getElementById("spSkip").focus({preventScroll:true})};
+document.getElementById("spSkip").onclick=hide;var go=document.getElementById("spGo");go.onclick=hide;
+if(force&&!/[?&]intro\b/.test(location.search))window.foyoSapin();
 var J=["Pourquoi le frigo est toujours invité au réveillon ? Parce qu’il garde la tête froide quand on parle politique.",
 "Le Père Noël passe par la cheminée. Nous, on passe par la porte. C’est moins salissant.",
 "Cette année, demandez un lave-vaisselle au Père Noël. Le 25 au soir, devant la pile d’assiettes, vous nous remercierez.",
@@ -1877,12 +1892,12 @@ function drop(b){var i=left.indexOf(b);if(i<0)return;left.splice(i,1);
   var st=tree.parentNode.getBoundingClientRect(),r=b.getBoundingClientRect(),dy=st.bottom-r.bottom-6-Math.random()*10,dx=(Math.random()*60-30);
   b.classList.add("fall");b.style.transform="translate("+dx+"px,"+dy+"px) rotate("+(Math.random()*240-120)+"deg)";
   var j=jokes[k++%jokes.length];
-  if(!left.length){say("Plus une seule boule !","Le sapin est tout nu. Il est un peu vexé. "+j);rs.hidden=false}
+  if(!left.length){say("Plus une seule boule !","Le sapin est tout nu. Il est un peu vexé. "+j);rs.hidden=false;go.hidden=false;setTimeout(function(){go.scrollIntoView({block:"nearest",behavior:"smooth"})},300)}
   else say(left.length+(left.length>1?" boules restantes":" boule restante"),j)}
 tree.addEventListener("click",function(e){var b=e.target.closest(".sp-ball");tree.classList.remove("shake");void tree.offsetWidth;tree.classList.add("shake");
   if(!left.length){say("Plus de boules","Elles sont toutes par terre. Raccrochez-les pour recommencer.");return}
   drop(b&&left.indexOf(b)>=0?b:left[Math.floor(Math.random()*left.length)])});
-rs.addEventListener("click",function(){balls.forEach(function(b){b.classList.remove("fall");b.style.transform=""});left=balls.slice();shuffle();rs.hidden=true;say("8 boules à faire tomber","C’est reparti. Le sapin a retrouvé le moral.")});
+rs.addEventListener("click",function(){balls.forEach(function(b){b.classList.remove("fall");b.style.transform=""});left=balls.slice();shuffle();rs.hidden=true;go.hidden=true;say("8 boules à faire tomber","C’est reparti. Le sapin a retrouvé le moral.")});
 })();</script>
 <!-- INTRO VIDÉO : une fois par visite, bouton Passer, jamais pour les robots -->
 <style>#intro{position:fixed;inset:0;z-index:2147483000;background:#fff;transition:opacity .45s}#intro.off{opacity:0;pointer-events:none}#intro video{width:100%;height:100%;object-fit:cover;display:block}
@@ -1893,7 +1908,7 @@ var nd=new Date(),noel=(nd.getMonth()===11)||(nd.getMonth()===0&&nd.getDate()<=6
 var v=document.createElement("video");v.muted=true;v.defaultMuted=true;v.playsInline=true;v.autoplay=true;v.preload="auto";["muted","playsinline","webkit-playsinline","autoplay"].forEach(function(a){v.setAttribute(a,"")});v.poster="/video/intro-"+f+".webp";v.src="/video/intro-"+f+".mp4";
 var b=document.createElement("button");b.type="button";b.className="intro-x";b.innerHTML='Passer l’intro <span aria-hidden="true">✕</span>';o.appendChild(v);o.appendChild(b);
 document.body.appendChild(o);d.style.overflow="hidden";
-function close(){if(done)return;done=1;o.classList.add("off");d.style.overflow="";document.removeEventListener("keydown",k);setTimeout(function(){o.remove()},500)}
+function close(){if(done)return;done=1;o.classList.add("off");d.style.overflow="";if(noel&&window.foyoSapin)window.foyoSapin();document.removeEventListener("keydown",k);setTimeout(function(){o.remove()},500)}
 function k(e){if(e.key==="Escape")close()}
 b.onclick=close;v.onended=close;v.onerror=close;document.addEventListener("keydown",k);var pl=v.play();if(pl&&pl.catch)pl.catch(close);v.addEventListener("playing",function(){try{sessionStorage.setItem("foyo_intro","1")}catch(e){}});setTimeout(function(){if(!(v.currentTime>0))close()},6000);setTimeout(close,16000)})();</script>
 </body>
