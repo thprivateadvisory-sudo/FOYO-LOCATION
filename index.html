@@ -1905,7 +1905,9 @@ rs.addEventListener("click",function(){balls.forEach(function(b){b.classList.rem
 #intro .intro-x:hover{background:#101A2C}
 #intro .intro-play{position:absolute;left:50%;top:66%;white-space:nowrap;transform:translate(-50%,-50%);display:none;align-items:center;gap:10px;font:800 18px/1 var(--font-body,sans-serif);min-height:60px;padding:0 28px;border-radius:99px;border:0;background:#183BCC;color:#fff;cursor:pointer;box-shadow:0 10px 30px rgba(16,26,44,.3)}
 #intro.tap .intro-play{display:flex}</style>
-<script>(function(){var force=/[?&]intro\b/.test(location.search);try{if(!force&&(sessionStorage.getItem("foyo_intro")||location.hash.length>1||/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)))return}catch(e){return}
+<script>(function(){var force=/[?&]intro\b/.test(location.search);/* À chaque arrivée sur le site (adresse tapée, Google, lien) ; pas quand on navigue déjà dans Foyo */
+var ref="";try{ref=new URL(document.referrer).host}catch(e){}
+try{if(!force&&(ref===location.host||location.hash.length>1||/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)))return}catch(e){return}
 var nd=new Date(),noel=(nd.getMonth()===11)||(nd.getMonth()===0&&nd.getDate()<=6),f=(noel?"noel-":"")+(innerWidth<innerHeight?"v":"h"),o=document.createElement("div"),d=document.documentElement,done=0;o.id="intro";o.setAttribute("role","dialog");o.setAttribute("aria-label","Présentation de Foyo");
 var v=document.createElement("video");v.muted=true;v.defaultMuted=true;v.playsInline=true;v.autoplay=true;v.preload="auto";["muted","playsinline","webkit-playsinline","autoplay"].forEach(function(a){v.setAttribute(a,"")});v.poster="/video/intro-"+f+".webp";v.src="/video/intro-"+f+".mp4";
 var b=document.createElement("button");b.type="button";b.className="intro-x";b.innerHTML='Passer l’intro <span aria-hidden="true">✕</span>';var pb=document.createElement("button");pb.type="button";pb.className="intro-play";pb.innerHTML='<span aria-hidden="true">▶</span> Lancer l’intro';o.appendChild(v);o.appendChild(pb);o.appendChild(b);
@@ -1915,8 +1917,8 @@ function k(e){if(e.key==="Escape")close()}
 /* Si la lecture auto est bloquée (mode économie d'énergie, appli Google, réseau lent) : on ne ferme pas, on propose « Lancer l'intro » */
 var started=0,tapped=0;function needTap(){if(!done&&!started)o.classList.add("tap")}
 pb.onclick=function(){tapped=1;o.classList.remove("tap");var q=v.play();if(q&&q.catch)q.catch(close)};
-b.onclick=close;v.onended=close;v.onerror=close;document.addEventListener("keydown",k);var pl=v.play();if(pl&&pl.catch)pl.catch(needTap);
-v.addEventListener("playing",function(){o.classList.remove("tap");if(started)return;started=1;try{sessionStorage.setItem("foyo_intro","1")}catch(e){}setTimeout(close,16000)});
+b.onclick=close;v.onended=close;v.onerror=function(){if(noel&&v.src.indexOf("noel-")>0){v.poster=v.poster.replace("noel-","");v.src=v.src.replace("noel-","");var q=v.play();if(q&&q.catch)q.catch(needTap)}else close()};document.addEventListener("keydown",k);var pl=v.play();if(pl&&pl.catch)pl.catch(needTap);
+v.addEventListener("playing",function(){o.classList.remove("tap");if(started)return;started=1;setTimeout(close,16000)});
 setTimeout(function(){if(!(v.currentTime>0))needTap()},3500);setTimeout(function(){if(!started&&!tapped)close()},25000)})();</script>
 </body>
 </html>
