@@ -115,7 +115,7 @@ nav.main a:hover{color:var(--blue)}
 .sp-floor{position:absolute;left:8%;right:8%;bottom:2px;height:10px;border-radius:50%;background:rgba(255,255,255,.12)}
 #sapin.sp-ov{position:fixed;inset:0;z-index:2147482000;margin:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;display:flex;align-items:center;padding:calc(env(safe-area-inset-top) + 72px) 0 calc(env(safe-area-inset-bottom) + 24px);transition:opacity .4s}
 #sapin.sp-ov>.wrap{width:100%}
-#sapin,#sapin button{touch-action:manipulation}.sp-stage,.sp-tree{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#sapin,#sapin *{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #sapin.off{opacity:0;pointer-events:none}
 .sp-skip{position:fixed;top:max(16px,env(safe-area-inset-top));right:16px;z-index:2;font:700 15px/1 var(--font-body);min-height:44px;padding:0 18px;border-radius:99px;border:0;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:flex;align-items:center;gap:8px}
 .sp-skip:hover{background:rgba(255,255,255,.26)}
@@ -1868,10 +1868,11 @@ o.querySelectorAll("[data-oups-go]").forEach(function(a){a.addEventListener("cli
 <script>/* Sapin de Noël : une blague par boule, visible du 1er décembre au 6 janvier */
 (function(){var d=new Date(),on=d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6),force=/[?&]sapin\b/.test(location.search);if(!on&&!force)return;
 var sec=document.getElementById("sapin");if(!sec)return;var de=document.documentElement,shown=0;
-function hide(){sec.classList.add("off");de.style.overflow="";document.removeEventListener("keydown",esc);setTimeout(function(){sec.hidden=true},400)}
+var vp=document.querySelector("meta[name=viewport]"),vp0=vp&&vp.content;
+function hide(){sec.classList.add("off");de.style.overflow="";if(vp)vp.content=vp0;document.removeEventListener("keydown",esc);setTimeout(function(){sec.hidden=true},400)}
 function esc(e){if(e.key==="Escape")hide()}
 /* Le sapin arrive juste après l'intro (une fois par visite), ou directement avec ?sapin */
-window.foyoSapin=function(){if(shown)return;shown=1;document.body.appendChild(sec);sec.classList.add("sp-ov");sec.hidden=false;de.style.overflow="hidden";document.addEventListener("keydown",esc);document.getElementById("spSkip").focus({preventScroll:true})};
+window.foyoSapin=function(){if(shown)return;shown=1;if(vp)vp.content=vp0+", maximum-scale=1";document.body.appendChild(sec);sec.classList.add("sp-ov");sec.hidden=false;de.style.overflow="hidden";document.addEventListener("keydown",esc);document.getElementById("spSkip").focus({preventScroll:true})};
 document.getElementById("spSkip").onclick=hide;var go=document.getElementById("spGo");go.onclick=hide;
 if(force&&!/[?&]intro\b/.test(location.search))window.foyoSapin();
 var J=["Pourquoi le frigo est toujours invité au réveillon ? Parce qu’il garde la tête froide quand on parle politique.",
@@ -1895,9 +1896,12 @@ function drop(b){var i=left.indexOf(b);if(i<0)return;left.splice(i,1);
   var j=jokes[k++%jokes.length];
   if(!left.length){say("Plus une seule boule !","Le sapin est tout nu. Il est un peu vexé. "+j);rs.hidden=false;go.hidden=false;setTimeout(function(){go.scrollIntoView({block:"nearest",behavior:"smooth"})},300)}
   else say(left.length+(left.length>1?" boules restantes":" boule restante"),j)}
-tree.addEventListener("click",function(e){var b=e.target.closest(".sp-ball");tree.classList.remove("shake");void tree.offsetWidth;tree.classList.add("shake");
+tree.addEventListener("touchstart",function(e){e.preventDefault();act(e)},{passive:false});
+tree.addEventListener("click",act);function act(e){var b=e.target.closest(".sp-ball");tree.classList.remove("shake");void tree.offsetWidth;tree.classList.add("shake");
   if(!left.length){say("Plus de boules","Elles sont toutes par terre. Raccrochez-les pour recommencer.");return}
-  drop(b&&left.indexOf(b)>=0?b:left[Math.floor(Math.random()*left.length)])});
+  drop(b&&left.indexOf(b)>=0?b:left[Math.floor(Math.random()*left.length)])}
+/* iPhone : un 2e appui rapide ailleurs sur l'écran du sapin ne zoome pas */
+var lt=0;sec.addEventListener("touchend",function(e){var n=Date.now();if(n-lt<450&&!e.target.closest("button"))e.preventDefault();lt=n},{passive:false});
 rs.addEventListener("click",function(){balls.forEach(function(b){b.classList.remove("fall");b.style.transform=""});left=balls.slice();shuffle();rs.hidden=true;go.hidden=true;say("8 boules à faire tomber","C’est reparti. Le sapin a retrouvé le moral.")});
 })();</script>
 <!-- INTRO VIDÉO : à chaque arrivée, bouton Passer, jamais pour les robots -->
