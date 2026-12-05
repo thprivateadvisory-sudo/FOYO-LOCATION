@@ -59,10 +59,18 @@ export default {
           { display_name: "Foyo", background_color: "#FFFFFF", button_color: "#183BCC", border_style: "rounded" },
           null,
         ];
+        /* Moyens de paiement Foyo : carte (avec Apple Pay et Google Pay) et Klarna. Pas de Link, Amazon Pay
+           ni moyens étrangers (Bancontact, EPS…), qui encombrent le paiement. Repli sur les réglages Stripe si refusé. */
         let s, last;
-        for (const look of LOOKS) {
-          try { s = await stripe(env, "POST", "checkout/sessions", look ? { ...params, branding_settings: look } : params); break; }
-          catch (e) { last = e; console.log("Habillage refusé :", e.message); }
+        for (const pm of [["card", "klarna"], null]) {
+          for (const look of LOOKS) {
+            const p = { ...params };
+            if (pm) p.payment_method_types = pm;
+            if (look) p.branding_settings = look;
+            try { s = await stripe(env, "POST", "checkout/sessions", p); break; }
+            catch (e) { last = e; console.log("Réglage refusé :", e.message); }
+          }
+          if (s) break;
         }
         if (!s) throw last;
         return json(req, { clientSecret: s.client_secret });
