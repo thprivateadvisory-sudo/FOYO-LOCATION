@@ -4,6 +4,7 @@
      = clé restreinte Stripe avec « Checkout Sessions : écriture » (rien d'autre).
    - Le catalogue ci-dessous (PRIX) est écrit par seo/stripe.js : seuls ces prix peuvent être vendus,
      le navigateur ne choisit jamais un montant.
+   adaptive_pricing désactivé : paiement en euros uniquement.
    Routes : POST /session {items:[{id,color}], date}  ->  {clientSecret}
             GET  /statut?id=cs_...                     ->  {status, email}                         */
 const SITE = "https://chezfoyo.fr";
@@ -38,7 +39,7 @@ export default {
         const dateFr = date ? date.split("-").reverse().join("/") : "";
         const meta = { site: "chezfoyo.fr", articles: [...qty].map(([id, q]) => q > 1 ? `${id}x${q}` : id).join(",").slice(0, 500), coloris: colors.join(" | ").slice(0, 500), date_souhaitee: date };
         const s = await stripe(env, "POST", "checkout/sessions", {
-          ui_mode: "embedded_page", mode: "payment", locale: "fr",
+          ui_mode: "embedded_page", mode: "payment", locale: "fr", adaptive_pricing: { enabled: false },
           return_url: `${SITE}/merci/?commande={CHECKOUT_SESSION_ID}`,
           line_items: [...qty].map(([id, q]) => ({ price: PRIX[id].price, quantity: q })),
           shipping_address_collection: { allowed_countries: ["FR"] },
