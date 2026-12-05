@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="/verrou.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vends ton produit : une photo, un prix, c'est en vente | Foyo</title>
+<meta name="description" content="Vendez votre télé, votre téléphone, votre console ou votre électroménager sur Foyo. Une photo, l'IA reconnaît le produit et vous propose le bon prix. Déposer une annonce est gratuit.">
+<link rel="canonical" href="https://chezfoyo.fr/vendre/">
+<meta property="og:title" content="Vends ton produit sur Foyo">
+<meta property="og:description" content="Une photo, un prix juste, et Foyo s'occupe du reste. Déposer une annonce est gratuit.">
+<meta property="og:url" content="https://chezfoyo.fr/vendre/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pages.css">
+<style>
+:root{--mint:#7CE0AA;--forest:#0F2A22;--sun:#FFC83D;--red:#B42318}
+.v-hero{background:var(--forest);color:#EAF4EE;padding:44px 0 52px;position:relative;overflow:hidden}
+.v-hero::after{content:"";position:absolute;right:-90px;top:-70px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(124,224,170,.18),transparent 65%);pointer-events:none}
+.v-hero .wrap{position:relative;z-index:1}
+.v-new{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 14px 6px 6px;font-size:13.5px;font-weight:600;color:#D6E8DE}
+.v-new b{background:var(--sun);color:#3A2A00;border-radius:999px;padding:2px 9px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.v-kick{margin:22px 0 0;font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mint)}
+.v-hero h1{color:#fff;font-size:clamp(36px,6.2vw,68px);line-height:1;letter-spacing:-.035em;margin-top:10px;max-width:14ch}
+.v-hero h1 span{color:var(--mint)}
+.v-hero .lead{color:#C9DDD2;font-size:clamp(17px,2.1vw,20px);max-width:600px;margin-top:16px}
+.v-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.v-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 24px;border-radius:12px;font:800 17px/1 var(--font-body);text-decoration:none;border:0;cursor:pointer}
+.v-btn.go{background:var(--mint);color:var(--forest)}.v-btn.go:hover{background:#9BEABF}
+.v-btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}.v-btn.ghost:hover{border-color:#fff}
+.v-free{margin-top:14px;font-size:14px;color:#9FC2AF}
+.v-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px;max-width:760px}
+.v-steps div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px}
+.v-steps b{display:block;font-family:var(--font-display);font-size:28px;color:var(--mint);line-height:1}
+.v-steps strong{display:block;color:#fff;margin-top:8px;font-size:16px}
+.v-steps span{font-size:13.5px;color:#B5CEC1}
+@media(max-width:560px){.v-steps{grid-template-columns:1fr}.v-steps div{display:grid;grid-template-columns:44px 1fr;align-items:center;column-gap:8px}.v-steps strong{margin:0}.v-steps span{grid-column:2}}
+.v-quips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.v-quips p{margin:0;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px 16px;font-weight:700;font-size:15px;flex:1 1 260px}
+.v-quips p span{display:block;font-weight:500;color:var(--muted);font-size:13.5px;margin-top:2px}
+.v-grid{display:grid;gap:30px;align-items:center}
+@media(min-width:960px){.v-grid{grid-template-columns:1fr 360px}}
+.v-demo{display:none;position:relative}
+@media(min-width:960px){.v-demo{display:block}}
+.v-demo .card{background:#fff;color:var(--ink);border-radius:18px;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(2deg)}
+.v-demo .card img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#F3F4F7;border-radius:12px}
+.v-demo .tag{position:absolute;top:-12px;left:-14px;background:var(--sun);color:#3A2A00;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-radius:8px;padding:5px 10px;transform:rotate(-4deg);z-index:2}
+.v-demo .t{font-weight:800;font-size:17px;margin:12px 4px 2px}
+.v-demo .m{font-size:13.5px;color:var(--muted);margin:0 4px}
+.v-demo .ai{display:flex;align-items:center;gap:8px;margin:12px 4px 4px;background:#F1FAF5;border-radius:10px;padding:9px 11px;font-size:13.5px;font-weight:700;color:#155C3E}
+.v-demo .p{display:flex;justify-content:space-between;align-items:baseline;margin:10px 4px 4px}
+.v-demo .p b{font-family:var(--font-display);font-size:30px}
+.v-demo .p span{font-size:13px;color:var(--muted)}
+/* assistant */
+.wz{background:#fff;border:1px solid var(--rule);border-radius:18px;max-width:760px;margin:0 auto;overflow:hidden;box-shadow:0 18px 40px rgba(16,26,44,.07)}
+.wz-top{padding:16px 22px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:14px}
+.wz-bar{flex:1;height:8px;background:#EEF0F4;border-radius:99px;overflow:hidden}
+.wz-bar i{display:block;height:100%;width:20%;background:linear-gradient(90deg,#1F8A5B,var(--mint));border-radius:99px;transition:width .4s ease}
+.wz-n{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.wz-body{padding:24px 22px 26px}
+.wz h2{font-size:clamp(24px,3.4vw,30px)}
+.wz .sub{color:var(--ink-2);margin:6px 0 18px}
+.step[hidden]{display:none}
+.cats-v{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:520px){.cats-v{grid-template-columns:repeat(2,1fr)}}
+.cats-v button{font:inherit;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:96px;padding:14px;border:2px solid var(--rule);border-radius:14px;background:#fff;cursor:pointer;text-align:left;color:var(--ink)}
+.cats-v button svg{width:30px;height:30px;color:#1F8A5B}
+.cats-v button b{font-size:15.5px}.cats-v button small{color:var(--muted);font-size:12.5px;line-height:1.3}
+.cats-v button:hover{border-color:#9BD8B7}.cats-v button.on{border-color:#1F8A5B;background:#F1FAF5}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed #B9C9C0;border-radius:16px;padding:26px 16px;text-align:center;background:#F7FBF9;cursor:pointer}
+.drop:hover{border-color:#1F8A5B}
+.drop svg{width:40px;height:40px;color:#1F8A5B}
+.drop b{font-size:17px}.drop span{color:var(--muted);font-size:14px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+@media(max-width:520px){.thumbs{grid-template-columns:repeat(2,1fr)}}
+.thumbs div{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#EEF0F4}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(16,26,44,.72);color:#fff;font-size:17px;cursor:pointer;line-height:1}
+.thumbs .main{position:absolute;left:6px;bottom:6px;background:#fff;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:800}
+.tips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding:0;list-style:none}
+.tips li{font-size:13px;font-weight:600;background:#F3F4F7;border-radius:99px;padding:5px 11px;color:var(--ink-2)}
+.lbl{display:block;font-weight:800;font-size:15px;margin:20px 0 8px}
+.lbl small{font-weight:500;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.chips label{font:inherit;font-weight:700;font-size:14.5px;min-height:44px;padding:0 16px;border:2px solid var(--rule);border-radius:99px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.chips button.on,.chips label:has(input:checked){border-color:#1F8A5B;background:#F1FAF5}
+.chips input{accent-color:#1F8A5B;width:18px;height:18px}
+.chips button:disabled{opacity:.45;cursor:not-allowed}
+.f{display:grid;gap:12px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.f2{grid-template-columns:1fr}}
+.f label{display:grid;gap:6px;font-weight:700;font-size:14.5px}
+.f input,.f textarea,.f select{font:inherit;font-weight:500;font-size:16px;padding:12px 14px;border:1.5px solid #CBD1DC;border-radius:10px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus,.f textarea:focus{outline:none;border-color:#1F8A5B;box-shadow:0 0 0 3px rgba(31,138,91,.15)}
+.nav-wz{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:24px}
+.btn-v{font:800 16px/1 var(--font-body);min-height:52px;padding:0 24px;border-radius:12px;border:0;cursor:pointer;background:var(--forest);color:#fff}
+.btn-v:hover{background:#163D31}.btn-v:disabled{opacity:.4;cursor:not-allowed}
+.btn-back{font:700 15px/1 var(--font-body);background:none;border:0;color:var(--ink-2);cursor:pointer;min-height:44px;padding:0 6px}
+.err{color:var(--red);font-weight:600;font-size:14.5px;margin:12px 0 0;min-height:0}
+.ai{display:flex;gap:12px;align-items:flex-start;background:#F1FAF5;border:1px solid #CDEBDC;border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.ai.warn{background:#FFF8E6;border-color:#F4DFA6}
+.ai svg{flex:none;width:26px;height:26px;color:#1F8A5B}
+.ai p{margin:0;font-size:14.5px;color:var(--ink-2)}.ai b{color:var(--ink)}
+.think{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 10px}
+.think .ring{width:64px;height:64px;border-radius:50%;border:5px solid #E1F3E9;border-top-color:#1F8A5B;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.think p{font-weight:700;margin-top:16px;min-height:1.6em}
+.think small{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.think .ring{animation-duration:3s}}
+.range{background:#F7F8FA;border:1px solid var(--rule);border-radius:14px;padding:18px}
+.range .rt{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted)}
+.rail{position:relative;height:12px;border-radius:99px;margin:12px 0 8px;background:linear-gradient(90deg,#FDE2C4,#B9EBD0 30%,#B9EBD0 70%,#FDD6D2)}
+.rail i{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--forest);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transform:translate(-50%,-50%);transition:left .25s}
+.pricebox{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 6px}
+.pricebox button{width:48px;height:48px;border-radius:50%;border:2px solid var(--rule);background:#fff;font-size:22px;font-weight:800;cursor:pointer;color:var(--ink)}
+.pricebox label{display:flex;align-items:baseline;gap:4px;font-family:var(--font-display);font-size:44px;font-weight:800}
+.pricebox input{font:inherit;width:4.2ch;text-align:right;border:0;border-bottom:3px solid var(--rule);background:none;color:var(--ink);padding:0}
+.pricebox input:focus{outline:none;border-color:#1F8A5B}
+.verdict{text-align:center;font-weight:700;margin:6px 0 0;min-height:1.5em}
+.sugg{text-align:center;font-size:14px;color:var(--muted);margin:4px 0 0}
+.sugg button{font:inherit;font-weight:700;color:#1F8A5B;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0}
+.recap{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;background:#F7F8FA;border-radius:14px;padding:12px;margin-bottom:16px}
+.recap img{width:84px;height:84px;object-fit:cover;border-radius:10px}
+.recap b{display:block}.recap span{color:var(--muted);font-size:14px}
+.f .check{display:flex;grid-template-columns:none;gap:10px;align-items:flex-start;font-weight:500!important;font-size:14px!important;color:var(--ink-2)}
+.check input{width:20px!important;height:20px;flex:none;margin-top:2px;accent-color:#1F8A5B}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{text-align:center;padding:10px 0}
+.done .big{font-size:58px;line-height:1}
+.done h2{margin-top:10px}
+.done p{color:var(--ink-2);max-width:520px;margin:10px auto 0}
+.done .wink{color:#1F8A5B;font-weight:800}
+.faq details{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:0 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:800;padding:16px 0;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;font-size:22px;line-height:1;color:var(--muted)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 16px;color:var(--ink-2)}
+.rules{color:var(--ink-2);font-size:14.5px}.rules li{margin:6px 0}
+#vendre{scroll-margin-top:16px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/" aria-label="Foyo, accueil"><img src="/img/logo-foyo.png" alt="Foyo" width="67" height="30"></a>
+<nav aria-label="Navigation principale"><a href="/pack-demenagement/">Packs</a><a href="/meubles/">Meubles</a><a href="/location-telephone/">Téléphones</a><a href="/location-television/">Télévisions</a><a href="/location-console/">Consoles</a><a href="/location-electromenager/">Électroménager</a><a class="btn btn-blue cta" href="#vendre">Vendre mon produit</a></nav></div></header>
+<main>
+<section class="v-hero"><div class="wrap">
+  <div class="v-grid"><div>
+  <span class="v-new"><b>Nouveau</b> La marketplace Foyo ouvre : déposez vos annonces en avant-première</span>
+  <p class="v-kick">Vends ton produit</p>
+  <h1>Votre ancienne télé mérite mieux <span>qu’un placard.</span></h1>
+  <p class="lead">Une photo, l’IA reconnaît votre produit et vous propose le bon prix. Foyo vérifie l’annonce, la met en vente et s’occupe du reste. Vous, vous encaissez.</p>
+  <div class="v-cta"><a class="v-btn go" href="#vendre">Vendre mon produit</a><a class="v-btn ghost" href="#comment">Comment ça marche</a></div>
+  <p class="v-free">Déposer une annonce est gratuit. Deux minutes, montre en main.</p>
+</div>
+  <div class="v-demo" aria-hidden="true"><span class="tag">Exemple</span><div class="card"><img src="/img/tv55o.jpg" alt=""><p class="t">LG OLED 55 pouces</p><p class="m">Télévision · Très bon état · Lyon</p>
+  <div class="ai">✓ Fiche remplie par l’IA, prix conseillé</div><div class="p"><b>650 €</b><span>Marché : 550 à 750 €</span></div></div></div></div>
+  <div class="v-steps" id="comment">
+    <div><b>1</b><strong>Une photo</strong><span>L’IA reconnaît le modèle et remplit la fiche.</span></div>
+    <div><b>2</b><strong>Un prix juste</strong><span>Foyo vous conseille le prix qui fait vendre.</span></div>
+    <div><b>3</b><strong>Vendu, payé</strong><span>Paiement protégé, envoi ou remise en main propre.</span></div>
+  </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <div class="v-quips">
+    <p>Personne ne vous demandera « dernier prix ? ».<span>Le prix est conseillé, l’acheteur paie sur le site. Fin de la négociation.</span></p>
+    <p>Pas de « encore dispo ? » à 23 h 47.<span>Foyo filtre, vérifie et protège. Vous, vous dormez.</span></p>
+    <p>Chaque annonce est vérifiée par un humain.<span>Photos réelles, prix cohérent, description honnête. C’est ça, la confiance.</span></p>
+  </div>
+</div></section>
+
+<section class="s w" id="vendre"><div class="wrap">
+<div class="wz" id="wz">
+  <div class="wz-top"><div class="wz-bar" aria-hidden="true"><i id="bar"></i></div><span class="wz-n" id="stepn">Étape 1 sur 5</span></div>
+  <div class="wz-body">
+
+  <!-- 1. Catégorie -->
+  <div class="step" data-s="1">
+    <h2>Qu’est-ce que vous vendez ?</h2>
+    <p class="sub">Choisissez, on s’occupe du reste.</p>
+    <div class="cats-v" id="cats">
+      <button type="button" data-cat="tv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><b>Télévision</b><small>Toutes tailles</small></button>
+      <button type="button" data-cat="phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><b>Téléphone</b><small>iPhone, Samsung, Pixel…</small></button>
+      <button type="button" data-cat="console"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 15h-4l-1 .6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4Z"/><path d="M7 11v3M5.5 12.5h3M16 12h.01M18 13.5h.01"/></svg><b>Console et jeux</b><small>Manettes comprises</small></button>
+      <button type="button" data-cat="tablette"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M1 20h22"/></svg><b>Tablette, ordi</b><small>Portables et tablettes</small></button>
+      <button type="button" data-cat="electro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M7 5.5h2"/></svg><b>Électroménager</b><small>Lave-linge, frigo, micro-ondes…</small></button>
+      <button type="button" data-cat="autre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21 8-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg><b>Autre</b><small>Enceinte, casque, aspirateur…</small></button>
+    </div>
+  </div>
+
+  <!-- 2. Photos + état -->
+  <div class="step" data-s="2" hidden>
+    <h2>Montrez-le sous son meilleur angle.</h2>
+    <p class="sub">Jusqu’à 4 photos. La première sera celle de l’annonce.</p>
+    <label class="drop" id="drop"><input type="file" id="file" accept="image/*" multiple hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+      <b>Prendre ou ajouter des photos</b><span>Depuis votre téléphone ou votre ordinateur</span></label>
+    <div class="thumbs" id="thumbs"></div>
+    <ul class="tips"><li>De face, allumé si possible</li><li>L’étiquette du modèle</li><li>Les petits défauts, honnêtement</li><li>Lumière du jour</li></ul>
+    <span class="lbl">Son état</span>
+    <div class="chips" id="etat">
+      <button type="button" data-v="neuf">Neuf, jamais servi</button><button type="button" data-v="tbe">Très bon état</button><button type="button" data-v="be">Bon état</button><button type="button" data-v="correct">État correct</button>
+    </div>
+    <p class="err" id="err2"></p>
+    <div class="nav-wz"><button class="btn-back" type="button" data-back>← Retour</button><button class="btn-v" type="button" id="go2">Analyser mes photos</button></div>
+  </div>
+
+  <!-- 2 bis. Analyse en cours -->
+  <div class="step" data-s="think" hidden>
+    <div class="think"><div class="ring" aria-hidden="true"></div><p id="thinkTxt" aria-live="polite">Je regarde vos photos…</p><small>Quelques secondes. Promis, je ne juge pas la déco.</small></div>
+  </div>
+
+  <!-- 3. Fiche -->
+  <div class="step" data-s="3" hidden>
+    <h2>Votre annonce, déjà rédigée.</h2>
+    <p class="sub">Relisez, corrigez si besoin. C’est vous le patron.</p>
+    <div class="ai" id="aiBox"></div>
+    <div class="f">
+      <label>Titre de l’annonce<input id="titre" maxlength="90" placeholder="Ex. : Samsung QLED 55 pouces 2022"></label>
+      <div class="f2"><label>Marque<input id="marque" maxlength="40"></label><label>Modèle<input id="modele" maxlength="80"></label></div>
+      <label>Description<textarea id="desc" maxlength="1500" placeholder="État, ancienneté, raison de la vente, petits défauts éventuels…"></textarea></label>
+      <label>Points forts <small style="font-weight:500;color:var(--muted)">(un par ligne)</small><textarea id="carac" maxlength="600" style="min-height:90px"></textarea></label>
+    </div>
+    <span class="lbl">Fourni avec <small>(facultatif)</small></span>
+    <div class="chips" id="acc">
+      <label><input type="checkbox" value="Boîte d’origine">Boîte d’origine</label><label><input type="checkbox" value="Câbles ou chargeur">Câbles ou chargeur</label><label><input type="checkbox" value="Télécommande ou manette">Télécommande ou manette</label><label><input type="checkbox" value="Facture">Facture</label>
+    </div>
+    <p class="err" id="err3"></p>
+    <div class="nav-wz"><button class="btn-back" type="button" data-back>← Retour</button><button class="btn-v" type="button" id="go3">Voir mon prix</button></div>
+  </div>
+
+  <!-- 4. Prix + remise -->
+  <div class="step" data-s="4" hidden>
+    <h2>Le bon prix, c’est celui qui vend.</h2>
+    <p class="sub" id="prixSub">Voici ce que vaut votre produit aujourd’hui en occasion.</p>
+    <div class="range" id="range">
+      <div class="rt"><span id="rBas">—</span><span>Prix du marché</span><span id="rHaut">—</span></div>
+      <div class="rail"><i id="dot" style="left:50%"></i></div>
+    </div>
+    <div class="pricebox"><button type="button" id="minus" aria-label="Baisser de 5 €">−</button><label><input id="prix" inputmode="numeric" maxlength="5" aria-label="Prix de vente en euros">€</label><button type="button" id="plus" aria-label="Monter de 5 €">+</button></div>
+    <p class="verdict" id="verdict"></p>
+    <p class="sugg" id="sugg"></p>
+    <span class="lbl">Comment le remettre à l’acheteur ?</span>
+    <div class="chips" id="liv">
+      <button type="button" data-v="colis">Envoi en colis</button><button type="button" data-v="main">Remise en main propre</button><button type="button" data-v="les2">Les deux</button>
+    </div>
+    <p class="sugg" id="livNote" style="text-align:left;margin-top:8px"></p>
+    <p class="err" id="err4"></p>
+    <div class="nav-wz"><button class="btn-back" type="button" data-back>← Retour</button><button class="btn-v" type="button" id="go4">Continuer</button></div>
+  </div>
+
+  <!-- 5. Coordonnées -->
+  <div class="step" data-s="5" hidden>
+    <h2>Dernière étape. Promis.</h2>
+    <p class="sub">Pour vous prévenir quand l’annonce est en ligne, puis quand elle est vendue.</p>
+    <div class="recap" id="recap"></div>
+    <form class="f" id="form" novalidate>
+      <div class="f2"><label>Prénom<input id="prenom" autocomplete="given-name" maxlength="40" required></label><label>E-mail<input id="email" type="email" autocomplete="email" maxlength="120" required></label></div>
+      <div class="f2"><label>Code postal<input id="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" required></label><label>Ville<input id="ville" autocomplete="address-level2" maxlength="60"></label></div>
+      <label>Téléphone <small style="font-weight:500;color:var(--muted)">(facultatif, jamais affiché)</small><input id="tel" type="tel" autocomplete="tel" maxlength="20"></label>
+      <label class="hp" aria-hidden="true">Site<input id="site" tabindex="-1" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" id="cgu"><span>J’accepte les <a href="#regles">règles de la marketplace Foyo</a> et je confirme être le propriétaire de ce produit.</span></label>
+      <p class="err" id="err5"></p>
+      <div class="nav-wz"><button class="btn-back" type="button" data-back>← Retour</button><button class="btn-v" type="submit" id="go5">Déposer mon annonce</button></div>
+    </form>
+  </div>
+
+  <!-- Fin -->
+  <div class="step" data-s="done" hidden>
+    <div class="done"><div class="big" aria-hidden="true">🎉</div>
+      <h2>Annonce reçue. Bien joué.</h2>
+      <p>Un membre de l’équipe Foyo la vérifie, en général sous 24 h. Vous recevez un e-mail dès qu’elle est en ligne, puis dès qu’elle est vendue.</p>
+      <p class="wink">En attendant, vous pouvez commencer à dépenser l’argent. Dans votre tête.</p>
+      <div class="v-cta" style="justify-content:center"><button class="btn-v" type="button" id="again">Vendre un autre produit</button></div>
+    </div>
+  </div>
+
+  </div>
+</div>
+</div></section>
+
+<section class="s faq" id="questions"><div class="wrap" style="max-width:820px">
+  <h2 style="margin-bottom:16px">Les questions qu’on nous pose (avant de vendre)</h2>
+  <details><summary>Combien ça coûte de vendre sur Foyo ?</summary><p>Déposer une annonce est gratuit. Foyo se rémunère uniquement quand votre produit est vendu, avec une commission toujours affichée avant que la vente ne soit confirmée. Pas vendu, pas payé.</p></details>
+  <details><summary>Comment l’IA trouve-t-elle le prix ?</summary><p>Elle reconnaît le modèle sur vos photos, puis estime ce qu’il vaut aujourd’hui en occasion selon l’état que vous indiquez. C’est un conseil : vous restez libre de votre prix, et un membre de l’équipe Foyo relit chaque annonce avant sa mise en ligne.</p></details>
+  <details><summary>Qu’est-ce que Foyo vérifie ?</summary><p>Que les photos sont réelles et montrent bien le produit, que la description est honnête, que le prix est cohérent et que le produit peut être vendu. Si quelque chose cloche, on vous écrit avant de refuser.</p></details>
+  <details><summary>Comment j’envoie mon produit ?</summary><p>Pour les produits qui voyagent bien (téléphone, console, tablette…), Foyo vous fournit l’étiquette d’envoi. Pour les grands formats (télévision, électroménager), la remise se fait en main propre, près de chez vous.</p></details>
+  <details><summary>Quand suis-je payé ?</summary><p>L’acheteur paie sur Foyo, et le paiement est conservé en sécurité jusqu’à ce qu’il confirme avoir bien reçu le produit. Ensuite, l’argent vous est versé. Ça protège l’acheteur comme le vendeur.</p></details>
+  <details><summary>Mes coordonnées sont-elles visibles ?</summary><p>Non. Seuls votre prénom, votre ville et votre département apparaissent sur l’annonce. Votre e-mail et votre téléphone servent uniquement à Foyo pour vous tenir au courant.</p></details>
+  <details id="regles"><summary>Les règles de la marketplace Foyo</summary><div class="rules"><ul>
+    <li>Vous vendez un produit qui vous appartient, en état de fonctionnement sauf mention claire du contraire.</li>
+    <li>Les photos sont les vôtres et montrent le produit réellement vendu, défauts compris.</li>
+    <li>Interdits : produits volés, contrefaçons, produits rappelés ou dangereux, produits bloqués (téléphone verrouillé à un compte ou à un opérateur).</li>
+    <li>Foyo peut refuser ou retirer une annonce qui ne respecte pas ces règles, et vous en informe.</li>
+    <li>Vos données servent uniquement à gérer votre annonce et votre vente. Vous pouvez demander leur suppression à <a href="mailto:contact@chezfoyo.fr">contact@chezfoyo.fr</a>.</li>
+  </ul></div></details>
+</div></section>
+</main>
+
+<footer class="ft"><div class="wrap">
+<div class="cols">
+<div><h4>Foyo</h4><ul><li><a href="/">Accueil</a></li><li><a href="/meubles/">Meubles</a></li><li><a href="/#reconditionne">Reconditionné (bientôt)</a></li><li><a href="/vendre/">Vends ton produit</a></li><li><a href="/qui-sommes-nous/">Qui sommes-nous</a></li><li><a href="/#questions">Questions fréquentes</a></li></ul></div>
+</div>
+<div class="legal"><p>Contact : <a href="mailto:contact@chezfoyo.fr">contact@chezfoyo.fr</a></p><p>© Foyo.</p></div>
+</div></footer>
+
+<script>
+(function(){
+var API="https://foyo-vente.muddy-fog-dddb.workers.dev";
+var $=function(i){return document.getElementById(i)};
+var D={cat:"",etat:"",imgs:[],liv:"",ai:null};
+var order=["1","2","3","4","5"],hist=[];
+var BIG={tv:1,electro:1};
+function show(s){document.querySelectorAll(".step").forEach(function(x){x.hidden=x.dataset.s!==s});
+  var i=order.indexOf(s);if(i>=0){$("bar").style.width=((i+1)/5*100)+"%";$("stepn").textContent="Étape "+(i+1)+" sur 5"}
+  if(s==="done"){$("bar").style.width="100%";$("stepn").textContent="Terminé"}
+  var t=$("wz").getBoundingClientRect().top;if(t<0||t>innerHeight*.6)$("wz").scrollIntoView({behavior:"smooth",block:"start"});
+  var h=document.querySelector('.step[data-s="'+s+'"] h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+function go(s){var cur=document.querySelector(".step:not([hidden])");if(cur&&cur.dataset.s!=="think")hist.push(cur.dataset.s);show(s)}
+document.querySelectorAll("[data-back]").forEach(function(b){b.addEventListener("click",function(){show(hist.pop()||"1")})});
+function pick(box,fn){box.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled)return;box.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});fn(b)})}
+
+/* 1. catégorie */
+pick($("cats"),function(b){D.cat=b.dataset.cat;setTimeout(function(){go("2")},180)});
+
+/* 2. photos : réduites dans le navigateur avant l'envoi */
+function shrink(file){return new Promise(function(ok,ko){var u=URL.createObjectURL(file),im=new Image();
+  im.onload=function(){var M=1400,w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,M/Math.max(w,h));var c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);
+    c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.82))};
+  im.onerror=function(){URL.revokeObjectURL(u);ko()};im.src=u})}
+function thumbs(){$("thumbs").innerHTML=D.imgs.map(function(d,i){return '<div><img src="'+d+'" alt="Photo '+(i+1)+'">'+(i?"":'<span class="main">Principale</span>')+'<button type="button" data-rm="'+i+'" aria-label="Retirer la photo '+(i+1)+'">×</button></div>'}).join("");
+  $("drop").style.display=D.imgs.length>=4?"none":""}
+$("file").addEventListener("change",function(){var fs=[].slice.call(this.files,0,4-D.imgs.length);this.value="";$("err2").textContent="";
+  Promise.all(fs.map(function(f){return shrink(f).catch(function(){return null})})).then(function(r){r.forEach(function(d){if(d)D.imgs.push(d)});if(r.some(function(d){return!d}))$("err2").textContent="Une photo n’a pas pu être lue. Essayez en JPEG ou PNG.";thumbs()})});
+$("thumbs").addEventListener("click",function(e){var b=e.target.closest("[data-rm]");if(b){D.imgs.splice(+b.dataset.rm,1);thumbs()}});
+pick($("etat"),function(b){D.etat=b.dataset.v});
+var LINES=["Je regarde vos photos…","Je lis l’étiquette…","Je cherche le modèle exact…","Je calcule un prix juste…","Je rédige votre annonce…"];
+$("go2").addEventListener("click",function(){
+  if(!D.imgs.length){$("err2").textContent="Ajoutez au moins une photo : c’est elle qui fait vendre.";return}
+  if(!D.etat){$("err2").textContent="Indiquez l’état du produit, ça change le prix.";return}
+  $("err2").textContent="";hist.push("2");show("think");var n=0,iv=setInterval(function(){n=(n+1)%LINES.length;$("thinkTxt").textContent=LINES[n]},1600);
+  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},45000);
+  fetch(API+"/analyse",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cat:D.cat,etat:D.etat,images:D.imgs}),signal:ctl.signal})
+    .then(function(r){return r.json()}).catch(function(){return{ai:false}})
+    .then(function(j){clearInterval(iv);clearTimeout(to);fill(j)})});
+
+function fill(j){D.ai=j&&j.ai&&j.reconnu?j:null;var box=$("aiBox");
+  if(D.ai){box.className="ai";box.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><p><b>'+(D.ai.confiance==="basse"?"Je crois reconnaître ce produit.":"Produit reconnu.")+'</b> '+(D.ai.confiance==="haute"?"J’ai rempli la fiche pour vous.":"J’ai rempli la fiche, vérifiez surtout le modèle.")+(D.ai.conseil_photo?' <br>Petit conseil : '+esc(D.ai.conseil_photo):"")+'</p>';
+    $("titre").value=D.ai.titre||"";$("marque").value=D.ai.marque||"";$("modele").value=D.ai.modele||"";$("desc").value=D.ai.description||"";$("carac").value=(D.ai.caracteristiques||[]).join("\n");
+    if(D.ai.categorie&&D.ai.categorie!=="autre")D.cat=D.ai.categorie}
+  else{box.className="ai warn";box.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><p><b>'+(j&&j.ai&&!j.reconnu?"Je n’ai pas reconnu le produit sur ces photos.":"Remplissez la fiche en quelques mots.")+'</b> Pas de souci : écrivez le titre et le modèle, Foyo vérifie et vous confirme le bon prix avant la mise en ligne.</p>'}
+  go("3")}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* 3. fiche */
+$("go3").addEventListener("click",function(){if($("titre").value.trim().length<3){$("err3").textContent="Donnez un titre à votre annonce (au moins 3 lettres).";$("titre").focus();return}
+  $("err3").textContent="";setupPrice();go("4")});
+
+/* 4. prix */
+var P={bas:0,haut:0,conseille:0};
+function setupPrice(){var a=D.ai;
+  if(a&&a.prix_haut>0){P={bas:a.prix_bas,haut:a.prix_haut,conseille:a.prix_conseille||Math.round((a.prix_bas+a.prix_haut)/2)};
+    $("range").hidden=false;$("rBas").textContent=P.bas+" €";$("rHaut").textContent=P.haut+" €";$("prixSub").textContent="Voici ce que vaut votre produit aujourd’hui en occasion"+(a.prix_neuf>0?" (environ "+a.prix_neuf+" € neuf).":".");
+    if(!$("prix").value)$("prix").value=P.conseille;$("sugg").innerHTML='Prix conseillé par Foyo : <button type="button" id="useSugg">'+P.conseille+' €</button>'}
+  else{P={bas:0,haut:0,conseille:0};$("range").hidden=true;$("prixSub").textContent="Indiquez votre prix. Foyo vous le confirme avant la mise en ligne.";$("sugg").textContent=""}
+  var liv=$("liv").querySelectorAll("button"),big=!!BIG[D.cat];
+  liv[0].disabled=big;liv[2].disabled=big;if(big&&D.liv!=="main"){D.liv="main";liv.forEach(function(x){x.classList.toggle("on",x.dataset.v==="main")})}
+  $("livNote").textContent=big?"Trop grand pour un colis : la remise se fait en main propre, près de chez vous.":"Pour un envoi, Foyo vous fournit l’étiquette.";
+  upd()}
+function upd(){var v=parseInt($("prix").value,10),t="";
+  if(P.haut>0&&v>0){var lo=P.bas*0.7,hi=P.haut*1.3,x=Math.max(0,Math.min(1,(v-lo)/(hi-lo)));$("dot").style.left=(x*100)+"%";
+    t=v<P.bas?"Ça va partir très vite. Peut-être un peu trop vite.":v<=P.conseille*1.05?"Prix juste. Ça devrait partir vite.":v<=P.haut?"Correct. Il faudra peut-être un peu de patience.":"Ambitieux. On aime l’ambition, les acheteurs un peu moins."}
+  else if(v>0)t="Noté. On vous confirme le prix avant la mise en ligne.";
+  $("verdict").textContent=t}
+$("prix").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,5);upd()});
+$("minus").addEventListener("click",function(){$("prix").value=Math.max(1,(parseInt($("prix").value,10)||0)-5);upd()});
+$("plus").addEventListener("click",function(){$("prix").value=(parseInt($("prix").value,10)||0)+5;upd()});
+$("sugg").addEventListener("click",function(e){if(e.target.id==="useSugg"){$("prix").value=P.conseille;upd()}});
+pick($("liv"),function(b){D.liv=b.dataset.v});
+$("go4").addEventListener("click",function(){var v=parseInt($("prix").value,10);
+  if(!(v>=1&&v<=20000)){$("err4").textContent="Indiquez votre prix de vente.";$("prix").focus();return}
+  if(!D.liv){$("err4").textContent="Choisissez comment remettre le produit.";return}
+  $("err4").textContent="";$("recap").innerHTML='<img src="'+D.imgs[0]+'" alt=""><div><b>'+esc($("titre").value)+'</b><span>'+v+' € · '+$("etat").querySelector(".on").textContent+'</span></div>';go("5")});
+
+/* 5. envoi */
+$("form").addEventListener("submit",function(e){e.preventDefault();var err=$("err5"),btn=$("go5");
+  var em=$("email").value.trim(),cp=$("cp").value.trim();
+  if(!$("prenom").value.trim()){err.textContent="Votre prénom, pour qu’on sache à qui on parle.";return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent="Cet e-mail ne semble pas valide.";return}
+  if(!/^\d{5}$/.test(cp)){err.textContent="Le code postal doit faire 5 chiffres.";return}
+  if(!$("cgu").checked){err.textContent="Cochez la case pour accepter les règles.";return}
+  err.textContent="";btn.disabled=true;btn.textContent="Envoi…";var a=D.ai||{};
+  fetch(API+"/annonce",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+    cat:D.cat,titre:$("titre").value,marque:$("marque").value,modele:$("modele").value,description:$("desc").value,
+    caracteristiques:$("carac").value.split("\n"),etat:D.etat,accessoires:[].map.call($("acc").querySelectorAll("input:checked"),function(x){return x.value}),
+    prix:parseInt($("prix").value,10),prix_bas:a.prix_bas,prix_haut:a.prix_haut,prix_conseille:a.prix_conseille,ia:!!D.ai,confiance:a.confiance,
+    livraison:D.liv,prenom:$("prenom").value,email:em,tel:$("tel").value,cp:cp,ville:$("ville").value,cgu:true,site:$("site").value,images:D.imgs})})
+  .then(function(r){return r.json().then(function(j){if(!r.ok||!j.id)throw new Error(j.error||"");return j})})
+  .then(function(){hist=[];show("done")})
+  .catch(function(x){err.textContent=x.message||"L’envoi n’a pas fonctionné. Vérifiez votre connexion et réessayez.";})
+  .then(function(){btn.disabled=false;btn.textContent="Déposer mon annonce"})});
+$("again").addEventListener("click",function(){D={cat:"",etat:"",imgs:[],liv:"",ai:null};hist=[];
+  ["titre","marque","modele","desc","carac","prix"].forEach(function(i){$(i).value=""});document.querySelectorAll(".chips .on,.cats-v .on").forEach(function(x){x.classList.remove("on")});
+  document.querySelectorAll("#acc input").forEach(function(x){x.checked=false});thumbs();show("1")});
+})();
+</script>
+</body>
+</html>
