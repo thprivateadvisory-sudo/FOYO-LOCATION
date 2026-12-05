@@ -1794,13 +1794,13 @@ o.querySelectorAll("[data-oups-go]").forEach(function(a){a.addEventListener("cli
 <style>#intro{position:fixed;inset:0;z-index:2147483000;background:#fff;transition:opacity .45s}#intro.off{opacity:0;pointer-events:none}#intro video{width:100%;height:100%;object-fit:cover;display:block}
 #intro .intro-x{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;font:700 15px/1 var(--font-body,sans-serif);min-height:44px;padding:0 18px;border-radius:99px;border:0;background:rgba(16,26,44,.82);color:#fff;cursor:pointer;display:flex;align-items:center;gap:8px}
 #intro .intro-x:hover{background:#101A2C}</style>
-<script>(function(){try{if(sessionStorage.getItem("foyo_intro")||matchMedia("(prefers-reduced-motion: reduce)").matches||location.hash.length>1||/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent))return;sessionStorage.setItem("foyo_intro","1")}catch(e){return}
+<script>(function(){var force=/[?&]intro\b/.test(location.search);try{if(!force&&(sessionStorage.getItem("foyo_intro")||location.hash.length>1||/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)))return}catch(e){return}
 var f=innerWidth<innerHeight?"v":"h",o=document.createElement("div"),d=document.documentElement,done=0;o.id="intro";o.setAttribute("role","dialog");o.setAttribute("aria-label","Présentation de Foyo");
 var v=document.createElement("video");v.muted=true;v.defaultMuted=true;v.playsInline=true;v.autoplay=true;v.preload="auto";["muted","playsinline","webkit-playsinline","autoplay"].forEach(function(a){v.setAttribute(a,"")});v.poster="/video/intro-"+f+".webp";v.src="/video/intro-"+f+".mp4";
 var b=document.createElement("button");b.type="button";b.className="intro-x";b.innerHTML='Passer l’intro <span aria-hidden="true">✕</span>';o.appendChild(v);o.appendChild(b);
 document.body.appendChild(o);d.style.overflow="hidden";
 function close(){if(done)return;done=1;o.classList.add("off");d.style.overflow="";document.removeEventListener("keydown",k);setTimeout(function(){o.remove()},500)}
 function k(e){if(e.key==="Escape")close()}
-b.onclick=close;v.onended=close;v.onerror=close;document.addEventListener("keydown",k);var pl=v.play();if(pl&&pl.catch)pl.catch(close);setTimeout(function(){if(!(v.currentTime>0))close()},2500);setTimeout(close,12000)})();</script>
+b.onclick=close;v.onended=close;v.onerror=close;document.addEventListener("keydown",k);var pl=v.play();if(pl&&pl.catch)pl.catch(close);v.addEventListener("playing",function(){try{sessionStorage.setItem("foyo_intro","1")}catch(e){}});setTimeout(function(){if(!(v.currentTime>0))close()},6000);setTimeout(close,16000)})();</script>
 </body>
 </html>
