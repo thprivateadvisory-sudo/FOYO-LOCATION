@@ -89,7 +89,8 @@ nav.main a:hover{color:var(--blue)}
 @media(min-width:900px){.mbtop{display:none}}
 #reconditionne{scroll-margin-top:84px}
 .reco{background:#0F2A22;color:#EAF4EE;border-radius:14px;padding:28px 22px;position:relative;overflow:hidden}
-.reco::after{content:"♻";position:absolute;right:-10px;bottom:-40px;font-size:220px;line-height:1;color:rgba(124,224,170,.08);pointer-events:none}
+.reco::after{content:"";position:absolute;right:-50px;top:-50px;width:240px;height:240px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237CE0AA' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 0 1-15.5 6.2'/%3E%3Cpath d='M3 12A9 9 0 0 1 18.5 5.8'/%3E%3Cpath d='M18.5 2v3.8h-3.8'/%3E%3Cpath d='M5.5 22v-3.8h3.8'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.1;pointer-events:none}
+.reco>*{position:relative;z-index:1}
 .reco .k{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7CE0AA}
 .reco .k b{background:#7CE0AA;color:#0F2A22;border-radius:99px;padding:3px 9px;font-size:11px}
 .reco h2{font-family:var(--font-display);font-size:clamp(30px,4.4vw,48px);line-height:1.02;letter-spacing:-.03em;margin:12px 0 10px;color:#fff}
