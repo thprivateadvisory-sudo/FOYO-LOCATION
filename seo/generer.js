@@ -203,6 +203,15 @@ for (const c of CATS) {
   write(url, html); urls.push([url, c.parent ? "0.7" : "0.8"]);
 }
 
+/* --- Meuble TV recommandé sous chaque télévision (règle : seo/meubles-tv.js) --- */
+const MTV = require("./meubles-tv.js");
+const MEUBLES_TV = JSON.parse(fs.readFileSync(path.join(__dirname, "meubles.json"), "utf8")).items.filter((m) => m.tv && !m.draft);
+const meubleBlock = (p) => { if (p.cat !== "tv") return ""; const list = MTV.forInch(MEUBLES_TV, p.inch).slice(0, 2); if (!list.length) return "";
+  return `
+<section class="s w" id="meuble-tv"><div class="wrap"><h2>Le meuble TV qui va avec</h2><p class="mtv-lead">Choisi pour cet écran de ${MTV.tvWidth(p.inch)} cm de large : la télévision ne dépasse pas, et il reste de la place pour la box et la console.</p>
+<div class="mtv">${list.map((m, i) => `<a class="mtv-c" href="/meubles/${m.id}/"><img src="/img/meubles/sm/${m.img[0]}" alt="${esc(m.name)}" width="600" height="600" loading="lazy" decoding="async"><span class="mtv-b">${i ? "" : `<span class="mtv-k">Notre conseil</span>`}<b>${esc(m.name)}</b><span>${esc(MTV.why(m, p.inch))}</span><span class="mtv-p num">${eur(m.price)} <small>livraison offerte, en 3 à 7 jours</small></span><span class="mtv-go">Voir le meuble →</span></span></a>`).join("")}</div>
+<p class="fine">Les meubles sont expédiés séparément de la télévision. <a href="/meubles/#meubles">Tous les meubles TV</a></p></div></section>`; };
+
 /* --- Pages produits --- */
 for (const p of P) {
   const c = catOf(p), url = prodUrl(p), u = imgOf(p), name = full(p);
@@ -231,7 +240,7 @@ ${perks([p.cat])}
 <section class="s w"><div class="wrap"><h2>Combien coûte ${esc(name)} en location ?</h2>${LOA ? "" : `<p style="margin:-6px 0 14px"><span class="tag-soon">Bientôt disponible</span> La location avec option d'achat arrive bientôt. Aperçu des mensualités :</p>`}
 <div class="tw"><table class="num"><thead><tr><th>Durée</th><th>Mensualité</th><th>Total des loyers</th><th>Pour le garder à la fin</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${r.d} mois</td><td>${eur(r.m)}</td><td>${eur(r.tot)}</td><td>${eur(r.r)}</td></tr>`).join("")}</tbody></table></div>
 <p class="fine">Prix de l'appareil neuf : ${eur(p.price)}. Mensualités hors assurance facultative. À la fin du contrat, vous choisissez : vous le gardez en réglant le montant indiqué, vous le rendez sans rien payer de plus, ou vous passez à un modèle récent.</p></div></section>
-<section class="s"><div class="wrap"><h2>Caractéristiques</h2><div class="tw"><table><tbody>${specs.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div></div></section>
+<section class="s"><div class="wrap"><h2>Caractéristiques</h2><div class="tw"><table><tbody>${specs.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div></div></section>${meubleBlock(p)}
 ${sim.length ? `<section class="s w"><div class="wrap"><h2>Vous pourriez aussi louer</h2><div class="grid">${sim.map(card).join("")}</div></div></section>` : ""}` +
     faqBlock() + foot();
   write(url, html); urls.push([url, "0.6"]);
@@ -358,7 +367,7 @@ const CONFIG = CONF;
 require("./pages-plus.js")({ PACKS_ETU, P, RES, PACKS, CONFIG, monthly, eur, esc, head, foot, crumbs, crumbsLd, perks, card, write, urls, packsOf, packCard, steps, faqOf, faqLd, prodUrl, full, imgOf, listFr, FAQ, SITE, TODAY });
 
 /* --- Boutique meubles --- */
-require("./meubles.js")({ fs, path, ROOT, SITE, head, foot, crumbs, crumbsLd, write, urls, esc, eur, CONFIG, BUY });
+require("./meubles.js")({ fs, path, ROOT, SITE, head, foot, crumbs, crumbsLd, write, urls, esc, eur, CONFIG, BUY, TVS: P.filter((p) => p.cat === "tv").map((p) => ({ id: p.id, name: full(p), inch: p.inch, price: p.price, url: prodUrl(p), img: imgOf(p) })) });
 
 /* --- Page de confirmation après paiement (non indexée) --- */
 write("/merci/", head({ title: "Merci pour votre commande | Foyo", desc: "Votre paiement est confirmé.", url: "/merci/", ld: [] }).replace('content="index, follow, max-image-preview:large, max-snippet:-1"', 'content="noindex, nofollow"') +

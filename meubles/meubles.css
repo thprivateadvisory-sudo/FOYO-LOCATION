@@ -145,3 +145,15 @@
 .mb-vs-hd span:nth-child(2){color:#E9D7C0;text-decoration:none}.mb-vs-hd span:nth-child(3){color:var(--sun)}
 @media (max-width:700px){.mb-vs-r{grid-template-columns:1fr 1fr;gap:6px 14px;padding:16px}.mb-vs-r b{grid-column:1/-1}.mb-vs-hd span:first-child{display:none}}
 .mb-q{margin:4px 0 0;font-size:14px;font-weight:600;color:var(--flame);font-style:italic}
+/* Quel meuble pour ma TV ? */
+.mb-tvsz{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-6px 0 22px;font-weight:700}
+.mb-tvsz button{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.mb-tvsz button.on{background:var(--flame);border-color:var(--flame);color:#fff}
+.mb-tvr{flex-basis:100%;font-weight:600;color:var(--ink);opacity:.8}.mb-tvr:empty{display:none}
+.mb-tvok{margin:18px 0;padding:14px 16px;border:2px solid var(--ink);border-radius:14px;background:#fff}
+.mb-tvl{margin:12px 0 8px;font-weight:700}
+.mb-tvok ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mb-tvok a{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit}
+.mb-tvok img{width:56px;height:56px;object-fit:contain;border-radius:8px;background:#F3F4F7;flex:none}
+.mb-tvok span{display:grid}.mb-tvok small{opacity:.7}
+.mb-tvok a:hover b{text-decoration:underline}
