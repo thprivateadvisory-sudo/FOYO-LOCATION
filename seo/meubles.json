@@ -43,7 +43,11 @@
    "img": [
     "tv-nara-1.webp",
     "tv-nara-2.webp"
-   ]
+   ],
+   "tv": {
+    "w": 160,
+    "maxIn": 65
+   }
   },
   {
    "id": "tv-bali",
@@ -58,7 +62,7 @@
     ],
     [
      "Téléviseur",
-     "Jusqu’à 65 pouces"
+     "Jusqu’à 55 pouces"
     ],
     [
      "Rangement",
@@ -74,7 +78,11 @@
    "img": [
     "tv-bali-1.webp",
     "tv-bali-2.webp"
-   ]
+   ],
+   "tv": {
+    "w": 135,
+    "maxIn": 65
+   }
   },
   {
    "id": "tv-sauge",
@@ -105,7 +113,11 @@
    "img": [
     "tv-sauge-1.webp",
     "tv-sauge-2.webp"
-   ]
+   ],
+   "tv": {
+    "w": 120,
+    "maxIn": 36
+   }
   },
   {
    "id": "canape-lin-pouf",

@@ -1,8 +1,10 @@
 /* Boutique Meubles : /meubles/ et une page par meuble. Données : seo/meubles.json (aucune information fournisseur).
    Appelé par generer.js. Paiement : paiement intégré (CONFIG.PAY_API + STRIPE_PK) sinon lien Stripe (BUY[id]). */
 module.exports = (ctx) => {
-  const { fs, path, ROOT, SITE, head, foot, crumbs, crumbsLd, write, urls, esc, eur, CONFIG, BUY } = ctx;
-  const { cats: CATS, items: M, packs: PK = [] } = JSON.parse(fs.readFileSync(path.join(__dirname, "meubles.json"), "utf8"));
+  const { fs, path, ROOT, SITE, head, foot, crumbs, crumbsLd, write, urls, esc, eur, CONFIG, BUY, TVS = [] } = ctx;
+  const MTV = require("./meubles-tv.js");
+  const { cats: CATS, items: ALL, packs: PK = [] } = JSON.parse(fs.readFileSync(path.join(__dirname, "meubles.json"), "utf8"));
+  const M = ALL.filter((m) => !m.draft); /* "draft": true = meuble en préparation (fournisseur ou photos à valider), non publié */
   const ORDER = Object.keys(CATS); CATS.pack = "Packs";
   const BYID = Object.fromEntries(M.map((m) => [m.id, m]));
   for (const p of PK) { p.cat = "pack"; p.specs = [["Contenu", `${p.items.length} meubles assortis`], ["Prix séparés", eur(p.was)], ["Économie", eur(p.was - p.price)]]; }
@@ -26,7 +28,7 @@ module.exports = (ctx) => {
   const perDay = (p) => (p / 1825).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
   const tabTitle = (t) => `<script>(function(){var o=document.title;document.addEventListener("visibilitychange",function(){document.title=document.hidden?${JSON.stringify(t)}:o})})();</script>`;
   const ticker = `<div class="mb-tick" aria-hidden="true"><div>${[...TICK, ...TICK].map((t) => `<span>${t}</span>`).join("")}</div></div>`;
-  const card = (m) => `<article class="mb-card" data-cat="${m.cat}"><a href="${url(m)}">
+  const card = (m) => `<article class="mb-card" data-cat="${m.cat}"${m.tv ? ` data-tvmax="${MTV.maxInch(m)}"` : ""}><a href="${url(m)}">
 <div class="mb-pic"><img src="${img(m.img[0], 1)}" ${ss(m.img[0])} alt="${esc(m.name)}" width="600" height="600" loading="lazy" decoding="async">${m.img[1] ? `<img class="mb-alt" src="${img(m.img[1], 1)}" ${ss(m.img[1])} alt="" width="600" height="600" loading="lazy" decoding="async">` : ""}${m.badge ? `<span class="mb-sticker">${esc(m.badge)}</span>` : ""}</div>
 <div class="mb-b"><h3>${esc(m.name)}</h3><p class="mb-tag">${esc(m.tag)}</p>
 <p class="mb-price"><b class="num">${eur(m.price)}</b><small>ou 4 × ${four(m.price)}</small></p>
@@ -82,6 +84,7 @@ ${PK.length ? `<section class="mb-s mb-packs" id="packs"><div class="wrap"><h2 c
 <h2 class="mb-h">Choisissez. On livre.</h2>
 <div class="mb-chips" role="group" aria-label="Filtrer par type de meuble"><button class="on" type="button" data-f="">Tout <small>${M.length}</small></button>${ORDER.filter((c) => counts[c]).map((c) => `<button type="button" data-f="${c}">${esc(CATS[c])} <small>${counts[c]}</small></button>`).join("")}</div>
 <p class="mb-quip" id="mbQuip">${QUIP[""]}</p>
+<div class="mb-tvsz" id="mbTv"><span>Quel meuble pour ma TV ? Elle fait</span>${[32, 43, 50, 55, 65, 75].map((i) => `<button type="button" data-in="${i}">${i}″</button>`).join("")}<span id="mbTvR" class="mb-tvr" aria-live="polite"></span></div>
 <div class="mb-grid">${M.map(card).join("")}</div></div></section>
 ${trust}
 ${vs}
@@ -91,7 +94,9 @@ ${vs}
 <li><b>Jour 3 à 7</b><span>Livraison chez vous. Notice et visserie fournies, montage simple. Un souci ? On vous répond sous 24 heures.</span></li></ol></div></section>
 ${faq(FAQ)}
 <section class="mb-final"><div class="wrap"><h2>Votre salon ne va pas se meubler tout seul.</h2><a class="mb-btn" href="#meubles">Je choisis mon meuble</a></div></section>
-<script>(function(){var Q=${JSON.stringify(QUIP)},q=document.getElementById("mbQuip"),b=document.querySelectorAll(".mb-chips button"),c=document.querySelectorAll(".mb-card");b.forEach(function(x){x.addEventListener("click",function(){b.forEach(function(y){y.classList.toggle("on",y===x)});var f=x.dataset.f;c.forEach(function(k){k.hidden=!!f&&k.dataset.cat!==f});q.textContent=Q[f]||Q[""]})})})();</script>
+<script>(function(){var Q=${JSON.stringify(QUIP)},q=document.getElementById("mbQuip"),b=document.querySelectorAll(".mb-chips button"),c=document.querySelectorAll(".mb-card");b.forEach(function(x){x.addEventListener("click",function(){b.forEach(function(y){y.classList.toggle("on",y===x)});var f=x.dataset.f;c.forEach(function(k){k.hidden=!!f&&k.dataset.cat!==f});q.textContent=Q[f]||Q[""];t.forEach(function(y){y.classList.remove("on")});r.textContent=""})});
+var t=document.querySelectorAll("#mbTv button"),r=document.getElementById("mbTvR");t.forEach(function(x){x.addEventListener("click",function(){var n=+x.dataset.in,k=0;t.forEach(function(y){y.classList.toggle("on",y===x)});b.forEach(function(y){y.classList.toggle("on",y.dataset.f==="meuble-tv")});
+c.forEach(function(e){var ok=e.dataset.tvmax&&+e.dataset.tvmax>=n;e.hidden=!ok;if(ok)k++});q.textContent=Q["meuble-tv"];r.textContent=k?k+(k>1?" meubles conviennent":" meuble convient")+" à une TV de "+n+" pouces, quelle que soit sa marque.":"Pas encore de meuble assez large pour "+n+" pouces. Écrivez-nous : on vous en trouve un.";document.getElementById("meubles").scrollIntoView({block:"start"})})})})();</script>
 ${dates}${tabTitle("Psst… vos meubles vous attendent 🛋️")}
 <script>console.log("%cVous lisez le code d’un site de meubles ? Respect. Un canapé, par contre, ça ne se lit pas : ça s’essaie. → chezfoyo.fr/meubles","font:700 14px sans-serif;color:#D33A1C")</script>` + foot());
   urls.push(["/meubles/", "0.9"]);
@@ -120,7 +125,7 @@ ${m.img.length > 1 ? `<div class="mb-thumbs">${m.img.map((f, i) => `<button type
 <ul class="mb-ok"><li>Livraison à domicile offerte, avec suivi</li><li>${PAY.api && PAY.pk ? "Paiement sécurisé, sans quitter le site" : "Paiement sécurisé par Stripe"}</li><li>14 jours pour changer d’avis</li><li>Neuf, garantie légale de 2 ans</li></ul>
 <p class="mb-day">Utilisé tous les jours pendant 5 ans, ${isP ? "ce pack revient" : "il revient"} à <b>${perDay(m.price)} par jour</b>. Moins qu’un café.</p>
 <p class="mb-desc">${esc(m.desc)}</p>
-${isP ? `<h2 class="mb-in">Dans ce pack</h2><ul class="mb-inc">${m.items.map((i) => { const x = BYID[i]; return `<li><a href="${url(x)}"><img src="${img(x.img[0], 1)}" alt="" width="72" height="72" loading="lazy"><span><b>${esc(x.name)}</b><small>${esc(x.specs[0][1])}</small></span><em>${eur(x.price)}</em></a></li>`; }).join("")}</ul>` : ""}
+${m.tv ? (() => { const mx = MTV.maxInch(m), ok = TVS.filter((t) => MTV.fits(m, t.inch)); return `<div class="mb-tvok"><p><b>Pour une télévision jusqu’à ${mx} pouces</b>, de n’importe quelle marque : ${m.tv.w} cm de large, la TV ne déborde pas.</p>${ok.length ? `<p class="mb-tvl">Il va avec nos télévisions :</p><ul>${ok.map((t) => `<li><a href="${t.url}">${t.img ? `<img src="/${t.img.replace("img/", "img/xs/").replace(/\.jpg$/, ".webp")}" alt="" width="56" height="56" loading="lazy">` : ""}<span><b>${esc(t.name)}</b><small>${esc(MTV.why(m, t.inch))}</small></span></a></li>`).join("")}</ul>` : ""}</div>`; })() : ""}${isP ? `<h2 class="mb-in">Dans ce pack</h2><ul class="mb-inc">${m.items.map((i) => { const x = BYID[i]; return `<li><a href="${url(x)}"><img src="${img(x.img[0], 1)}" alt="" width="72" height="72" loading="lazy"><span><b>${esc(x.name)}</b><small>${esc(x.specs[0][1])}</small></span><em>${eur(x.price)}</em></a></li>`; }).join("")}</ul>` : ""}
 <table class="mb-spec"><tbody>${m.specs.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}<tr><th scope="row">Livraison</th><td>Offerte, en ${DELAI}, France métropolitaine</td></tr></tbody></table>
 <p class="mb-note">${isP ? "Les meubles du pack sont livrés en plusieurs colis, qui peuvent arriver à des dates différentes dans le délai annoncé. " : ""}Livré en kit avec notice et visserie, sauf mention contraire. Photos non contractuelles : la décoration n’est pas incluse.</p>${inPk.length ? `<p class="mb-also">Existe aussi en pack : ${inPk.map((p) => `<a href="${url(p)}">${esc(p.name)}</a> (${eur(p.price)}, ${eur(p.was - p.price)} d’économie)`).join(" · ")}</p>` : ""}</div>
 </div></section>
@@ -133,5 +138,7 @@ ${faq(FAQ.slice(0, 4))}
 ${dates}${tabTitle(isP ? "Psst… votre pack vous attend 🛋️" : `Psst… ${m.name.split(" ").slice(0, 2).join(" ")} vous attend 🛋️`)}` + foot());
     urls.push([url(m), "0.7"]);
   }
+  /* meubles TV lus par la page d’accueil (fiche produit d’une TV) */
+  fs.writeFileSync(path.join(ROOT, "meubles", "tv.json"), JSON.stringify(M.filter((m) => m.tv).map((m) => ({ id: m.id, name: m.name, price: m.price, img: m.img[0], w: m.tv.w, maxIn: m.tv.maxIn }))));
   console.log(`Boutique meubles : ${M.length} pages produits, ${PK.length} packs.`);
 };

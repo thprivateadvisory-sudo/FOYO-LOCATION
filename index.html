@@ -1591,8 +1591,17 @@ function renderPP(){
     <div>${p.s?`<h2>Notre évaluation</h2>${[["Photo","photo"],["Batterie","batterie"],["Puissance","perf"],["Écran","ecran"]].map(([n,k])=>`<div class="score"><span>${n}</span><i><b style="width:${p.s[k]*10}%"></b></i><b class="num">${p.s[k]}/10</b></div>`).join("")}<div style="height:28px"></div>`:""}
       <h2>À la fin du contrat, il est à vous</h2><div class="ends-mini"><div><b>Vous le gardez</b>Vous réglez ${eur(rach)} et l'appareil est à vous, définitivement.</div><div><b>Vous rendez</b>Nous venons le récupérer, vous ne payez plus rien.</div><div><b>Vous changez</b>Vous passez au modèle récent avec un nouveau contrat.</div></div></div>
   </div></section>
-  ${sim.length?`<section class="pp-more"><div class="wrap"><h2>Ça irait bien avec</h2><div class="grid">${sim.map(card).join("")}</div></div></section>`:""}`;
+  ${p.cat==="tv"?`<section class="pp-more" id="ppMtv" hidden></section>`:""}
+  ${sim.length?`<section class="pp-more"><div class="wrap"><h2>Ça irait bien avec</h2><div class="grid">${sim.map(card).join("")}</div></div></section>`:""}`;  if(p.cat==="tv")ppMeuble(p);
 }
+
+/* Meuble TV qui va avec la TV affichée. Données : /meubles/tv.json (écrit par seo/meubles.js) ; même règle que seo/meubles-tv.js */
+let MTV=null;
+function ppMeuble(p){const el=$("ppMtv");if(!el)return;
+  const draw=L=>{if(PP.id!==p.id)return;const w=Math.round(p.inch*2.54*16/Math.hypot(16,9));
+    const ok=L.filter(m=>p.inch<=m.maxIn&&m.w>=w+10).sort((a,b)=>Math.abs(a.w-w-30)-Math.abs(b.w-w-30)).slice(0,2);if(!ok.length)return;
+    el.innerHTML=`<div class="wrap"><h2>Le meuble TV qui va avec</h2><p class="fine" style="margin:-6px 0 14px">Choisi pour cet écran de ${w} cm de large : la télévision ne dépasse pas.</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,300px));background:none;gap:16px">${ok.map(m=>`<article class="prod"><a class="plink" href="/meubles/${m.id}/"><div class="plate"><img class="pimg" src="/img/meubles/sm/${m.img}" alt="${esc(m.name)}" loading="lazy"></div><div><div class="br">Meuble TV</div><h3>${esc(m.name)}</h3><p class="sp">${m.w} cm de large : ${Math.floor((m.w-w)/2)} cm de marge de chaque côté</p></div></a><div class="pr num">${eur(m.price)}<span class="own-l">livraison offerte, en 3 à 7 jours</span></div><div class="act"><a class="btn btn-ink btn-sm" href="/meubles/${m.id}/">Voir le meuble</a></div></article>`).join("")}</div></div>`;el.hidden=false};
+  if(MTV)return draw(MTV);fetch("/meubles/tv.json").then(r=>r.json()).then(L=>{MTV=L;draw(L)}).catch(()=>{})}
 
 /* =========================================================
    COMMANDE · SUIVI · SERVICE CLIENT  (#commande, #suivi, #aide)
