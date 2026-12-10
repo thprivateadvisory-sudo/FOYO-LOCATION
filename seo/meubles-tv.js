@@ -1,7 +1,9 @@
 /* Quel meuble TV pour quelle télévision ? Une seule règle, utilisée sur les fiches TV, les fiches meubles et /meubles/.
    Chaque meuble TV de meubles.json porte "tv": { "w": largeur en cm, "maxIn": diagonale maximale annoncée }.
    Un meuble convient si la TV ne dépasse pas sa taille maximale et s’il est au moins 10 cm plus large que l’écran
-   (5 cm de chaque côté : la TV ne déborde pas, même avec des pieds aux extrémités). */
+   (5 cm de chaque côté : la TV ne déborde pas, même avec des pieds aux extrémités).
+   Les meubles et pieds qui portent l'écran sur un mât portent "support": { "min", "max" } (diagonales annoncées) :
+   là, pas de question de largeur, seule la plage compte. */
 const MARGE = 10;
 const tvWidth = (inch) => Math.round(inch * 2.54 * 16 / Math.hypot(16, 9)); // écran 16:9, cadre fin compris à ±1 cm
 const fits = (m, inch) => !!m.tv && inch <= m.tv.maxIn && m.tv.w >= tvWidth(inch) + MARGE;
@@ -14,4 +16,6 @@ const IDEAL = 30;
 const forInch = (items, inch) => items.filter((m) => fits(m, inch)).sort((a, b) => Math.abs(a.tv.w - tvWidth(inch) - IDEAL) - Math.abs(b.tv.w - tvWidth(inch) - IDEAL));
 const why = (m, inch) => { const s = Math.floor((m.tv.w - tvWidth(inch)) / 2);
   return `${m.tv.w} cm de large pour un écran de ${tvWidth(inch)} cm : ${s} cm de marge de chaque côté.`; };
-module.exports = { MARGE, tvWidth, fits, maxInch, forInch, why };
+/* pour le filtre de /meubles/ : [plus petite, plus grande] TV acceptée, ou null */
+const plage = (m) => m.support ? [m.support.min, m.support.max] : m.tv ? [0, maxInch(m)] : null;
+module.exports = { MARGE, tvWidth, fits, maxInch, forInch, why, plage };
