@@ -137,7 +137,7 @@ a{color:var(--blue)}
           '<p style="margin:14px 0 0"><button class="btn g" id="valide">Marquer comme ' + N[i + 1].toLowerCase() + "</button></p><p class=\"msg\" id=\"amsg\"></p></div>";
       }
       $("detail").innerHTML = '<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h2>' + esc(c.numero) + '</h2><span class="tag t-' + c.etape + '">' + N[i] + "</span></div>" +
-        '<div style="color:var(--muted);font-size:14px">' + esc(c.date) + " · " + eur(c.total) + " · " + (c.paiement === "klarna" ? "Klarna" : c.paiement === "carte" ? "Carte" : "Payé") + "</div>" + steps + act +
+        '<div style="color:var(--muted);font-size:14px">' + esc(c.date) + " · " + eur(c.total) + " · " + (c.paiement === "klarna" ? "Klarna" : c.paiement === "scalapay" ? "Scalapay" : c.paiement === "carte" ? "Carte" : "Payé") + "</div>" + steps + act +
         '<div class="cols"><div><div class="k">Client et livraison</div>' + [c.nom].concat(c.adresse || []).map(esc).join("<br>") + "<br>" + esc(c.tel || "") + '<br><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a>" + (c.dateSouhaitee ? "<br>Date souhaitée : <b>" + esc(c.dateSouhaitee) + "</b>" : "") + "</div>" +
         '<div><div class="k">Suivi</div>' + (s.numero ? esc(s.transporteur) + " · <b>" + esc(s.numero) + "</b>" + (s.lien ? '<br><a href="' + esc(s.lien) + '" target="_blank" rel="noopener">Suivre le colis</a>' : "") + "<br>" : "Pas encore expédié<br>") + '<a href="' + esc(c.suiviUrl) + '" target="_blank" rel="noopener">Page de suivi du client</a></div></div>' +
         '<div style="margin-top:16px"><div class="k">Articles</div>' + its + "</div>";

@@ -10,7 +10,7 @@
     ".fy-acct svg{flex:none}.fy-acct .fy-pill{background:#FFC93C;color:#101A2C;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800}" +
     ".fy-hint{position:fixed;left:16px;bottom:16px;z-index:45;max-width:330px;background:#101A2C;color:#fff;border-radius:16px;padding:14px 40px 14px 16px;font-size:14px;line-height:1.45;box-shadow:0 10px 30px rgba(16,26,44,.25)}" +
     ".fy-hint b{color:#FFC93C}.fy-hint a{color:#fff;font-weight:800}.fy-hint button{position:absolute;top:8px;right:8px;background:none;border:0;color:#fff;font-size:20px;cursor:pointer;line-height:1}" +
-    "@media (max-width:1060px){.top nav a.fy-acct{display:inline-flex!important}}@media (max-width:1400px){.top .fy-acct .fy-pill{display:none}}@media (max-width:1240px){.fy-acct .fy-pill{display:none}}" +
+    "@media (max-width:1060px){.top nav a.fy-acct{display:inline-flex!important}}@media (max-width:1180px){.hright .fy-acct .fy-txt{display:none}}.hright .fy-acct .fy-pill{display:none!important}@media (max-width:1400px){.top .fy-acct .fy-pill{display:none}}@media (max-width:1240px){.fy-acct .fy-pill{display:none}}" +
     "@media (max-width:640px){.fy-hint{left:10px;right:10px;bottom:76px;max-width:none}.fy-acct .fy-txt{display:none}.top nav a.fy-acct{display:inline-flex!important;padding:6px}.fy-acct .fy-pill{display:inline-block}.top .fy-acct .fy-pill{display:none}}");
 
   function lien() {
@@ -142,7 +142,7 @@
               '<button type="button" class="fi-lk" id="fi-oubli">Mot de passe oublié ?</button>' +
               '<p class="fi-msg" role="alert"></p><button class="fi-go" type="submit">Me connecter et continuer</button></form>') +
           '<div class="fi-guest"><button type="button" id="fi-inv">Continuer sans compte</button><small>Vous pourrez créer votre compte après : votre commande s’y rangera toute seule.</small></div>' +
-          '<div class="fi-trust"><span>🔒 Paiement sécurisé Stripe</span><span>💳 1 fois ou 3-4 fois avec Klarna</span><span>↩️ 14 jours pour changer d’avis</span></div></div>';
+          '<div class="fi-trust"><span>🔒 Paiement sécurisé Stripe</span><span>💳 1 fois ou 3-4 fois avec Klarna ou Scalapay</span><span>↩️ 14 jours pour changer d’avis</span></div></div>';
         el.querySelectorAll("[data-o]").forEach(function (b) { b.onclick = function () { var e = el.querySelector("input[type=email]"); if (e) etat.email = e.value.trim(); etat.onglet = b.dataset.o; choix(); }; });
         el.querySelector("#fi-inv").onclick = function () { try { sessionStorage.setItem(G, "1"); } catch (e) {} el.innerHTML = '<p class="fi-fine" style="padding:30px 0">Chargement du paiement sécurisé…</p>'; bandeau(el, null, o.barre); fini(null); };
         brancheOeil();

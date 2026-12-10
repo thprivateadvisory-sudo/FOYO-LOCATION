@@ -3,7 +3,7 @@
    À relancer après chaque modification du catalogue ou des prix :  node seo/generer.js  */
 const { fs, path, ROOT, SITE, html, grab, P, COEF, RES, CAT, IMG, COL, monthly, PACKS, PACKS_ETU, CONFIG: CONF, BUY, eur, esc, slug, TODAY, NOINSTALL } = require("./catalogue.js");
 const LOA = !!CONF.LOA; // false : achat comptant et Klarna en avant, location « bientôt » (CONFIG.LOA dans index.html)
-const KLARNA = "En une fois, ou en 3 ou 4 fois avec Klarna";
+const KLARNA = "En une fois, ou en 3 ou 4 fois avec Klarna ou Scalapay";
 const payLink = (ids) => `/#paiement/${ids.join(",")}`;
 const soonPill = (m) => `<span class="soon-pill"><b>Bientôt disponible</b> · location avec option d’achat dès ${eur(m)}/mois</span>`;
 const buyOf = (ids) => { if (ids.length === 1) return BUY[ids[0]] || null; const k = [...ids].sort().join();
@@ -146,14 +146,14 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script
 <body>
 <header class="top"><div class="wrap"><a href="/" aria-label="Foyo, accueil"><img src="${LOGO}" alt="Foyo" width="67" height="30"></a>
 <nav aria-label="Navigation principale"><a href="/pack-demenagement/">Packs</a><a href="/meubles/">Meubles</a>${CATS.filter((c) => !c.parent).map((c) => `<a href="/${c.slug}/">${c.nav}</a>`).join("")}<a class="btn btn-blue cta" href="/#packs">Composer mon pack</a></nav></div></header>
-${LOA ? "" : `<div class="soon"><div class="wrap">Achetez au prix affiché, en une fois ou <b>en 3 ou 4 fois avec Klarna</b>. La location avec option d'achat arrive bientôt.</div></div>`}
+${LOA ? "" : `<div class="soon"><div class="wrap">Achetez au prix affiché, en une fois ou <b>en 3 ou 4 fois avec Klarna ou Scalapay</b>. La location avec option d'achat arrive bientôt.</div></div>`}
 <main>`);
 
 const crumbs = (items) => `<nav class="crumbs wrap" aria-label="Fil d'Ariane"><ol>${items.map(([n, u], i) => i < items.length - 1 ? `<li><a href="${u}">${esc(n)}</a></li>` : `<li aria-current="page">${esc(n)}</li>`).join("")}</ol></nav>`;
 const crumbsLd = (items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + u })) });
 
 const perks = (cats) => LOA ? `<ul class="perks"><li>Sans apport</li><li>Livraison${cats.every((c) => NOINSTALL.includes(c)) ? " comprise" : " comprise"}</li><li>Pannes couvertes tout le contrat</li><li>À vous à la fin si vous le voulez</li></ul>`
-  : `<ul class="perks"><li>Livraison${cats.every((c) => NOINSTALL.includes(c)) ? " comprise" : " comprise"}</li><li>En 3 ou 4 fois avec Klarna</li><li>Neuf, garantie 2 ans</li><li>Location avec option d'achat bientôt</li></ul>`;
+  : `<ul class="perks"><li>Livraison${cats.every((c) => NOINSTALL.includes(c)) ? " comprise" : " comprise"}</li><li>En 3 ou 4 fois avec Klarna ou Scalapay</li><li>Neuf, garantie 2 ans</li><li>Location avec option d'achat bientôt</li></ul>`;
 
 const faqBlock = () => `<section class="s"><div class="wrap"><h2>Questions fréquentes</h2><div class="faq">${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></div></section>`;
 
@@ -165,6 +165,7 @@ const foot = () => `</main>
 <div><p class="fh">Électroménager</p><ul>${CATS.filter((c) => c.parent).map((c) => `<li><a href="/${c.slug}/">${esc(c.h1.replace(/ avec option d'achat/, ""))}</a></li>`).join("")}</ul></div>
 <div><p class="fh">Foyo</p><ul><li><a href="/meubles/">Meubles livrés en 3 à 7 jours</a></li><li><a href="/vendre/">Vends ton produit</a></li><li><a href="/qui-sommes-nous/">Qui sommes-nous</a></li><li><a href="/pack-demenagement/">Packs déménagement</a></li><li><a href="/pack-demenagement-studio-t2/">Pack studio et T2</a></li><li><a href="/pack-demenagement-famille/">Pack famille et maison</a></li><li><a href="/pack-etudiant/">Pack rentrée étudiant</a></li><li><a href="/guides/">Guides emménagement</a></li><li><a href="/partenaires/">Partenaires</a></li><li><a href="/#fonctionnement">Comment ça marche</a></li><li><a href="/#questions">Questions fréquentes</a></li><li><a href="/#aide">Service client</a></li></ul></div>
 </div>
+<div class="pay-foot"><span class="pay-t">🔒 Paiement sécurisé</span><div class="pay-logos" aria-label="Moyens de paiement acceptés"><span class="pl"><img src="/img/paiement/visa.svg" alt="Visa" width="31" height="13" loading="lazy" decoding="async"></span><span class="pl"><img src="/img/paiement/mastercard.svg" alt="Mastercard" width="22" height="14" loading="lazy" decoding="async"></span><img class="pl-k" src="/img/paiement/applepay.svg" alt="Apple Pay" width="37" height="24" loading="lazy" decoding="async"><span class="pl"><img src="/img/paiement/googlepay.svg" alt="Google Pay" width="28" height="13" loading="lazy" decoding="async"></span><img class="pl-k" src="/img/paiement/klarna.svg" alt="Klarna" width="57" height="24" loading="lazy" decoding="async"><span class="pl"><img src="/img/paiement/scalapay.png" alt="Scalapay" width="62" height="12" loading="lazy" decoding="async"></span></div></div>
 <div class="legal"><p class="warn">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p>
 <p>Location avec option d'achat sous réserve d'acceptation de votre dossier par notre partenaire financier. Mensualités indiquées hors assurance facultative, calculées sur la base du prix de l'appareil neuf. Vous disposez d'un délai de rétractation de 14 jours.</p>
 <p>Contact : <a href="mailto:contact@chezfoyo.fr">contact@chezfoyo.fr</a></p>
@@ -178,7 +179,7 @@ const card = (p) => { const u = imgOf(p);
   return `<article class="prod"><a href="${prodUrl(p)}"><div class="pic">${u ? `<img src="/${u.replace("img/", "img/sm/").replace(/\.jpg$/, ".webp")}" srcset="/${u.replace("img/", "img/xs/").replace(/\.jpg$/, ".webp")} 400w, /${u.replace("img/", "img/sm/").replace(/\.jpg$/, ".webp")} 800w" sizes="(min-width:1000px) 300px, 50vw" alt="${esc(full(p))}" loading="lazy" decoding="async" width="800" height="600">` : ""}</div>
 <div class="b"><div class="br">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><p class="sp">${esc(p.spec)}</p>${p.dl ? `<p class="sp" style="color:#9A4A06;font-weight:700">Livraison jusqu’à 2 semaines</p>` : ""}${LOA ? `<p class="pr">dès <b class="num">${eur(from(p))}</b> <small>/mois sur 36 mois</small></p>` : `<p class="pr"><b class="num">${eur(p.price)}</b> <small>livraison comprise</small></p>${soonPill(from(p))}`}</div></a></article>`; };
 
-const SOON = [["Vous pourriez aussi louer", "Vous aimerez aussi"], ["à payer par mois", "à payer en une fois ou en 3 ou 4 fois"], ["et payez par mois", "et payez en une fois ou en 3 ou 4 fois"], ["Vous payez par mois, sans apport.", "Vous payez en une fois, ou en 3 ou 4 fois avec Klarna."], ["et vous payez par mois, sans apport.", "et vous payez en une fois, ou en 3 ou 4 fois avec Klarna."], ["que vous payez par mois. À la fin du contrat, tout est à vous.", "que vous payez en une fois ou en 3 ou 4 fois, et bientôt par mois."], ["payé par mois et sans apport", "payé en une fois ou en 3 ou 4 fois"], ["payé par mois, sans apport", "payé en une fois ou en 3 ou 4 fois"]];
+const SOON = [["Vous pourriez aussi louer", "Vous aimerez aussi"], ["à payer par mois", "à payer en une fois ou en 3 ou 4 fois"], ["et payez par mois", "et payez en une fois ou en 3 ou 4 fois"], ["Vous payez par mois, sans apport.", "Vous payez en une fois, ou en 3 ou 4 fois avec Klarna ou Scalapay."], ["et vous payez par mois, sans apport.", "et vous payez en une fois, ou en 3 ou 4 fois avec Klarna ou Scalapay."], ["que vous payez par mois. À la fin du contrat, tout est à vous.", "que vous payez en une fois ou en 3 ou 4 fois, et bientôt par mois."], ["payé par mois et sans apport", "payé en une fois ou en 3 ou 4 fois"], ["payé par mois, sans apport", "payé en une fois ou en 3 ou 4 fois"]];
 const write = (url, content) => { if (!LOA) for (const [a, b] of SOON) content = content.split(a).join(b); const f = path.join(ROOT, url, "index.html"); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content); };
 const urls = [["/", "1.0"]];
 
@@ -192,7 +193,7 @@ for (const c of CATS) {
   const min = Math.min(...items.map(from));
   const url = `/${c.slug}/`;
   const trail = [["Accueil", "/"], ...(c.parent ? [[CATS.find((x) => x.slug === c.parent).nav, `/${c.parent}/`]] : []), [c.nav, url]];
-  const desc = !LOA ? `${c.h1.replace(/ avec option d'achat/, "")} : appareils neufs dès ${eur(Math.min(...items.map((p) => p.price)))}, livraison${c.cats.every((x) => NOINSTALL.includes(x)) ? " comprise" : " comprise"}, en 3 ou 4 fois avec Klarna. Location avec option d'achat bientôt.` : `${c.h1} : dès ${eur(min)}/mois, sans apport. Livraison${c.cats.every((x) => NOINSTALL.includes(x)) ? " comprise" : " comprise"}, pannes couvertes, à vous à la fin.`;
+  const desc = !LOA ? `${c.h1.replace(/ avec option d'achat/, "")} : appareils neufs dès ${eur(Math.min(...items.map((p) => p.price)))}, livraison${c.cats.every((x) => NOINSTALL.includes(x)) ? " comprise" : " comprise"}, en 3 ou 4 fois avec Klarna ou Scalapay. Location avec option d'achat bientôt.` : `${c.h1} : dès ${eur(min)}/mois, sans apport. Livraison${c.cats.every((x) => NOINSTALL.includes(x)) ? " comprise" : " comprise"}, pannes couvertes, à vous à la fin.`;
   const ld = [crumbsLd(trail), { "@context": "https://schema.org", "@type": "ItemList", name: c.h1, itemListElement: items.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + prodUrl(p), name: full(p) })) }];
   const subs = c.hub ? CATS.filter((x) => x.parent === c.slug) : [];
   const html = head({ title: c.title + " | Foyo", desc, url, image: imgOf(items[0]) ? "/" + imgOf(items[0]) : null, ld }) +
@@ -228,7 +229,7 @@ for (const p of P) {
   specs.push(["Prix de l'appareil neuf", eur(p.price)]);
   const sim = P.filter((x) => x.cat === p.cat && x.id !== p.id).concat(P.filter((x) => c.cats.includes(x.cat) && x.cat !== p.cat)).slice(0, 4);
   const title = LOA ? `Location ${name} dès ${eur(m36)}/mois | Foyo` : `${name} neuf à ${eur(p.price)}, livraison offerte | Foyo`; // pas de prix « par mois » annoncé tant que la location n’est pas ouverte
-  const desc = !LOA ? `${name} neuf à ${eur(p.price)}, livraison${NOINSTALL.includes(p.cat) ? " comprise" : " comprise"}, en une fois ou en 3 ou 4 fois avec Klarna. Location avec option d'achat bientôt.` : `Louez ${name} dès ${eur(m36)}/mois sur 36 mois, sans apport. Livraison${NOINSTALL.includes(p.cat) ? " comprise" : " comprise"}, pannes couvertes, à vous à la fin.`;
+  const desc = !LOA ? `${name} neuf à ${eur(p.price)}, livraison${NOINSTALL.includes(p.cat) ? " comprise" : " comprise"}, en une fois ou en 3 ou 4 fois avec Klarna ou Scalapay. Location avec option d'achat bientôt.` : `Louez ${name} dès ${eur(m36)}/mois sur 36 mois, sans apport. Livraison${NOINSTALL.includes(p.cat) ? " comprise" : " comprise"}, pannes couvertes, à vous à la fin.`;
   const ld = [crumbsLd(trail)];
   const html = head({ title, desc, url, image: u ? "/" + u : null, ld }) +
     crumbs(trail) +
@@ -238,7 +239,7 @@ ${LOA ? `<span class="big num">${eur(m36)}</span><span>par mois pendant 36 mois,
 ${LOA ? "" : soonPill(m36)}
 ${perks([p.cat])}
 <div class="cta">${LOA || !buyOf([p.id]) ? `<a class="btn btn-blue" href="/#produit/${p.id}">${LOA ? "Louer ce modèle" : "Commander"}</a>` : `<a class="btn btn-blue" href="${payLink([p.id])}">Acheter · ${eur(p.price)}</a>`}<a class="btn btn-line" href="/${c.slug}/">Voir les autres modèles</a></div>
-<p class="fine">${LOA ? "" : "Paiement sécurisé par Stripe. Paiement en plusieurs fois sous réserve d'acceptation par Klarna. "}Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p></div></div>
+<p class="fine">${LOA ? "" : "Paiement sécurisé par Stripe. Paiement en plusieurs fois sous réserve d'acceptation par Klarna ou Scalapay. "}Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p></div></div>
 <section class="s w"><div class="wrap"><h2>Combien coûte ${esc(name)} en location ?</h2>${LOA ? "" : `<p style="margin:-6px 0 14px"><span class="tag-soon">Bientôt disponible</span> La location avec option d'achat arrive bientôt. Aperçu des mensualités :</p>`}
 <div class="tw"><table class="num"><thead><tr><th>Durée</th><th>Mensualité</th><th>Total des loyers</th><th>Pour le garder à la fin</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${r.d} mois</td><td>${eur(r.m)}</td><td>${eur(r.tot)}</td><td>${eur(r.r)}</td></tr>`).join("")}</tbody></table></div>
 <p class="fine">Prix de l'appareil neuf : ${eur(p.price)}. Mensualités hors assurance facultative. À la fin du contrat, vous choisissez : vous le gardez en réglant le montant indiqué, vous le rendez sans rien payer de plus, ou vous passez à un modèle récent.</p></div></section>
@@ -288,7 +289,7 @@ ${LOA ? `<p class="pr"><b class="num">${eur(a)}</b> <small>/mois sur ${d} mois</
 const steps = `<section class="s w"><div class="wrap"><h2>Comment ça marche</h2><ol class="steps">
 <li><b>Choisissez votre date</b>La date de votre emménagement, tout simplement.</li>
 <li><b>Composez votre pack</b>Partez d'un pack et retirez ou changez les appareils.</li>
-${LOA ? "<li><b>Validez votre dossier</b>Sans apport : seul le premier loyer est prélevé à la signature.</li>" : "<li><b>Payez en ligne</b>En une fois, ou en 3 ou 4 fois avec Klarna, sans quitter le site.</li>"}
+${LOA ? "<li><b>Validez votre dossier</b>Sans apport : seul le premier loyer est prélevé à la signature.</li>" : "<li><b>Payez en ligne</b>En une fois, ou en 3 ou 4 fois avec Klarna ou Scalapay, sans quitter le site.</li>"}
 <li><b>Livré la veille</b>Tous les appareils arrivent ensemble, avant vous.</li></ol></div></section>`;
 const faqOf = (list) => `<section class="s"><div class="wrap"><h2>Questions fréquentes</h2><div class="faq">${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></div></section>`;
 const faqLd = (list) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: list.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
@@ -379,7 +380,7 @@ write("/merci/", head({ title: "Merci pour votre commande | Foyo", desc: "Votre 
 <p style="margin-top:18px">Une question sur votre commande ? Écrivez à <a href="mailto:contact@chezfoyo.fr">contact@chezfoyo.fr</a> en indiquant votre nom.</p><p style="margin-top:18px"><a class="btn btn-blue" href="/meubles/">Continuer mes achats</a></p></div></section>
 <script>(function(){try{var c=JSON.parse(localStorage.getItem("foyo-compte")||"null");if(c&&c.jeton){var b=document.getElementById("mcpt");b.querySelector("h2").textContent="Elle est déjà dans votre compte";b.querySelectorAll("p")[1].textContent="Suivez chaque étape depuis votre espace Foyo, en direct.";var a=document.getElementById("mcptb");a.textContent="Voir mes commandes";a.href="/compte/";}}catch(e){}})();</script>
 ${CONF.PAY_API ? `<script>(function(){var id=new URLSearchParams(location.search).get("commande");if(!id||id.indexOf("{")>-1)return;
-fetch(${JSON.stringify(CONF.PAY_API.replace(/\/$/, ""))}+"/statut?id="+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(j){if(j.paid!=="paid"&&j.status!=="complete"){var h=document.querySelector(".hero h1"),l=document.querySelector(".hero .lead");h.textContent="Votre paiement n'est pas encore confirmé";l.textContent="Si vous avez payé avec Klarna, la confirmation peut prendre quelques minutes. Sinon, revenez sur le site pour finaliser votre commande, ou écrivez-nous à contact@chezfoyo.fr.";}else if(j.email){document.querySelector(".hero .lead").textContent+=" Confirmation envoyée à "+j.email+".";var a=document.getElementById("mcptb");if(a&&a.href.indexOf("inscription")>-1)a.href="/compte/?inscription=1&email="+encodeURIComponent(j.email)}}).catch(function(){})})();</script>` : ""}` + foot());
+fetch(${JSON.stringify(CONF.PAY_API.replace(/\/$/, ""))}+"/statut?id="+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(j){if(j.paid!=="paid"&&j.status!=="complete"){var h=document.querySelector(".hero h1"),l=document.querySelector(".hero .lead");h.textContent="Votre paiement n'est pas encore confirmé";l.textContent="Si vous avez payé avec Klarna ou Scalapay, la confirmation peut prendre quelques minutes. Sinon, revenez sur le site pour finaliser votre commande, ou écrivez-nous à contact@chezfoyo.fr.";}else if(j.email){document.querySelector(".hero .lead").textContent+=" Confirmation envoyée à "+j.email+".";var a=document.getElementById("mcptb");if(a&&a.href.indexOf("inscription")>-1)a.href="/compte/?inscription=1&email="+encodeURIComponent(j.email)}}).catch(function(){})})();</script>` : ""}` + foot());
 
 /* --- Sitemap --- */
 urls.push(["/vendre/", "0.8"]);

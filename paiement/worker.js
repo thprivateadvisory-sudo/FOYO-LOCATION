@@ -80,7 +80,7 @@ async function commande(env, id) {
   return { numero: "FY-" + s.id.slice(-8).toUpperCase(), date: quand.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }),
     prenom: (cd.name || nom).trim().split(/\s+/)[0] || "", nom, email: cd.email || "", tel: cd.phone || "",
     adresse: [ad.line1, ad.line2, [ad.postal_code, ad.city].filter(Boolean).join(" ")].filter(Boolean),
-    articles, total: s.amount_total || 0, paiement: type === "klarna" ? "klarna" : type === "card" ? "carte" : "",
+    articles, total: s.amount_total || 0, paiement: type === "klarna" ? "klarna" : type === "scalapay" ? "scalapay" : type === "card" ? "carte" : "",
     facture: inv && (inv.hosted_invoice_url || inv.invoice_pdf) || "", meubles, livraison: meubles ? fenetreLivraison(quand) : null, dateSouhaitee: ds, site: s.metadata.site, paye: s.payment_status };
 }
 async function envoie(env, cle, to, m) {
@@ -225,10 +225,10 @@ export default {
           { display_name: "Foyo", background_color: "#FFFFFF", button_color: "#183BCC", border_style: "rounded" },
           null,
         ];
-        /* Moyens de paiement Foyo : carte (avec Apple Pay et Google Pay) et Klarna. Pas de Link, Amazon Pay
+        /* Moyens de paiement Foyo : carte (avec Apple Pay et Google Pay), Klarna et Scalapay. Pas de Link, Amazon Pay
            ni moyens étrangers (Bancontact, EPS…), qui encombrent le paiement. Repli sur les réglages Stripe si refusé. */
         let s, last;
-        for (const pm of [["card", "klarna"], null]) {
+        for (const pm of [["card", "klarna", "scalapay"], ["card", "klarna"], null]) {
           for (const look of LOOKS) {
             const p = { ...params };
             if (pm) p.payment_method_types = pm;

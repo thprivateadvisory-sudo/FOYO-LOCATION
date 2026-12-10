@@ -133,3 +133,5 @@ tr.sep td{border-top:2px solid var(--rule)}
 .mtv-p{color:var(--ink);font-weight:800;font-size:18px}.mtv-p small{font-weight:500;font-size:13px;color:var(--muted)}
 .mtv-go{color:var(--blue);font-weight:700}
 @media (max-width:420px){.mtv-c{grid-template-columns:96px 1fr}.mtv-c img{width:96px;height:96px}}
+
+.pay-logos{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pay-logos .pl,.pl{display:inline-flex;align-items:center;justify-content:center;height:24px;min-width:40px;padding:0 7px;background:#fff;border:1px solid #DFE2E9;border-radius:6px;vertical-align:middle;box-sizing:border-box}.pl img{height:12px;width:auto;display:block}.pl-k{height:24px;width:auto;display:inline-block;vertical-align:middle}.pay-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:18px 0;border-top:1px solid rgba(127,127,127,.22);margin-top:8px}.pay-foot .pay-t{font-weight:700;font-size:13px;color:inherit}.pay-logos .pl img{height:12px!important;width:auto!important;margin:0!important}.pay-logos .pl-k,.mb-klarna .pl-k{height:24px!important;width:auto!important;margin:0!important}.pay-logos img[alt="Apple Pay"]{background:#fff;border-radius:5px}
