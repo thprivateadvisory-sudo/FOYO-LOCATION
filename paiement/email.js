@@ -1,7 +1,7 @@
 /* E-mail de confirmation de commande Foyo (HTML compatible Gmail, Outlook, Apple Mail, Orange…).
    mailCommande(cmd) -> { subject, html, text }   ·   mailBoutique(cmd) -> { subject, html, text } (copie interne)
    cmd = { numero, date, prenom, nom, email, tel, adresse:[lignes], articles:[{nom, qte, prix, img, coloris}],
-           total, paiement ("carte" | "klarna" | ""), facture (url ou ""), meubles (bool), livraison: {debut, fin} | null,
+           total, paiement ("carte" | "klarna" | "scalapay" | ""), facture (url ou ""), meubles (bool), livraison: {debut, fin} | null,
            dateSouhaitee }                                                                                  */
 const SITE = "https://chezfoyo.fr";
 const C = { ink: "#101A2C", ink2: "#3C475C", muted: "#5D6577", rule: "#DFE2E9", paper: "#F3F4F7", cream: "#FBF6EF",
@@ -88,7 +88,7 @@ export function mailCommande(c, etape = "confirmee") {
   const idx = Math.max(0, ETAPES.indexOf(etape)), T = TEXTES[ETAPES[idx]](c);
   const fen = c.livraison;
   const livTxt = c.meubles && fen ? `entre le ${jour(new Date(fen.debut))} et le ${jour(new Date(fen.fin))}` : "";
-  const paye = c.paiement === "klarna" ? "Payé avec Klarna" : c.paiement === "carte" ? "Payé par carte bancaire" : "Paiement reçu";
+  const paye = c.paiement === "klarna" ? "Payé avec Klarna" : c.paiement === "scalapay" ? "Payé avec Scalapay" : c.paiement === "carte" ? "Payé par carte bancaire" : "Paiement reçu";
   const s = c.suivi || {};
 
   const hero = `<tr><td bgcolor="${C.ink}" style="background:${C.ink};border-radius:20px 20px 0 0;padding:0">
@@ -123,7 +123,7 @@ export function mailCommande(c, etape = "confirmee") {
     <tr><td style="padding:12px 0 4px;font:500 14px/20px ${BODY};color:${C.ink2}">Sous-total</td><td align="right" style="padding:12px 0 4px;font:500 14px/20px ${BODY};color:${C.ink2}">${euros(sous)}</td></tr>
     <tr><td style="padding:4px 0;font:500 14px/20px ${BODY};color:${C.ink2}">Livraison</td><td align="right" style="padding:4px 0;font:700 14px/20px ${BODY};color:${C.green}">${c.meubles ? "Offerte" : "Comprise"}</td></tr>
     <tr><td style="padding:12px 0 0;border-top:2px solid ${C.ink};font:800 17px/24px ${DISPLAY};color:${C.ink}">Total TTC</td><td align="right" style="padding:12px 0 0;border-top:2px solid ${C.ink};font:800 22px/28px ${DISPLAY};color:${C.red}">${euros(c.total)}</td></tr>
-    <tr><td colspan="2" style="padding:6px 0 0;font:500 13px/19px ${BODY};color:${C.muted}">${paye}${c.paiement === "klarna" ? " : vos échéances se gèrent dans l’application Klarna." : "."}</td></tr></table>`;
+    <tr><td colspan="2" style="padding:6px 0 0;font:500 13px/19px ${BODY};color:${C.muted}">${paye}${c.paiement === "klarna" ? " : vos échéances se gèrent dans l’application Klarna." : c.paiement === "scalapay" ? " : vos échéances se gèrent dans l’application Scalapay." : "."}</td></tr></table>`;
 
   const adresse = `<td class="col" width="50%" style="vertical-align:top;padding-right:10px">
       <div style="font:800 12px/16px ${BODY};letter-spacing:1px;text-transform:uppercase;color:${C.muted}">Livraison à</div>
@@ -178,7 +178,7 @@ export function mailBoutique(c) {
   const rows = c.articles.map((a) => `<tr><td style="padding:6px 0;border-bottom:1px solid ${C.rule}">${esc(a.nom)}${a.coloris ? ` <i>(${esc(a.coloris)})</i>` : ""}</td><td align="center" style="padding:6px 8px;border-bottom:1px solid ${C.rule}">x${a.qte}</td><td align="right" style="padding:6px 0;border-bottom:1px solid ${C.rule}">${euros(a.prix * a.qte)}</td></tr>`).join("");
   const corps = `<tr><td bgcolor="${C.white}" class="pad" style="background:${C.white};border-radius:20px;padding:28px 32px;font:500 14px/21px ${BODY};color:${C.ink}">
   <div style="font:800 22px/28px ${DISPLAY}">Nouvelle commande ${esc(c.numero)}</div>
-  <div style="color:${C.muted};padding:4px 0 16px">${esc(c.date)} · ${euros(c.total)} · ${c.paiement === "klarna" ? "Klarna" : c.paiement === "carte" ? "Carte" : "Payé"}</div>
+  <div style="color:${C.muted};padding:4px 0 16px">${esc(c.date)} · ${euros(c.total)} · ${c.paiement === "klarna" ? "Klarna" : c.paiement === "scalapay" ? "Scalapay" : c.paiement === "carte" ? "Carte" : "Payé"}</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${rows}</table>
   <div style="padding-top:18px"><b>Client</b><br>${[c.nom, ...c.adresse].filter(Boolean).map(esc).join("<br>")}<br>${esc(c.tel || "")}<br><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></div>
   ${c.dateSouhaitee ? `<div style="padding-top:12px"><b>Date souhaitée</b> : ${esc(c.dateSouhaitee)}</div>` : ""}
