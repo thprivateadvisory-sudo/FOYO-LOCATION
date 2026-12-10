@@ -4,18 +4,22 @@
   "canape-angle": "Canapés d’angle",
   "fauteuil": "Fauteuils",
   "meuble-tv": "Meubles TV",
+  "pied-tv": "Pieds TV",
   "table-basse": "Tables basses",
   "table": "Tables et chaises",
   "lit": "Lits",
+  "coiffeuse": "Coiffeuses",
+  "banc-pouf": "Bancs et poufs",
   "armoire": "Armoires",
   "commode": "Commodes",
   "chevet": "Tables de chevet",
   "buffet": "Buffets",
-  "bibliotheque": "Bibliothèques",
+  "bibliotheque": "Bibliothèques et vitrines",
   "chaussures": "Entrée",
   "miroir": "Miroirs",
   "salle-de-bain": "Salle de bain",
-  "bureau": "Bureaux"
+  "bureau": "Bureaux",
+  "luminaire": "Luminaires"
  },
  "items": [
   {
@@ -1424,6 +1428,452 @@
     "colonne-ecume-1.webp",
     "colonne-ecume-2.webp",
     "colonne-ecume-3.webp"
+   ]
+  },
+  {
+   "id": "pied-atelier",
+   "cat": "pied-tv",
+   "name": "Pied TV trépied Atelier",
+   "tag": "La télé posée comme un tableau de chevalet.",
+   "desc": "Un pied TV en trépied, pieds en bois foncé et mât noir : l’écran semble flotter au milieu du salon, sans meuble et sans percer le mur. La TV pivote de 18° à gauche ou à droite pour suivre le canapé, et sa hauteur se règle sur trois positions. Pour les écrans plats ou incurvés de 40 à 65 pouces.",
+   "specs": [
+    [
+     "Hauteur",
+     "144 cm"
+    ],
+    [
+     "Téléviseur",
+     "40 à 65 pouces, jusqu’à 45 kg"
+    ],
+    [
+     "Réglages",
+     "Rotation 18° gauche-droite, 3 hauteurs"
+    ],
+    [
+     "Finition",
+     "Pieds bois, métal noir"
+    ]
+   ],
+   "price": 149,
+   "badge": "Tendance",
+   "img": [
+    "pied-atelier-1.webp",
+    "pied-atelier-2.webp"
+   ]
+  },
+  {
+   "id": "pied-pilier",
+   "cat": "pied-tv",
+   "name": "Pied TV Pilier avec étagère",
+   "tag": "Le support mural, sans le mur.",
+   "desc": "Un support TV sur pied, solide et discret : socle lourd, mât réglable sur 6 hauteurs, écran orientable de 30° et une tablette pour la box ou la console. La solution idéale en location ou quand on ne veut pas percer. Pour les téléviseurs de 32 à 65 pouces.",
+   "specs": [
+    [
+     "Hauteur",
+     "117 à 130 cm, 6 positions"
+    ],
+    [
+     "Téléviseur",
+     "32 à 65 pouces, jusqu’à 60 kg"
+    ],
+    [
+     "Fixation",
+     "VESA de 100 × 100 à 600 × 400"
+    ],
+    [
+     "Plus",
+     "Rotation 30°, tablette pour la box"
+    ]
+   ],
+   "price": 139,
+   "badge": "Sans percer",
+   "img": [
+    "pied-pilier-1.webp"
+   ]
+  },
+  {
+   "id": "pied-nomade",
+   "cat": "pied-tv",
+   "name": "Pied TV à roulettes Nomade",
+   "tag": "La télé passe du salon à la chambre en 10 secondes.",
+   "desc": "Pied TV mobile sur quatre roulettes : la télévision vous suit dans la chambre, le bureau ou la terrasse. L’écran s’incline et peut passer en mode portrait. Léger, il se monte en quelques minutes. Pour les écrans de 17 à 55 pouces.",
+   "specs": [
+    [
+     "Hauteur",
+     "136,5 cm"
+    ],
+    [
+     "Téléviseur",
+     "17 à 55 pouces, jusqu’à 20 kg"
+    ],
+    [
+     "Fixation",
+     "VESA jusqu’à 200 × 200"
+    ],
+    [
+     "Base",
+     "47 × 42 cm, 4 roulettes"
+    ]
+   ],
+   "price": 79,
+   "badge": "Petit prix",
+   "img": [
+    "pied-nomade-1.webp",
+    "pied-nomade-2.webp"
+   ]
+  },
+  {
+   "id": "tv-horizon",
+   "cat": "meuble-tv",
+   "name": "Meuble TV mural Horizon 220 cm",
+   "tag": "2,20 m de chêne suspendu. Effet galerie garanti.",
+   "desc": "Un meuble TV mural extra-long en finition chêne artisanal : il souligne tout le mur, garde le sol libre et range box, livres et déco dans ses niches ouvertes. Pensé pour les grands écrans et les salons qui respirent.",
+   "specs": [
+    [
+     "Dimensions",
+     "220 × 28 × 21 cm"
+    ],
+    [
+     "Téléviseur",
+     "Jusqu’à 75 pouces"
+    ],
+    [
+     "Rangement",
+     "Niches ouvertes"
+    ],
+    [
+     "Fixation",
+     "Murale"
+    ]
+   ],
+   "price": 139,
+   "badge": "Grand format",
+   "img": [
+    "tv-horizon-1.webp",
+    "tv-horizon-2.webp"
+   ],
+   "tv": {
+    "w": 220,
+    "maxIn": 75
+   }
+  },
+  {
+   "id": "tv-brise",
+   "cat": "meuble-tv",
+   "name": "Meuble TV suspendu Brise 120 cm",
+   "tag": "Le petit format suspendu pour la chambre ou le studio.",
+   "desc": "Meuble TV à fixer au mur, finition bois naturel : un abattant au centre pour cacher la box, deux niches ouvertes et des trous pour les câbles. Il supporte 45 kg et convient aux téléviseurs jusqu’à 50 pouces.",
+   "specs": [
+    [
+     "Dimensions",
+     "120 × 24 × 16 cm"
+    ],
+    [
+     "Téléviseur",
+     "Jusqu’à 50 pouces"
+    ],
+    [
+     "Rangement",
+     "1 abattant, 2 niches, passe-câbles"
+    ],
+    [
+     "Fixation",
+     "Murale, charge max. 45 kg"
+    ]
+   ],
+   "price": 159,
+   "badge": "Petit espace",
+   "img": [
+    "tv-brise-1.webp",
+    "tv-brise-2.webp"
+   ],
+   "tv": {
+    "w": 120,
+    "maxIn": 50
+   }
+  },
+  {
+   "id": "tv-lumiere",
+   "cat": "meuble-tv",
+   "name": "Meuble TV LED Lumière 180 cm",
+   "tag": "Le soir, il s’allume. Le salon change d’ambiance.",
+   "desc": "Meuble TV long et bas en blanc brillant et bois, avec un éclairage LED intégré qui dessine une lumière douce sous l’écran. Trois grands abattants cachent tout le reste, et une niche centrale accueille la box ou la console.",
+   "specs": [
+    [
+     "Dimensions",
+     "180 × 35 × 30 cm"
+    ],
+    [
+     "Téléviseur",
+     "Jusqu’à 65 pouces"
+    ],
+    [
+     "Rangement",
+     "3 abattants, 1 niche"
+    ],
+    [
+     "Plus",
+     "Éclairage LED intégré"
+    ]
+   ],
+   "price": 199,
+   "badge": "LED",
+   "img": [
+    "tv-lumiere-1.webp",
+    "tv-lumiere-2.webp"
+   ],
+   "tv": {
+    "w": 180,
+    "maxIn": 65
+   }
+  },
+  {
+   "id": "coiffeuse-eclat",
+   "cat": "coiffeuse",
+   "name": "Coiffeuse Éclat avec miroir LED et tabouret",
+   "tag": "Une lumière de pro pour se maquiller à la maison.",
+   "desc": "La coiffeuse complète : grand miroir éclairé avec trois couleurs de lumière et intensité réglable, tiroirs et étagères pour ranger tous les produits, et son tabouret assorti. Un coin beauté digne d’une loge, dans 85 cm de large.",
+   "specs": [
+    [
+     "Dimensions",
+     "85 × 36 × 130 cm"
+    ],
+    [
+     "Miroir",
+     "LED 3 couleurs, intensité réglable"
+    ],
+    [
+     "Rangement",
+     "4 tiroirs, étagères latérales"
+    ],
+    [
+     "Inclus",
+     "Tabouret rembourré"
+    ]
+   ],
+   "price": 299,
+   "badge": "Tendance",
+   "img": [
+    "coiffeuse-eclat-1.webp",
+    "coiffeuse-eclat-2.webp"
+   ]
+  },
+  {
+   "id": "pouf-nuage",
+   "cat": "banc-pouf",
+   "name": "Pouf coffre Nuage bouclette",
+   "tag": "Doux comme un mouton. Et il cache 40 litres.",
+   "desc": "Pouf rond en tissu bouclette blanc, capitonné, sur petits pieds en bois. Son couvercle se soulève pour ranger plaids, coussins ou jouets. Repose-pieds, assise d’appoint ou bout de lit : il va partout.",
+   "specs": [
+    [
+     "Dimensions",
+     "Ø 48 × 41 cm"
+    ],
+    [
+     "Rangement",
+     "Coffre de 40,5 L"
+    ],
+    [
+     "Charge max.",
+     "120 kg"
+    ],
+    [
+     "Revêtement",
+     "Bouclette blanche, pieds bois"
+    ]
+   ],
+   "price": 89,
+   "badge": "Coup de cœur",
+   "img": [
+    "pouf-nuage-1.webp",
+    "pouf-nuage-2.webp",
+    "pouf-nuage-3.webp"
+   ]
+  },
+  {
+   "id": "banc-ourson",
+   "cat": "banc-pouf",
+   "name": "Banc coffre Ourson bout de lit",
+   "tag": "Le bout de lit qu’on voit dans tous les intérieurs.",
+   "desc": "Banc de rangement en tissu effet teddy crème, sur pieds en bois clair. On s’y assoit pour se chausser, on y pose ses vêtements du lendemain et on y range plaids et linge de lit dans ses 65 litres.",
+   "specs": [
+    [
+     "Dimensions",
+     "120 × 42 × 45 cm"
+    ],
+    [
+     "Rangement",
+     "Coffre de 65 L"
+    ],
+    [
+     "Charge max.",
+     "220 kg"
+    ],
+    [
+     "Revêtement",
+     "Teddy crème, pieds bois"
+    ]
+   ],
+   "price": 199,
+   "badge": "Tendance",
+   "img": [
+    "banc-ourson-1.webp",
+    "banc-ourson-2.webp",
+    "banc-ourson-3.webp"
+   ]
+  },
+  {
+   "id": "lampadaire-arc",
+   "cat": "luminaire",
+   "name": "Lampadaire arc Halo 170 cm",
+   "tag": "La lumière au-dessus du canapé, sans fil au plafond.",
+   "desc": "Lampadaire en arc avec abat-jour en lin : il éclaire le canapé ou le fauteuil de lecture depuis le côté, sans travaux d’électricité. Tête orientable et interrupteur au pied pour l’allumer sans se pencher.",
+   "specs": [
+    [
+     "Hauteur",
+     "170 cm"
+    ],
+    [
+     "Abat-jour",
+     "Lin, tête orientable"
+    ],
+    [
+     "Ampoule",
+     "Culot E27"
+    ],
+    [
+     "Plus",
+     "Interrupteur au pied"
+    ]
+   ],
+   "price": 119,
+   "badge": "Ambiance",
+   "img": [
+    "lampadaire-arc-1.webp",
+    "lampadaire-arc-2.webp"
+   ]
+  },
+  {
+   "id": "tete-velours",
+   "cat": "lit",
+   "name": "Tête de lit Velours 147 cm",
+   "tag": "Le lit change de catégorie en dix minutes.",
+   "desc": "Tête de lit rembourrée en velours gris clair, avec ses bords arrondis façon oreilles. Elle se fixe sur pieds en bois et se règle en hauteur. Pour un lit de 140 cm.",
+   "specs": [
+    [
+     "Dimensions",
+     "147 × 23 × 78 à 88 cm"
+    ],
+    [
+     "Pour lit",
+     "140 cm"
+    ],
+    [
+     "Hauteur",
+     "Réglable"
+    ],
+    [
+     "Revêtement",
+     "Velours gris clair, pieds bois"
+    ]
+   ],
+   "price": 129,
+   "badge": "Chic",
+   "img": [
+    "tete-velours-1.webp",
+    "tete-velours-2.webp"
+   ]
+  },
+  {
+   "id": "vitrine-lumen",
+   "cat": "bibliotheque",
+   "name": "Vitrine LED Lumen 164 cm",
+   "tag": "Vos collections méritent un éclairage de musée.",
+   "desc": "Vitrine haute en verre trempé avec quatre étagères et un éclairage LED intégré : figurines, verres, parfums ou objets de collection sont mis en valeur et protégés de la poussière.",
+   "specs": [
+    [
+     "Dimensions",
+     "42,5 × 36,5 × 164 cm"
+    ],
+    [
+     "Étagères",
+     "4, en verre trempé"
+    ],
+    [
+     "Plus",
+     "Éclairage LED"
+    ],
+    [
+     "Finition",
+     "Noir"
+    ]
+   ],
+   "price": 249,
+   "badge": "LED",
+   "img": [
+    "vitrine-lumen-1.webp",
+    "vitrine-lumen-2.webp"
+   ]
+  },
+  {
+   "id": "tabourets-cosy",
+   "cat": "table",
+   "name": "Lot de 2 tabourets de bar Cosy",
+   "tag": "Hauteur réglable, assise qui tourne, dossier qui tient.",
+   "desc": "Deux tabourets de bar capitonnés en revêtement synthétique crème, avec dossier et repose-pieds. L’assise pivote à 360° et se règle de 62 à 82 cm : parfaits pour un îlot, un bar ou un plan de travail.",
+   "specs": [
+    [
+     "Hauteur d’assise",
+     "62 à 82 cm"
+    ],
+    [
+     "Inclus",
+     "2 tabourets"
+    ],
+    [
+     "Charge max.",
+     "120 kg chacun"
+    ],
+    [
+     "Finition",
+     "Crème, base noire"
+    ]
+   ],
+   "price": 149,
+   "badge": "Lot de 2",
+   "img": [
+    "tabourets-cosy-1.webp",
+    "tabourets-cosy-2.webp"
+   ]
+  },
+  {
+   "id": "chaise-ergo",
+   "cat": "bureau",
+   "name": "Chaise de bureau ergonomique Dorsa",
+   "tag": "Votre dos vous remerciera dès lundi.",
+   "desc": "Chaise de bureau en maille respirante avec appui-tête, soutien lombaire et accoudoirs relevables pour la glisser sous le bureau. Le dossier bascule de 90° à 105° et l’assise se règle en hauteur.",
+   "specs": [
+    [
+     "Assise",
+     "48 × 47 cm, hauteur 46 à 56 cm"
+    ],
+    [
+     "Dossier",
+     "Maille, appui-tête, soutien lombaire"
+    ],
+    [
+     "Réglages",
+     "Hauteur, inclinaison 90° à 105°"
+    ],
+    [
+     "Plus",
+     "Accoudoirs relevables"
+    ]
+   ],
+   "price": 149,
+   "badge": "Télétravail",
+   "img": [
+    "chaise-ergo-1.webp"
    ]
   }
  ],
