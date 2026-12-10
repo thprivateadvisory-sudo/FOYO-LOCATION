@@ -27,3 +27,15 @@ Tant que `PAY_API` est vide, le site utilise les liens de paiement Stripe (page 
 - Le navigateur n'envoie que des identifiants de produits : les montants viennent de la liste `PRIX`.
 - Seuls chezfoyo.fr (et localhost pour les tests) peuvent appeler le service.
 - La clé secrète n'est que dans Cloudflare, jamais dans le dépôt.
+
+## E-mail de confirmation de commande
+
+Après chaque paiement (carte, Apple Pay, Google Pay ou Klarna), Stripe prévient le worker (`POST /stripe`,
+événements `checkout.session.completed` et `checkout.session.async_payment_succeeded`). Le worker envoie alors :
+- au client, l'e-mail de confirmation au design Foyo (`paiement/email.js`) : récapitulatif, dates de livraison, adresse, facture ;
+- à contact@chezfoyo.fr, une copie interne avec tout ce qu'il faut pour commander chez le fournisseur.
+
+Secrets du worker : `STRIPE_WEBHOOK_SECRET` (déjà en place) et `RESEND_API_KEY` (clé Resend, envoi seul,
+domaine chezfoyo.fr vérifié dans Resend). Sans `RESEND_API_KEY`, rien n'est envoyé (le paiement marche quand même).
+Le worker se déploie avec ses deux fichiers : `worker.js` et `email.js`.
+Les vignettes des e-mails sont dans `img/meubles/mail/` : après l'ajout d'un meuble, lancer `python3 seo/vignettes-mail.py`.
