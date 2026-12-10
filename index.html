@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="/verrou.js"></script>
+<script src="/compte.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Foyo · Électroménager, TV et consoles en location avec option d'achat</title>
 <meta name="description" content="Électroménager, TV, consoles et téléphones en location avec option d'achat. Sans apport, livrés la veille de votre arrivée, à vous à la fin.">
@@ -1299,7 +1300,7 @@ async function renderPaiement(ids){
     const Stripe=await loadStripe();const stripe=Stripe(CONFIG.STRIPE_PK);
     if(CK){try{CK.destroy()}catch(e){}CK=null}
     const date=S.date?ymd(livr(S.date)):"";
-    const r=await fetch(CONFIG.PAY_API.replace(/\/$/,"")+"/session",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:ids.map(id=>({id,color:S.col[id]||""})),date})}).catch(()=>null);
+    const r=await fetch(CONFIG.PAY_API.replace(/\/$/,"")+"/session",{method:"POST",headers:Object.assign({"Content-Type":"application/json"},window.FOYO_AUTH?window.FOYO_AUTH():{}),body:JSON.stringify({items:ids.map(id=>({id,color:S.col[id]||""})),date})}).catch(()=>null);
     const j=r&&await r.json().catch(()=>null);if(!r||!r.ok||!j||!j.clientSecret)throw new Error((j&&j.error)||"Le paiement est momentanément indisponible.");
     const mk=(stripe.createEmbeddedCheckoutPage||stripe.initEmbeddedCheckout).bind(stripe); // nom actuel de Stripe.js, ancien en repli
     CK=await mk({fetchClientSecret:async()=>j.clientSecret});

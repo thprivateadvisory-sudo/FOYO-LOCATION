@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="/verrou.js"></script>
+<script src="/compte.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon compte | Foyo</title>
+<meta name="description" content="Votre espace Foyo : suivez vos commandes et profitez de 15 € offerts.">
+<link rel="canonical" href="https://chezfoyo.fr/compte/">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Foyo">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Mon compte | Foyo">
+<meta property="og:description" content="Votre espace Foyo : suivez vos commandes et profitez de 15 € offerts.">
+<meta property="og:url" content="https://chezfoyo.fr/compte/">
+<meta property="og:image" content="https://chezfoyo.fr/img/og-foyo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101A2C">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Sora";src:url(/fonts/sora.woff2) format("woff2");font-weight:100 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Plus Jakarta Sans";src:url(/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<link rel="stylesheet" href="/pages.css">
+<style>
+.cp-load{color:#5D6577}
+#app button,#app input{font-family:inherit}
+.cp-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:start}
+@media (max-width:900px){.cp-grid{grid-template-columns:1fr}.cp-grid .cp-card{order:-1}}
+.cp-card{background:#fff;border:1px solid #DFE2E9;border-radius:22px;padding:26px;box-shadow:0 12px 34px rgba(16,26,44,.07)}
+.cp-narrow{max-width:520px;margin:0 auto}.cp-narrow h2{margin:0 0 6px}.cp-narrow>p{color:#3C475C;margin:0 0 6px}
+.cp-tabs{display:grid;grid-template-columns:1fr 1fr;background:#F3F4F7;border-radius:999px;padding:4px;margin-bottom:8px}
+.cp-tabs button{border:0;background:none;border-radius:999px;padding:10px 8px;font-family:inherit;font-weight:700;font-size:14px;color:#5D6577;cursor:pointer}
+.cp-tabs button.on{background:#fff;color:#101A2C;box-shadow:0 2px 8px rgba(16,26,44,.1)}
+.cp-form label{display:block;font-size:13px;font-weight:700;color:#3C475C;margin:14px 0 6px}
+.cp-form input:not([type=checkbox]){width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #DFE2E9;border-radius:12px;background:#fff;color:#101A2C}
+.cp-form input:focus{outline:none;border-color:#183BCC;box-shadow:0 0 0 4px #E9EDFB}
+.cp-form input:disabled{background:#F3F4F7;color:#5D6577}
+.cp-pw{position:relative}.cp-pw input{padding-right:46px}.cp-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:18px;cursor:pointer;opacity:.6}
+.cp-help{font-size:13px;color:#5D6577;margin:8px 0 0}.cp-help a{font-weight:700}
+.cp-chk{display:flex!important;gap:10px;align-items:flex-start;font-weight:500!important;font-size:14px!important;color:#3C475C!important;margin-top:16px!important;cursor:pointer}
+.cp-chk input{margin-top:3px;width:18px;height:18px;flex:none}
+.cp-go{width:100%;justify-content:center;margin-top:18px;font-size:16px;padding:15px 20px}
+.cp-go:disabled{opacity:.6}
+.cp-msg{margin:12px 0 0;font-weight:700;font-size:14px}.cp-msg:empty{display:none}.cp-msg.err{color:#D33A1C}.cp-msg.ok{color:#0F7A55}
+.cp-fine{font-size:12px;color:#5D6577;margin:14px 0 0}
+.cp-code{text-align:center;font-size:30px!important;letter-spacing:14px;font-weight:800;font-family:var(--font-display,inherit)}
+.cp-gift{background:#FFC93C;border-radius:20px;padding:22px 24px;color:#101A2C;margin-bottom:22px}
+.cp-gift b{display:block;font-family:var(--font-display,inherit);font-size:34px;line-height:1.1;margin:4px 0}
+.cp-gift-k{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.cp-why{list-style:none;padding:0;margin:0}.cp-why li{display:flex;gap:14px;margin:0 0 18px;color:#3C475C}
+.cp-why li>span{font-size:24px;line-height:1}.cp-why b{display:block;color:#101A2C;margin-bottom:2px}
+.cp-trust{background:#F3F4F7;border-radius:14px;padding:14px 16px;font-size:14px;color:#3C475C;margin:8px 0 0}
+.cp-dash{display:grid;gap:22px}
+.cp-offre{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#FFC93C;border-radius:20px;padding:18px 22px;color:#101A2C}
+.cp-offre b{font-family:var(--font-display,inherit);font-size:20px}.cp-offre .btn{background:#101A2C;color:#fff}.cp-offre .cp-gift-k{display:block}
+.cp-block{background:#fff;border:1px solid #DFE2E9;border-radius:22px;padding:24px}.cp-block h2{margin:0 0 4px;font-size:22px}
+.cp-sub{color:#5D6577;font-size:14px;margin:0 0 14px}
+.cp-2{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media (max-width:800px){.cp-2{grid-template-columns:1fr}}
+.cp-cmd{border:1px solid #DFE2E9;border-radius:18px;padding:18px;margin-top:14px}
+.cp-cmd-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.cp-cmd-h b{display:block;font-size:17px}.cp-cmd-h span{color:#5D6577;font-size:14px}
+.cp-tag{border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800;white-space:nowrap;color:#8A5A00!important;background:#FFF3D1}
+.cp-tag.e-preparee{background:#E9EDFB;color:#183BCC!important}.cp-tag.e-expediee{background:#EDE6FF;color:#5B2FC8!important}.cp-tag.e-livree{background:#E3F3EC;color:#0F7A55!important}
+.cp-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:16px 0 6px;text-align:center;font-size:12px;color:#5D6577}
+.cp-steps i{display:flex;width:28px;height:28px;border-radius:50%;border:2px solid #DFE2E9;margin:0 auto 6px;align-items:center;justify-content:center;font-style:normal;font-weight:800;background:#fff}
+.cp-steps .on{color:#101A2C;font-weight:700}.cp-steps .on i{background:#0F7A55;border-color:#0F7A55;color:#fff}.cp-steps small{display:block;font-weight:500;color:#5D6577}
+.cp-liv{background:#E3F3EC;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;color:#0F7A55;margin:12px 0 0}
+.cp-arts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.cp-arts div{display:flex;gap:10px;align-items:center;background:#FBF6EF;border-radius:12px;padding:6px 12px 6px 6px;font-size:14px;font-weight:600}
+.cp-arts img{width:44px;height:44px;border-radius:8px;object-fit:cover}
+.cp-acts{margin:14px 0 0;display:flex;gap:8px;flex-wrap:wrap}
+.cp-empty{text-align:center;padding:26px 10px;color:#3C475C}.cp-empty .btn{margin-top:6px}
+.cp-danger{color:#D33A1C!important}
+</style>
+
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/" aria-label="Foyo, accueil"><img src="/img/logo-foyo.png" alt="Foyo" width="67" height="30"></a>
+<nav aria-label="Navigation principale"><a href="/pack-demenagement/">Packs</a><a href="/meubles/">Meubles</a><a href="/location-telephone/">Téléphones</a><a href="/location-television/">Télévisions</a><a href="/location-console/">Consoles</a><a href="/location-ordinateur-portable/">Ordinateurs</a><a href="/location-electromenager/">Électroménager</a><a class="btn btn-blue cta" href="/#packs">Composer mon pack</a></nav></div></header>
+<div class="soon"><div class="wrap">Achetez au prix affiché, en une fois ou <b>en 3 ou 4 fois avec Klarna</b>. La location avec option d'achat arrive bientôt.</div></div>
+<main>
+<section class="hero"><div class="wrap"><p class="kick" id="kick">Votre espace Foyo</p><h1 id="titre">Un compte, et tout devient plus simple.</h1><p class="lead" id="lead">Suivez vos commandes, payez plus vite et recevez 15 € de bienvenue. Le tout sans formulaire de quatre pages, promis.</p></div></section>
+<section class="s w"><div class="wrap" id="app"><p class="cp-load">Chargement…</p></div></section>
+<template id="t-auth">
+<div class="cp-grid">
+  <div class="cp-pitch">
+    <div class="cp-gift"><span class="cp-gift-k">Cadeau de bienvenue</span><b>15 € offerts</b><span>sur votre commande dès 150 €, appliqués tout seuls au paiement. Pas de code à recopier.</span></div>
+    <ul class="cp-why">
+      <li><span>📦</span><div><b>Toutes vos commandes au même endroit</b>Suivi en direct, de « confirmée » à « livrée ». Même celles passées avant de créer votre compte.</div></li>
+      <li><span>⚡</span><div><b>Un paiement plus rapide</b>Votre e-mail est déjà rempli. Il ne reste qu’à choisir carte ou Klarna.</div></li>
+      <li><span>🛋️</span><div><b>Livré en 3 à 7 jours</b>Depuis nos entrepôts en France, livraison offerte. Votre canapé n’attendra pas trois mois.</div></li>
+    </ul>
+    <p class="cp-trust">🔒 Vos données restent chez Foyo : jamais revendues, jamais de spam. Mot de passe chiffré, paiement sécurisé par Stripe. Et vous pouvez supprimer votre compte en un clic.</p>
+  </div>
+  <div class="cp-card">
+    <div class="cp-tabs" role="tablist"><button type="button" data-tab="ins" role="tab">Créer mon compte</button><button type="button" data-tab="cnx" role="tab">Me connecter</button></div>
+    <form id="f-ins" class="cp-form" novalidate>
+      <label for="i-prenom">Prénom</label><input id="i-prenom" name="prenom" autocomplete="given-name" required maxlength="40" placeholder="Camille">
+      <label for="i-email">E-mail</label><input id="i-email" name="email" type="email" autocomplete="email" required placeholder="camille@exemple.fr">
+      <label for="i-mdp">Mot de passe</label><div class="cp-pw"><input id="i-mdp" name="mdp" type="password" autocomplete="new-password" required minlength="8"><button type="button" class="cp-eye" aria-label="Afficher le mot de passe">👁</button></div>
+      <p class="cp-help" id="i-force">8 caractères minimum. « 12345678 » marche, mais on vous jugera un peu.</p>
+      <label class="cp-chk"><input type="checkbox" name="news"> Recevoir les bons plans Foyo (1 à 2 e-mails par mois, pas plus)</label>
+      <button class="btn btn-blue cp-go" type="submit">Créer mon compte et prendre mes 15 €</button>
+      <p class="cp-msg" role="alert"></p>
+      <p class="cp-fine">En créant un compte, vous acceptez que Foyo conserve votre prénom et votre e-mail pour gérer vos commandes.</p>
+    </form>
+    <form id="f-cnx" class="cp-form" novalidate hidden>
+      <label for="c-email">E-mail</label><input id="c-email" name="email" type="email" autocomplete="email" required>
+      <label for="c-mdp">Mot de passe</label><div class="cp-pw"><input id="c-mdp" name="mdp" type="password" autocomplete="current-password" required><button type="button" class="cp-eye" aria-label="Afficher le mot de passe">👁</button></div>
+      <p class="cp-help"><a href="#" data-go="oubli">Mot de passe oublié ?</a></p>
+      <button class="btn btn-blue cp-go" type="submit">Me connecter</button>
+      <p class="cp-msg" role="alert"></p>
+    </form>
+  </div>
+</div>
+</template>
+<template id="t-code">
+<div class="cp-card cp-narrow">
+  <h2>Vérifiez vos e-mails 📬</h2>
+  <p>On vient d’envoyer un code à 6 chiffres à <b class="cp-mail"></b>. Il est parfois timide : jetez un œil aux spams.</p>
+  <form id="f-code" class="cp-form" novalidate>
+    <label for="v-code">Code reçu</label><input id="v-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" class="cp-code" placeholder="••••••">
+    <button class="btn btn-blue cp-go" type="submit">Valider</button>
+    <p class="cp-msg" role="alert"></p>
+    <p class="cp-help">Rien reçu ? <a href="#" id="renvoi">Renvoyer le code</a> · <a href="#" data-go="auth">Changer d’adresse</a></p>
+  </form>
+</div>
+</template>
+<template id="t-oubli">
+<div class="cp-card cp-narrow">
+  <h2>Mot de passe oublié</h2>
+  <p>Ça arrive aux meilleurs. Indiquez votre e-mail, on vous envoie un lien pour en choisir un nouveau.</p>
+  <form id="f-oubli" class="cp-form" novalidate>
+    <label for="o-email">E-mail</label><input id="o-email" name="email" type="email" autocomplete="email" required>
+    <button class="btn btn-blue cp-go" type="submit">Recevoir le lien</button>
+    <p class="cp-msg" role="alert"></p>
+    <p class="cp-help"><a href="#" data-go="auth">Retour à la connexion</a></p>
+  </form>
+</div>
+</template>
+<template id="t-reinit">
+<div class="cp-card cp-narrow">
+  <h2>Nouveau mot de passe</h2>
+  <p>Choisissez-en un dont vous vous souviendrez. Mais pas le nom du chat, tout le monde le connaît.</p>
+  <form id="f-reinit" class="cp-form" novalidate>
+    <label for="r-mdp">Nouveau mot de passe</label><div class="cp-pw"><input id="r-mdp" name="mdp" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="cp-eye" aria-label="Afficher le mot de passe">👁</button></div>
+    <button class="btn btn-blue cp-go" type="submit">Enregistrer et me connecter</button>
+    <p class="cp-msg" role="alert"></p>
+  </form>
+</div>
+</template>
+<template id="t-moi">
+<div class="cp-dash">
+  <div class="cp-offre" hidden><div><span class="cp-gift-k">Votre cadeau de bienvenue</span><b>15 € offerts</b> sur votre prochaine commande dès 150 €. Rien à faire : c’est appliqué automatiquement au paiement.</div><a class="btn" href="/meubles/">Je vais les dépenser</a></div>
+  <div class="cp-block">
+    <h2>Mes commandes</h2>
+    <p class="cp-sub">Les commandes passées avec <b class="cp-mail"></b> apparaissent ici, même celles d’avant votre compte.</p>
+    <div id="cmds"></div>
+  </div>
+  <div class="cp-2">
+    <div class="cp-block"><h2>Mes informations</h2>
+      <form id="f-moi" class="cp-form" novalidate>
+        <label for="m-prenom">Prénom</label><input id="m-prenom" name="prenom" maxlength="40" autocomplete="given-name">
+        <label for="m-nom">Nom</label><input id="m-nom" name="nom" maxlength="60" autocomplete="family-name">
+        <label>E-mail</label><input class="cp-mail-in" disabled>
+        <button class="btn btn-blue cp-go" type="submit">Enregistrer</button><p class="cp-msg" role="alert"></p>
+      </form>
+    </div>
+    <div class="cp-block"><h2>Sécurité</h2>
+      <form id="f-mdp" class="cp-form" novalidate>
+        <label for="p-ancien">Mot de passe actuel</label><input id="p-ancien" name="ancien" type="password" autocomplete="current-password">
+        <label for="p-nouveau">Nouveau mot de passe</label><input id="p-nouveau" name="nouveau" type="password" autocomplete="new-password" minlength="8">
+        <button class="btn btn-line cp-go" type="submit">Changer le mot de passe</button><p class="cp-msg" role="alert"></p>
+      </form>
+      <p class="cp-help" style="margin-top:18px"><a href="#" id="deco">Me déconnecter</a> · <a href="#" id="suppr" class="cp-danger">Supprimer mon compte</a></p>
+    </div>
+  </div>
+</div>
+</template>
+<script>
+(function () {
+  var API = "https://foyo-paiement.muddy-fog-dddb.workers.dev", K = "foyo-compte";
+  var app = document.getElementById("app"), q = new URLSearchParams(location.search), etat = { email: "" };
+  var E = ["confirmee", "preparee", "expediee", "livree"], N = ["Confirmée", "Préparée", "Expédiée", "Livrée"];
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (x) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[x]; }); };
+  var eur = function (c) { return (c / 100).toLocaleString("fr-FR", { minimumFractionDigits: c % 100 ? 2 : 0 }) + " €"; };
+  var jd = function (d) { return new Date(d).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long", timeZone: "Europe/Paris" }); };
+  var moi = null;
+  try { moi = JSON.parse(localStorage.getItem(K) || "null"); } catch (e) {}
+  function garde(j) { moi = { jeton: j.jeton || (moi && moi.jeton), prenom: j.compte.prenom, offre: !!j.compte.offre }; localStorage.setItem(K, JSON.stringify(moi)); if (window.FOYO_COMPTE_MAJ) window.FOYO_COMPTE_MAJ(); }
+  function oublie() { localStorage.removeItem(K); moi = null; if (window.FOYO_COMPTE_MAJ) window.FOYO_COMPTE_MAJ(); }
+  function hero(k, t, l) { document.getElementById("kick").textContent = k; document.getElementById("titre").textContent = t; document.getElementById("lead").textContent = l; }
+  function appel(chemin, corps, methode) {
+    var h = { "Content-Type": "application/json" }; if (moi && moi.jeton) h.Authorization = "Bearer " + moi.jeton;
+    return fetch(API + chemin, { method: methode || (corps ? "POST" : "GET"), headers: h, body: corps ? JSON.stringify(corps) : undefined })
+      .then(function (r) { return r.json().then(function (j) { if (j.deconnecte) { oublie(); } if (j.error) throw new Error(j.error); return j; }); }, function () { throw new Error("Connexion impossible. Vérifiez votre réseau et réessayez."); });
+  }
+  function vue(id) { app.innerHTML = ""; app.appendChild(document.getElementById("t-" + id).content.cloneNode(true));
+    app.querySelectorAll("[data-go]").forEach(function (a) { a.onclick = function (e) { e.preventDefault(); aller(a.dataset.go); }; });
+    app.querySelectorAll(".cp-eye").forEach(function (b) { b.onclick = function () { var i = b.previousElementSibling; i.type = i.type === "password" ? "text" : "password"; }; });
+    app.querySelectorAll(".cp-mail").forEach(function (b) { b.textContent = etat.email; });
+    scrollTo({ top: 0, behavior: "smooth" }); }
+  function formulaire(id, envoi) {
+    var f = document.getElementById(id), m = f.querySelector(".cp-msg"), b = f.querySelector(".cp-go"), lbl = b.textContent;
+    f.onsubmit = function (e) { e.preventDefault(); m.className = "cp-msg"; m.textContent = ""; b.disabled = true; b.textContent = "Un instant…";
+      var d = {}; new FormData(f).forEach(function (v, k) { d[k] = v; }); f.querySelectorAll("input[type=checkbox]").forEach(function (c) { d[c.name] = c.checked; });
+      Promise.resolve(envoi(d, m)).catch(function (err) { m.className = "cp-msg err"; m.textContent = err.message; }).then(function () { b.disabled = false; b.textContent = lbl; }); };
+  }
+  function aller(v) {
+    if (v === "auth") return auth(q.get("inscription") ? "ins" : "cnx");
+    if (v === "oubli") { vue("oubli"); hero("Pas de panique", "On vous remet les clés.", "Un e-mail, un lien, un nouveau mot de passe. C’est tout."); var o = document.getElementById("o-email"); o.value = etat.email || "";
+      formulaire("f-oubli", function (d, m) { return appel("/compte/oubli", d).then(function () { m.className = "cp-msg ok"; m.textContent = "C’est envoyé ! Si un compte existe avec cette adresse, le lien arrive dans votre boîte (valable 1 heure)."; }); }); }
+  }
+  function auth(onglet) {
+    vue("auth"); hero("Votre espace Foyo", "Un compte, et tout devient plus simple.", "Suivez vos commandes, payez plus vite et recevez 15 € de bienvenue. Le tout sans formulaire de quatre pages, promis.");
+    var tabs = app.querySelectorAll(".cp-tabs button");
+    function montre(t) { tabs.forEach(function (b) { var on = b.dataset.tab === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+      document.getElementById("f-ins").hidden = t !== "ins"; document.getElementById("f-cnx").hidden = t !== "cnx"; }
+    tabs.forEach(function (b) { b.onclick = function () { montre(b.dataset.tab); }; }); montre(onglet);
+    if (q.get("email")) { document.getElementById("i-email").value = q.get("email"); document.getElementById("c-email").value = q.get("email"); }
+    if (q.get("prenom")) document.getElementById("i-prenom").value = q.get("prenom");
+    var mdp = document.getElementById("i-mdp"), force = document.getElementById("i-force");
+    mdp.oninput = function () { var v = mdp.value, n = (v.length >= 8) + (v.length >= 12) + /[A-Z]/.test(v) + /[0-9]/.test(v) + /[^A-Za-z0-9]/.test(v);
+      force.textContent = !v ? "8 caractères minimum." : v.length < 8 ? "Encore " + (8 - v.length) + " caractère" + (8 - v.length > 1 ? "s" : "") + ", vous y êtes presque." : n >= 4 ? "Excellent. Même nous, on ne le devinerait pas." : "C’est bon. Un chiffre ou une majuscule, et ce serait parfait."; };
+    formulaire("f-ins", function (d) { etat.email = d.email.trim(); return appel("/compte/inscription", d).then(code, function (e) { if (/déjà un compte/.test(e.message)) { montre("cnx"); document.getElementById("c-email").value = d.email; } throw e; }); });
+    formulaire("f-cnx", function (d) { etat.email = d.email.trim(); return appel("/compte/connexion", d).then(function (j) { if (j.etape === "code") return code(); garde(j); return tableau(); }); });
+  }
+  function code() {
+    vue("code"); hero("Plus qu’une étape", "On vérifie juste que c’est bien vous.", "C’est la seule formalité. Après, place aux bonnes affaires.");
+    var i = document.getElementById("v-code"); i.focus(); i.oninput = function () { i.value = i.value.replace(/\D/g, "").slice(0, 6); if (i.value.length === 6) document.getElementById("f-code").requestSubmit(); };
+    document.getElementById("renvoi").onclick = function (e) { e.preventDefault(); var m = app.querySelector(".cp-msg"); appel("/compte/code", { email: etat.email }).then(function () { m.className = "cp-msg ok"; m.textContent = "Nouveau code envoyé (patientez 45 secondes entre deux envois)."; }); };
+    formulaire("f-code", function (d) { return appel("/compte/verifier", { email: etat.email, code: d.code }).then(function (j) { garde(j); bienvenue = true; return tableau(); }); });
+  }
+  var bienvenue = false;
+  function tableau() {
+    return appel("/compte/moi").then(function (j) {
+      garde(j); var c = j.compte; etat.email = c.email; vue("moi");
+      hero(bienvenue ? "Compte créé 🎉" : "Content de vous revoir", "Bonjour " + (c.prenom || "") + " 👋", bienvenue ? "Bienvenue chez Foyo ! Un e-mail de bienvenue vient de partir, avec votre cadeau." : "Voici où en sont vos commandes. Spoiler : on s’en occupe.");
+      if (c.offre) app.querySelector(".cp-offre").hidden = false;
+      app.querySelector(".cp-mail-in").value = c.email;
+      document.getElementById("m-prenom").value = c.prenom || ""; document.getElementById("m-nom").value = c.nom || "";
+      var L = j.commandes || [];
+      document.getElementById("cmds").innerHTML = L.length ? L.map(function (o) {
+        var i = Math.max(0, E.indexOf(o.etape)), d = {}; (o.historique || []).forEach(function (h) { d[h.etape] = h.date; });
+        var liv = o.meubles && o.livraison && i < 3 ? "Livraison prévue entre le " + jd(o.livraison.debut) + " et le " + jd(o.livraison.fin) : "";
+        return '<article class="cp-cmd"><div class="cp-cmd-h"><div><b>' + esc(o.numero) + "</b><span>" + esc(o.date) + " · " + eur(o.total) + '</span></div><span class="cp-tag e-' + o.etape + '">' + N[i] + "</span></div>" +
+          '<div class="cp-steps">' + N.map(function (n, k) { return '<div class="' + (k <= i ? "on" : "") + '"><i>' + (k <= i ? "✓" : k + 1) + "</i>" + n + (d[E[k]] ? "<small>" + jd(d[E[k]]) + "</small>" : "") + "</div>"; }).join("") + "</div>" +
+          (liv ? '<p class="cp-liv">🚚 ' + liv + "</p>" : "") +
+          '<div class="cp-arts">' + o.articles.map(function (a) { return '<div>' + (a.img ? '<img src="' + esc(a.img) + '" alt="" loading="lazy">' : "") + "<span>" + esc(a.nom) + (a.qte > 1 ? " × " + a.qte : "") + "</span></div>"; }).join("") + "</div>" +
+          '<p class="cp-acts"><a class="btn btn-line" href="' + esc(o.suiviUrl) + '">Voir le suivi</a>' + (o.suivi && o.suivi.lien ? ' <a class="btn btn-blue" href="' + esc(o.suivi.lien) + '" target="_blank" rel="noopener">Suivre mon colis</a>' : "") + "</p></article>";
+      }).join("") : '<div class="cp-empty"><p><b>Pas encore de commande.</b> Votre salon attend son canapé depuis trop longtemps, non ?</p><a class="btn btn-blue" href="/meubles/">Voir les meubles</a></div>';
+      formulaire("f-moi", function (d, m) { return appel("/compte/moi", d).then(function (r) { garde(r); m.className = "cp-msg ok"; m.textContent = "C’est enregistré."; }); });
+      formulaire("f-mdp", function (d, m) { return appel("/compte/mdp", d).then(function () { m.className = "cp-msg ok"; m.textContent = "Mot de passe changé. Notez-le quelque part de sûr (pas sur un post-it)."; document.getElementById("f-mdp").reset(); }); });
+      document.getElementById("deco").onclick = function (e) { e.preventDefault(); appel("/compte/deconnexion", {}).catch(function () {}).then(function () { oublie(); location.href = "/compte/"; }); };
+      document.getElementById("suppr").onclick = function (e) { e.preventDefault(); var p = prompt("C’est triste, mais on respecte. Pour confirmer la suppression, entrez votre mot de passe :"); if (!p) return;
+        appel("/compte/supprimer", { mdp: p }).then(function () { oublie(); alert("Votre compte est supprimé. Vos commandes restent suivies par e-mail."); location.href = "/"; }, function (er) { alert(er.message); }); };
+      if (q.get("inscription") || q.get("reinit")) history.replaceState(null, "", "/compte/");
+    }).catch(function (e) { if (!moi) return auth("cnx"); app.innerHTML = '<p class="cp-msg err">' + esc(e.message) + "</p>"; });
+  }
+  if (q.get("reinit")) { vue("reinit"); hero("Nouveau départ", "Choisissez un nouveau mot de passe.", "Et cette fois, on le note quelque part.");
+    formulaire("f-reinit", function (d) { return appel("/compte/reinit", { jeton: q.get("reinit"), mdp: d.mdp }).then(function (j) { garde(j); return tableau(); }); }); }
+  else if (moi && moi.jeton) tableau();
+  else auth(q.has("connexion") ? "cnx" : "ins");
+})();
+</script>
+</main>
+
+<section class="final"><div class="wrap"><h2>Des meubles livrés en 3 à 7 jours. Pas en 3 mois.</h2><a class="btn btn-blue" href="/meubles/">Voir les meubles</a></div></section>
+<footer class="ft"><div class="wrap">
+<div class="cols">
+<div><p class="fh">Location par catégorie</p><ul><li><a href="/location-telephone/">Location de smartphone</a></li><li><a href="/location-television/">Location de télévision 4K</a></li><li><a href="/location-console/">Location de console de jeux</a></li><li><a href="/location-ordinateur-portable/">Location d'ordinateur portable</a></li><li><a href="/location-electromenager/">Location d'électroménager</a></li></ul></div>
+<div><p class="fh">Électroménager</p><ul><li><a href="/location-refrigerateur/">Location de réfrigérateur</a></li><li><a href="/location-lave-linge/">Location de lave-linge et sèche-linge</a></li><li><a href="/location-lave-vaisselle/">Location de lave-vaisselle</a></li><li><a href="/location-four-plaque-micro-ondes/">Location de four, plaque de cuisson et micro-ondes</a></li></ul></div>
+<div><p class="fh">Foyo</p><ul><li><a href="/meubles/">Meubles livrés en 3 à 7 jours</a></li><li><a href="/vendre/">Vends ton produit</a></li><li><a href="/qui-sommes-nous/">Qui sommes-nous</a></li><li><a href="/pack-demenagement/">Packs déménagement</a></li><li><a href="/pack-demenagement-studio-t2/">Pack studio et T2</a></li><li><a href="/pack-demenagement-famille/">Pack famille et maison</a></li><li><a href="/pack-etudiant/">Pack rentrée étudiant</a></li><li><a href="/guides/">Guides emménagement</a></li><li><a href="/partenaires/">Partenaires</a></li><li><a href="/#fonctionnement">Comment ça marche</a></li><li><a href="/#questions">Questions fréquentes</a></li><li><a href="/#aide">Service client</a></li></ul></div>
+</div>
+<div class="legal"><p class="warn">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p>
+<p>Location avec option d'achat sous réserve d'acceptation de votre dossier par notre partenaire financier. Mensualités indiquées hors assurance facultative, calculées sur la base du prix de l'appareil neuf. Vous disposez d'un délai de rétractation de 14 jours.</p>
+<p>Contact : <a href="mailto:contact@chezfoyo.fr">contact@chezfoyo.fr</a></p>
+<p>Photos des produits : © leurs marques respectives. Photos non contractuelles. © Foyo.</p></div>
+</div></footer>
+</body>
+</html>
