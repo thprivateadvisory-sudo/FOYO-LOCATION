@@ -30,7 +30,7 @@
 .mb-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px;scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--cream);padding-top:8px}
 .mb-chips::-webkit-scrollbar{display:none}
 .mb-chips button{flex:none;font:inherit;font-weight:700;font-size:15px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer}
-.mb-chips button small{opacity:.55;font-weight:600;margin-left:2px}
+.mb-chips button small{opacity:.7;font-weight:600;margin-left:2px}
 .mb-chips button.on{background:var(--ink);color:#fff}
 .mb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
 .mb-card{background:#fff;border-radius:22px;overflow:hidden;transition:transform .2s,box-shadow .2s}

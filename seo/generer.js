@@ -106,7 +106,7 @@ const catOf = (p) => CATS.find((c) => !c.hub && c.cats.includes(p.cat)) || CATS.
 const from = (p) => monthly(p.price, 36);
 
 /* --- Gabarit commun --- */
-const LOGO = "/img/logo-foyo.png";
+const LOGO = "/img/logo-foyo-h.webp";
 /* Google coupe vers 60-65 caractères (titre) et 155-160 (description) */
 const fitT = (t) => (t.length > 65 && t.endsWith(" | Foyo") ? t.slice(0, -7) : t);
 const fitD = (d) => { d = String(d).replace(/\s+/g, " ").trim(); if (d.length <= 160) return d;
@@ -138,6 +138,7 @@ const head = ({ title, desc, url, image, ld }) => (title = fitT(title), desc = f
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="dns-prefetch" href="https://foyo-paiement.muddy-fog-dddb.workers.dev"><link rel="dns-prefetch" href="https://js.stripe.com">
 <style>@font-face{font-family:"Sora";src:url(/fonts/sora.woff2) format("woff2");font-weight:100 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Plus Jakarta Sans";src:url(/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <link rel="stylesheet" href="/pages.css">
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n")}
@@ -382,9 +383,18 @@ fetch(${JSON.stringify(CONF.PAY_API.replace(/\/$/, ""))}+"/statut?id="+encodeURI
 
 /* --- Sitemap --- */
 urls.push(["/vendre/", "0.8"]);
+/* Images des produits dans le sitemap (Google Images) : lues dans les données structurées de chaque page */
+const imagesDe = (u) => {
+  let h = ""; try { h = fs.readFileSync(path.join(ROOT, u, "index.html"), "utf8"); } catch (e) { return []; }
+  const out = new Set();
+  for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try { const o = JSON.parse(m[1]); for (const x of [].concat(o)) if (x["@type"] === "Product") [].concat(x.image || []).forEach((i) => out.add(i)); } catch (e) {}
+  }
+  return [...out].slice(0, 8);
+};
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(([u, pr]) => `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority></url>`).join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${urls.map(([u, pr]) => `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority>${imagesDe(u).map((i) => `<image:image><image:loc>${esc(i)}</image:loc></image:image>`).join("")}</url>`).join("\n")}
 </urlset>
 `);
 console.log(`${CATS.length} pages catégories, ${P.length} pages produits, sitemap de ${urls.length} adresses.`);

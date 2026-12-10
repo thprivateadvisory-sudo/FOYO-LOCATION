@@ -6,7 +6,7 @@
   var main = document.getElementById("mbMain");
   document.querySelectorAll(".mb-thumbs button").forEach(function (b) {
     b.addEventListener("click", function () {
-      main.src = b.dataset.src;
+      var f = b.dataset.src; main.srcset = f.replace("/img/meubles/", "/img/meubles/sm/") + " 600w, " + f + " 1200w"; main.src = f;
       document.querySelectorAll(".mb-thumbs button").forEach(function (x) { x.classList.toggle("on", x === b); });
     });
   });
