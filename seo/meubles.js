@@ -36,7 +36,8 @@ module.exports = (ctx) => {
     fauteuil: "La meilleure place du salon. Négociez-la dès maintenant.", "meuble-tv": "Votre télé méritait mieux qu’un carton retourné.", "table-basse": "Pour poser la télécommande. Et l’apéro.",
     table: "Manger debout devant le frigo, c’est terminé.", lit: "Huit heures par nuit dessus. Autant qu’il soit beau.", armoire: "La chaise qui sert d’armoire va enfin redevenir une chaise.",
     commode: "Un tiroir pour chaque chose. Enfin.", buffet: "La vaisselle de mamie mérite une vitrine.", chaussures: "Fini le slalom entre les baskets dans l’entrée.",
-    bureau: "Le télétravail sur le canapé ? Votre dos s’en souvient.", pack: "Le pack, c’est le menu : tout est assorti, et c’est moins cher qu’à la carte." };
+    bureau: "Le télétravail sur le canapé ? Votre dos s’en souvient.", chevet: "La lampe, le réveil, le livre. Tout à portée de main.", bibliotheque: "Les livres méritent mieux qu’une pile par terre.",
+    miroir: "Vérifier sa tenue sans monter sur le lit.", "salle-de-bain": "Une salle de bain rangée, ça existe.", pack: "Le pack, c’est le menu : tout est assorti, et c’est moins cher qu’à la carte." };
   const perDay = (p) => (p / 1825).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
   const tabTitle = (t) => `<script>(function(){var o=document.title;document.addEventListener("visibilitychange",function(){document.title=document.hidden?${JSON.stringify(t)}:o})})();</script>`;
   const ticker = `<div class="mb-tick" aria-hidden="true"><div>${[...TICK, ...TICK].map((t) => `<span>${t}</span>`).join("")}</div></div>`;
