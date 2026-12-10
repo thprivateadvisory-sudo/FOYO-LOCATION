@@ -369,6 +369,11 @@
    "product": "prod_VkbWfrthvQmGiU",
    "price": "price_1Uj6J5RmrarRZT7ey4WeQLGK",
    "amount": 50900
+  },
+  "commode-plume": {
+   "product": "prod_VmfklZED8kQBIn",
+   "price": "price_1Ul6OoRmrarRZT7egPq5gi0c",
+   "amount": 9900
   }
  },
  "links": {
@@ -781,6 +786,11 @@
    "id": "plink_1Uj6J6RmrarRZT7elZrdVoqe",
    "url": "https://buy.stripe.com/00w14pgHo6K08Z21AtaVa2g",
    "sig": "[2,\"price_1Uj6J5RmrarRZT7ey4WeQLGK\"]"
+  },
+  "commode-plume": {
+   "id": "plink_1Ul6OpRmrarRZT7e6BvVSvB8",
+   "url": "https://buy.stripe.com/28EaEZ8aS2tKb7a3IBaVa2h",
+   "sig": "[2,\"price_1Ul6OoRmrarRZT7egPq5gi0c\"]"
   }
  }
 }
