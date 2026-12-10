@@ -11,7 +11,7 @@
     });
   });
   function load(src) { return new Promise(function (ok, ko) { if (window.Stripe) return ok(); var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); }
-  function close() { box.hidden = true; document.body.style.overflow = ""; if (ck) { try { ck.destroy(); } catch (e) {} ck = null; } pay.innerHTML = '<p class="mb-load">Chargement du paiement sécurisé…</p>'; }
+  function close() { var fb = document.getElementById("fi-bar"); if (fb) fb.remove(); box.hidden = true; document.body.style.overflow = ""; if (ck) { try { ck.destroy(); } catch (e) {} ck = null; } pay.innerHTML = '<p class="mb-load">Chargement du paiement sécurisé…</p>'; }
   function fail(link) {
     pay.innerHTML = '<p class="mb-err">Le paiement intégré ne répond pas pour le moment.</p>' +
       (link ? '<a class="mb-btn" href="' + link + '">Payer sur la page sécurisée Stripe</a>' : '<a class="mb-btn" href="mailto:contact@chezfoyo.fr">Nous écrire</a>');
@@ -20,14 +20,16 @@
     var id = btn.dataset.id, link = btn.dataset.link;
     if (!(P.api && P.pk)) { if (link) location.href = link; else location.href = "mailto:contact@chezfoyo.fr?subject=" + encodeURIComponent("Commande : " + document.title.split(" : ")[0]); return; }
     box.hidden = false; document.body.style.overflow = "hidden";
-    Promise.all([load("https://js.stripe.com/v3/"), fetch(P.api + "/session", { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, window.FOYO_AUTH ? window.FOYO_AUTH() : {}), body: JSON.stringify({ items: [{ id: id }] }) }).then(function (r) { return r.json(); })])
+    var stripeJs = load("https://js.stripe.com/v3/");
+    var ident = window.FOYO_IDENTIFIER ? window.FOYO_IDENTIFIER({ el: pay, total: Number(btn.dataset.price) || 0 }) : Promise.resolve();
+    ident.then(function () { if (box.hidden) return; return Promise.all([stripeJs, fetch(P.api + "/session", { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, window.FOYO_AUTH ? window.FOYO_AUTH() : {}), body: JSON.stringify({ items: [{ id: id }] }) }).then(function (r) { return r.json(); })])
       .then(function (a) {
         var j = a[1]; if (!j.clientSecret) throw new Error(j.error || "session");
         var s = window.Stripe(P.pk), f = (s.createEmbeddedCheckoutPage || s.initEmbeddedCheckout).bind(s);
         return f({ fetchClientSecret: function () { return Promise.resolve(j.clientSecret); } });
       })
       .then(function (c) { if (box.hidden) { c.destroy(); return; } ck = c; pay.innerHTML = ""; c.mount("#mbPay"); })
-      .catch(function () { fail(link); });
+      .catch(function () { fail(link); }); });
   }
   var main_btn = document.querySelector(".mb-buy");
   if (main_btn) main_btn.addEventListener("click", function () { buy(main_btn); });

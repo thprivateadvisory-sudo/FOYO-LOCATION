@@ -1297,7 +1297,10 @@ async function renderPaiement(ids){
   <p style="margin-top:14px"><a href="#top">← Continuer mes achats</a></p></aside>
   <div class="pay-ck" id="ckout"><p class="fine">Chargement du paiement sécurisé…</p></div></div></div>`;
   try{
-    const Stripe=await loadStripe();const stripe=Stripe(CONFIG.STRIPE_PK);
+    const stripeJs=loadStripe();
+    await new Promise(r=>{let n=0;const t=()=>(window.FOYO_IDENTIFIER||n++>60)?r():setTimeout(t,50);t()});
+    if(window.FOYO_IDENTIFIER){await window.FOYO_IDENTIFIER({el:$("ckout"),total:sumP(ids),barre:document.querySelector(".pay-grid")});if(!location.hash.startsWith("#paiement"))return}
+    const Stripe=await stripeJs;const stripe=Stripe(CONFIG.STRIPE_PK);
     if(CK){try{CK.destroy()}catch(e){}CK=null}
     const date=S.date?ymd(livr(S.date)):"";
     const r=await fetch(CONFIG.PAY_API.replace(/\/$/,"")+"/session",{method:"POST",headers:Object.assign({"Content-Type":"application/json"},window.FOYO_AUTH?window.FOYO_AUTH():{}),body:JSON.stringify({items:ids.map(id=>({id,color:S.col[id]||""})),date})}).catch(()=>null);
