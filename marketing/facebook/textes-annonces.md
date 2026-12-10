@@ -70,6 +70,25 @@ Mention à garder visible : téléviseur et décoration non inclus.
 
 ---
 
+## Visuel 5 : Friteuse 1 achetée = 1 offerte (`foyo-facebook-5.jpg`)
+
+Légende prête à copier (sans lien) :
+
+🎄 1 achetée = 1 offerte. Oui, vraiment.
+
+2 friteuses sans huile de 8 litres pour 109 €. Les deux. Une pour votre cuisine, une à glisser sous le sapin. Le cadeau de Noël est réglé, et vous mangez croustillant dès la semaine prochaine.
+
+✓ 8 L, 12 programmes, 1 700 W
+✓ Écran tactile + fenêtre pour surveiller la cuisson
+✓ Sans BPA, livrées prêtes à l'emploi
+✓ Livraison offerte chez vous
+✓ Ou 4 × 27,25 € sans frais avec Klarna ou Scalapay (sous réserve d'acceptation)
+✓ 14 jours pour changer d'avis
+
+Offre limitée au stock disponible. Tapez « Foyo friteuse » sur Google ou rendez-vous sur chezfoyo.fr, rubrique Meubles › Offre spéciale. 🍗
+
+---
+
 ## À vérifier avant de lancer
 
 - Les prix des visuels sont ceux du site au 10 décembre 2026. Si un prix change, régénère le visuel.
