@@ -21,7 +21,9 @@
   "bureau": "Bureaux",
   "luminaire": "Luminaires",
   "enfant": "Chambre d’enfant",
-  "exterieur": "Extérieur"
+  "exterieur": "Extérieur",
+  "tapis": "Tapis",
+  "literie": "Matelas et literie"
  },
  "items": [
   {
@@ -2261,6 +2263,394 @@
     "bascule-dune-1.webp",
     "bascule-dune-2.webp",
     "bascule-dune-3.webp"
+   ]
+  },
+  {
+   "id": "tapis-ardoise",
+   "cat": "tapis",
+   "name": "Grand tapis vintage Ardoise 240 × 300 cm",
+   "tag": "Le grand tapis qui habille tout le salon.",
+   "desc": "Tapis vintage gris à motifs persans délavés, en poils courts et denses, doux sous les pieds nus. Assez grand pour accueillir canapé et table basse, il est lavable, antidérapant et résiste aux griffes des animaux.",
+   "specs": [
+    [
+     "Dimensions",
+     "240 × 300 cm"
+    ],
+    [
+     "Poils",
+     "Courts et denses, environ 6 mm"
+    ],
+    [
+     "Dessous",
+     "Antidérapant"
+    ],
+    [
+     "Entretien",
+     "Lavable"
+    ]
+   ],
+   "price": 159,
+   "badge": "Grand format",
+   "img": [
+    "tapis-ardoise-1.webp",
+    "tapis-ardoise-2.webp",
+    "tapis-ardoise-3.webp"
+   ]
+  },
+  {
+   "id": "tapis-cordoue",
+   "cat": "tapis",
+   "name": "Très grand tapis vintage Cordoue 270 × 370 cm",
+   "tag": "Pour les grands salons qui veulent de la chaleur.",
+   "desc": "Très grand tapis vintage aux tons terracotta, vert et marine, en poils courts et denses. Il couvre tout le coin salon ou une grande chambre, reste doux, antidérapant et résiste aux griffes des animaux. Lavable.",
+   "specs": [
+    [
+     "Dimensions",
+     "270 × 370 cm"
+    ],
+    [
+     "Poils",
+     "Courts et denses"
+    ],
+    [
+     "Dessous",
+     "Antidérapant"
+    ],
+    [
+     "Entretien",
+     "Lavable"
+    ]
+   ],
+   "price": 219,
+   "badge": "XXL",
+   "img": [
+    "tapis-cordoue-1.webp",
+    "tapis-cordoue-2.webp",
+    "tapis-cordoue-3.webp"
+   ]
+  },
+  {
+   "id": "tapis-navarra",
+   "cat": "tapis",
+   "name": "Tapis shaggy Navarra crème 240 × 340 cm",
+   "tag": "Comme marcher sur un nuage, dans tout le salon.",
+   "desc": "Grand tapis shaggy à poils longs couleur crème, épais et moelleux. Il réchauffe instantanément un parquet ou un carrelage, et sa couleur claire agrandit la pièce. Polyester résistant et facile à entretenir.",
+   "specs": [
+    [
+     "Dimensions",
+     "240 × 340 cm"
+    ],
+    [
+     "Poils",
+     "Longs, effet shaggy"
+    ],
+    [
+     "Matière",
+     "Polyester"
+    ],
+    [
+     "Couleur",
+     "Crème"
+    ]
+   ],
+   "price": 179,
+   "badge": "Ultra doux",
+   "img": [
+    "tapis-navarra-1.webp",
+    "tapis-navarra-2.webp",
+    "tapis-navarra-3.webp",
+    "tapis-navarra-4.webp"
+   ]
+  },
+  {
+   "id": "tapis-mouton",
+   "cat": "tapis",
+   "name": "Tapis fausse fourrure Mouton 160 × 230 cm",
+   "tag": "Le premier pas du matin, tout en douceur.",
+   "desc": "Tapis en fausse fourrure façon peau de mouton, beige, à poils longs et soyeux. Au pied du lit ou devant le canapé, il apporte une touche cocooning et isole du sol froid. Facile à entretenir.",
+   "specs": [
+    [
+     "Dimensions",
+     "160 × 230 cm"
+    ],
+    [
+     "Poils",
+     "Longs, fausse fourrure"
+    ],
+    [
+     "Matière",
+     "Polyester"
+    ],
+    [
+     "Plus",
+     "Isolant, doux au toucher"
+    ]
+   ],
+   "price": 149,
+   "badge": "Cocooning",
+   "img": [
+    "tapis-mouton-1.webp",
+    "tapis-mouton-2.webp",
+    "tapis-mouton-3.webp",
+    "tapis-mouton-4.webp"
+   ]
+  },
+  {
+   "id": "tapis-atlas",
+   "cat": "tapis",
+   "name": "Tapis bohème Atlas 160 × 230 cm",
+   "tag": "Le style berbère, à petit prix.",
+   "desc": "Tapis beige à motifs berbères ton sur ton, signé SONGMICS HOME. Fibres polyester denses, sous-couche feutre qui amortit les pas et dessous antidérapant pour qu’il reste en place. Idéal en chambre ou en salon.",
+   "specs": [
+    [
+     "Dimensions",
+     "160 × 230 cm"
+    ],
+    [
+     "Matière",
+     "Polyester, sous-couche feutre"
+    ],
+    [
+     "Dessous",
+     "Antidérapant"
+    ],
+    [
+     "Style",
+     "Bohème, beige"
+    ]
+   ],
+   "price": 129,
+   "badge": "Petit prix",
+   "img": [
+    "tapis-atlas-1.webp",
+    "tapis-atlas-2.webp",
+    "tapis-atlas-3.webp"
+   ]
+  },
+  {
+   "id": "tapis-sable",
+   "cat": "tapis",
+   "name": "Tapis aspect jute Sable 140 × 200 cm",
+   "tag": "Le look naturel, sans les fibres qui piquent.",
+   "desc": "Tapis tressé crème à l’aspect jute, qui apporte une texture naturelle à la pièce. Il supporte l’intérieur comme l’extérieur et se nettoie facilement : parfait sous une table, dans l’entrée ou sur une terrasse couverte.",
+   "specs": [
+    [
+     "Dimensions",
+     "140 × 200 cm"
+    ],
+    [
+     "Aspect",
+     "Jute tressé, crème"
+    ],
+    [
+     "Usage",
+     "Intérieur et extérieur"
+    ],
+    [
+     "Entretien",
+     "Facile"
+    ]
+   ],
+   "price": 149,
+   "badge": "Naturel",
+   "img": [
+    "tapis-sable-1.webp",
+    "tapis-sable-2.webp",
+    "tapis-sable-3.webp"
+   ]
+  },
+  {
+   "id": "tapis-lune",
+   "cat": "tapis",
+   "name": "Tapis rond Lune Ø 200 cm",
+   "tag": "Un rond doux pour casser les lignes droites.",
+   "desc": "Grand tapis rond gris anthracite à poils courts effet fausse fourrure, très doux. Il délimite un coin lecture ou un salon et se lave en machine. Dos antidérapant pour qu’il ne glisse pas.",
+   "specs": [
+    [
+     "Dimensions",
+     "Ø 200 cm"
+    ],
+    [
+     "Poils",
+     "Courts, effet fourrure"
+    ],
+    [
+     "Matière",
+     "100 % polyester"
+    ],
+    [
+     "Entretien",
+     "Lavable en machine"
+    ]
+   ],
+   "price": 219,
+   "badge": "Tendance",
+   "img": [
+    "tapis-lune-1.webp",
+    "tapis-lune-2.webp",
+    "tapis-lune-3.webp"
+   ]
+  },
+  {
+   "id": "tapis-jute",
+   "cat": "tapis",
+   "name": "Tapis en jute naturel 120 × 170 cm",
+   "tag": "Une fibre naturelle, écologique et solide.",
+   "desc": "Tapis en jute naturel tressé, chaleureux et résistant. Il s’adapte à tous les styles, de l’entrée au salon, et peut aussi aller dehors. Une fibre végétale et écologique.",
+   "specs": [
+    [
+     "Dimensions",
+     "120 × 170 cm"
+    ],
+    [
+     "Matière",
+     "Jute naturel"
+    ],
+    [
+     "Usage",
+     "Intérieur et extérieur"
+    ],
+    [
+     "Plus",
+     "Fibre écologique"
+    ]
+   ],
+   "price": 129,
+   "badge": "Naturel",
+   "img": [
+    "tapis-jute-1.webp",
+    "tapis-jute-2.webp",
+    "tapis-jute-3.webp"
+   ]
+  },
+  {
+   "id": "matelas-160",
+   "cat": "literie",
+   "name": "Matelas mémoire de forme 160 × 200 cm",
+   "tag": "Le sommeil qui épouse votre corps.",
+   "desc": "Matelas 2 personnes de 20 cm à mémoire de forme en gel rafraîchissant sur une mousse de soutien au thé vert. Fermeté moyenne qui convient à tous les dormeurs, sur le dos, le côté ou le ventre. Housse en tricot respirante, amovible et lavable, base antidérapante. Compatible avec tous les sommiers.",
+   "specs": [
+    [
+     "Dimensions",
+     "160 × 200 × 20 cm"
+    ],
+    [
+     "Garnissage",
+     "Mémoire de forme gel, mousse au thé vert"
+    ],
+    [
+     "Fermeté",
+     "Moyenne"
+    ],
+    [
+     "Housse",
+     "Amovible et lavable"
+    ]
+   ],
+   "price": 279,
+   "badge": "Bien dormir",
+   "img": [
+    "matelas-160-1.webp",
+    "matelas-160-2.webp",
+    "matelas-160-3.webp",
+    "matelas-160-4.webp"
+   ]
+  },
+  {
+   "id": "matelas-140",
+   "cat": "literie",
+   "name": "Matelas mémoire de forme 140 × 190 cm",
+   "tag": "Le bon matelas pour le lit 2 places classique.",
+   "desc": "Matelas 2 personnes de 20 cm à mémoire de forme en gel rafraîchissant sur une mousse de soutien au thé vert. Fermeté moyenne qui convient à tous les dormeurs. Housse en tricot respirante, amovible et lavable, base antidérapante. Compatible avec tous les sommiers.",
+   "specs": [
+    [
+     "Dimensions",
+     "140 × 190 × 20 cm"
+    ],
+    [
+     "Garnissage",
+     "Mémoire de forme gel, mousse au thé vert"
+    ],
+    [
+     "Fermeté",
+     "Moyenne"
+    ],
+    [
+     "Housse",
+     "Amovible et lavable"
+    ]
+   ],
+   "price": 249,
+   "badge": "Bien dormir",
+   "img": [
+    "matelas-140-1.webp",
+    "matelas-140-2.webp",
+    "matelas-140-3.webp"
+   ]
+  },
+  {
+   "id": "lit-lin",
+   "cat": "lit",
+   "name": "Lit Lin 140 × 190 cm avec sommier",
+   "tag": "Lit, tête de lit et sommier : il ne manque que le matelas.",
+   "desc": "Lit double rembourré en tissu aspect lin gris, avec tête de lit réglable en hauteur et sommier à lattes en bois intégré, sans sommier à acheter en plus. Le cadre surélevé laisse de la place pour ranger des boîtes sous le lit. Supporte 300 kg.",
+   "specs": [
+    [
+     "Dimensions",
+     "149 × 196 cm, tête de lit 100 à 105 cm"
+    ],
+    [
+     "Matelas",
+     "140 × 190 cm (non inclus)"
+    ],
+    [
+     "Sommier",
+     "Lattes en bois inclus"
+    ],
+    [
+     "Charge max.",
+     "300 kg"
+    ]
+   ],
+   "price": 269,
+   "badge": "Tout-en-un",
+   "img": [
+    "lit-lin-1.webp",
+    "lit-lin-2.webp",
+    "lit-lin-3.webp",
+    "lit-lin-4.webp"
+   ]
+  },
+  {
+   "id": "couette-hiver",
+   "cat": "literie",
+   "name": "Couette d’hiver 220 × 260 cm, 450 g/m²",
+   "tag": "Bien au chaud tout l’hiver.",
+   "desc": "Couette d’hiver chaude et gonflante de 450 g/m², en microfibre matelassée anthracite et taupe. Format 220 × 260 cm pour les lits 2 places, garnissage doux et respirant. Lavable en machine.",
+   "specs": [
+    [
+     "Dimensions",
+     "220 × 260 cm"
+    ],
+    [
+     "Grammage",
+     "450 g/m², hiver"
+    ],
+    [
+     "Matière",
+     "Microfibre de polyester"
+    ],
+    [
+     "Entretien",
+     "Lavable en machine"
+    ]
+   ],
+   "price": 129,
+   "badge": "Spécial hiver",
+   "img": [
+    "couette-hiver-1.webp",
+    "couette-hiver-2.webp",
+    "couette-hiver-3.webp"
    ]
   }
  ],

@@ -554,6 +554,66 @@
    "product": "prod_VmggQr2X1bR80l",
    "price": "price_1Ul7JERmrarRZT7eFqPczKpl",
    "amount": 17900
+  },
+  "tapis-ardoise": {
+   "product": "prod_Vmh0iaj9uMd8HM",
+   "price": "price_1Ul7chRmrarRZT7eMdqWLvaO",
+   "amount": 15900
+  },
+  "tapis-cordoue": {
+   "product": "prod_Vmh0b7AjViFAjd",
+   "price": "price_1Ul7cjRmrarRZT7eNEsPzp8d",
+   "amount": 21900
+  },
+  "tapis-navarra": {
+   "product": "prod_Vmh0HfoJ4tQ7rw",
+   "price": "price_1Ul7ckRmrarRZT7ei366eDDo",
+   "amount": 17900
+  },
+  "tapis-mouton": {
+   "product": "prod_Vmh0VFWZ8BM1w6",
+   "price": "price_1Ul7clRmrarRZT7eTWsQJT8s",
+   "amount": 14900
+  },
+  "tapis-atlas": {
+   "product": "prod_Vmh0z46tj2wRzc",
+   "price": "price_1Ul7cmRmrarRZT7eMxnrC221",
+   "amount": 12900
+  },
+  "tapis-sable": {
+   "product": "prod_Vmh0nZcSrKs1Zk",
+   "price": "price_1Ul7cnRmrarRZT7ejlILjJi4",
+   "amount": 14900
+  },
+  "tapis-lune": {
+   "product": "prod_Vmh0baUBpBFvxL",
+   "price": "price_1Ul7coRmrarRZT7ekQmMwq13",
+   "amount": 21900
+  },
+  "tapis-jute": {
+   "product": "prod_Vmh0qIw7mbMHwb",
+   "price": "price_1Ul7cpRmrarRZT7e2t3dwWRy",
+   "amount": 12900
+  },
+  "matelas-160": {
+   "product": "prod_Vmh0O0bABWBgZj",
+   "price": "price_1Ul7cqRmrarRZT7eWpCMPjaM",
+   "amount": 27900
+  },
+  "matelas-140": {
+   "product": "prod_Vmh00IzhetxoaA",
+   "price": "price_1Ul7crRmrarRZT7exIFnvBp7",
+   "amount": 24900
+  },
+  "lit-lin": {
+   "product": "prod_Vmh0FdE7NkiaF1",
+   "price": "price_1Ul7csRmrarRZT7eY8sF5Xgs",
+   "amount": 26900
+  },
+  "couette-hiver": {
+   "product": "prod_Vmh01nZMWSSnhe",
+   "price": "price_1Ul7cuRmrarRZT7egRPKE6JA",
+   "amount": 12900
   }
  },
  "links": {
@@ -1151,6 +1211,66 @@
    "id": "plink_1Ul7JFRmrarRZT7e31AJBZBH",
    "url": "https://buy.stripe.com/7sY7sN8aS1pG1wA5QJaVa2R",
    "sig": "[2,\"price_1Ul7JERmrarRZT7eFqPczKpl\"]"
+  },
+  "tapis-ardoise": {
+   "id": "plink_1Ul7ciRmrarRZT7eJG8rEkVL",
+   "url": "https://buy.stripe.com/3cI4gB4YGecsdfidjbaVa2S",
+   "sig": "[2,\"price_1Ul7chRmrarRZT7eMdqWLvaO\"]"
+  },
+  "tapis-cordoue": {
+   "id": "plink_1Ul7cjRmrarRZT7eXEi7xuPd",
+   "url": "https://buy.stripe.com/fZufZj4YGfgw5MQbb3aVa2T",
+   "sig": "[2,\"price_1Ul7cjRmrarRZT7eNEsPzp8d\"]"
+  },
+  "tapis-navarra": {
+   "id": "plink_1Ul7ckRmrarRZT7eB1nKmsqe",
+   "url": "https://buy.stripe.com/7sY6oJgHo3xOcbe92VaVa2U",
+   "sig": "[2,\"price_1Ul7ckRmrarRZT7ei366eDDo\"]"
+  },
+  "tapis-mouton": {
+   "id": "plink_1Ul7clRmrarRZT7ePX0nonBE",
+   "url": "https://buy.stripe.com/7sYdRb0Iq2tKfnq2ExaVa2V",
+   "sig": "[2,\"price_1Ul7clRmrarRZT7eTWsQJT8s\"]"
+  },
+  "tapis-atlas": {
+   "id": "plink_1Ul7cmRmrarRZT7eW6BVTEg2",
+   "url": "https://buy.stripe.com/9B6aEZ2Qyc4k5MQ3IBaVa2W",
+   "sig": "[2,\"price_1Ul7cmRmrarRZT7eMxnrC221\"]"
+  },
+  "tapis-sable": {
+   "id": "plink_1Ul7coRmrarRZT7eaqYgD2MF",
+   "url": "https://buy.stripe.com/3cIdRb3UC8S84IM2ExaVa2X",
+   "sig": "[2,\"price_1Ul7cnRmrarRZT7ejlILjJi4\"]"
+  },
+  "tapis-lune": {
+   "id": "plink_1Ul7cpRmrarRZT7eJCxG5SQ7",
+   "url": "https://buy.stripe.com/3cIeVf0Iq4BS7UYgvnaVa2Y",
+   "sig": "[2,\"price_1Ul7coRmrarRZT7ekQmMwq13\"]"
+  },
+  "tapis-jute": {
+   "id": "plink_1Ul7cqRmrarRZT7euRDmguij",
+   "url": "https://buy.stripe.com/3cIaEZgHofgw7UYcf7aVa2Z",
+   "sig": "[2,\"price_1Ul7cpRmrarRZT7e2t3dwWRy\"]"
+  },
+  "matelas-160": {
+   "id": "plink_1Ul7crRmrarRZT7eUKvbt0bM",
+   "url": "https://buy.stripe.com/8x2bJ31Mu6K00swenfaVa30",
+   "sig": "[2,\"price_1Ul7cqRmrarRZT7eWpCMPjaM\"]"
+  },
+  "matelas-140": {
+   "id": "plink_1Ul7csRmrarRZT7eEzLUgHBJ",
+   "url": "https://buy.stripe.com/28E5kFcr8ecsb7a1AtaVa31",
+   "sig": "[2,\"price_1Ul7crRmrarRZT7exIFnvBp7\"]"
+  },
+  "lit-lin": {
+   "id": "plink_1Ul7ctRmrarRZT7eFyL6XBOC",
+   "url": "https://buy.stripe.com/00w6oJ4YG1pGejmgvnaVa32",
+   "sig": "[2,\"price_1Ul7csRmrarRZT7eY8sF5Xgs\"]"
+  },
+  "couette-hiver": {
+   "id": "plink_1Ul7cuRmrarRZT7esnAqjYkI",
+   "url": "https://buy.stripe.com/eVqcN73UCfgwa36frjaVa33",
+   "sig": "[2,\"price_1Ul7cuRmrarRZT7egRPKE6JA\"]"
   }
  }
 }
