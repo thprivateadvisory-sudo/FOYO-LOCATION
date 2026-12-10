@@ -1,4 +1,4 @@
-/* Compte client Foyo, sur toutes les pages : lien « Mon compte » dans l'en-tête, rappel de l'offre de bienvenue,
+/* Compte client Foyo, sur toutes les pages : lien « Mon compte » dans l'en-tête, rappel de l'offre de bienvenue,
    et window.FOYO_AUTH() pour que le paiement sache qui est connecté (e-mail prérempli, remise appliquée). */
 (function () {
   var K = "foyo-compte", c = null;
@@ -10,8 +10,8 @@
     ".fy-acct svg{flex:none}.fy-acct .fy-pill{background:#FFC93C;color:#101A2C;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800}" +
     ".fy-hint{position:fixed;left:16px;bottom:16px;z-index:45;max-width:330px;background:#101A2C;color:#fff;border-radius:16px;padding:14px 40px 14px 16px;font-size:14px;line-height:1.45;box-shadow:0 10px 30px rgba(16,26,44,.25)}" +
     ".fy-hint b{color:#FFC93C}.fy-hint a{color:#fff;font-weight:800}.fy-hint button{position:absolute;top:8px;right:8px;background:none;border:0;color:#fff;font-size:20px;cursor:pointer;line-height:1}" +
-    "@media (max-width:1400px){.top .fy-acct .fy-pill{display:none}}@media (max-width:1240px){.fy-acct .fy-pill{display:none}}" +
-    "@media (max-width:640px){.fy-hint{left:10px;right:10px;bottom:76px;max-width:none}.fy-acct .fy-txt{display:none}.top nav a.fy-acct{display:inline-flex!important;padding:8px}.top .fy-acct .fy-pill,.fy-acct .fy-pill{display:inline-block}}");
+    "@media (max-width:1060px){.top nav a.fy-acct{display:inline-flex!important}}@media (max-width:1400px){.top .fy-acct .fy-pill{display:none}}@media (max-width:1240px){.fy-acct .fy-pill{display:none}}" +
+    "@media (max-width:640px){.fy-hint{left:10px;right:10px;bottom:76px;max-width:none}.fy-acct .fy-txt{display:none}.top nav a.fy-acct{display:inline-flex!important;padding:6px}.fy-acct .fy-pill{display:inline-block}.top .fy-acct .fy-pill{display:none}}");
 
   function lien() {
     var a = document.createElement("a"); a.className = "fy-acct"; a.href = "/compte/";
@@ -45,7 +45,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { pose(); rappel(); }); else { pose(); rappel(); }
 })();
 
-/* Étape « Identification » avant le paiement (comme sur les grands sites) :
+/* Étape « Identification » avant le paiement (comme sur les grands sites) :
    déjà client, nouveau client (avec −15 € dès 150 €) ou commande sans compte.
    window.FOYO_IDENTIFIER({ el, total }) affiche l'étape dans el et se résout quand on peut payer. */
 (function () {

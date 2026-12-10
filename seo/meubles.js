@@ -17,7 +17,7 @@ module.exports = (ctx) => {
   const css = `<link rel="stylesheet" href="/meubles/meubles.css">`;
   const page = (o) => head(o).replace("</head>", css + "\n</head>").replace("<body>", '<body class="mb">');
   const DELAI = "3 à 7 jours ouvrés";
-  /* Hauteur toujours lisible : « L × P × H cm » donne une ligne Hauteur à part ; sinon champ "h" (cm, ou "49 à 62,5") dans meubles.json */
+  /* Hauteur toujours lisible : « L × P × H cm » donne une ligne Hauteur à part ; sinon champ "h" (cm, ou "49 à 62,5") dans meubles.json */
   const specsH = (m) => {
     if (m.cat === "pack" || m.specs.some(([k]) => /^hauteur/i.test(k))) return m.specs;
     const out = []; let h = m.h != null ? String(m.h).replace(".", ",") : null;
@@ -73,7 +73,7 @@ module.exports = (ctx) => {
 <div><b>14 j</b><span>pour changer d’avis.</span></div></div></section>`;
   const vs = `<section class="mb-s mb-vs"><div class="wrap"><h2 class="mb-h">Acheter un meuble, avant. Et maintenant.</h2>
 <div class="mb-vs-t" role="table"><div class="mb-vs-r mb-vs-hd" role="row"><span role="columnheader"></span><span role="columnheader">Souvent, ailleurs</span><span role="columnheader">Chez Foyo</span></div>
-${[["Le délai", "« Livraison prévue semaine 14. Ou 16. »", "3 à 7 jours ouvrés, avec la date estimée avant de payer."], ["La livraison", "Des frais qui apparaissent à la dernière étape.", "0 €. Le prix affiché est le prix payé."], ["Le paiement", "Tout, tout de suite.", "En une fois, ou en 4 fois sans frais avec Klarna."], ["Le samedi", "Perdu dans un magasin, à suivre des flèches au sol.", "Commandé depuis votre canapé. Enfin, l’ancien."]]
+${[["Le délai", "« Livraison prévue semaine 14. Ou 16. »", "3 à 7 jours ouvrés, avec la date estimée avant de payer."], ["La livraison", "Des frais qui apparaissent à la dernière étape.", "0 €. Le prix affiché est le prix payé."], ["Le paiement", "Tout, tout de suite.", "En une fois, ou en 4 fois sans frais avec Klarna."], ["Le samedi", "Perdu dans un magasin, à suivre des flèches au sol.", "Commandé depuis votre canapé. Enfin, l’ancien."]]
   .map(([k, a, b]) => `<div class="mb-vs-r" role="row"><b role="rowheader">${k}</b><span role="cell">${a}</span><span role="cell">${b}</span></div>`).join("")}</div></div></section>`;
   const dates = `<script>(function(){function add(n){var d=new Date();while(n>0){d.setDate(d.getDate()+1);var w=d.getDay();if(w&&w<6)n--}return d}
 var f=function(d){return d.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"long"})};
@@ -135,7 +135,7 @@ ${m.img.length > 1 ? `<div class="mb-thumbs">${m.img.map((f, i) => `<button type
 <p class="mb-big num">${eur(m.price)}</p>${isP ? `<p class="mb-was">au lieu de <s>${eur(m.was)}</s> si achetés séparément · <b>${eur(m.was - m.price)} d’économie</b></p>` : ""}<p class="mb-klarna">ou <b>4 × ${four(m.price)}</b> sans frais avec Klarna</p>
 <p class="mb-when"><b>Livraison offerte</b>, livré chez vous <b data-eta>en ${DELAI}</b></p>
 <button class="mb-btn mb-buy" type="button" data-id="${m.id}" data-price="${m.price}" data-link="${esc(link)}">${isP ? "Je prends le pack" : "Je le veux"} · ${eur(m.price)}</button>
-<p class="mb-micro">Pas de compte à créer. Pas de frais cachés. Pas de piège.</p>
+<p class="mb-micro">Compte facultatif. Pas de frais cachés. Pas de piège.</p>
 <ul class="mb-ok"><li>Livraison à domicile offerte, avec suivi</li><li>${PAY.api && PAY.pk ? "Paiement sécurisé, sans quitter le site" : "Paiement sécurisé par Stripe"}</li><li>14 jours pour changer d’avis</li><li>Neuf, garantie légale de 2 ans</li></ul>
 <p class="mb-day">Utilisé tous les jours pendant 5 ans, ${isP ? "ce pack revient" : "il revient"} à <b>${perDay(m.price)} par jour</b>. Moins qu’un café.</p>
 <p class="mb-desc">${esc(m.desc)}</p>

@@ -64,9 +64,9 @@ var $=function(i){return document.getElementById(i)},esc=function(s){return Stri
 var E=["confirmee","preparee","expediee","livree"],N=["Confirmée","Préparée","Expédiée","Livrée"];
 var J=function(d){return new Date(d).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"long",timeZone:"Europe/Paris"})};
 var H={confirmee:["Excellent choix. Vraiment.","Votre commande est confirmée","Elle va bientôt être préparée dans notre entrepôt en France."],preparee:["Ça avance","Votre commande est en préparation","Prochaine étape : l’expédition, avec votre numéro de suivi."],expediee:["C’est parti !","Votre commande est en route","Suivez votre colis avec le numéro ci-dessous."],livree:["Bien arrivé ?","Votre commande est livrée","Un souci ? Écrivez-nous, on s’en occupe."]};
-if(!c||!t){$("lead").innerHTML="Ouvrez le lien « Voir le suivi de ma commande » reçu par e-mail.";return}
+if(!c||!t){$("lead").innerHTML="Ouvrez le lien « Voir le suivi de ma commande » reçu par e-mail. <a href=\"/compte/?connexion\">Ou retrouvez toutes vos commandes dans votre compte</a>.";return}
 fetch(API+"/suivi?c="+encodeURIComponent(c)+"&t="+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
-if(d.error){$("lead").innerHTML='<span class="sv-err">'+esc(d.error)+"</span>";return}
+if(d.error){$("lead").innerHTML='<span class="sv-err">'+esc(d.error)+'</span><br><a href="/compte/?connexion">Retrouver mes commandes dans mon compte</a>';return}
 var i=Math.max(0,E.indexOf(d.etape)),h=H[E[i]];$("kick").textContent=h[0];$("titre").textContent=(d.prenom?d.prenom+", v":"V")+h[1].slice(1);$("lead").textContent="Commande "+d.numero+" du "+d.date+". "+h[2];
 var dates={};(d.historique||[]).forEach(function(x){dates[x.etape]=x.date});
 var st='<div class="sv-steps">'+N.map(function(n,k){return'<div class="sv-step'+(k<=i?" on":"")+(k===i?" now":"")+'"><div class="dot">'+(k<=i?"✓":k+1)+"</div>"+n+(dates[E[k]]?"<small>"+J(dates[E[k]])+"</small>":"")+"</div>"}).join("")+"</div>";
