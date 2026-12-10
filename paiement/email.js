@@ -144,6 +144,9 @@ export function mailCommande(c, etape = "confirmee") {
   const corps = hero
     + blanc("28px 32px 6px", etapes(idx))
     + blanc("18px 32px 0", info)
+    + (premier && c.compte === false ? blanc("16px 32px 0", bloc("#FFF6DB", `<div style="font:800 16px/22px ${DISPLAY};color:${C.ink}">Créez votre compte en 20 secondes</div>
+      <div style="font:500 14px/21px ${BODY};color:${C.ink2};padding:6px 0 12px">Retrouvez cette commande et son suivi sur chezfoyo.fr, et gagnez <b>15&nbsp;€ sur la prochaine</b> (dès 150&nbsp;€). Votre e-mail est déjà rempli, il ne manque qu’un mot de passe.</div>
+      ${btn(`${SITE}/compte/?inscription=1&email=${encodeURIComponent(c.email || "")}${c.prenom ? "&prenom=" + encodeURIComponent(c.prenom) : ""}`, "Créer mon compte", C.ink)}`)) : "")
     + (c.suiviUrl && etape !== "livree" ? blanc("16px 32px 0", `<a href="${esc(c.suiviUrl)}" style="font:700 14px/20px ${BODY};color:${C.blue}">Voir le suivi de ma commande →</a>`) : "")
     + blanc("28px 32px 0", `<div style="font:800 20px/26px ${DISPLAY};color:${C.ink}">${premier ? "Votre commande" : "Dans votre commande"}</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:6px">${c.articles.map(ligneArticle).join("")}</table>${premier ? totaux : ""}`)
@@ -183,4 +186,41 @@ export function mailBoutique(c) {
   const text = [`Nouvelle commande ${c.numero} (${c.date}) : ${euros(c.total)}`, ...c.articles.map((a) => `- ${a.nom}${a.coloris ? ` (${a.coloris})` : ""} x${a.qte}`), "",
     [c.nom, ...c.adresse].filter(Boolean).join(", "), c.tel || "", c.email || "", c.dateSouhaitee ? "Date souhaitée : " + c.dateSouhaitee : ""].join("\n");
   return { subject, html: coque(`Nouvelle commande ${c.numero}`, corps), text };
+}
+
+/* ---------- E-mails du compte client ---------- */
+const simple = ({ pretexte, kick, titre, sous, contenu = "", bouton, lien, apres = "" }) => coque(pretexte, `
+<tr><td bgcolor="${C.ink}" style="background:${C.ink};border-radius:20px 20px 0 0;padding:0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="pad" style="padding:36px 32px 32px">
+  <div style="font:800 12px/16px ${BODY};letter-spacing:1.6px;text-transform:uppercase;color:${C.yellow}">${kick}</div>
+  <div class="h1" style="font:800 32px/38px ${DISPLAY};letter-spacing:-0.8px;color:${C.white};padding-top:12px">${titre}</div>
+  ${sous ? `<div style="font:500 15px/23px ${BODY};color:#C9CFDB;padding-top:14px">${sous}</div>` : ""}</td></tr></table></td></tr>
+<tr><td bgcolor="${C.white}" class="pad" style="background:${C.white};border-radius:0 0 20px 20px;padding:28px 32px 32px">
+  ${contenu}${bouton ? `<div style="padding-top:20px">${btn(lien, bouton)}</div>` : ""}${apres}</td></tr>`);
+
+export function mailCode(prenom, code) {
+  const contenu = `<div style="font:500 15px/23px ${BODY};color:${C.ink2}">Voici votre code pour confirmer votre adresse e-mail :</div>
+  <div style="margin:18px 0 6px;padding:18px;background:${C.paper};border-radius:14px;text-align:center;font:800 38px/44px ${DISPLAY};letter-spacing:12px;color:${C.ink}">${esc(code)}</div>
+  <div style="font:500 13px/20px ${BODY};color:${C.muted}">Il est valable 15 minutes. Si vous n’avez rien demandé, ignorez cet e-mail : sans ce code, personne ne peut utiliser votre adresse.</div>`;
+  return { subject: `${code} : votre code Foyo`, text: `Votre code Foyo : ${code}\nValable 15 minutes. Si vous n'avez rien demandé, ignorez cet e-mail.`,
+    html: simple({ pretexte: `Votre code : ${code}. Valable 15 minutes.`, kick: "Plus qu’une étape", titre: `${prenom ? esc(prenom) + ", c" : "C"}’est presque fini.`, sous: "On vérifie juste que c’est bien vous. Promis, c’est la seule formalité.", contenu }) };
+}
+
+export function mailBienvenue(prenom, offre) {
+  const contenu = (offre ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.yellow};border-radius:16px"><tr><td style="padding:22px 22px">
+    <div style="font:800 12px/16px ${BODY};letter-spacing:1px;text-transform:uppercase;color:${C.ink}">Cadeau de bienvenue</div>
+    <div style="font:800 30px/36px ${DISPLAY};color:${C.ink};padding-top:4px">15&nbsp;€ offerts</div>
+    <div style="font:600 14px/21px ${BODY};color:${C.ink};padding-top:4px">sur votre prochaine commande dès 150&nbsp;€. Pas de code à retenir : connectez-vous, la remise s’applique toute seule au paiement.</div></td></tr></table>` : "")
+    + `<div style="font:800 18px/24px ${DISPLAY};color:${C.ink};padding:24px 0 10px">Votre compte Foyo, c’est :</div>`
+    + [["📦", "Toutes vos commandes au même endroit", "avec leur suivi en direct, de « confirmée » à « livrée »."], ["⚡", "Un paiement plus rapide", "votre e-mail est déjà rempli."], ["🛋️", "Des meubles livrés en 3 à 7 jours", "depuis nos entrepôts en France, livraison offerte."]]
+      .map(([i, t, d]) => `<div style="font:500 14px/21px ${BODY};color:${C.ink2};padding:0 0 10px">${i}&nbsp; <b style="color:${C.ink}">${t}</b>, ${d}</div>`).join("");
+  return { subject: offre ? `Bienvenue chez Foyo${prenom ? ", " + prenom : ""} : 15 € offerts` : `Bienvenue chez Foyo${prenom ? ", " + prenom : ""}`,
+    text: `Bienvenue chez Foyo${prenom ? " " + prenom : ""} !\n${offre ? "15 € offerts sur votre prochaine commande dès 150 €, appliqués automatiquement quand vous êtes connecté.\n" : ""}Votre compte : ${SITE}/compte/`,
+    html: simple({ pretexte: offre ? "15 € offerts sur votre prochaine commande, rien à faire." : "Votre compte Foyo est prêt.", kick: "Compte créé", titre: `Bienvenue chez Foyo${prenom ? ",<br>" + esc(prenom) : ""}&nbsp;!`,
+      sous: "Votre compte est prêt. Vous venez de prendre la meilleure décision de la journée (juste après celle d’ouvrir cet e-mail).", contenu, bouton: "Découvrir les meubles", lien: SITE + "/meubles/" }) };
+}
+
+export function mailReinit(prenom, lien) {
+  return { subject: "Réinitialiser votre mot de passe Foyo", text: `Pour choisir un nouveau mot de passe (lien valable 1 heure) : ${lien}\nSi vous n'avez rien demandé, ignorez cet e-mail.`,
+    html: simple({ pretexte: "Lien valable 1 heure.", kick: "Mot de passe oublié", titre: "Ça arrive aux meilleurs.", sous: `${prenom ? esc(prenom) + ", c" : "C"}liquez sur le bouton pour choisir un nouveau mot de passe. Le lien est valable 1 heure.`,
+      bouton: "Choisir un nouveau mot de passe", lien, apres: `<div style="font:500 13px/20px ${BODY};color:${C.muted};padding-top:18px">Vous n’avez rien demandé ? Ignorez cet e-mail, votre mot de passe actuel reste valable.</div>` }) };
 }

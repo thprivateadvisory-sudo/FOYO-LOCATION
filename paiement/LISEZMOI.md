@@ -54,5 +54,15 @@ Les vignettes des e-mails sont dans `img/meubles/mail/` : après l'ajout d'un me
 curl -X PUT ".../accounts/<compte>/workers/scripts/foyo-paiement" \
   -F 'metadata={"main_module":"worker.js","compatibility_date":"2025-01-01","keep_bindings":["secret_text","durable_object_namespace"]};type=application/json' \
   -F "worker.js=@paiement/worker.js;type=application/javascript+module" \
-  -F "email.js=@paiement/email.js;type=application/javascript+module"
+  -F "email.js=@paiement/email.js;type=application/javascript+module" \
+  -F "compte.js=@paiement/compte.js;type=application/javascript+module"
 ```
+
+## Comptes clients (/compte/)
+
+- Inscription (prénom, e-mail, mot de passe) avec code de vérification à 6 chiffres envoyé par e-mail, connexion,
+  mot de passe oublié (lien valable 1 heure), modification des infos, changement de mot de passe, suppression du compte.
+- « Mes commandes » : toutes les commandes payées avec la même adresse e-mail, même avant la création du compte.
+- Offre de bienvenue : 15 € dès 150 € (coupon Stripe `FOYO-BIENVENUE-15`), appliquée automatiquement au paiement
+  quand le client est connecté, une seule fois par compte.
+- Mots de passe hachés (PBKDF2-SHA256), essais limités. Code : `paiement/compte.js` ; sur le site : `compte.js` et `/compte/`.

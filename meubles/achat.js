@@ -20,7 +20,7 @@
     var id = btn.dataset.id, link = btn.dataset.link;
     if (!(P.api && P.pk)) { if (link) location.href = link; else location.href = "mailto:contact@chezfoyo.fr?subject=" + encodeURIComponent("Commande : " + document.title.split(" : ")[0]); return; }
     box.hidden = false; document.body.style.overflow = "hidden";
-    Promise.all([load("https://js.stripe.com/v3/"), fetch(P.api + "/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: [{ id: id }] }) }).then(function (r) { return r.json(); })])
+    Promise.all([load("https://js.stripe.com/v3/"), fetch(P.api + "/session", { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, window.FOYO_AUTH ? window.FOYO_AUTH() : {}), body: JSON.stringify({ items: [{ id: id }] }) }).then(function (r) { return r.json(); })])
       .then(function (a) {
         var j = a[1]; if (!j.clientSecret) throw new Error(j.error || "session");
         var s = window.Stripe(P.pk), f = (s.createEmbeddedCheckoutPage || s.initEmbeddedCheckout).bind(s);
