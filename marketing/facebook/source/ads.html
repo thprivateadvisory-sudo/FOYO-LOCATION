@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Sora;src:url(../../../fonts/sora.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Jakarta;src:url(../../../fonts/plus-jakarta-sans.woff2) format('woff2');font-weight:200 800}
+:root{--ink:#101A2C;--muted:#5D6577;--blue:#183BCC;--blue-deep:#0F2A9E;--blue-wash:#E9EDFB;--paper:#F3F4F7;--yellow:#FFC93C;--green:#0F7A55;--rule:#DFE2E9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:Jakarta,sans-serif;color:var(--ink)}
+.ad{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 0 40px}
+.logo{height:74px;display:block}
+h1{font-family:Sora,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1.02}
+.pill{display:inline-flex;align-items:center;gap:14px;border-radius:999px;font-weight:700;font-size:30px;padding:18px 30px}
+.prod{background:#fff;border-radius:28px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.prod img{width:100%;height:100%;object-fit:contain}
+.legal{position:absolute;left:72px;right:72px;bottom:34px;font-size:19px;line-height:1.35}
+
+/* 1 — La veille */
+#a1{background:var(--blue);color:#fff}
+#a1 .top{padding:72px 72px 0}
+#a1 .logo{filter:brightness(0) invert(1)}
+#a1 h1{font-size:90px;margin-top:52px}
+#a1 h1 em{font-style:normal;color:var(--yellow)}
+#a1 .sub{font-size:33px;line-height:1.35;margin-top:24px;opacity:.92;max-width:880px}
+#a1 .floor{position:absolute;left:0;right:0;bottom:0;height:600px;background:#fff;border-radius:48px 48px 0 0}
+#a1 .row{position:absolute;left:100px;right:80px;bottom:175px;display:flex;align-items:flex-end;justify-content:space-between}
+#a1 .row img{object-fit:contain;mix-blend-mode:multiply}
+#a1 .pill{position:absolute;left:72px;bottom:62px;background:var(--ink);color:#fff}
+#a1 .pill b{color:var(--yellow)}
+
+/* 2 — Étudiant */
+#a2{background:var(--yellow)}
+#a2 .top{padding:72px 72px 0}
+#a2 h1{font-size:84px;margin-top:48px}
+#a2 .sub{font-size:31px;line-height:1.35;margin-top:22px;max-width:900px}
+#a2 .grid{position:absolute;left:72px;right:72px;top:560px;display:grid;grid-template-columns:1fr 1.15fr;grid-template-rows:225px 225px;gap:22px}
+#a2 .grid .big{grid-row:1/3}
+#a2 .tag{position:absolute;left:72px;right:72px;bottom:112px;background:var(--ink);color:#fff;border-radius:28px;padding:30px 36px;display:flex;justify-content:space-between;align-items:center}
+#a2 .tag .n{font-family:Sora;font-weight:700;font-size:58px;letter-spacing:-.03em}
+#a2 .tag .k{font-size:26px;opacity:.8}
+#a2 .tag .r{text-align:right;font-size:28px;line-height:1.3}
+#a2 .tag .r b{font-family:Sora;font-size:40px;color:var(--yellow)}
+
+/* 3 — Bon de livraison */
+#a3{background:var(--paper)}
+#a3 .top{padding:72px 72px 0;display:flex;justify-content:space-between;align-items:center}
+#a3 .stamp{border:4px solid var(--green);color:var(--green);font-weight:800;font-size:26px;letter-spacing:.08em;padding:10px 18px;border-radius:10px;transform:rotate(-4deg)}
+#a3 h1{font-size:80px;padding:0 72px;margin-top:44px}
+#a3 .ticket{position:absolute;left:72px;right:72px;top:400px;background:#fff;border-radius:28px;box-shadow:0 24px 60px rgba(16,26,44,.12);padding:38px 44px}
+#a3 .tick-h{display:flex;justify-content:space-between;font-size:24px;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px dashed var(--rule);padding-bottom:22px}
+#a3 .line{display:flex;align-items:center;gap:26px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:34px;font-weight:600}
+#a3 .line img{width:112px;height:84px;object-fit:contain}
+#a3 .line .ok{margin-left:auto;width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:28px}
+#a3 .tot{display:flex;justify-content:space-between;align-items:flex-end;padding-top:24px}
+#a3 .tot .n{font-family:Sora;font-weight:700;font-size:64px;letter-spacing:-.03em;color:var(--blue)}
+#a3 .tot .s{font-size:26px;color:var(--muted);line-height:1.35}
+#a3 .tot .r{text-align:right;font-size:28px;font-weight:700}
+
+/* 4 — Rien à porter */
+#a4{background:var(--ink);color:#fff}
+#a4 .top{padding:72px 72px 0}
+#a4 .logo{filter:brightness(0) invert(1)}
+#a4 h1{font-size:96px;margin-top:60px}
+#a4 h1 s{text-decoration-thickness:8px;text-decoration-color:var(--yellow);opacity:.55}
+#a4 .list{margin:52px 72px 0;display:grid;gap:22px}
+#a4 .li{display:flex;gap:22px;align-items:center;font-size:36px;font-weight:600}
+#a4 .li i{font-style:normal;flex:none;width:52px;height:52px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:30px}
+#a4 .prods{position:absolute;left:72px;right:72px;bottom:120px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;height:340px}
+#a4 .legal{color:rgba(255,255,255,.6)}
+</style>
+</head>
+<body>
+
+<!-- 1 · La veille -->
+<section class="ad" id="a1">
+  <div class="top">
+    <img class="logo" src="../../../img/logo-foyo.png" alt="">
+    <h1>Vous emménagez<br>demain. <em>Votre frigo<br>est déjà là.</em></h1>
+    <p class="sub">Électroménager et TV neufs, livrés chez vous la veille de votre arrivée.</p>
+  </div>
+  <div class="floor"></div>
+  <div class="row">
+    <img src="p/fr1.jpg" style="height:400px" alt="">
+    <img src="p/ll1.jpg" style="height:270px" alt="">
+    <img src="p/tv43.jpg" style="width:410px;margin-bottom:6px" alt="">
+  </div>
+  <div class="pill"><span>J-1</span> · <b>Livraison offerte</b> · Paiement en 4 fois</div>
+</section>
+
+<!-- 2 · Étudiant -->
+<section class="ad" id="a2">
+  <div class="top">
+    <img class="logo" src="../../../img/logo-foyo.png" alt="">
+    <h1>Ton studio équipé avant le premier cours.</h1>
+    <p class="sub">Frigo, plaque induction et micro-ondes livrés la veille de ton arrivée. Fini les pâtes à la bouilloire.</p>
+  </div>
+  <div class="grid">
+    <div class="prod big"><img src="p/fr1.jpg" style="padding:26px" alt=""></div>
+    <div class="prod"><img src="p/pl1.jpg" style="padding:28px" alt=""></div>
+    <div class="prod"><img src="p/mo1.jpg" style="padding:28px" alt=""></div>
+  </div>
+  <div class="tag">
+    <div><div class="k">Pack rentrée Cuisine</div><div class="n">887 €</div><div class="k">livraison comprise</div></div>
+    <div class="r">ou<br><b>4 × 221,75 €</b><br>avec Klarna*</div>
+  </div>
+  <p class="legal">*Paiement en 4 fois avec Klarna, sous réserve d'acceptation. Appareils neufs, garantie 2 ans. Commande au moins 15 jours avant l'arrivée.</p>
+</section>
+
+<!-- 3 · Bon de livraison -->
+<section class="ad" id="a3">
+  <div class="top">
+    <img class="logo" src="../../../img/logo-foyo.png" alt="">
+    <div class="stamp">LIVRÉ LA VEILLE</div>
+  </div>
+  <h1>Un premier appart,<br>une seule commande.</h1>
+  <div class="ticket">
+    <div class="tick-h"><span>Bon de livraison · Pack Essentiel</span><span>J-1</span></div>
+    <div class="line"><img src="p/fr1.jpg" alt="">Réfrigérateur 300 L<span class="ok">✓</span></div>
+    <div class="line"><img src="p/ll1.jpg" alt="">Lave-linge 8 kg<span class="ok">✓</span></div>
+    <div class="line"><img src="p/pl1.jpg" alt="">Plaque induction 3 feux<span class="ok">✓</span></div>
+    <div class="line"><img src="p/mo1.jpg" alt="">Micro-ondes grill 23 L<span class="ok">✓</span></div>
+    <div class="tot">
+      <div><div class="n">1 316 €</div><div class="s">livraison comprise<br>neuf, garantie 2 ans</div></div>
+      <div class="r">ou 4 × 329 €<br><span style="font-weight:500;color:var(--muted);font-size:24px">avec Klarna*</span></div>
+    </div>
+  </div>
+  <p class="legal" style="color:var(--muted)">*Paiement en 4 fois avec Klarna, sous réserve d'acceptation. Livraison en France métropolitaine, commande au moins 15 jours avant l'arrivée.</p>
+</section>
+
+<!-- 4 · Rien à porter -->
+<section class="ad" id="a4">
+  <div class="top">
+    <img class="logo" src="../../../img/logo-foyo.png" alt="">
+    <h1>Cette fois,<br>vous ne portez<br><span style="color:var(--yellow)">que les cartons.</span></h1>
+  </div>
+  <div class="list">
+    <div class="li"><i>✓</i>Pas d'utilitaire à louer pour l'électroménager</div>
+    <div class="li"><i>✓</i>Appareils neufs livrés la veille de l'arrivée</div>
+    <div class="li"><i>✓</i>Votre ancien appareil repris gratuitement</div>
+  </div>
+  <div class="prods">
+    <div class="prod"><img src="p/fr1.jpg" style="padding:30px" alt=""></div>
+    <div class="prod"><img src="p/lv1.jpg" style="padding:30px" alt=""></div>
+    <div class="prod"><img src="p/ll1.jpg" style="padding:30px" alt=""></div>
+  </div>
+  <p class="legal">Reprise d'un appareil équivalent, à organiser après la commande. Livraison offerte en France métropolitaine. Paiement en 1, 3 ou 4 fois.</p>
+</section>
+
+</body>
+</html>
