@@ -109,10 +109,11 @@
 })();
 
 /* Bouton « Récupérer mon cadeau » : juste une blague (le patron), rien d'autre.
-   Apparaît après 25 s sur la page, jamais pendant le pop-up d'offre ou le rappel « 15 € » ;
-   une fois ouvert ou fermé, plus rien pendant 7 jours. Pour l'arrêter : CADEAU = false. */
+   Apparaît 3,5 s après l'arrivée sur le site, puis reste sur toutes les pages tant que le client ne l'a pas
+   ouvert ou fermé ; ensuite, plus rien pendant 7 jours. Il se cache sous le pop-up d'offre et pendant un paiement,
+   et se place au-dessus du rappel « 15 € » et de la barre « Je le veux ». Pour l'arrêter : CADEAU = false. */
 (function () {
-  var CADEAU = true, K = "fy-cadeau", p = location.pathname;
+  var CADEAU = true, K = "fy-cadeau", KV = "fy-cadeau-vu", p = location.pathname;
   if (!CADEAU || /^\/(gestion|vendre\/admin|compte|suivi)\//.test(p)) return;
   try { if (Date.now() - (+localStorage.getItem(K) || 0) < 7 * 864e5 || sessionStorage.getItem(K)) return; } catch (e) { return; }
   var css = document.createElement("style");
@@ -130,16 +131,18 @@
     "@media (max-width:640px){#fy-cad{left:12px;height:44px;font-size:14px}#fy-cadc{left:12px;right:12px;width:auto;max-width:none}}" +
     "@media (max-height:640px){#fy-cadc{padding:16px 16px 14px}#fy-cadc h2{font-size:19px}#fy-cadc p.fc-t{font-size:13.5px}#fy-cadc .fc-ok{margin-top:12px;padding:12px}}" +
     "@media (prefers-reduced-motion:reduce){#fy-cad,#fy-cadc{transition:none}#fy-cad.on .fc-go i{animation:none}}";
-  /* se pousse au-dessus des barres fixées en bas (barre « Acheter » des fiches meubles…) */
+  /* se pousse au-dessus de ce qui est fixé en bas (barre « Je le veux », rappel « 15 € ») et se cache
+     quand une fenêtre est ouverte (pop-up d'offre, sapin, fiche d'achat, paiement) */
   function cale() {
-    var h = 0, bars = document.querySelectorAll(".mb-bar");
-    for (var i = 0; i < bars.length; i++) { var r = bars[i].getBoundingClientRect(); if (r.height && r.top < innerHeight - 4) h = Math.max(h, innerHeight - r.top); }
+    var h = 0, els = document.querySelectorAll(".mb-bar,.fy-hint"), btn = document.getElementById("fy-cad");
+    for (var i = 0; i < els.length; i++) { var r = els[i].getBoundingClientRect(); if (r.height && r.top < innerHeight - 4) h = Math.max(h, innerHeight - r.top); }
     document.documentElement.style.setProperty("--fyb", Math.round(h) + "px");
+    if (btn) btn.style.visibility = libre() ? "" : "hidden";
   }
   function libre() {
     var de = document.documentElement, b = document.body;
     if (!b || de.style.overflow === "hidden" || b.style.overflow === "hidden" || /paiement/.test(location.hash)) return false;
-    if (document.getElementById("fy-offre") || document.querySelector(".fy-hint")) return false;
+    if (document.getElementById("fy-offre") || document.getElementById("fy-cadc")) return false;
     var ov = document.querySelectorAll("[aria-modal=true],dialog[open]");
     for (var i = 0; i < ov.length; i++) { var s = getComputedStyle(ov[i]), r = ov[i].getBoundingClientRect(); if (!ov[i].hidden && r.width && r.height && s.display !== "none" && s.visibility !== "hidden" && +s.opacity > 0.05) return false; }
     return true;
@@ -160,16 +163,16 @@
     d.querySelector(".fc-x").focus({ preventScroll: true });
   }
   function montre() {
-    try { sessionStorage.setItem(K, "1"); } catch (e) {}
-    document.head.appendChild(css); cale();
-    addEventListener("scroll", cale, { passive: true }); addEventListener("resize", cale);
+    try { sessionStorage.setItem(KV, "1"); } catch (e) {}
+    document.head.appendChild(css);
+    addEventListener("scroll", cale, { passive: true }); addEventListener("resize", cale); setInterval(cale, 700);
     var b = document.createElement("div"); b.id = "fy-cad";
     b.innerHTML = '<button type="button" class="fc-go"><i aria-hidden="true">🎁</i>Récupérer mon cadeau</button><button type="button" class="fc-x" aria-label="Fermer">×</button>';
     b.querySelector(".fc-go").onclick = function () { ouvre(b); };
     b.querySelector(".fc-x").onclick = function () { fin(); b.classList.remove("on"); setTimeout(function () { b.remove(); }, 350); };
-    document.body.appendChild(b); requestAnimationFrame(function () { requestAnimationFrame(function () { b.classList.add("on"); }); });
+    document.body.appendChild(b); cale(); requestAnimationFrame(function () { requestAnimationFrame(function () { b.classList.add("on"); }); });
   }
-  var essais = 0;
-  function tente() { if (libre()) montre(); else if (++essais < 180) setTimeout(tente, 1000); }
-  setTimeout(tente, 25000);
+  /* première page : après 3,5 s ; pages suivantes : tout de suite */
+  var deja = false; try { deja = !!sessionStorage.getItem(KV); } catch (e) {}
+  setTimeout(montre, deja ? 300 : 3500);
 })();

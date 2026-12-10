@@ -43,7 +43,7 @@
     d.appendChild(x); setTimeout(function () { document.body.appendChild(d); }, 2500);
   }
   /* Pop-up de l'offre spéciale du moment (voir /offre.js) */
-  function offre() { var s = document.createElement("script"); s.src = "/offre.js?v=5"; s.defer = true; document.head.appendChild(s); }
+  function offre() { var s = document.createElement("script"); s.src = "/offre.js?v=6"; s.defer = true; document.head.appendChild(s); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { pose(); rappel(); offre(); }); else { pose(); rappel(); offre(); }
 })();
 
