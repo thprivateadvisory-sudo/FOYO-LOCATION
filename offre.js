@@ -148,8 +148,8 @@
   function ouvre(btn) {
     fin(); btn.remove();
     var d = document.createElement("div"); d.id = "fy-cadc"; d.setAttribute("role", "dialog"); d.setAttribute("aria-labelledby", "fc-h");
-    d.innerHTML = '<button type="button" class="fc-x" aria-label="Fermer">×</button><p class="fc-k">🎁 Votre cadeau</p><h2 id="fc-h">Bon… on avoue.</h2>' +
-      '<p class="fc-t">C’est notre patron qui nous a demandé de mettre ce bouton. Il voulait savoir si quelqu’un cliquerait.</p>' +
+    d.innerHTML = '<button type="button" class="fc-x" aria-label="Fermer">×</button><p class="fc-k">🎁 Votre cadeau</p><h2 id="fc-h">Désolé, il n’y a pas de cadeau. 😅</h2>' +
+      '<p class="fc-t">C’est notre patron qui nous a dit de faire ça. Il voulait savoir si quelqu’un cliquerait.</p>' +
       '<p class="fc-t">Vous avez cliqué. Il est ravi : il fait un petit pas de danse dans le bureau. 🕺</p>' +
       '<button type="button" class="fc-ok">😄 Bien joué, patron</button>';
     function ferme() { d.classList.remove("on"); document.removeEventListener("keydown", esc); setTimeout(function () { d.remove(); }, 300); }
