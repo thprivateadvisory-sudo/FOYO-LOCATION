@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestion des commandes | Foyo</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Sora";src:url(/fonts/sora.woff2) format("woff2");font-weight:100 800}
+@font-face{font-family:"Plus Jakarta Sans";src:url(/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800}
+:root{--ink:#101A2C;--ink2:#3C475C;--muted:#5D6577;--rule:#DFE2E9;--paper:#F3F4F7;--blue:#183BCC;--red:#D33A1C;--yellow:#FFC93C;--green:#0F7A55;--gw:#E3F3EC;--bw:#E9EDFB}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:500 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Sora",sans-serif;margin:0}
+.top{background:var(--ink);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.top img{height:26px;filter:brightness(0) invert(1)}.top b{font-family:Sora;font-size:15px;opacity:.85}.top .sp{flex:1}
+.top button{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:13px}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:20px}
+.login{max-width:380px;margin:60px auto}
+input,select{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink)}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:11px 18px;font:700 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;background:var(--blue);color:#fff}
+.btn.g{background:var(--green)}.btn.l{background:#fff;color:var(--ink);border:1px solid var(--rule)}.btn:disabled{opacity:.45;cursor:default}
+.grid{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:6px 12px;font:600 13px inherit;cursor:pointer;color:var(--ink2)}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font:inherit;color:inherit}
+.row.sel{border-color:var(--blue);box-shadow:0 0 0 3px var(--bw)}
+.row .l1{display:flex;justify-content:space-between;gap:8px;font-weight:800}.row .l2{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:3px}
+.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800}
+.t-confirmee{background:#FFF3D1;color:#8A5A00}.t-preparee{background:var(--bw);color:var(--blue)}.t-expediee{background:#EDE6FF;color:#5B2FC8}.t-livree{background:var(--gw);color:var(--green)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:16px 0}
+.st{text-align:center;font-size:12px;color:var(--muted)}.st .d{width:30px;height:30px;border-radius:50%;border:2px solid var(--rule);margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-weight:800;background:#fff}
+.st.on{color:var(--ink);font-weight:700}.st.on .d{background:var(--green);border-color:var(--green);color:#fff}
+.it{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}.it img{width:52px;height:52px;border-radius:8px;object-fit:cover;background:#FBF6EF}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}@media (max-width:560px){.cols{grid-template-columns:1fr}}
+.k{font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.act{background:var(--paper);border-radius:14px;padding:16px;margin-top:16px}
+.act h3{font-size:16px;margin-bottom:6px}.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}.chk input{width:auto}
+.msg{margin-top:12px;font-weight:700}.ok{color:var(--green)}.err{color:var(--red)}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="top"><img src="/img/logo-foyo.png" alt="Foyo"><b>Gestion des commandes</b><span class="sp"></span><button id="refresh" hidden>Actualiser</button><button id="logout" hidden>Se déconnecter</button></div>
+
+<div class="wrap" id="app">
+  <div class="card login" id="login">
+    <h2>Connexion</h2>
+    <p style="color:var(--muted);margin:6px 0 4px">Entrez le mot de passe de gestion Foyo.</p>
+    <label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password">
+    <p style="margin-top:14px"><button class="btn" id="go">Se connecter</button></p>
+    <p class="msg err" id="lerr"></p>
+  </div>
+  <div id="main" hidden>
+    <div class="grid">
+      <div>
+        <div class="filters" id="filters"></div>
+        <div id="list"></div>
+      </div>
+      <div class="card" id="detail"><div class="empty">Choisissez une commande à gauche.</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var API = "https://foyo-paiement.muddy-fog-dddb.workers.dev", K = "foyo-gestion";
+  var E = ["confirmee", "preparee", "expediee", "livree"], N = ["Confirmée", "Préparée", "Expédiée", "Livrée"];
+  var TR = {
+    "Colissimo": "https://www.laposte.fr/outils/suivre-vos-envois?code={n}",
+    "Chronopost": "https://www.chronopost.fr/tracking-no-cms/suivi-page?listeNumerosLT={n}",
+    "DPD": "https://trace.dpd.fr/fr/trace/{n}",
+    "GLS": "https://gls-group.com/FR/fr/suivi-colis?match={n}",
+    "Mondial Relay": "https://www.mondialrelay.fr/suivi-de-colis/?numeroExpedition={n}",
+    "UPS": "https://www.ups.com/track?loc=fr_FR&tracknum={n}",
+    "DHL": "https://www.dhl.com/fr-fr/home/suivi.html?tracking-id={n}",
+    "Cainiao (AliExpress)": "https://global.cainiao.com/newDetail.htm?mailNoList={n}",
+    "Autre": ""
+  };
+  var $ = function (i) { return document.getElementById(i); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (x) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[x]; }); };
+  var eur = function (c) { return (c / 100).toLocaleString("fr-FR", { minimumFractionDigits: c % 100 ? 2 : 0 }) + " €"; };
+  var jd = function (d) { return new Date(d).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" }); };
+  var tok = localStorage.getItem(K) || "", all = [], filtre = "a-faire", courant = null;
+
+  function api(path, opt) {
+    opt = opt || {}; opt.headers = Object.assign({ Authorization: "Bearer " + tok, "Content-Type": "application/json" }, opt.headers || {});
+    return fetch(API + path, opt).then(function (r) { return r.json().then(function (j) { if (r.status === 401) { deco(); throw new Error(j.error); } if (j.error) throw new Error(j.error); return j; }); });
+  }
+  function deco() { localStorage.removeItem(K); tok = ""; $("main").hidden = true; $("login").hidden = false; $("logout").hidden = $("refresh").hidden = true; }
+  function charge() {
+    return api("/admin/commandes").then(function (j) { all = j.commandes; $("login").hidden = true; $("main").hidden = false; $("logout").hidden = $("refresh").hidden = false; liste(); });
+  }
+  $("go").onclick = function () { tok = $("pw").value.trim(); $("lerr").textContent = ""; charge().then(function () { localStorage.setItem(K, tok); }).catch(function (e) { $("lerr").textContent = e.message || "Connexion impossible."; }); };
+  $("pw").onkeydown = function (e) { if (e.key === "Enter") $("go").click(); };
+  $("logout").onclick = deco; $("refresh").onclick = function () { charge().then(function () { if (courant) ouvre(courant); }); };
+
+  function liste() {
+    var F = [["a-faire", "À traiter"], ["confirmee", "Confirmées"], ["preparee", "Préparées"], ["expediee", "Expédiées"], ["livree", "Livrées"], ["toutes", "Toutes"]];
+    var n = function (f) { return all.filter(function (c) { return f === "toutes" || (f === "a-faire" ? c.etape !== "livree" : c.etape === f); }).length; };
+    $("filters").innerHTML = F.map(function (f) { return '<button data-f="' + f[0] + '" class="' + (filtre === f[0] ? "on" : "") + '">' + f[1] + " (" + n(f[0]) + ")</button>"; }).join("");
+    Array.prototype.forEach.call($("filters").children, function (b) { b.onclick = function () { filtre = b.dataset.f; liste(); }; });
+    var L = all.filter(function (c) { return filtre === "toutes" || (filtre === "a-faire" ? c.etape !== "livree" : c.etape === filtre); });
+    $("list").innerHTML = L.length ? L.map(function (c) {
+      var i = E.indexOf(c.etape);
+      return '<button class="row' + (courant === c.numero ? " sel" : "") + '" data-n="' + esc(c.numero) + '"><div class="l1"><span>' + esc(c.numero) + '</span><span>' + eur(c.total || 0) + '</span></div><div class="l2"><span>' + esc(c.nom || "") + " · " + (c.cree ? jd(c.cree) : "") + '</span><span class="tag t-' + c.etape + '">' + N[i] + "</span></div></button>";
+    }).join("") : '<div class="empty">Aucune commande ici.</div>';
+    Array.prototype.forEach.call($("list").querySelectorAll(".row"), function (b) { b.onclick = function () { ouvre(b.dataset.n); }; });
+  }
+
+  /* Le stockage met jusqu'à une minute à se propager : après une mise à jour, on affiche la commande renvoyée par le serveur */
+  function maj(c) { all.forEach(function (x) { if (x.numero === c.numero) x.etape = c.etape; }); liste(); affiche(c); }
+  function ouvre(n) {
+    courant = n; liste(); $("detail").innerHTML = '<div class="empty">Chargement…</div>';
+    api("/admin/commande?c=" + encodeURIComponent(n)).then(affiche).catch(function (e) { $("detail").innerHTML = '<div class="empty err">' + esc(e.message) + "</div>"; });
+  }
+  function affiche(c) {
+    {
+      var i = E.indexOf(c.etape), dates = {};
+      (c.historique || []).forEach(function (h) { dates[h.etape] = h.date; });
+      var steps = '<div class="steps">' + N.map(function (t, k) { return '<div class="st' + (k <= i ? " on" : "") + '"><div class="d">' + (k <= i ? "✓" : k + 1) + "</div>" + t + (dates[E[k]] ? '<div style="font-weight:500;color:var(--muted)">' + jd(dates[E[k]]) + "</div>" : "") + "</div>"; }).join("") + "</div>";
+      var its = c.articles.map(function (a) { return '<div class="it">' + (a.img ? '<img src="' + esc(a.img) + '" alt="">' : "") + "<div><b>" + esc(a.nom) + "</b><br><span style=\"color:var(--muted);font-size:13px\">x" + a.qte + (a.coloris ? " · " + esc(a.coloris) : "") + " · " + eur(a.prix * a.qte) + "</span></div></div>"; }).join("");
+      var s = c.suivi || {};
+      var act = "";
+      if (i < 3) {
+        var next = E[i + 1];
+        act = '<div class="act"><h3>Étape suivante : ' + N[i + 1] + "</h3>" +
+          (next === "preparee" ? '<p style="margin:0;color:var(--ink2)">À cliquer quand vous avez passé la commande chez le fournisseur.</p>' : "") +
+          (next === "expediee" ? '<label for="tr">Transporteur</label><select id="tr">' + Object.keys(TR).map(function (t) { return "<option" + (s.transporteur === t ? " selected" : "") + ">" + t + "</option>"; }).join("") + '</select><label for="num">Numéro de suivi</label><input id="num" value="' + esc(s.numero || "") + '" placeholder="Ex. 6A12345678901"><label for="lien">Lien de suivi (rempli tout seul, modifiable)</label><input id="lien" value="' + esc(s.lien || "") + '" placeholder="https://…">' : "") +
+          (next === "livree" ? '<p style="margin:0;color:var(--ink2)">À cliquer quand le transporteur indique « livré ».</p>' : "") +
+          '<label class="chk"><input type="checkbox" id="mail" checked> Envoyer l’e-mail « ' + N[i + 1] + " » au client</label>" +
+          '<p style="margin:14px 0 0"><button class="btn g" id="valide">Marquer comme ' + N[i + 1].toLowerCase() + "</button></p><p class=\"msg\" id=\"amsg\"></p></div>";
+      }
+      $("detail").innerHTML = '<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h2>' + esc(c.numero) + '</h2><span class="tag t-' + c.etape + '">' + N[i] + "</span></div>" +
+        '<div style="color:var(--muted);font-size:14px">' + esc(c.date) + " · " + eur(c.total) + " · " + (c.paiement === "klarna" ? "Klarna" : c.paiement === "carte" ? "Carte" : "Payé") + "</div>" + steps + act +
+        '<div class="cols"><div><div class="k">Client et livraison</div>' + [c.nom].concat(c.adresse || []).map(esc).join("<br>") + "<br>" + esc(c.tel || "") + '<br><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a>" + (c.dateSouhaitee ? "<br>Date souhaitée : <b>" + esc(c.dateSouhaitee) + "</b>" : "") + "</div>" +
+        '<div><div class="k">Suivi</div>' + (s.numero ? esc(s.transporteur) + " · <b>" + esc(s.numero) + "</b>" + (s.lien ? '<br><a href="' + esc(s.lien) + '" target="_blank" rel="noopener">Suivre le colis</a>' : "") + "<br>" : "Pas encore expédié<br>") + '<a href="' + esc(c.suiviUrl) + '" target="_blank" rel="noopener">Page de suivi du client</a></div></div>' +
+        '<div style="margin-top:16px"><div class="k">Articles</div>' + its + "</div>";
+      var tr = $("tr"), num = $("num"), lien = $("lien");
+      var auto = function () { var u = TR[tr.value]; if (u && num.value.trim()) lien.value = u.replace("{n}", encodeURIComponent(num.value.trim())); };
+      if (tr) { tr.onchange = auto; num.oninput = auto; }
+      if ($("valide")) $("valide").onclick = function () {
+        var b = this, next = E[i + 1], body = { numero: c.numero, etape: next, envoyer: $("mail").checked };
+        if (next === "expediee") { body.transporteur = tr.value; body.suivi = num.value.trim(); body.lien = lien.value.trim();
+          if (!body.suivi && !confirm("Aucun numéro de suivi. Continuer quand même ?")) return; }
+        b.disabled = true; $("amsg").className = "msg"; $("amsg").textContent = "Envoi…";
+        api("/admin/etape", { method: "POST", body: JSON.stringify(body) }).then(function (j) {
+          maj(j.commande);
+          var m = $("amsg") || document.createElement("p"); if (!$("amsg")) { m.id = "amsg"; $("detail").appendChild(m); }
+          m.className = "msg ok"; m.textContent = "C’est fait : " + N[E.indexOf(j.etape)].toLowerCase() + "." + (j.envoye ? " E-mail envoyé au client." : "");
+        }).catch(function (e) { b.disabled = false; $("amsg").className = "msg err"; $("amsg").textContent = e.message; });
+      };
+    }
+  }
+  if (tok) charge().catch(function () { deco(); });
+})();
+</script>
+</body>
+</html>

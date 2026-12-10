@@ -39,3 +39,20 @@ Secrets du worker : `STRIPE_WEBHOOK_SECRET` (déjà en place) et `RESEND_API_KEY
 domaine chezfoyo.fr vérifié dans Resend). Sans `RESEND_API_KEY`, rien n'est envoyé (le paiement marche quand même).
 Le worker se déploie avec ses deux fichiers : `worker.js` et `email.js`.
 Les vignettes des e-mails sont dans `img/meubles/mail/` : après l'ajout d'un meuble, lancer `python3 seo/vignettes-mail.py`.
+
+## Suivi des commandes (Préparée, Expédiée, Livrée)
+
+- Chaque commande payée est enregistrée dans le worker (Durable Object `Registre`, binding `REGISTRE`).
+- **Page de gestion : https://chezfoyo.fr/gestion/** (mot de passe = secret `ADMIN_TOKEN` du worker).
+  On choisit une commande puis on clique sur l'étape suivante : Préparée, puis Expédiée (transporteur + numéro de suivi,
+  le lien se remplit tout seul), puis Livrée. Le client reçoit à chaque fois l'e-mail correspondant, au design Foyo.
+- **Page de suivi du client : /suivi/?c=FY-…&t=…** (lien personnel présent dans chaque e-mail).
+
+## Redéployer le worker (deux fichiers, sans perdre les secrets ni le registre)
+
+```
+curl -X PUT ".../accounts/<compte>/workers/scripts/foyo-paiement" \
+  -F 'metadata={"main_module":"worker.js","compatibility_date":"2025-01-01","keep_bindings":["secret_text","durable_object_namespace"]};type=application/json' \
+  -F "worker.js=@paiement/worker.js;type=application/javascript+module" \
+  -F "email.js=@paiement/email.js;type=application/javascript+module"
+```

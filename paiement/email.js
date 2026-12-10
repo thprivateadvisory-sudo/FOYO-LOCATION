@@ -5,13 +5,13 @@
            dateSouhaitee }                                                                                  */
 const SITE = "https://chezfoyo.fr";
 const C = { ink: "#101A2C", ink2: "#3C475C", muted: "#5D6577", rule: "#DFE2E9", paper: "#F3F4F7", cream: "#FBF6EF",
-  blue: "#183BCC", red: "#D33A1C", yellow: "#FFC93C", green: "#0F7A55", greenWash: "#E3F3EC", white: "#FFFFFF" };
+  blue: "#183BCC", red: "#D33A1C", yellow: "#FFC93C", green: "#0F7A55", greenWash: "#E3F3EC", blueWash: "#E9EDFB", white: "#FFFFFF" };
 const DISPLAY = "'Sora','Plus Jakarta Sans',Helvetica,Arial,sans-serif";
 const BODY = "'Plus Jakarta Sans',Helvetica,Arial,sans-serif";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 export const euros = (cents) => (cents / 100).toLocaleString("fr-FR", { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 }).replace(/ /g, " ") + " €";
-const jour = (d) => d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long", timeZone: "Europe/Paris" });
+const jour = (d) => new Date(d).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long", timeZone: "Europe/Paris" });
 
 /* Livraison meubles : 3 à 7 jours ouvrés (comme sur le site) */
 export const fenetreLivraison = (depuis = new Date()) => {
@@ -21,16 +21,17 @@ export const fenetreLivraison = (depuis = new Date()) => {
 
 const pre = (t) => `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">${esc(t)}${"&#8203;&nbsp;".repeat(60)}</div>`;
 
-const etapes = (meubles) => {
-  const L = meubles ? ["Confirmée", "Préparée", "Expédiée", "Livrée"] : ["Confirmée", "Date fixée", "En route", "Livrée"];
+export const ETAPES = ["confirmee", "preparee", "expediee", "livree"];
+const NOMS = ["Confirmée", "Préparée", "Expédiée", "Livrée"];
+const etapes = (idx) => {
   const cell = (t, i) => {
-    const on = i === 0;
+    const fait = i <= idx, ici = i === idx;
     return `<td align="center" width="25%" style="padding:0 2px;vertical-align:top">
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto"><tr><td width="28" height="28" align="center" style="width:28px;height:28px;border-radius:14px;background:${on ? C.green : C.white};border:2px solid ${on ? C.green : C.rule};color:${on ? C.white : C.muted};font:700 13px/24px ${BODY}">${on ? "&#10003;" : i + 1}</td></tr></table>
-      <div style="font:${on ? 700 : 500} 12px/16px ${BODY};color:${on ? C.ink : C.muted};padding-top:8px">${t}</div></td>`;
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto"><tr><td width="28" height="28" align="center" style="width:28px;height:28px;border-radius:14px;background:${fait ? C.green : C.white};border:2px solid ${fait ? C.green : C.rule};color:${fait ? C.white : C.muted};font:700 13px/24px ${BODY}">${fait ? "&#10003;" : i + 1}</td></tr></table>
+      <div style="font:${ici ? 800 : fait ? 600 : 500} 12px/16px ${BODY};color:${fait ? C.ink : C.muted};padding-top:8px">${t}</div></td>`;
   };
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.paper};border-radius:14px"><tr><td style="padding:18px 10px">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${L.map(cell).join("")}</tr></table></td></tr></table>`;
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${NOMS.map(cell).join("")}</tr></table></td></tr></table>`;
 };
 
 const ligneArticle = (a) => `<tr>
@@ -62,30 +63,62 @@ Foyo · <a href="${SITE}/" style="color:${C.muted}">chezfoyo.fr</a> · <a href="
 Vous recevez cet e-mail suite à votre commande sur chezfoyo.fr.</td></tr>
 </table></td></tr></table></body></html>`;
 
-export function mailCommande(c) {
+/* Textes propres à chaque étape. c.suivi = { transporteur, numero, lien } (étape « expediee ») */
+const TEXTES = {
+  confirmee: (c) => ({ kick: "Excellent choix. Vraiment.", titre: `Merci${c.prenom ? " " + esc(c.prenom) : ""},<br>votre commande est confirmée.`,
+    sous: c.meubles ? "On s’occupe de tout. Vous n’avez plus qu’à faire de la place." : "On s’occupe de tout. Vous n’avez plus qu’à nous dire quand passer.",
+    objet: `Commande ${c.numero} confirmée${c.prenom ? " · Merci " + c.prenom : ""}` }),
+  preparee: (c) => ({ kick: "Ça avance", titre: `${c.prenom ? esc(c.prenom) + ", v" : "V"}otre commande<br>est en préparation.`,
+    sous: "Elle est en cours de préparation dans notre entrepôt en France. Prochaine étape : l’expédition, et vous recevrez le numéro de suivi par e-mail.",
+    objet: `Votre commande ${c.numero} est en préparation` }),
+  expediee: (c) => ({ kick: "C’est parti !", titre: `${c.prenom ? esc(c.prenom) + ", v" : "V"}otre commande<br>est en route.`,
+    sous: "Votre colis a quitté l’entrepôt. Suivez-le en temps réel avec le numéro ci-dessous.",
+    objet: `Votre commande ${c.numero} est en route 🚚` }),
+  livree: (c) => ({ kick: "Bien arrivé ?", titre: `${c.prenom ? esc(c.prenom) + ", v" : "V"}otre commande<br>est livrée.`,
+    sous: "On espère qu’elle vous plaît déjà. Un souci au montage, une pièce manquante ? Répondez à cet e-mail, on s’en occupe.",
+    objet: `Votre commande ${c.numero} est livrée` }),
+};
+
+const bloc = (fond, contenu) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${fond};border-radius:14px"><tr><td style="padding:18px 20px">${contenu}</td></tr></table>`;
+const surtitre = (t, coul = C.green) => `<div style="font:800 13px/18px ${BODY};letter-spacing:.4px;text-transform:uppercase;color:${coul}">${t}</div>`;
+const gros = (t) => `<div style="font:700 18px/25px ${DISPLAY};color:${C.ink};padding-top:4px">${t}</div>`;
+const petit = (t) => `<div style="font:500 14px/21px ${BODY};color:${C.ink2};padding-top:6px">${t}</div>`;
+
+export function mailCommande(c, etape = "confirmee") {
+  const idx = Math.max(0, ETAPES.indexOf(etape)), T = TEXTES[ETAPES[idx]](c);
   const fen = c.livraison;
-  const livTxt = c.meubles && fen ? `entre le ${jour(fen.debut)} et le ${jour(fen.fin)}` : "";
-  const subject = `Commande ${c.numero} confirmée · Merci ${c.prenom || ""}`.replace(/ · Merci $/, "").trim();
+  const livTxt = c.meubles && fen ? `entre le ${jour(new Date(fen.debut))} et le ${jour(new Date(fen.fin))}` : "";
   const paye = c.paiement === "klarna" ? "Payé avec Klarna" : c.paiement === "carte" ? "Payé par carte bancaire" : "Paiement reçu";
+  const s = c.suivi || {};
 
   const hero = `<tr><td bgcolor="${C.ink}" style="background:${C.ink};border-radius:20px 20px 0 0;padding:0">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="pad" style="padding:38px 32px 34px">
-    <div style="font:800 12px/16px ${BODY};letter-spacing:1.6px;text-transform:uppercase;color:${C.yellow}">Excellent choix. Vraiment.</div>
-    <div class="h1" style="font:800 34px/40px ${DISPLAY};letter-spacing:-0.8px;color:${C.white};padding-top:12px">Merci${c.prenom ? " " + esc(c.prenom) : ""},<br>votre commande est confirmée.</div>
-    <div style="font:500 15px/23px ${BODY};color:#C9CFDB;padding-top:14px">${c.meubles ? "On s’occupe de tout. Vous n’avez plus qu’à faire de la place." : "On s’occupe de tout. Vous n’avez plus qu’à nous dire quand passer."}</div>
+    <div style="font:800 12px/16px ${BODY};letter-spacing:1.6px;text-transform:uppercase;color:${C.yellow}">${T.kick}</div>
+    <div class="h1" style="font:800 34px/40px ${DISPLAY};letter-spacing:-0.8px;color:${C.white};padding-top:12px">${T.titre}</div>
+    <div style="font:500 15px/23px ${BODY};color:#C9CFDB;padding-top:14px">${T.sous}</div>
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px"><tr>
       <td style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 16px;font:600 13px/18px ${BODY};color:${C.white}">Commande <b style="color:${C.yellow}">${esc(c.numero)}</b> · ${esc(c.date)}</td></tr></table>
   </td></tr></table></td></tr>`;
 
-  const liv = c.meubles
-    ? `<div style="font:800 13px/18px ${BODY};letter-spacing:.4px;text-transform:uppercase;color:${C.green}">Livraison offerte</div>
-       <div style="font:700 18px/25px ${DISPLAY};color:${C.ink};padding-top:4px">${livTxt ? "Prévue " + livTxt : "Sous 3 à 7 jours ouvrés"}</div>
-       <div style="font:500 14px/21px ${BODY};color:${C.ink2};padding-top:6px">Livré à domicile avec suivi. Vous recevez le numéro de suivi par e-mail dès l’expédition. Meuble livré en kit, avec sa notice.</div>`
-    : `<div style="font:800 13px/18px ${BODY};letter-spacing:.4px;text-transform:uppercase;color:${C.green}">Livraison comprise</div>
-       <div style="font:700 18px/25px ${DISPLAY};color:${C.ink};padding-top:4px">On vous appelle sous 24 h ouvrées</div>
-       <div style="font:500 14px/21px ${BODY};color:${C.ink2};padding-top:6px">Pour fixer ensemble le jour de livraison${c.dateSouhaitee ? ` (date souhaitée : <b>${esc(c.dateSouhaitee)}</b>)` : ""}. Livraison partout en France métropolitaine.</div>`;
+  /* Bloc principal de l'étape */
+  let info;
+  if (etape === "expediee") {
+    info = bloc(C.blueWash, surtitre("Votre colis", C.blue) + gros(s.transporteur ? esc(s.transporteur) : "Colis expédié")
+      + (s.numero ? petit(`Numéro de suivi : <b style="color:${C.ink};font-family:monospace;font-size:15px">${esc(s.numero)}</b>`) : "")
+      + (livTxt ? petit(`Livraison prévue ${livTxt}.`) : "")
+      + (s.lien ? `<div style="padding-top:14px">${btn(s.lien, "Suivre mon colis")}</div>` : ""));
+  } else if (etape === "livree") {
+    info = bloc(C.greenWash, surtitre("Livré") + gros("Votre commande est arrivée chez vous")
+      + petit("Vous avez <b>14 jours</b> pour changer d’avis, et nos produits ont une <b>garantie légale de 2 ans</b>. Le moindre souci : répondez simplement à cet e-mail."));
+  } else if (c.meubles) {
+    info = bloc(C.greenWash, surtitre("Livraison offerte") + gros(livTxt ? "Prévue " + livTxt : "Sous 3 à 7 jours ouvrés")
+      + petit(etape === "preparee" ? "Dès que votre colis part, vous recevez un e-mail avec le transporteur et le numéro de suivi." : "Livré à domicile avec suivi. Vous recevez le numéro de suivi par e-mail dès l’expédition. Meuble livré en kit, avec sa notice."));
+  } else {
+    info = bloc(C.greenWash, surtitre("Livraison comprise") + gros(etape === "preparee" ? "Votre commande se prépare" : "On vous appelle sous 24 h ouvrées")
+      + petit(`Pour fixer ensemble le jour de livraison${c.dateSouhaitee ? ` (date souhaitée : <b>${esc(c.dateSouhaitee)}</b>)` : ""}. Livraison partout en France métropolitaine.`));
+  }
 
-  const sous = c.articles.reduce((s, a) => s + a.prix * a.qte, 0);
+  const sous = c.articles.reduce((t, a) => t + a.prix * a.qte, 0);
   const totaux = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:6px">
     <tr><td style="padding:12px 0 4px;font:500 14px/20px ${BODY};color:${C.ink2}">Sous-total</td><td align="right" style="padding:12px 0 4px;font:500 14px/20px ${BODY};color:${C.ink2}">${euros(sous)}</td></tr>
     <tr><td style="padding:4px 0;font:500 14px/20px ${BODY};color:${C.ink2}">Livraison</td><td align="right" style="padding:4px 0;font:700 14px/20px ${BODY};color:${C.green}">${c.meubles ? "Offerte" : "Comprise"}</td></tr>
@@ -106,33 +139,34 @@ export function mailCommande(c) {
   ].map(([n, t, d]) => `<tr><td width="36" style="vertical-align:top;padding:0 0 14px"><div style="width:26px;height:26px;border-radius:13px;background:${C.yellow};font:800 13px/26px ${BODY};color:${C.ink};text-align:center">${n}</div></td>
     <td style="vertical-align:top;padding:2px 0 14px;font:500 14px/21px ${BODY};color:${C.ink2}"><b style="color:${C.ink}">${t}</b> · ${d}</td></tr>`).join("");
 
-  const corps = `${hero}
-<tr><td bgcolor="${C.white}" class="pad" style="background:${C.white};padding:28px 32px 6px">${etapes(c.meubles)}</td></tr>
-<tr><td bgcolor="${C.white}" class="pad" style="background:${C.white};padding:18px 32px 0">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.greenWash};border-radius:14px"><tr><td style="padding:18px 20px">${liv}</td></tr></table></td></tr>
-<tr><td bgcolor="${C.white}" class="pad" style="background:${C.white};padding:28px 32px 0">
-  <div style="font:800 20px/26px ${DISPLAY};color:${C.ink}">Votre commande</div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:6px">${c.articles.map(ligneArticle).join("")}</table>
-  ${totaux}</td></tr>
-<tr><td bgcolor="${C.white}" class="pad" style="background:${C.white};padding:26px 32px 0">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid ${C.rule}"><tr><td style="padding-top:22px"></td></tr><tr>${adresse}</tr></table></td></tr>
-<tr><td bgcolor="${C.white}" class="pad" style="background:${C.white};padding:26px 32px 0">
-  <div style="font:800 20px/26px ${DISPLAY};color:${C.ink};padding-bottom:14px">Et maintenant&nbsp;?</div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${suite}</table></td></tr>
-<tr><td bgcolor="${C.white}" class="pad" style="background:${C.white};border-radius:0 0 20px 20px;padding:8px 32px 34px">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.cream};border-radius:14px"><tr><td style="padding:20px">
-    <div style="font:700 16px/22px ${DISPLAY};color:${C.ink}">Une question sur votre commande&nbsp;?</div>
+  const blanc = (pad, html, fin = false) => `<tr><td bgcolor="${C.white}" class="pad" style="background:${C.white};${fin ? "border-radius:0 0 20px 20px;" : ""}padding:${pad}">${html}</td></tr>`;
+  const premier = etape === "confirmee";
+  const corps = hero
+    + blanc("28px 32px 6px", etapes(idx))
+    + blanc("18px 32px 0", info)
+    + (c.suiviUrl && etape !== "livree" ? blanc("16px 32px 0", `<a href="${esc(c.suiviUrl)}" style="font:700 14px/20px ${BODY};color:${C.blue}">Voir le suivi de ma commande →</a>`) : "")
+    + blanc("28px 32px 0", `<div style="font:800 20px/26px ${DISPLAY};color:${C.ink}">${premier ? "Votre commande" : "Dans votre commande"}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:6px">${c.articles.map(ligneArticle).join("")}</table>${premier ? totaux : ""}`)
+    + (premier || etape === "preparee" ? blanc("26px 32px 0", `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid ${C.rule}"><tr><td style="padding-top:22px"></td></tr><tr>${adresse}</tr></table>`) : "")
+    + (premier ? blanc("26px 32px 0", `<div style="font:800 20px/26px ${DISPLAY};color:${C.ink};padding-bottom:14px">Et maintenant&nbsp;?</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${suite}</table>`) : "")
+    + blanc("22px 32px 34px", bloc(C.cream, `<div style="font:700 16px/22px ${DISPLAY};color:${C.ink}">Une question sur votre commande&nbsp;?</div>
     <div style="font:500 14px/21px ${BODY};color:${C.ink2};padding:6px 0 14px">Répondez simplement à cet e-mail ou écrivez à <a href="mailto:contact@chezfoyo.fr" style="color:${C.blue};font-weight:700">contact@chezfoyo.fr</a> en rappelant le numéro <b>${esc(c.numero)}</b>. Une vraie personne vous répond.</div>
-    ${btn(SITE + "/meubles/", "Continuer mes achats")}</td></tr></table></td></tr>`;
+    ${btn(SITE + "/meubles/", etape === "livree" ? "Découvrir les nouveautés" : "Continuer mes achats")}`), true);
 
-  const html = coque(`Commande ${c.numero} confirmée${livTxt ? " · livraison prévue " + livTxt : ""}. Merci pour votre confiance !`, corps);
-  const text = [`Merci${c.prenom ? " " + c.prenom : ""}, votre commande ${c.numero} est confirmée.`, "",
-    ...c.articles.map((a) => `- ${a.nom}${a.coloris ? ` (${a.coloris})` : ""} x${a.qte} : ${euros(a.prix * a.qte)}`),
-    `Livraison : ${c.meubles ? "offerte" : "comprise"}`, `Total TTC : ${euros(c.total)} (${paye})`, "",
-    c.meubles ? `Livraison prévue ${livTxt || "sous 3 à 7 jours ouvrés"}, avec suivi par e-mail.` : "Nous vous appelons sous 24 h ouvrées pour fixer la date de livraison.",
-    `Adresse : ${[c.nom, ...c.adresse].filter(Boolean).join(", ")}`, c.facture ? `Facture : ${c.facture}` : "", "",
+  const pretxt = { confirmee: `Commande ${c.numero} confirmée${livTxt ? " · livraison prévue " + livTxt : ""}. Merci pour votre confiance !`,
+    preparee: `Votre commande ${c.numero} est en préparation${livTxt ? " · livraison prévue " + livTxt : ""}.`,
+    expediee: `Votre colis est en route${s.numero ? " · suivi " + s.numero : ""}.`, livree: "Votre commande est arrivée. Tout est en ordre ?" }[ETAPES[idx]];
+  const html = coque(pretxt, corps);
+  const text = [T.titre.replace(/<br>/g, " ").replace(/<[^>]+>/g, "").replace(/&#39;/g, "'"), `Commande ${c.numero}`, "",
+    T.sous, "",
+    ...(etape === "expediee" ? [s.transporteur ? "Transporteur : " + s.transporteur : "", s.numero ? "Numéro de suivi : " + s.numero : "", s.lien ? "Suivre le colis : " + s.lien : "", ""] : []),
+    ...c.articles.map((a) => `- ${a.nom}${a.coloris ? ` (${a.coloris})` : ""} x${a.qte}${premier ? " : " + euros(a.prix * a.qte) : ""}`),
+    ...(premier ? [`Livraison : ${c.meubles ? "offerte" : "comprise"}`, `Total TTC : ${euros(c.total)} (${paye})`, "",
+      `Adresse : ${[c.nom, ...c.adresse].filter(Boolean).join(", ")}`, c.facture ? `Facture : ${c.facture}` : ""] : []),
+    livTxt && etape !== "livree" ? `Livraison prévue ${livTxt}.` : "", c.suiviUrl ? `Suivi de commande : ${c.suiviUrl}` : "", "",
     "Une question ? Répondez à cet e-mail ou écrivez à contact@chezfoyo.fr.", "Foyo · chezfoyo.fr"].filter((l, i, t) => l || t[i - 1]).join("\n");
-  return { subject, html, text };
+  return { subject: T.objet, html, text };
 }
 
 /* Copie pour la boutique : tout ce qu'il faut pour passer la commande chez le fournisseur */
