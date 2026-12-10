@@ -17,13 +17,25 @@ module.exports = (ctx) => {
   const css = `<link rel="stylesheet" href="/meubles/meubles.css">`;
   const page = (o) => head(o).replace("</head>", css + "\n</head>").replace("<body>", '<body class="mb">');
   const DELAI = "3 à 7 jours ouvrés";
+  /* Hauteur toujours lisible : « L × P × H cm » donne une ligne Hauteur à part ; sinon champ "h" (cm, ou "49 à 62,5") dans meubles.json */
+  const specsH = (m) => {
+    if (m.cat === "pack" || m.specs.some(([k]) => /^hauteur/i.test(k))) return m.specs;
+    const out = []; let h = m.h != null ? String(m.h).replace(".", ",") : null;
+    for (const [k, v] of m.specs) {
+      const d = /^([\d,]+) × ([\d,]+) × ([\d,]+(?: à [\d,]+)?) cm$/.exec(v);
+      if (d && h == null) { h = d[3]; out.push([k === "Dimensions" ? "Dimensions (L × P × H)" : `${k} (L × P × H)`, v]); }
+      else out.push([k, v]);
+    }
+    if (h != null) { const i = out.findIndex(([k]) => /^(Dimensions|Table|Largeur|Couchage|Plateau)/.test(k)); out.splice(i + 1, 0, [m.cat === "table" ? "Hauteur de la table" : "Hauteur", `${h} cm`]); }
+    return out;
+  };
 
   const TICK = ["Livraison offerte. Même pour le canapé d’angle.", "Livré en 3 à 7 jours. Pas en 3 mois.", "4 fois sans frais avec Klarna", "14 jours pour changer d’avis", "Le prix affiché est le prix payé. Point.", "Notice et visserie fournies. Le tournevis, on vous fait confiance."];
   /* une phrase par rayon, affichée sous les filtres et sur les fiches */
   const QUIP = { "": "Pas de délai de 3 mois. Pas de frais de livraison. Pas de piège.", canape: "Pour regarder une série. Ou trois. On ne compte pas.", "canape-angle": "Pour ceux qui ont des amis. Ou beaucoup de coussins.",
     fauteuil: "La meilleure place du salon. Négociez-la dès maintenant.", "meuble-tv": "Votre télé méritait mieux qu’un carton retourné.", "table-basse": "Pour poser la télécommande. Et l’apéro.",
     table: "Manger debout devant le frigo, c’est terminé.", lit: "Huit heures par nuit dessus. Autant qu’il soit beau.", armoire: "La chaise qui sert d’armoire va enfin redevenir une chaise.",
-    commode: "Le tiroir à tout, en quatre exemplaires.", buffet: "La vaisselle de mamie mérite une vitrine.", chaussures: "Fini le slalom entre les baskets dans l’entrée.",
+    commode: "Un tiroir pour chaque chose. Enfin.", buffet: "La vaisselle de mamie mérite une vitrine.", chaussures: "Fini le slalom entre les baskets dans l’entrée.",
     bureau: "Le télétravail sur le canapé ? Votre dos s’en souvient.", pack: "Le pack, c’est le menu : tout est assorti, et c’est moins cher qu’à la carte." };
   const perDay = (p) => (p / 1825).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
   const tabTitle = (t) => `<script>(function(){var o=document.title;document.addEventListener("visibilitychange",function(){document.title=document.hidden?${JSON.stringify(t)}:o})})();</script>`;
@@ -126,7 +138,7 @@ ${m.img.length > 1 ? `<div class="mb-thumbs">${m.img.map((f, i) => `<button type
 <p class="mb-day">Utilisé tous les jours pendant 5 ans, ${isP ? "ce pack revient" : "il revient"} à <b>${perDay(m.price)} par jour</b>. Moins qu’un café.</p>
 <p class="mb-desc">${esc(m.desc)}</p>
 ${m.tv ? (() => { const mx = MTV.maxInch(m), ok = TVS.filter((t) => MTV.fits(m, t.inch)); return `<div class="mb-tvok"><p><b>Pour une télévision jusqu’à ${mx} pouces</b>, de n’importe quelle marque : ${m.tv.w} cm de large, la TV ne déborde pas.</p>${ok.length ? `<p class="mb-tvl">Il va avec nos télévisions :</p><ul>${ok.map((t) => `<li><a href="${t.url}">${t.img ? `<img src="/${t.img.replace("img/", "img/xs/").replace(/\.jpg$/, ".webp")}" alt="" width="56" height="56" loading="lazy">` : ""}<span><b>${esc(t.name)}</b><small>${esc(MTV.why(m, t.inch))}</small></span></a></li>`).join("")}</ul>` : ""}</div>`; })() : ""}${isP ? `<h2 class="mb-in">Dans ce pack</h2><ul class="mb-inc">${m.items.map((i) => { const x = BYID[i]; return `<li><a href="${url(x)}"><img src="${img(x.img[0], 1)}" alt="" width="72" height="72" loading="lazy"><span><b>${esc(x.name)}</b><small>${esc(x.specs[0][1])}</small></span><em>${eur(x.price)}</em></a></li>`; }).join("")}</ul>` : ""}
-<table class="mb-spec"><tbody>${m.specs.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}<tr><th scope="row">Livraison</th><td>Offerte, en ${DELAI}, France métropolitaine</td></tr></tbody></table>
+<table class="mb-spec"><tbody>${specsH(m).map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}<tr><th scope="row">Livraison</th><td>Offerte, en ${DELAI}, France métropolitaine</td></tr></tbody></table>
 <p class="mb-note">${isP ? "Les meubles du pack sont livrés en plusieurs colis, qui peuvent arriver à des dates différentes dans le délai annoncé. " : ""}Livré en kit avec notice et visserie, sauf mention contraire. Photos non contractuelles : la décoration n’est pas incluse.</p>${inPk.length ? `<p class="mb-also">Existe aussi en pack : ${inPk.map((p) => `<a href="${url(p)}">${esc(p.name)}</a> (${eur(p.price)}, ${eur(p.was - p.price)} d’économie)`).join(" · ")}</p>` : ""}</div>
 </div></section>
 <div class="mb-ck" id="mbCk" hidden><div class="mb-ck-in" role="dialog" aria-modal="true" aria-label="Paiement sécurisé"><button class="mb-x" type="button" aria-label="Fermer">×</button><div class="mb-ck-brand"><img src="/img/logo-foyo.png" alt="Foyo" width="76" height="34"><span><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>Paiement sécurisé</span></div><div class="mb-ck-h"><b>${esc(m.name)}</b><span>${eur(m.price)} · livraison offerte</span></div><div id="mbPay"><p class="mb-load">Chargement du paiement sécurisé…</p></div></div></div>

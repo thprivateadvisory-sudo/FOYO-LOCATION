@@ -969,6 +969,37 @@
    ]
   },
   {
+   "id": "commode-plume",
+   "cat": "commode",
+   "name": "Commode Plume 5 tiroirs",
+   "tag": "Cinq tiroirs, 100 cm de long, presque rien sur la balance.",
+   "desc": "Commode basse à cinq tiroirs en tissu avec façades effet chêne clair, structure en métal blanc et plateau en aggloméré. Les tiroirs se retirent pour les vider ou les transporter. Elle se glisse sous une fenêtre ou au pied du lit.",
+   "specs": [
+    [
+     "Dimensions",
+     "100 × 30 × 54 cm"
+    ],
+    [
+     "Rangement",
+     "5 tiroirs en tissu amovibles"
+    ],
+    [
+     "Structure",
+     "Métal blanc, plateau aggloméré"
+    ],
+    [
+     "Finition",
+     "Effet chêne clair et blanc"
+    ]
+   ],
+   "price": 99,
+   "badge": "Petit prix",
+   "img": [
+    "commode-plume-1.webp",
+    "commode-plume-2.webp"
+   ]
+  },
+  {
    "id": "buffet-ondes",
    "cat": "buffet",
    "name": "Buffet Ondes 140 cm",
