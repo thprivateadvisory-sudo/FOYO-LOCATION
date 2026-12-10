@@ -107,3 +107,68 @@
   function tente() { if (document.getElementById("fy-offre")) return; if (libre()) montre(); else if (++essais < 120) setTimeout(tente, 1000); }
   setTimeout(tente, attente);
 })();
+
+/* Bouton « Récupérer mon cadeau » : juste une blague (le patron), rien d'autre.
+   Apparaît après 25 s sur la page, jamais pendant le pop-up d'offre ou le rappel « 15 € » ;
+   une fois ouvert ou fermé, plus rien pendant 7 jours. Pour l'arrêter : CADEAU = false. */
+(function () {
+  var CADEAU = true, K = "fy-cadeau", p = location.pathname;
+  if (!CADEAU || /^\/(gestion|vendre\/admin|compte|suivi)\//.test(p)) return;
+  try { if (Date.now() - (+localStorage.getItem(K) || 0) < 7 * 864e5 || sessionStorage.getItem(K)) return; } catch (e) { return; }
+  var css = document.createElement("style");
+  css.textContent =
+    "#fy-cad{position:fixed;left:16px;bottom:calc(16px + var(--fyb,0px) + env(safe-area-inset-bottom));z-index:44;display:flex;align-items:center;gap:8px;height:48px;padding:0 8px 0 16px;background:#FFC93C;color:#101A2C;border-radius:999px;box-shadow:0 10px 26px rgba(16,26,44,.25);font:inherit;font-weight:800;font-size:15px;opacity:0;transform:translateY(20px);transition:opacity .35s,transform .35s,bottom .2s}" +
+    "#fy-cad.on{opacity:1;transform:none}#fy-cad .fc-go{background:none;border:0;font:inherit;color:inherit;cursor:pointer;display:flex;align-items:center;gap:8px;padding:0;height:100%}" +
+    "#fy-cad .fc-go i{font-style:normal;font-size:20px;display:inline-block}#fy-cad.on .fc-go i{animation:fcHop 2.4s ease-in-out 1s 3}" +
+    "#fy-cad .fc-x{width:30px;height:30px;border-radius:50%;border:0;background:rgba(16,26,44,.12);color:#101A2C;font-size:18px;line-height:1;cursor:pointer;flex:none}" +
+    "@keyframes fcHop{0%,60%,100%{transform:none}70%{transform:translateY(-5px) rotate(-12deg)}80%{transform:rotate(10deg)}90%{transform:rotate(-6deg)}}" +
+    "#fy-cadc{position:fixed;left:16px;bottom:calc(16px + var(--fyb,0px) + env(safe-area-inset-bottom));z-index:46;width:340px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;background:#FBF3E8;color:#101A2C;border-radius:20px;box-shadow:0 20px 50px rgba(16,26,44,.3);padding:20px 20px 18px;opacity:0;transform:translateY(16px) scale(.98);transform-origin:bottom left;transition:opacity .3s,transform .3s}" +
+    "#fy-cadc.on{opacity:1;transform:none}#fy-cadc .fc-x{position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;border:0;background:#fff;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 3px 10px rgba(16,26,44,.12)}" +
+    "#fy-cadc .fc-k{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#C2341B}" +
+    "#fy-cadc h2{margin:0 36px 6px 0;font-size:21px;line-height:1.15;font-weight:800;letter-spacing:-.01em}#fy-cadc p.fc-t{margin:0;font-size:14.5px;line-height:1.45;color:#3C475C}" +
+    "#fy-cadc p.fc-t+p.fc-t{margin-top:8px}#fy-cadc .fc-ok{display:block;width:100%;margin-top:16px;background:#C2341B;color:#fff;border:0;font:inherit;font-weight:800;font-size:15.5px;padding:13px;border-radius:999px;cursor:pointer}#fy-cadc .fc-ok:hover{background:#A82A14}" +
+    "@media (max-width:640px){#fy-cad{left:12px;height:44px;font-size:14px}#fy-cadc{left:12px;right:12px;width:auto;max-width:none}}" +
+    "@media (max-height:640px){#fy-cadc{padding:16px 16px 14px}#fy-cadc h2{font-size:19px}#fy-cadc p.fc-t{font-size:13.5px}#fy-cadc .fc-ok{margin-top:12px;padding:12px}}" +
+    "@media (prefers-reduced-motion:reduce){#fy-cad,#fy-cadc{transition:none}#fy-cad.on .fc-go i{animation:none}}";
+  /* se pousse au-dessus des barres fixées en bas (barre « Acheter » des fiches meubles…) */
+  function cale() {
+    var h = 0, bars = document.querySelectorAll(".mb-bar");
+    for (var i = 0; i < bars.length; i++) { var r = bars[i].getBoundingClientRect(); if (r.height && r.top < innerHeight - 4) h = Math.max(h, innerHeight - r.top); }
+    document.documentElement.style.setProperty("--fyb", Math.round(h) + "px");
+  }
+  function libre() {
+    var de = document.documentElement, b = document.body;
+    if (!b || de.style.overflow === "hidden" || b.style.overflow === "hidden" || /paiement/.test(location.hash)) return false;
+    if (document.getElementById("fy-offre") || document.querySelector(".fy-hint")) return false;
+    var ov = document.querySelectorAll("[aria-modal=true],dialog[open]");
+    for (var i = 0; i < ov.length; i++) { var s = getComputedStyle(ov[i]), r = ov[i].getBoundingClientRect(); if (!ov[i].hidden && r.width && r.height && s.display !== "none" && s.visibility !== "hidden" && +s.opacity > 0.05) return false; }
+    return true;
+  }
+  function fin() { try { localStorage.setItem(K, String(Date.now())); sessionStorage.setItem(K, "1"); } catch (e) {} }
+  function ouvre(btn) {
+    fin(); btn.remove();
+    var d = document.createElement("div"); d.id = "fy-cadc"; d.setAttribute("role", "dialog"); d.setAttribute("aria-labelledby", "fc-h");
+    d.innerHTML = '<button type="button" class="fc-x" aria-label="Fermer">×</button><p class="fc-k">🎁 Votre cadeau</p><h2 id="fc-h">Bon… on avoue.</h2>' +
+      '<p class="fc-t">C’est notre patron qui nous a demandé de mettre ce bouton. Il voulait savoir si quelqu’un cliquerait.</p>' +
+      '<p class="fc-t">Vous avez cliqué. Il est ravi : il fait un petit pas de danse dans le bureau. 🕺</p>' +
+      '<button type="button" class="fc-ok">😄 Bien joué, patron</button>';
+    function ferme() { d.classList.remove("on"); document.removeEventListener("keydown", esc); setTimeout(function () { d.remove(); }, 300); }
+    function esc(e) { if (e.key === "Escape") ferme(); }
+    d.querySelector(".fc-x").onclick = ferme; d.querySelector(".fc-ok").onclick = ferme; document.addEventListener("keydown", esc);
+    document.body.appendChild(d); requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add("on"); }); });
+    d.querySelector(".fc-x").focus({ preventScroll: true });
+  }
+  function montre() {
+    try { sessionStorage.setItem(K, "1"); } catch (e) {}
+    document.head.appendChild(css); cale();
+    addEventListener("scroll", cale, { passive: true }); addEventListener("resize", cale);
+    var b = document.createElement("div"); b.id = "fy-cad";
+    b.innerHTML = '<button type="button" class="fc-go"><i aria-hidden="true">🎁</i>Récupérer mon cadeau</button><button type="button" class="fc-x" aria-label="Fermer">×</button>';
+    b.querySelector(".fc-go").onclick = function () { ouvre(b); };
+    b.querySelector(".fc-x").onclick = function () { fin(); b.classList.remove("on"); setTimeout(function () { b.remove(); }, 350); };
+    document.body.appendChild(b); requestAnimationFrame(function () { requestAnimationFrame(function () { b.classList.add("on"); }); });
+  }
+  var essais = 0;
+  function tente() { if (libre()) montre(); else if (++essais < 180) setTimeout(tente, 1000); }
+  setTimeout(tente, 25000);
+})();
