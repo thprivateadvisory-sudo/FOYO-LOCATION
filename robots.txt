@@ -1,4 +1,6 @@
 User-agent: *
 Disallow: /api/
+Disallow: /gestion/
+Disallow: /suivi/
 
 Sitemap: https://chezfoyo.fr/sitemap.xml

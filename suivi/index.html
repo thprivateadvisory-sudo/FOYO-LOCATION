@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="/verrou.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suivi de commande | Foyo</title>
+<meta name="description" content="Suivez votre commande Foyo étape par étape.">
+<link rel="canonical" href="https://chezfoyo.fr/suivi/">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Foyo">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Suivi de commande | Foyo">
+<meta property="og:description" content="Suivez votre commande Foyo étape par étape.">
+<meta property="og:url" content="https://chezfoyo.fr/suivi/">
+<meta property="og:image" content="https://chezfoyo.fr/img/og-foyo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101A2C">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Sora";src:url(/fonts/sora.woff2) format("woff2");font-weight:100 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Plus Jakarta Sans";src:url(/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<link rel="stylesheet" href="/pages.css">
+<style>
+.sv{max-width:760px;margin:0 auto}
+.sv-card{background:#fff;border:1px solid var(--rule,#DFE2E9);border-radius:20px;padding:26px;margin-top:22px}
+.sv-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:relative;margin:6px 0 4px}
+.sv-step{text-align:center;position:relative;font-size:13px;color:#5D6577}
+.sv-step .dot{width:34px;height:34px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-weight:800;border:2px solid #DFE2E9;background:#fff;position:relative;z-index:1}
+.sv-step.on{color:#101A2C;font-weight:700}.sv-step.on .dot{background:#0F7A55;border-color:#0F7A55;color:#fff}
+.sv-step.now .dot{box-shadow:0 0 0 6px #E3F3EC}
+.sv-step:not(:last-child)::after{content:"";position:absolute;top:17px;left:calc(50% + 20px);right:calc(-50% + 20px);height:2px;background:#DFE2E9}
+.sv-step.on:not(:last-child)::after{background:#0F7A55}
+.sv-step small{display:block;font-weight:500;color:#5D6577;margin-top:2px;font-size:12px}
+.sv-box{border-radius:14px;padding:18px 20px;margin-top:18px}
+.sv-box.g{background:#E3F3EC}.sv-box.b{background:#E9EDFB}
+.sv-box .t{font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#0F7A55}.sv-box.b .t{color:#183BCC}
+.sv-box .h{font-family:var(--font-display,inherit);font-weight:700;font-size:19px;margin-top:4px;color:#101A2C}
+.sv-box p{margin:6px 0 0;color:#3C475C}
+.sv-it{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #DFE2E9}
+.sv-it img{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#FBF6EF}
+.sv-it b{display:block;color:#101A2C}.sv-it span{color:#5D6577;font-size:14px}
+.sv-err{color:#D33A1C;font-weight:600}
+@media (max-width:560px){.sv-step{font-size:11px}.sv-card{padding:20px}}
+</style>
+
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/" aria-label="Foyo, accueil"><img src="/img/logo-foyo.png" alt="Foyo" width="67" height="30"></a>
+<nav aria-label="Navigation principale"><a href="/pack-demenagement/">Packs</a><a href="/meubles/">Meubles</a><a href="/location-telephone/">Téléphones</a><a href="/location-television/">Télévisions</a><a href="/location-console/">Consoles</a><a href="/location-ordinateur-portable/">Ordinateurs</a><a href="/location-electromenager/">Électroménager</a><a class="btn btn-blue cta" href="/#packs">Composer mon pack</a></nav></div></header>
+<div class="soon"><div class="wrap">Achetez au prix affiché, en une fois ou <b>en 3 ou 4 fois avec Klarna</b>. La location avec option d'achat arrive bientôt.</div></div>
+<main><section class="hero"><div class="wrap"><p class="kick" id="kick">Suivi de commande</p><h1 id="titre">Où en est ma commande ?</h1><p class="lead" id="lead">Chargement de votre commande…</p></div></section>
+<section class="s w"><div class="wrap"><div class="sv" id="sv"></div>
+<p class="sv" style="margin-top:22px">Une question ? Écrivez à <a href="mailto:contact@chezfoyo.fr">contact@chezfoyo.fr</a> en rappelant votre numéro de commande.</p></div></section>
+<script>(function(){
+var API="https://foyo-paiement.muddy-fog-dddb.workers.dev",q=new URLSearchParams(location.search),c=q.get("c"),t=q.get("t");
+var $=function(i){return document.getElementById(i)},esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(x){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]})};
+var E=["confirmee","preparee","expediee","livree"],N=["Confirmée","Préparée","Expédiée","Livrée"];
+var J=function(d){return new Date(d).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"long",timeZone:"Europe/Paris"})};
+var H={confirmee:["Excellent choix. Vraiment.","Votre commande est confirmée","Elle va bientôt être préparée dans notre entrepôt en France."],preparee:["Ça avance","Votre commande est en préparation","Prochaine étape : l’expédition, avec votre numéro de suivi."],expediee:["C’est parti !","Votre commande est en route","Suivez votre colis avec le numéro ci-dessous."],livree:["Bien arrivé ?","Votre commande est livrée","Un souci ? Écrivez-nous, on s’en occupe."]};
+if(!c||!t){$("lead").innerHTML="Ouvrez le lien « Voir le suivi de ma commande » reçu par e-mail.";return}
+fetch(API+"/suivi?c="+encodeURIComponent(c)+"&t="+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+if(d.error){$("lead").innerHTML='<span class="sv-err">'+esc(d.error)+"</span>";return}
+var i=Math.max(0,E.indexOf(d.etape)),h=H[E[i]];$("kick").textContent=h[0];$("titre").textContent=(d.prenom?d.prenom+", v":"V")+h[1].slice(1);$("lead").textContent="Commande "+d.numero+" du "+d.date+". "+h[2];
+var dates={};(d.historique||[]).forEach(function(x){dates[x.etape]=x.date});
+var st='<div class="sv-steps">'+N.map(function(n,k){return'<div class="sv-step'+(k<=i?" on":"")+(k===i?" now":"")+'"><div class="dot">'+(k<=i?"✓":k+1)+"</div>"+n+(dates[E[k]]?"<small>"+J(dates[E[k]])+"</small>":"")+"</div>"}).join("")+"</div>";
+var liv=d.meubles&&d.livraison?"entre le "+J(d.livraison.debut)+" et le "+J(d.livraison.fin):"",box="";
+if(d.etape==="expediee"&&d.suivi){var s=d.suivi;box='<div class="sv-box b"><div class="t">Votre colis</div><div class="h">'+esc(s.transporteur||"Colis expédié")+"</div>"+(s.numero?"<p>Numéro de suivi : <b>"+esc(s.numero)+"</b></p>":"")+(liv?"<p>Livraison prévue "+liv+".</p>":"")+(s.lien?'<p style="margin-top:12px"><a class="btn btn-blue" href="'+esc(s.lien)+'" target="_blank" rel="noopener">Suivre mon colis</a></p>':"")+"</div>"}
+else if(d.etape==="livree"){box='<div class="sv-box g"><div class="t">Livré</div><div class="h">Votre commande est arrivée</div><p>14 jours pour changer d’avis, garantie légale de 2 ans.</p></div>'}
+else if(liv){box='<div class="sv-box g"><div class="t">Livraison offerte</div><div class="h">Prévue '+liv+'</div><p>Vous recevez le numéro de suivi par e-mail dès l’expédition.</p></div>'}
+var it=(d.articles||[]).map(function(a){return'<div class="sv-it">'+(a.img?'<img src="'+esc(a.img)+'" alt="">':"")+"<div><b>"+esc(a.nom)+"</b><span>Quantité : "+a.qte+(a.coloris?" · "+esc(a.coloris):"")+"</span></div></div>"}).join("");
+$("sv").innerHTML='<div class="sv-card">'+st+box+'</div><div class="sv-card"><h2 style="margin:0 0 6px;font-size:20px">Votre commande</h2>'+it+(d.ville?'<p style="margin:14px 0 0;color:#5D6577">Livraison à '+esc(d.ville)+"</p>":"")+"</div>";
+}).catch(function(){$("lead").textContent="Impossible de charger la commande pour le moment. Réessayez dans un instant."})})();</script></main>
+<section class="final"><div class="wrap"><h2>Votre logement équipé, livré la veille de votre arrivée.</h2><a class="btn btn-blue" href="/#packs">Composer mon pack</a></div></section>
+<footer class="ft"><div class="wrap">
+<div class="cols">
+<div><p class="fh">Location par catégorie</p><ul><li><a href="/location-telephone/">Location de smartphone</a></li><li><a href="/location-television/">Location de télévision 4K</a></li><li><a href="/location-console/">Location de console de jeux</a></li><li><a href="/location-ordinateur-portable/">Location d'ordinateur portable</a></li><li><a href="/location-electromenager/">Location d'électroménager</a></li></ul></div>
+<div><p class="fh">Électroménager</p><ul><li><a href="/location-refrigerateur/">Location de réfrigérateur</a></li><li><a href="/location-lave-linge/">Location de lave-linge et sèche-linge</a></li><li><a href="/location-lave-vaisselle/">Location de lave-vaisselle</a></li><li><a href="/location-four-plaque-micro-ondes/">Location de four, plaque de cuisson et micro-ondes</a></li></ul></div>
+<div><p class="fh">Foyo</p><ul><li><a href="/meubles/">Meubles livrés en 3 à 7 jours</a></li><li><a href="/vendre/">Vends ton produit</a></li><li><a href="/qui-sommes-nous/">Qui sommes-nous</a></li><li><a href="/pack-demenagement/">Packs déménagement</a></li><li><a href="/pack-demenagement-studio-t2/">Pack studio et T2</a></li><li><a href="/pack-demenagement-famille/">Pack famille et maison</a></li><li><a href="/pack-etudiant/">Pack rentrée étudiant</a></li><li><a href="/guides/">Guides emménagement</a></li><li><a href="/partenaires/">Partenaires</a></li><li><a href="/#fonctionnement">Comment ça marche</a></li><li><a href="/#questions">Questions fréquentes</a></li><li><a href="/#aide">Service client</a></li></ul></div>
+</div>
+<div class="legal"><p class="warn">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p>
+<p>Location avec option d'achat sous réserve d'acceptation de votre dossier par notre partenaire financier. Mensualités indiquées hors assurance facultative, calculées sur la base du prix de l'appareil neuf. Vous disposez d'un délai de rétractation de 14 jours.</p>
+<p>Contact : <a href="mailto:contact@chezfoyo.fr">contact@chezfoyo.fr</a></p>
+<p>Photos des produits : © leurs marques respectives. Photos non contractuelles. © Foyo.</p></div>
+</div></footer>
+</body>
+</html>
