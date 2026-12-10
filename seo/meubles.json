@@ -19,7 +19,9 @@
   "miroir": "Miroirs",
   "salle-de-bain": "Salle de bain",
   "bureau": "Bureaux",
-  "luminaire": "Luminaires"
+  "luminaire": "Luminaires",
+  "enfant": "Chambre d’enfant",
+  "exterieur": "Extérieur"
  },
  "items": [
   {
@@ -1874,6 +1876,391 @@
    "badge": "Télétravail",
    "img": [
     "chaise-ergo-1.webp"
+   ]
+  },
+  {
+   "id": "lampadaire-etagere",
+   "cat": "luminaire",
+   "name": "Lampadaire étagère Lanterne 156 cm",
+   "tag": "Une lampe et une étagère, dans 26 cm de large.",
+   "desc": "Colonne lumineuse en bois noir avec deux abat-jour ajourés, en haut et en bas, et deux étagères au milieu pour poser un livre, une plante ou le téléphone. Elle se glisse dans un coin de salon ou à côté du lit et diffuse une lumière douce, sans éblouir. Allumage au pied par pédale ou par chaînette.",
+   "specs": [
+    [
+     "Dimensions",
+     "26 × 26 × 156 cm"
+    ],
+    [
+     "Éclairage",
+     "2 lampes, abat-jour ajourés"
+    ],
+    [
+     "Rangement",
+     "2 étagères ouvertes"
+    ],
+    [
+     "Allumage",
+     "Pédale au pied et chaînette"
+    ]
+   ],
+   "price": 129,
+   "badge": "Coin cosy",
+   "img": [
+    "lampadaire-etagere-1.webp",
+    "lampadaire-etagere-2.webp",
+    "lampadaire-etagere-3.webp",
+    "lampadaire-etagere-4.webp"
+   ]
+  },
+  {
+   "id": "fauteuil-neige",
+   "cat": "fauteuil",
+   "name": "Fauteuil bouclette Neige",
+   "tag": "Le petit fauteuil qu’on remarque en entrant.",
+   "desc": "Fauteuil d’appoint sans accoudoirs en tissu bouclette blanc, doux comme un mouton, sur pieds fins dorés. Son assise large et épaisse en fait une place de lecture confortable, et sa taille compacte lui permet de trouver sa place dans une chambre, une entrée ou un coin de salon.",
+   "specs": [
+    [
+     "Dimensions",
+     "54 × 72,5 × 78 cm"
+    ],
+    [
+     "Assise",
+     "54 × 51 cm, hauteur 44,5 cm"
+    ],
+    [
+     "Revêtement",
+     "Bouclette (sherpa) blanc cassé"
+    ],
+    [
+     "Charge max.",
+     "120 kg"
+    ]
+   ],
+   "price": 139,
+   "badge": "Tendance",
+   "img": [
+    "fauteuil-neige-1.webp",
+    "fauteuil-neige-2.webp",
+    "fauteuil-neige-3.webp"
+   ]
+  },
+  {
+   "id": "fauteuil-cocon",
+   "cat": "fauteuil",
+   "name": "Fauteuil bouclette capitonné Cocon",
+   "tag": "Le fauteuil à oreilles où l’on reste des heures.",
+   "desc": "Fauteuil à oreilles en bouclette blanc cassé, dossier haut capitonné de boutons et accoudoirs arrondis, sur pieds en bois de hêtre. Le dossier enveloppant soutient la nuque pour lire ou regarder un film, et la bouclette apporte une touche chaleureuse à tout le salon.",
+   "specs": [
+    [
+     "Dimensions",
+     "74 × 71 × 96 cm"
+    ],
+    [
+     "Assise",
+     "54 × 45 cm, hauteur 44 cm"
+    ],
+    [
+     "Pieds",
+     "Bois de hêtre, patins de protection"
+    ],
+    [
+     "Charge max.",
+     "120 kg"
+    ]
+   ],
+   "price": 199,
+   "badge": "Coup de cœur",
+   "img": [
+    "fauteuil-cocon-1.webp",
+    "fauteuil-cocon-2.webp",
+    "fauteuil-cocon-3.webp"
+   ]
+  },
+  {
+   "id": "chaises-nordik",
+   "cat": "table",
+   "name": "Lot de 4 chaises Nordik",
+   "tag": "Le look scandinave autour de la table, pour 4.",
+   "desc": "Quatre chaises à barreaux noires sur pieds en hêtre massif, l’icône du style scandinave. Coque en polypropylène facile à essuyer, idéale pour la cuisine ou la salle à manger, et patins antidérapants pour protéger le sol.",
+   "specs": [
+    [
+     "Dimensions (une chaise)",
+     "48 × 52,5 × 83 cm"
+    ],
+    [
+     "Hauteur d’assise",
+     "46 cm"
+    ],
+    [
+     "Matériaux",
+     "Assise PP, pieds hêtre massif"
+    ],
+    [
+     "Contenu",
+     "4 chaises"
+    ]
+   ],
+   "price": 219,
+   "badge": "Lot de 4",
+   "img": [
+    "chaises-nordik-1.webp",
+    "chaises-nordik-2.webp",
+    "chaises-nordik-3.webp"
+   ]
+  },
+  {
+   "id": "biblio-maison",
+   "cat": "enfant",
+   "name": "Bibliothèque enfant Maisonnette",
+   "tag": "Une petite maison pour ranger livres et peluches.",
+   "desc": "Bibliothèque en forme de maison pour la chambre d’enfant : un toit pour exposer, deux niches pour les livres et deux tiroirs en bas pour les jouets. Les rangements sont à hauteur d’enfant pour qu’il range tout seul, et les pieds en bois lui donnent un air doux et naturel.",
+   "specs": [
+    [
+     "Dimensions",
+     "63,7 × 29,7 × 89,5 cm"
+    ],
+    [
+     "Rangement",
+     "Toit, 2 niches, 2 tiroirs"
+    ],
+    [
+     "Matériau",
+     "MDF blanc, pieds bois"
+    ],
+    [
+     "Pour qui",
+     "Enfants dès 3 ans"
+    ]
+   ],
+   "price": 109,
+   "badge": "Chambre d’enfant",
+   "img": [
+    "biblio-maison-1.webp",
+    "biblio-maison-2.webp",
+    "biblio-maison-3.webp"
+   ]
+  },
+  {
+   "id": "rangement-jouets",
+   "cat": "enfant",
+   "name": "Meuble à jouets 9 bacs Tidy",
+   "tag": "Fini les jouets par terre : 9 bacs, 1 placard.",
+   "desc": "Grand meuble de rangement pour jouets avec 9 bacs en tissu amovibles, une petite armoire à porte et un plateau pour exposer. Chaque bac se sort et se range facilement par l’enfant, et les angles arrondis rassurent les parents.",
+   "specs": [
+    [
+     "Dimensions",
+     "92 × 30 × 80 cm"
+    ],
+    [
+     "Rangement",
+     "9 bacs tissu, 1 placard"
+    ],
+    [
+     "Finition",
+     "Blanc, coins arrondis"
+    ],
+    [
+     "Pour qui",
+     "Chambre d’enfant ou salle de jeux"
+    ]
+   ],
+   "price": 149,
+   "badge": "Bien rangé",
+   "img": [
+    "rangement-jouets-1.webp",
+    "rangement-jouets-2.webp",
+    "rangement-jouets-3.webp"
+   ]
+  },
+  {
+   "id": "banc-malin",
+   "cat": "enfant",
+   "name": "Coffre à jouets 3 en 1 Malin",
+   "tag": "Un coffre, un banc et un bureau. Un seul meuble.",
+   "desc": "Banc d’enfant avec deux bacs de rangement qui se transforme en table avec son siège : il range les jouets, sert de banc pour lire et de petit bureau pour dessiner. Une astuce pour les chambres où chaque mètre compte.",
+   "specs": [
+    [
+     "Banc",
+     "67,5 × 46,5 × 56,7 cm"
+    ],
+    [
+     "Table",
+     "67,5 × 68,5 × 43,2 cm"
+    ],
+    [
+     "Rangement",
+     "2 bacs en tissu"
+    ],
+    [
+     "Usages",
+     "Coffre, banc, table et chaise"
+    ]
+   ],
+   "price": 99,
+   "badge": "3 en 1",
+   "img": [
+    "banc-malin-1.webp",
+    "banc-malin-2.webp",
+    "banc-malin-3.webp"
+   ]
+  },
+  {
+   "id": "bureau-junior",
+   "cat": "enfant",
+   "name": "Bureau et chaise enfant Junior",
+   "tag": "Son coin devoirs, avec tout à portée de main.",
+   "desc": "Ensemble bureau et chaise pour enfant avec étagère à livres, tiroir pour les crayons, niche et bac de rangement. Le plan de travail de 60 cm laisse la place de dessiner ou de faire ses devoirs, et la chaise est assortie. Dès 3 ans.",
+   "specs": [
+    [
+     "Bureau",
+     "94 × 40 × 76,5 cm"
+    ],
+    [
+     "Chaise",
+     "29 × 30 × 47 cm, assise à 24 cm"
+    ],
+    [
+     "Rangement",
+     "Tiroir, étagère, niche, bac tissu"
+    ],
+    [
+     "Charge max.",
+     "Plateau 20 kg, chaise 50 kg"
+    ]
+   ],
+   "price": 219,
+   "badge": "Devoirs",
+   "img": [
+    "bureau-junior-1.webp",
+    "bureau-junior-2.webp",
+    "bureau-junior-3.webp"
+   ]
+  },
+  {
+   "id": "dressing-junior",
+   "cat": "enfant",
+   "name": "Dressing enfant ouvert Nuage",
+   "tag": "Il choisit ses habits tout seul.",
+   "desc": "Armoire ouverte pour enfant avec penderie à barre métallique à sa hauteur et deux grands tiroirs. La façade en bois clair découpée en nuage et les pieds en bois en font un meuble doux qui grandit avec lui. Kit anti-basculement fourni pour le fixer au mur.",
+   "specs": [
+    [
+     "Dimensions",
+     "80 × 46 × 141,5 cm"
+    ],
+    [
+     "Rangement",
+     "Penderie et 2 tiroirs"
+    ],
+    [
+     "Finition",
+     "Bois clair et blanc, pieds bois"
+    ],
+    [
+     "Sécurité",
+     "Kit anti-basculement inclus"
+    ]
+   ],
+   "price": 249,
+   "badge": "Montessori",
+   "img": [
+    "dressing-junior-1.webp",
+    "dressing-junior-2.webp",
+    "dressing-junior-3.webp"
+   ]
+  },
+  {
+   "id": "coffre-jardin",
+   "cat": "exterieur",
+   "name": "Coffre de jardin bois 155 L",
+   "tag": "Coussins, outils et jouets au sec.",
+   "desc": "Coffre de rangement en bois massif avec couvercle en métal galvanisé, qui protège de la pluie et ne rouille pas. Un vérin tient le couvercle ouvert pour ranger sans se pincer les doigts. Parfait pour les coussins de salon de jardin, les outils ou les jouets d’extérieur, et sert aussi de banc.",
+   "specs": [
+    [
+     "Dimensions",
+     "110 × 50 × 50 cm"
+    ],
+    [
+     "Volume",
+     "155 L"
+    ],
+    [
+     "Matériaux",
+     "Bois massif, couvercle acier galvanisé"
+    ],
+    [
+     "Plus",
+     "Vérin d’ouverture"
+    ]
+   ],
+   "price": 179,
+   "badge": "Jardin",
+   "img": [
+    "coffre-jardin-1.webp",
+    "coffre-jardin-2.webp",
+    "coffre-jardin-3.webp"
+   ]
+  },
+  {
+   "id": "papasan-soleil",
+   "cat": "exterieur",
+   "name": "Fauteuil papasan pivotant Soleil",
+   "tag": "On s’y love, on pivote, on ne bouge plus.",
+   "desc": "Fauteuil rond papasan en résine tressée grise qui pivote à 360°, avec un épais coussin crème. Tressé à la main et traité anti-UV, il s’installe sur la terrasse aux beaux jours et dans le salon le reste de l’année.",
+   "specs": [
+    [
+     "Dimensions",
+     "Ø 97 × 87 × 86 cm"
+    ],
+    [
+     "Hauteur d’assise",
+     "43 cm"
+    ],
+    [
+     "Matériaux",
+     "Résine tressée, coussin épais"
+    ],
+    [
+     "Plus",
+     "Pivotant 360°"
+    ]
+   ],
+   "price": 189,
+   "badge": "Cocooning",
+   "img": [
+    "papasan-soleil-1.webp",
+    "papasan-soleil-2.webp",
+    "papasan-soleil-3.webp"
+   ]
+  },
+  {
+   "id": "bascule-dune",
+   "cat": "exterieur",
+   "name": "Fauteuil à bascule Dune",
+   "tag": "Le doux balancement, dedans comme dehors.",
+   "desc": "Fauteuil à bascule en métal doré avec gros coussin moelleux capitonné et maille respirante qui sèche vite. L’assise large et incurvée accueille confortablement pour lire ou se reposer, sur la terrasse ou dans le salon.",
+   "specs": [
+    [
+     "Dimensions",
+     "70 × 113 × 76 cm"
+    ],
+    [
+     "Assise",
+     "64 × 50 cm, hauteur 40 cm"
+    ],
+    [
+     "Matériaux",
+     "Métal, maille et coussin amovible"
+    ],
+    [
+     "Charge max.",
+     "120 kg"
+    ]
+   ],
+   "price": 179,
+   "badge": "Détente",
+   "img": [
+    "bascule-dune-1.webp",
+    "bascule-dune-2.webp",
+    "bascule-dune-3.webp"
    ]
   }
  ],
