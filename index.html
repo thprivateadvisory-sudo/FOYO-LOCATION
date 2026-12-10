@@ -844,7 +844,7 @@ ol.tl{list-style:none;margin:0;padding:0}
     <div class="wrap">
       <div class="shead">
         <h2>Catalogue</h2>
-        <p>Un seul appareil suffit. Prix tout compris, livraison incluse. Cochez « Comparer » sur deux ou trois produits pour les voir côte à côte.</p>
+        <p>Un seul appareil suffit. Prix tout compris, livraison incluse. Cochez « Comparer » sur deux ou trois produits pour les voir côte à côte.</p>
       </div>
       <div class="filters" role="tablist" id="filters"></div>
       <div class="grid" id="grid"></div>
@@ -1245,7 +1245,7 @@ const soldCard=p=>`<article class="prod sold" id="${p.id}">
     <div class="plate"><img class="pimg" src="${W(p.img).replace("img/","img/sm/")}" alt="${esc(p.name)}, épuisé" loading="lazy" decoding="async" width="800" height="640"><span class="sold-stamp">Épuisé</span></div>
     <div><div class="br">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><p class="sp">Grand Theft Auto VI, version boîte.</p></div>
     <div class="pr num">${eur(p.price)}<span class="own-l" style="color:#B82F18">Rupture de stock</span></div>
-    <p class="sold-joke">Il était là. À ${eur(p.price)}. Il est parti.<small>Moralité : la prochaine fois, on commande avant de « réfléchir encore un peu ».</small></p>
+    <p class="sold-joke">Il était là. À ${eur(p.price)}. Il est parti.<small>Moralité : la prochaine fois, on commande avant de « réfléchir encore un peu ».</small></p>
     <div class="act"><a class="btn btn-line btn-sm" style="width:100%" href="mailto:contact@chezfoyo.fr?subject=${encodeURIComponent("Prévenez-moi : "+p.name)}">Prévenez-moi</a></div>
   </article>`;
 function renderGrid(){
@@ -1523,7 +1523,7 @@ function local(q){
   if(has("ps5","xbox","switch","console"))return R("La PS5 Slim est la plus jouée, la Xbox Series X donne accès au Game Pass avec des centaines de jeux, et la Switch 2 se joue aussi en déplacement.",["ps5","xsx","sw2"]);
   if(has("four","plaque","cuisine","micro"))return R("Pour bien cuisiner : la plaque induction modulable accueille les grands plats, et le four multifonction avec pyrolyse se nettoie tout seul.",["pl2","fo1","mo1"]);
   if(has("bonjour","salut","hello","bonsoir"))return R("Bonjour ! Vous emménagez bientôt, ou vous cherchez un appareil en particulier ?");
-  return R("Je peux composer un pack pour votre emménagement, vous conseiller une TV, une console, un téléphone ou un appareil de cuisine, et comparer deux modèles. Par exemple : « j'emménage le 15 janvier dans un T2, budget 70 € ».");
+  return R("Je peux composer un pack pour votre emménagement, vous conseiller une TV, une console, un téléphone ou un appareil de cuisine, et comparer deux modèles. Par exemple : « j'emménage le 15 janvier dans un T2, budget 70 € ».");
 }
 
 /* ---------- Démo conversation (section conseiller) ---------- */
@@ -1789,9 +1789,9 @@ function renderAide(num){
     <div class="box"><h2>Réponses rapides</h2><div class="qa">
       <details><summary>Où en est ma commande ?</summary><p>Suivez chaque étape sur la page <a href="#suivi">Suivre ma commande</a> avec votre numéro de commande et votre e-mail. Vous recevez aussi un e-mail à chaque étape.</p></details>
       <details><summary>Je veux changer ma date de livraison</summary><p>Écrivez-nous au moins 48 heures avant la date prévue en indiquant votre numéro de commande et la nouvelle date souhaitée.</p></details>
-      <details><summary>Mon appareil est en panne</summary><p>Les pannes sont couvertes pendant toute la durée du contrat. Décrivez le problème avec le sujet « Panne » : nous réparons ou remplaçons l'appareil, déplacement compris.</p></details>
-      <details><summary>Je veux me rétracter</summary><p>Vous disposez de 14 jours après la signature du contrat. Envoyez-nous votre demande avec le sujet « Rétractation » : nous organisons la reprise des appareils.</p></details>
-      <details><summary>Je déménage pendant mon contrat</summary><p>Votre contrat continue. Indiquez votre nouvelle adresse avec le sujet « Changement d'adresse ».</p></details>
+      <details><summary>Mon appareil est en panne</summary><p>Les pannes sont couvertes pendant toute la durée du contrat. Décrivez le problème avec le sujet « Panne » : nous réparons ou remplaçons l'appareil, déplacement compris.</p></details>
+      <details><summary>Je veux me rétracter</summary><p>Vous disposez de 14 jours après la signature du contrat. Envoyez-nous votre demande avec le sujet « Rétractation » : nous organisons la reprise des appareils.</p></details>
+      <details><summary>Je déménage pendant mon contrat</summary><p>Votre contrat continue. Indiquez votre nouvelle adresse avec le sujet « Changement d'adresse ».</p></details>
     </div></div></div>
   <aside class="fl-aside"><div class="box"><h2>Nous contacter</h2><ul class="contact-l">
     ${CONFIG.SUPPORT_PHONE?`<li><b>Téléphone</b><a href="tel:${esc(CONFIG.SUPPORT_PHONE.replace(/\s/g,""))}">${esc(CONFIG.SUPPORT_PHONE)}</a><br>${esc(CONFIG.SUPPORT_HOURS)}</li>`:""}
@@ -1818,7 +1818,7 @@ function route(){
   if(CK&&!h.startsWith("#paiement")){try{CK.destroy()}catch(e){}CK=null}
   const pm=h.match(/^#paiement\/([\w,-]+)$/);
   if(pm){const ids=pm[1].split(",").filter(i=>BY[i]);$("flow").hidden=false;$("top").hidden=true;$("pp").hidden=true;document.body.classList.add("in-order");closePanel();document.title="Paiement sécurisé | Foyo";renderPaiement(ids);window.scrollTo(0,0);return}
-  const lm=h.match(/^#louer\/([\w,-]+)(?:\/(12|24|36))?$/); // lien « Louer ce pack » depuis les pages statiques
+  const lm=h.match(/^#louer\/([\w,-]+)(?:\/(12|24|36))?$/); // lien « Louer ce pack » depuis les pages statiques
   if(lm){const ids=lm[1].split(",").filter(i=>BY[i]);if(ids.length){if(!LOA&&canPay(ids)){history.replaceState(null,"",payHref(ids));route();return}S.cart=[];addCart(ids,true);if(lm[2])S.dur=+lm[2];if(!LOA){history.replaceState(null,"","#top");openCart();return}history.replaceState(null,"","#commande");checkout();return}}
   const fm=h.match(/^#(commande|suivi|aide)(?:\/(.*))?$/);
   $("flow").hidden=!fm;document.body.classList.toggle("in-order",!!fm&&fm[1]==="commande");

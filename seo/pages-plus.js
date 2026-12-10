@@ -66,7 +66,7 @@ module.exports = (ctx) => {
           "<b>Pensez au suivi du courrier</b> proposé par La Poste, pour ne rien perdre pendant les premiers mois.",
           "<b>Réservez une place de stationnement</b> pour le camion : selon les villes, il faut une autorisation de la mairie."])],
         ["La dernière semaine", ul([
-          "<b>Finissez les cartons</b> et étiquetez-les par pièce. Gardez à part un carton « premier soir » : chargeurs, papiers, draps, trousse de toilette.",
+          "<b>Finissez les cartons</b> et étiquetez-les par pièce. Gardez à part un carton « premier soir » : chargeurs, papiers, draps, trousse de toilette.",
           "<b>Si vous déménagez votre réfrigérateur</b>, videz-le et débranchez-le la veille pour le dégivrer.",
           "<b>Préparez l'état des lieux de sortie</b> : logement vidé, nettoyé, petits trous rebouchés."])],
         ["Le jour de l'emménagement", ul([

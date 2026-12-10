@@ -2,7 +2,7 @@
    une page par catégorie (/location-xxx/), une page par produit (/location/xxx/) et sitemap.xml.
    À relancer après chaque modification du catalogue ou des prix :  node seo/generer.js  */
 const { fs, path, ROOT, SITE, html, grab, P, COEF, RES, CAT, IMG, COL, monthly, PACKS, PACKS_ETU, CONFIG: CONF, BUY, eur, esc, slug, TODAY, NOINSTALL } = require("./catalogue.js");
-const LOA = !!CONF.LOA; // false : achat comptant et Klarna en avant, location « bientôt » (CONFIG.LOA dans index.html)
+const LOA = !!CONF.LOA; // false : achat comptant et Klarna en avant, location « bientôt » (CONFIG.LOA dans index.html)
 const KLARNA = "En une fois, ou en 3 ou 4 fois avec Klarna";
 const payLink = (ids) => `/#paiement/${ids.join(",")}`;
 const soonPill = (m) => `<span class="soon-pill"><b>Bientôt disponible</b> · location avec option d’achat dès ${eur(m)}/mois</span>`;
@@ -27,10 +27,10 @@ const CATS = [
     lead: "Samsung, LG, Sony, TCL, Hisense : une TV 4K de 43 à 65 pouces, livrée chez vous, à payer par mois. À la fin, vous la gardez pour un petit montant fixé dès le départ.",
     body: [
       ["Quelle taille de TV pour votre salon ?", "Comptez environ 1,5 fois la diagonale entre l'écran et le canapé : une 43 pouces convient à 1,6 m, une 55 pouces à 2,1 m, une 65 pouces à 2,5 m. En studio ou en chambre, une 43 ou 50 pouces suffit largement."],
-      ["Une TV adaptée à la PS5 ou à la Xbox", "Pour jouer en 4K à 120 images par seconde, choisissez un modèle 120 Hz ou 144 Hz avec HDMI 2.1, signalé par le badge « Jeu ». La TCL QLED 144 Hz est la plus abordable, la LG OLED série C est la référence des joueurs."],
+      ["Une TV adaptée à la PS5 ou à la Xbox", "Pour jouer en 4K à 120 images par seconde, choisissez un modèle 120 Hz ou 144 Hz avec HDMI 2.1, signalé par le badge « Jeu ». La TCL QLED 144 Hz est la plus abordable, la LG OLED série C est la référence des joueurs."],
       ["Livrée la veille de votre arrivée", "Si vous emménagez, commandez au moins 15 jours avant : nous livrons la veille. Les pannes sont couvertes pendant tout le contrat."]],
   },
-  { slug: "location-console", quip: "« Encore une partie. » On ne juge pas.", cats: ["console"], nav: "Consoles",
+  { slug: "location-console", quip: "« Encore une partie. » On ne juge pas.", cats: ["console"], nav: "Consoles",
     title: "Location console PS5, Xbox Series X et Switch 2 avec option d'achat",
     h1: "Location de console de jeux avec option d'achat",
     lead: "PS5 Slim, PS5 Pro, Xbox Series X ou Nintendo Switch 2 : jouez tout de suite et payez par mois. À la fin du contrat, la console est à vous si vous le voulez.",
@@ -183,7 +183,7 @@ const urls = [["/", "1.0"]];
 
 /* Produit épuisé affiché sur la page Consoles (sans achat) */
 const SOLD_CARD = `<article class="prod sold"><a href="mailto:contact@chezfoyo.fr?subject=${encodeURIComponent("Prévenez-moi : GTA VI")}"><div class="pic" style="position:relative"><img src="/img/sm/gta6.webp" alt="GTA VI PS5 et Xbox Series, épuisé" loading="lazy" decoding="async" width="800" height="640" style="filter:grayscale(.55);opacity:.75"><span class="sold-stamp">Épuisé</span></div>
-<div class="b"><div class="br">Rockstar Games</div><h3>GTA VI · PS5 et Xbox Series</h3><p class="pr"><b class="num">40 €</b> <small style="color:#D33A1C">rupture de stock</small></p><p class="sold-joke">Il était là. À 40 €. Il est parti.<small>Moralité : la prochaine fois, on commande avant de « réfléchir encore un peu ».</small></p><p class="sp" style="margin-top:6px;text-decoration:underline">Prévenez-moi s’il revient</p></div></a></article>`;
+<div class="b"><div class="br">Rockstar Games</div><h3>GTA VI · PS5 et Xbox Series</h3><p class="pr"><b class="num">40 €</b> <small style="color:#D33A1C">rupture de stock</small></p><p class="sold-joke">Il était là. À 40 €. Il est parti.<small>Moralité : la prochaine fois, on commande avant de « réfléchir encore un peu ».</small></p><p class="sp" style="margin-top:6px;text-decoration:underline">Prévenez-moi s’il revient</p></div></a></article>`;
 
 /* --- Pages catégories --- */
 for (const c of CATS) {
@@ -226,7 +226,7 @@ for (const p of P) {
   if (cols.length) specs.push(["Coloris disponibles", cols.map((x) => x[0]).join(", ")]);
   specs.push(["Prix de l'appareil neuf", eur(p.price)]);
   const sim = P.filter((x) => x.cat === p.cat && x.id !== p.id).concat(P.filter((x) => c.cats.includes(x.cat) && x.cat !== p.cat)).slice(0, 4);
-  const title = LOA ? `Location ${name} dès ${eur(m36)}/mois | Foyo` : `${name} neuf à ${eur(p.price)}, livraison offerte | Foyo`; // pas de prix « par mois » annoncé tant que la location n’est pas ouverte
+  const title = LOA ? `Location ${name} dès ${eur(m36)}/mois | Foyo` : `${name} neuf à ${eur(p.price)}, livraison offerte | Foyo`; // pas de prix « par mois » annoncé tant que la location n’est pas ouverte
   const desc = !LOA ? `${name} neuf à ${eur(p.price)}, livraison${NOINSTALL.includes(p.cat) ? " comprise" : " comprise"}, en une fois ou en 3 ou 4 fois avec Klarna. Location avec option d'achat bientôt.` : `Louez ${name} dès ${eur(m36)}/mois sur 36 mois, sans apport. Livraison${NOINSTALL.includes(p.cat) ? " comprise" : " comprise"}, pannes couvertes, à vous à la fin.`;
   const ld = [crumbsLd(trail)];
   const html = head({ title, desc, url, image: u ? "/" + u : null, ld }) +
@@ -373,7 +373,7 @@ require("./meubles.js")({ fs, path, ROOT, SITE, head, foot, crumbs, crumbsLd, wr
 /* --- Page de confirmation après paiement (non indexée) --- */
 write("/merci/", head({ title: "Merci pour votre commande | Foyo", desc: "Votre paiement est confirmé.", url: "/merci/", ld: [] }).replace('content="index, follow, max-image-preview:large, max-snippet:-1"', 'content="noindex, nofollow"') +
   `<section class="hero"><div class="wrap"><p class="kick">Excellent choix. Vraiment.</p><h1>Merci, votre commande est confirmée</h1><p class="lead">Votre paiement est bien reçu et le récapitulatif vient de partir par e-mail. Vous n’avez plus rien à faire, à part peut-être un peu de place.</p></div></section>
-<section class="s w"><div class="wrap prose"><div id="mcpt" style="background:#FFC93C;border-radius:20px;padding:22px 24px;margin:0 0 28px;color:#101A2C"><p style="margin:0;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase">Petit bonus</p><h2 style="margin:6px 0 6px">Retrouvez cette commande dans votre compte Foyo</h2><p style="margin:0 0 14px">Suivi en direct, de « confirmée » à « livrée », et <b>15 € offerts sur votre prochaine commande</b> dès 150 €. Il ne manque qu’un mot de passe : 20 secondes, montre en main.</p><a class="btn" id="mcptb" style="background:#101A2C;color:#fff" href="/compte/?inscription=1">Créer mon compte</a></div>
+<section class="s w"><div class="wrap prose"><div id="mcpt" style="background:#FFC93C;border-radius:20px;padding:22px 24px;margin:0 0 28px;color:#101A2C"><p style="margin:0;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase">Petit bonus</p><h2 style="margin:6px 0 6px">Retrouvez cette commande dans votre compte Foyo</h2><p style="margin:0 0 14px">Suivi en direct, de « confirmée » à « livrée », et <b>15 € offerts sur votre prochaine commande</b> dès 150 €. Il ne manque qu’un mot de passe : 20 secondes, montre en main.</p><a class="btn" id="mcptb" style="background:#101A2C;color:#fff" href="/compte/?inscription=1">Créer mon compte</a></div>
 <h2>Et maintenant ?</h2><ol class="check" style="list-style:none"><li><b>Confirmation par e-mail</b> : vérifiez vos courriers indésirables si vous ne la voyez pas.</li><li><b>Préparation et expédition</b> : vous recevez un e-mail à chaque étape, avec le numéro de suivi dès que le colis part.</li><li><b>Livraison</b> : meubles livrés en 3 à 7 jours ouvrés. Pour l’électroménager, nous vous contactons sous 24 heures ouvrées pour fixer la date.</li></ol>
 <p style="margin-top:18px">Une question sur votre commande ? Écrivez à <a href="mailto:contact@chezfoyo.fr">contact@chezfoyo.fr</a> en indiquant votre nom.</p><p style="margin-top:18px"><a class="btn btn-blue" href="/meubles/">Continuer mes achats</a></p></div></section>
 <script>(function(){try{var c=JSON.parse(localStorage.getItem("foyo-compte")||"null");if(c&&c.jeton){var b=document.getElementById("mcpt");b.querySelector("h2").textContent="Elle est déjà dans votre compte";b.querySelectorAll("p")[1].textContent="Suivez chaque étape depuis votre espace Foyo, en direct.";var a=document.getElementById("mcptb");a.textContent="Voir mes commandes";a.href="/compte/";}}catch(e){}})();</script>
