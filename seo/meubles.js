@@ -134,7 +134,7 @@ ${m.img.length > 1 ? `<div class="mb-thumbs">${m.img.map((f, i) => `<button type
 <div class="mb-info"><p class="mb-kick">${esc(CATS[m.cat])}</p><p class="mb-q">${esc(QUIP[m.cat])}</p><h1>${esc(m.name)}</h1><p class="mb-punch">${esc(m.tag)}</p>
 <p class="mb-big num">${eur(m.price)}</p>${isP ? `<p class="mb-was">au lieu de <s>${eur(m.was)}</s> si achetés séparément · <b>${eur(m.was - m.price)} d’économie</b></p>` : ""}<p class="mb-klarna">ou <b>4 × ${four(m.price)}</b> sans frais avec Klarna</p>
 <p class="mb-when"><b>Livraison offerte</b>, livré chez vous <b data-eta>en ${DELAI}</b></p>
-<button class="mb-btn mb-buy" type="button" data-id="${m.id}" data-link="${esc(link)}">${isP ? "Je prends le pack" : "Je le veux"} · ${eur(m.price)}</button>
+<button class="mb-btn mb-buy" type="button" data-id="${m.id}" data-price="${m.price}" data-link="${esc(link)}">${isP ? "Je prends le pack" : "Je le veux"} · ${eur(m.price)}</button>
 <p class="mb-micro">Pas de compte à créer. Pas de frais cachés. Pas de piège.</p>
 <ul class="mb-ok"><li>Livraison à domicile offerte, avec suivi</li><li>${PAY.api && PAY.pk ? "Paiement sécurisé, sans quitter le site" : "Paiement sécurisé par Stripe"}</li><li>14 jours pour changer d’avis</li><li>Neuf, garantie légale de 2 ans</li></ul>
 <p class="mb-day">Utilisé tous les jours pendant 5 ans, ${isP ? "ce pack revient" : "il revient"} à <b>${perDay(m.price)} par jour</b>. Moins qu’un café.</p>
