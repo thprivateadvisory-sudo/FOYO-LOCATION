@@ -9,8 +9,12 @@
   "lit": "Lits",
   "armoire": "Armoires",
   "commode": "Commodes",
+  "chevet": "Tables de chevet",
   "buffet": "Buffets",
+  "bibliotheque": "Bibliothèques",
   "chaussures": "Entrée",
+  "miroir": "Miroirs",
+  "salle-de-bain": "Salle de bain",
   "bureau": "Bureaux"
  },
  "items": [
@@ -1092,6 +1096,334 @@
     "buffet-havane-2.webp",
     "buffet-havane-3.webp",
     "buffet-havane-4.webp"
+   ]
+  },
+  {
+   "id": "tv-altitude",
+   "cat": "meuble-tv",
+   "name": "Meuble TV mural Altitude 180 cm",
+   "tag": "Le meuble TV qui monte jusqu’à 1,50 m.",
+   "desc": "Un ensemble TV complet : meuble bas avec abattant et niches ouvertes, colonne blanche et étagères murales qui encadrent l’écran. Il habille tout un pan de mur, pour un téléviseur jusqu’à 60 pouces.",
+   "specs": [
+    [
+     "Dimensions",
+     "180 × 33,5 × 151,5 cm"
+    ],
+    [
+     "Téléviseur",
+     "Jusqu’à 60 pouces"
+    ],
+    [
+     "Rangement",
+     "Abattant, niches, colonne et étagères"
+    ],
+    [
+     "Finition",
+     "Effet chêne et blanc"
+    ]
+   ],
+   "price": 229,
+   "badge": "Grand format",
+   "img": [
+    "tv-altitude-1.webp",
+    "tv-altitude-2.webp"
+   ],
+   "tv": {
+    "w": 180,
+    "maxIn": 60
+   }
+  },
+  {
+   "id": "tv-perche",
+   "cat": "meuble-tv",
+   "name": "Meuble TV Perche avec support écran",
+   "tag": "L’écran fixé en hauteur, le meuble en dessous.",
+   "desc": "Meuble TV à trois niveaux avec un support intégré : la télévision se fixe sur le mât, au-dessus des étagères, sans percer le mur. Pour un écran de 32 à 72 pouces.",
+   "specs": [
+    [
+     "Dimensions",
+     "110 × 43 × 150 cm"
+    ],
+    [
+     "Téléviseur",
+     "Jusqu’à 72 pouces, fixé au support"
+    ],
+    [
+     "Rangement",
+     "3 plateaux ouverts"
+    ],
+    [
+     "Finition",
+     "Effet bois gris, métal noir"
+    ]
+   ],
+   "price": 129,
+   "badge": "Sans percer",
+   "img": [
+    "tv-perche-1.webp",
+    "tv-perche-2.webp"
+   ]
+  },
+  {
+   "id": "tv-flotte",
+   "cat": "meuble-tv",
+   "name": "Meuble TV suspendu Flotte 140 cm",
+   "tag": "Le sol reste libre. L’aspirateur robot vous dit merci.",
+   "desc": "Meuble TV à fixer au mur, avec un tiroir rabattable au centre, deux niches ouvertes et des passages pour les câbles et la box. Pour un téléviseur jusqu’à 60 pouces.",
+   "specs": [
+    [
+     "Dimensions",
+     "140 × 24 × 16 cm"
+    ],
+    [
+     "Téléviseur",
+     "Jusqu’à 60 pouces"
+    ],
+    [
+     "Rangement",
+     "1 abattant, 2 niches"
+    ],
+    [
+     "Fixation",
+     "Murale, charge max. 45 kg"
+    ]
+   ],
+   "price": 149,
+   "badge": "Mural",
+   "img": [
+    "tv-flotte-1.webp",
+    "tv-flotte-2.webp",
+    "tv-flotte-3.webp"
+   ],
+   "tv": {
+    "w": 140,
+    "maxIn": 60
+   }
+  },
+  {
+   "id": "tv-cannelle",
+   "cat": "meuble-tv",
+   "name": "Console TV murale Cannelle 140 cm",
+   "tag": "Façade cannelée, câbles cachés, mur bien rangé.",
+   "desc": "Console TV à fixer au mur, façade blanche cannelée et deux portes rabattables qui cachent box, consoles et câbles. Elle donne un effet suspendu très épuré.",
+   "specs": [
+    [
+     "Dimensions",
+     "140 × 25 × 22 cm"
+    ],
+    [
+     "Téléviseur",
+     "Jusqu’à 55 pouces"
+    ],
+    [
+     "Rangement",
+     "2 portes rabattables"
+    ],
+    [
+     "Fixation",
+     "Murale"
+    ]
+   ],
+   "price": 249,
+   "badge": "Chic",
+   "img": [
+    "tv-cannelle-1.webp",
+    "tv-cannelle-2.webp"
+   ],
+   "tv": {
+    "w": 140,
+    "maxIn": 55
+   }
+  },
+  {
+   "id": "biblio-minuit",
+   "cat": "bibliotheque",
+   "name": "Bibliothèque Minuit 180 cm",
+   "tag": "Quatre étagères pour exposer, un placard pour cacher.",
+   "desc": "Bibliothèque haute noire avec quatre niveaux ouverts et un placard à deux portes en bas. Fournie avec un système anti-basculement à fixer au mur.",
+   "specs": [
+    [
+     "Dimensions",
+     "59 × 29 × 180 cm"
+    ],
+    [
+     "Rangement",
+     "4 étagères, placard 2 portes"
+    ],
+    [
+     "Sécurité",
+     "Anti-basculement"
+    ],
+    [
+     "Finition",
+     "Noir mat"
+    ]
+   ],
+   "price": 169,
+   "badge": "Grand format",
+   "img": [
+    "biblio-minuit-1.webp",
+    "biblio-minuit-2.webp",
+    "biblio-minuit-3.webp"
+   ]
+  },
+  {
+   "id": "biblio-tilleul",
+   "cat": "bibliotheque",
+   "name": "Bibliothèque Tilleul 161 cm",
+   "tag": "Vert sauge et bois clair. Les livres ont du goût.",
+   "desc": "Bibliothèque bicolore : étagères ouvertes en haut, armoire à deux portes en bas. Un rangement haut qui reste léger dans une chambre, un bureau ou un salon.",
+   "specs": [
+    [
+     "Dimensions",
+     "60 × 30 × 161,2 cm"
+    ],
+    [
+     "Rangement",
+     "Étagères ouvertes, placard 2 portes"
+    ],
+    [
+     "Sécurité",
+     "Anti-basculement"
+    ],
+    [
+     "Finition",
+     "Vert et bois naturel"
+    ]
+   ],
+   "price": 139,
+   "badge": "Coup de cœur",
+   "img": [
+    "biblio-tilleul-1.webp",
+    "biblio-tilleul-2.webp",
+    "biblio-tilleul-3.webp"
+   ]
+  },
+  {
+   "id": "chevets-menthe",
+   "cat": "chevet",
+   "name": "Lot de 2 chevets Menthe",
+   "tag": "Un de chaque côté. Plus de dispute.",
+   "desc": "Deux tables de chevet vert d’eau avec un tiroir, une niche ouverte et des pieds en bois. Le plateau effet chêne accueille lampe, réveil et livre du soir.",
+   "specs": [
+    [
+     "Dimensions",
+     "40 × 40 × 55 cm (chacun)"
+    ],
+    [
+     "Inclus",
+     "2 tables de chevet"
+    ],
+    [
+     "Rangement",
+     "1 tiroir, 1 niche"
+    ],
+    [
+     "Finition",
+     "Vert clair et chêne"
+    ]
+   ],
+   "price": 169,
+   "badge": "Lot de 2",
+   "img": [
+    "chevets-menthe-1.webp",
+    "chevets-menthe-2.webp",
+    "chevets-menthe-3.webp"
+   ]
+  },
+  {
+   "id": "banc-rotin",
+   "cat": "chaussures",
+   "name": "Banc à chaussures Rotin",
+   "tag": "On s’assoit, on se déchausse, on range.",
+   "desc": "Banc d’entrée blanc avec deux portes coulissantes à façade effet rotin qui cachent les chaussures. Le dessus sert d’assise ou de vide-poche.",
+   "specs": [
+    [
+     "Dimensions",
+     "80 × 35 × 45 cm"
+    ],
+    [
+     "Rangement",
+     "2 portes coulissantes"
+    ],
+    [
+     "Usage",
+     "Assise et rangement"
+    ],
+    [
+     "Finition",
+     "Blanc et effet rotin"
+    ]
+   ],
+   "price": 119,
+   "badge": "Entrée",
+   "img": [
+    "banc-rotin-1.webp",
+    "banc-rotin-2.webp"
+   ]
+  },
+  {
+   "id": "miroir-clarte",
+   "cat": "miroir",
+   "name": "Miroir sur pied Clarté 155 cm",
+   "tag": "Le dernier coup d’œil avant de sortir.",
+   "desc": "Grand miroir rectangulaire à cadre blanc, à poser au sol grâce à son support ou à accrocher au mur. Verre trempé pour plus de sécurité.",
+   "specs": [
+    [
+     "Dimensions",
+     "37 × 155 cm"
+    ],
+    [
+     "Pose",
+     "Sur pied ou murale"
+    ],
+    [
+     "Verre",
+     "Trempé"
+    ],
+    [
+     "Finition",
+     "Cadre blanc"
+    ]
+   ],
+   "price": 99,
+   "badge": "Petit prix",
+   "img": [
+    "miroir-clarte-1.webp",
+    "miroir-clarte-2.webp",
+    "miroir-clarte-3.webp"
+   ]
+  },
+  {
+   "id": "colonne-ecume",
+   "cat": "salle-de-bain",
+   "name": "Colonne de salle de bain Écume 164 cm",
+   "tag": "Les serviettes en haut, le reste caché en bas.",
+   "desc": "Colonne blanche étroite avec trois niches ouvertes, un tiroir et un placard à étagère réglable. Elle se glisse à côté du lavabo ou de la machine à laver.",
+   "specs": [
+    [
+     "Dimensions",
+     "40 × 30 × 164 cm"
+    ],
+    [
+     "Rangement",
+     "3 niches, 1 tiroir, 1 placard"
+    ],
+    [
+     "Étagère",
+     "Réglable"
+    ],
+    [
+     "Finition",
+     "Blanc"
+    ]
+   ],
+   "price": 159,
+   "badge": "Gain de place",
+   "img": [
+    "colonne-ecume-1.webp",
+    "colonne-ecume-2.webp",
+    "colonne-ecume-3.webp"
    ]
   }
  ],
