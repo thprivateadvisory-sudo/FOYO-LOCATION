@@ -23,6 +23,7 @@
   "luminaire": "Luminaires",
   "enfant": "Chambre d’enfant",
   "exterieur": "Extérieur",
+  "cuisine": "Cuisine",
   "tapis": "Tapis",
   "deco": "Décoration",
   "literie": "Matelas et literie"
@@ -3197,6 +3198,631 @@
     "fauteuil-gamer-1.webp",
     "fauteuil-gamer-2.webp",
     "fauteuil-gamer-3.webp"
+   ]
+  },
+  {
+   "id": "ilot-cuisine",
+   "cat": "cuisine",
+   "name": "Îlot de cuisine mobile avec rabat",
+   "tag": "Un plan de travail en plus, là où vous en avez besoin.",
+   "desc": "Îlot de cuisine sur roulettes avec plateau effet bois et un rabat qui se déplie pour prendre un café ou servir. Tiroirs et placards pour ranger, porte-serviettes et étagère à épices sur le côté.",
+   "specs": [
+    [
+     "Dimensions",
+     "120 × 73 × 93 cm"
+    ],
+    [
+     "Plateau",
+     "Avec rabat pliable"
+    ],
+    [
+     "Rangement",
+     "Tiroirs, placards, étagère à épices"
+    ],
+    [
+     "Plus",
+     "Porte-serviettes, roulettes"
+    ],
+    [
+     "Coloris",
+     "Blanc, plateau effet bois"
+    ]
+   ],
+   "price": 229,
+   "badge": "Sur roulettes",
+   "img": [
+    "ilot-cuisine-1.webp",
+    "ilot-cuisine-2.webp",
+    "ilot-cuisine-3.webp",
+    "ilot-cuisine-4.webp"
+   ]
+  },
+  {
+   "id": "ilot-extensible",
+   "cat": "cuisine",
+   "name": "Îlot de cuisine extensible avec prises",
+   "tag": "Un îlot le matin, une table pour quatre le soir.",
+   "desc": "Îlot de cuisine blanc dont le plateau coulisse pour passer de 55 à 153 cm : il devient une vraie table de repas ou un bureau. Prises électriques et USB intégrées, tiroir, placard et étagères ouvertes. Base sur roulettes.",
+   "specs": [
+    [
+     "Dimensions",
+     "80 × 55 à 153 cm, hauteur 93 cm"
+    ],
+    [
+     "Hauteur de la table",
+     "75 cm"
+    ],
+    [
+     "Prises",
+     "2 prises et USB intégrées"
+    ],
+    [
+     "Rangement",
+     "Tiroir, placard, étagères ouvertes"
+    ],
+    [
+     "Coloris",
+     "Blanc, plateau effet bois"
+    ]
+   ],
+   "price": 449,
+   "badge": "Extensible",
+   "img": [
+    "ilot-extensible-1.webp",
+    "ilot-extensible-2.webp",
+    "ilot-extensible-3.webp",
+    "ilot-extensible-4.webp",
+    "ilot-extensible-5.webp"
+   ]
+  },
+  {
+   "id": "garde-manger",
+   "cat": "cuisine",
+   "name": "Garde-manger 4 portes avec station de recharge",
+   "tag": "Toutes les courses rangées, la cuisine dégagée.",
+   "desc": "Grand meuble de cuisine blanc de 180 cm de haut : quatre portes, deux étagères réglables, un tiroir et une niche ouverte avec station de recharge pour les appareils. Livré avec deux kits anti-basculement.",
+   "specs": [
+    [
+     "Dimensions",
+     "60 × 40 × 180 cm"
+    ],
+    [
+     "Rangement",
+     "4 portes, 2 étagères réglables, 1 tiroir, niche ouverte"
+    ],
+    [
+     "Plus",
+     "Station de recharge, anti-basculement"
+    ],
+    [
+     "Coloris",
+     "Blanc"
+    ]
+   ],
+   "price": 219,
+   "badge": "Grand rangement",
+   "img": [
+    "garde-manger-1.webp",
+    "garde-manger-2.webp"
+   ]
+  },
+  {
+   "id": "buffet-cuisine",
+   "cat": "cuisine",
+   "name": "Buffet de cuisine haut avec niche micro-ondes",
+   "tag": "Le micro-ondes a enfin sa place.",
+   "desc": "Buffet de cuisine haut, noir et effet bois : une niche ouverte pour le micro-ondes avec passe-câbles, deux placards à quatre portes, un tiroir et des étagères réglables.",
+   "specs": [
+    [
+     "Dimensions",
+     "80 × 40 × 180 cm"
+    ],
+    [
+     "Rangement",
+     "2 placards, 4 portes, 1 tiroir"
+    ],
+    [
+     "Plus",
+     "Niche micro-ondes avec passe-câbles, étagères réglables"
+    ],
+    [
+     "Coloris",
+     "Noir et effet bois"
+    ]
+   ],
+   "price": 349,
+   "badge": "Micro-ondes",
+   "img": [
+    "buffet-cuisine-1.webp",
+    "buffet-cuisine-2.webp",
+    "buffet-cuisine-3.webp",
+    "buffet-cuisine-4.webp"
+   ]
+  },
+  {
+   "id": "tabourets-reglables",
+   "cat": "cuisine",
+   "name": "Lot de 2 tabourets de bar réglables crème",
+   "tag": "Montent, descendent, pivotent. Pour tous les comptoirs.",
+   "desc": "Deux tabourets de bar pivotants à hauteur réglable, avec assise capitonnée en revêtement synthétique crème, dossier et repose-pieds. Ils s’adaptent à un îlot comme à un comptoir de bar.",
+   "specs": [
+    [
+     "Hauteur d’assise",
+     "62 à 82 cm"
+    ],
+    [
+     "Assise",
+     "41,5 × 36 cm"
+    ],
+    [
+     "Charge",
+     "120 kg"
+    ],
+    [
+     "Plus",
+     "Pivotant, repose-pieds"
+    ],
+    [
+     "Quantité",
+     "2 tabourets"
+    ]
+   ],
+   "price": 139,
+   "badge": "Lot de 2",
+   "img": [
+    "tabourets-reglables-1.webp",
+    "tabourets-reglables-2.webp",
+    "tabourets-reglables-3.webp"
+   ]
+  },
+  {
+   "id": "tabourets-bouclette",
+   "cat": "cuisine",
+   "name": "Lot de 2 tabourets de bar bouclette noire",
+   "tag": "La bouclette, tendance jusque dans la cuisine.",
+   "desc": "Deux tabourets de bar en tissu bouclette noir, assise ronde rembourrée et dossier arrondi, sur un piètement en acier. Hauteur de 75 cm pour un îlot ou un comptoir.",
+   "specs": [
+    [
+     "Hauteur",
+     "75 cm"
+    ],
+    [
+     "Revêtement",
+     "Tissu bouclette"
+    ],
+    [
+     "Piètement",
+     "Acier"
+    ],
+    [
+     "Quantité",
+     "2 tabourets"
+    ]
+   ],
+   "price": 179,
+   "badge": "Lot de 2",
+   "img": [
+    "tabourets-bouclette-1.webp",
+    "tabourets-bouclette-2.webp",
+    "tabourets-bouclette-3.webp",
+    "tabourets-bouclette-4.webp"
+   ]
+  },
+  {
+   "id": "table-murale",
+   "cat": "cuisine",
+   "name": "Table murale rabattable 60 × 30 cm",
+   "tag": "Elle se déplie pour le café, se replie pour passer.",
+   "desc": "Petite table qui se fixe au mur et se rabat quand on ne s’en sert pas. Idéale pour une cuisine étroite, un studio ou un coin bureau. Support triangulaire, elle porte 70 kg.",
+   "specs": [
+    [
+     "Dimensions",
+     "60 × 30 cm"
+    ],
+    [
+     "Charge",
+     "70 kg"
+    ],
+    [
+     "Matière",
+     "MDF, résiste à l’humidité"
+    ],
+    [
+     "Fixation",
+     "Murale, rabattable"
+    ]
+   ],
+   "price": 55,
+   "badge": "Gain de place",
+   "img": [
+    "table-murale-1.webp",
+    "table-murale-2.webp",
+    "table-murale-3.webp",
+    "table-murale-4.webp"
+   ]
+  },
+  {
+   "id": "armoire-miroir-sdb",
+   "cat": "salle-de-bain",
+   "name": "Armoire miroir de salle de bain 3 portes",
+   "tag": "Le miroir devant, tout le reste rangé derrière.",
+   "desc": "Armoire de toilette murale blanche à trois portes miroir sans cadre. Derrière, six compartiments avec étagères réglables pour les produits du quotidien.",
+   "specs": [
+    [
+     "Dimensions",
+     "87 × 13 × 65 cm"
+    ],
+    [
+     "Portes",
+     "3 portes miroir"
+    ],
+    [
+     "Rangement",
+     "6 compartiments, étagères réglables"
+    ],
+    [
+     "Coloris",
+     "Blanc"
+    ]
+   ],
+   "price": 169,
+   "badge": "3 portes miroir",
+   "img": [
+    "armoire-miroir-sdb-1.webp",
+    "armoire-miroir-sdb-2.webp"
+   ]
+  },
+  {
+   "id": "colonne-sdb",
+   "cat": "salle-de-bain",
+   "name": "Colonne de salle de bain étroite 180 cm",
+   "tag": "40 cm de large, et tout trouve sa place.",
+   "desc": "Colonne de salle de bain blanche, étroite et haute, avec deux portes et quatre étagères réglables. Parfaite pour un petit espace, à côté du lavabo ou dans les toilettes.",
+   "specs": [
+    [
+     "Dimensions",
+     "40 × 35 × 180 cm"
+    ],
+    [
+     "Rangement",
+     "2 portes, 4 étagères réglables"
+    ],
+    [
+     "Bois",
+     "Certifié FSC"
+    ],
+    [
+     "Coloris",
+     "Blanc"
+    ]
+   ],
+   "price": 189,
+   "badge": "Petit espace",
+   "img": [
+    "colonne-sdb-1.webp",
+    "colonne-sdb-2.webp",
+    "colonne-sdb-3.webp"
+   ]
+  },
+  {
+   "id": "meuble-wc",
+   "cat": "salle-de-bain",
+   "name": "Meuble au-dessus des WC avec porte-papier",
+   "tag": "L’espace au-dessus des toilettes, enfin utile.",
+   "desc": "Meuble gris qui se place au-dessus des toilettes ou du lave-linge : étagères réglables sur les côtés, deux portes, une tablette en haut et un porte-papier toilette intégré.",
+   "specs": [
+    [
+     "Passage",
+     "56 cm de large, 82 cm de haut"
+    ],
+    [
+     "Hauteur",
+     "99 cm"
+    ],
+    [
+     "Rangement",
+     "Étagères réglables, 2 portes, tablette"
+    ],
+    [
+     "Plus",
+     "Porte-papier toilette"
+    ],
+    [
+     "Coloris",
+     "Gris"
+    ]
+   ],
+   "price": 139,
+   "badge": "Gain de place",
+   "img": [
+    "meuble-wc-1.webp",
+    "meuble-wc-2.webp"
+   ]
+  },
+  {
+   "id": "meuble-sdb-gris",
+   "cat": "salle-de-bain",
+   "name": "Meuble de salle de bain gris 2 tiroirs",
+   "tag": "Les serviettes en bas, le quotidien dans les tiroirs.",
+   "desc": "Meuble de salle de bain sur pied, gris, avec une niche ouverte, deux tiroirs et un placard à deux portes avec étagère réglable.",
+   "specs": [
+    [
+     "Dimensions",
+     "60 × 30 × 109 cm"
+    ],
+    [
+     "Rangement",
+     "Niche, 2 tiroirs, placard 2 portes"
+    ],
+    [
+     "Étagère",
+     "Réglable"
+    ],
+    [
+     "Coloris",
+     "Gris"
+    ]
+   ],
+   "price": 179,
+   "badge": "Rangement",
+   "img": [
+    "meuble-sdb-gris-1.webp",
+    "meuble-sdb-gris-2.webp",
+    "meuble-sdb-gris-3.webp"
+   ]
+  },
+  {
+   "id": "chevets-suspendus",
+   "cat": "chevet",
+   "name": "Lot de 2 chevets suspendus lumineux",
+   "tag": "Fixés au mur, éclairés dessous. Le sol reste libre.",
+   "desc": "Deux tables de chevet noires à fixer au mur, avec un tiroir et une lumière en dessous en 3 couleurs. Elles libèrent le sol et donnent un air d’hôtel à la chambre.",
+   "specs": [
+    [
+     "Dimensions",
+     "40 × 35 × 18 cm chacune"
+    ],
+    [
+     "Rangement",
+     "1 tiroir chacune"
+    ],
+    [
+     "Éclairage",
+     "LED, 3 couleurs"
+    ],
+    [
+     "Charge",
+     "50 kg chacune"
+    ],
+    [
+     "Quantité",
+     "2 chevets"
+    ]
+   ],
+   "price": 109,
+   "badge": "Lot de 2",
+   "img": [
+    "chevets-suspendus-1.webp",
+    "chevets-suspendus-2.webp",
+    "chevets-suspendus-3.webp"
+   ]
+  },
+  {
+   "id": "chevet-cannele",
+   "cat": "chevet",
+   "name": "Table de chevet cannelée effet chêne",
+   "tag": "Le cannelé, doux au regard et dans la main.",
+   "desc": "Table de chevet effet bois clair à façade cannelée, avec tiroirs et boutons en métal. Un style chaleureux pour la chambre ou à côté du canapé.",
+   "specs": [
+    [
+     "Dimensions",
+     "58 × 40 × 61 cm"
+    ],
+    [
+     "Rangement",
+     "Tiroirs"
+    ],
+    [
+     "Finition",
+     "Effet chêne cannelé, boutons métal"
+    ]
+   ],
+   "price": 79,
+   "badge": "Tendance",
+   "img": [
+    "chevet-cannele-1.webp",
+    "chevet-cannele-2.webp",
+    "chevet-cannele-3.webp",
+    "chevet-cannele-4.webp"
+   ]
+  },
+  {
+   "id": "chevet-led",
+   "cat": "chevet",
+   "name": "Table de chevet grise avec LED",
+   "tag": "Une veilleuse intégrée au meuble.",
+   "desc": "Table de chevet grise avec éclairage LED dans la niche, une porte, et un plateau supérieur pour poser lampe, livre ou téléphone.",
+   "specs": [
+    [
+     "Dimensions",
+     "45 × 40 × 80 cm"
+    ],
+    [
+     "Rangement",
+     "Porte, niche, plateau supérieur"
+    ],
+    [
+     "Éclairage",
+     "LED avec télécommande"
+    ],
+    [
+     "Coloris",
+     "Gris, métal noir"
+    ]
+   ],
+   "price": 109,
+   "badge": "LED",
+   "img": [
+    "chevet-led-1.webp",
+    "chevet-led-2.webp",
+    "chevet-led-3.webp"
+   ]
+  },
+  {
+   "id": "miroir-160",
+   "cat": "miroir",
+   "name": "Miroir sur pied 160 × 50 cm avec loupe",
+   "tag": "En pied, et une loupe pour le maquillage.",
+   "desc": "Grand miroir pleine longueur en verre trempé, sur pied réglable ou fixé au mur. Une petite loupe grossissante ×10 se fixe par aimant pour le maquillage.",
+   "specs": [
+    [
+     "Dimensions",
+     "160 × 50 cm"
+    ],
+    [
+     "Verre",
+     "Trempé"
+    ],
+    [
+     "Plus",
+     "Loupe ×10 aimantée"
+    ],
+    [
+     "Pose",
+     "Sur pied ou au mur"
+    ]
+   ],
+   "price": 109,
+   "badge": "Loupe ×10",
+   "img": [
+    "miroir-160-1.webp",
+    "miroir-160-2.webp",
+    "miroir-160-3.webp",
+    "miroir-160-4.webp"
+   ]
+  },
+  {
+   "id": "miroir-arche",
+   "cat": "miroir",
+   "name": "Miroir arche sur pied 162 × 53 cm",
+   "tag": "La forme arche, celle qu’on voit partout.",
+   "desc": "Grand miroir en arche avec cadre métallique noir, support et base antidérapante. Il tient debout seul ou se fixe au mur.",
+   "specs": [
+    [
+     "Dimensions",
+     "162 × 53 cm"
+    ],
+    [
+     "Cadre",
+     "Métal noir"
+    ],
+    [
+     "Pose",
+     "Sur pied ou au mur"
+    ],
+    [
+     "Plus",
+     "Base antidérapante"
+    ]
+   ],
+   "price": 129,
+   "badge": "Arche",
+   "img": [
+    "miroir-arche-1.webp",
+    "miroir-arche-2.webp",
+    "miroir-arche-3.webp"
+   ]
+  },
+  {
+   "id": "miroir-baroque",
+   "cat": "miroir",
+   "name": "Miroir sur pied baroque doré 160 × 40 cm",
+   "tag": "Un miroir qui a du caractère.",
+   "desc": "Miroir de sol autoportant au cadre doré orné de style baroque. Pour la chambre, l’entrée ou le dressing.",
+   "specs": [
+    [
+     "Dimensions",
+     "160 × 40 cm"
+    ],
+    [
+     "Cadre",
+     "Doré, style baroque"
+    ],
+    [
+     "Pose",
+     "Autoportant"
+    ]
+   ],
+   "price": 189,
+   "badge": "Baroque",
+   "img": [
+    "miroir-baroque-1.webp",
+    "miroir-baroque-2.webp",
+    "miroir-baroque-3.webp"
+   ]
+  },
+  {
+   "id": "portant-industriel",
+   "cat": "armoire",
+   "name": "Portant à vêtements double tringle 110 kg",
+   "tag": "Le dressing ouvert, solide comme un pont.",
+   "desc": "Portant à vêtements style industriel en métal noir, avec deux tringles, une étagère basse et des roulettes avec freins. Il supporte 110 kg.",
+   "specs": [
+    [
+     "Dimensions",
+     "100 × 59 × 162 cm"
+    ],
+    [
+     "Charge",
+     "110 kg"
+    ],
+    [
+     "Tringles",
+     "2"
+    ],
+    [
+     "Plus",
+     "Étagère basse, roulettes avec freins"
+    ]
+   ],
+   "price": 99,
+   "badge": "110 kg",
+   "img": [
+    "portant-industriel-1.webp",
+    "portant-industriel-2.webp",
+    "portant-industriel-3.webp",
+    "portant-industriel-4.webp"
+   ]
+  },
+  {
+   "id": "sapin-220",
+   "cat": "deco",
+   "name": "Sapin de Noël artificiel 2,20 m",
+   "tag": "Le sapin qui ne perd pas ses aiguilles sur le parquet.",
+   "desc": "Grand sapin de Noël artificiel de 2,20 m, bien fourni avec 1 346 branches, sur un pied métallique stable. Il se range d’une année sur l’autre.",
+   "specs": [
+    [
+     "Hauteur",
+     "2,20 m"
+    ],
+    [
+     "Branches",
+     "1 346"
+    ],
+    [
+     "Pied",
+     "Métal"
+    ],
+    [
+     "Décorations",
+     "Non incluses"
+    ]
+   ],
+   "price": 229,
+   "badge": "Noël",
+   "img": [
+    "sapin-220-1.webp",
+    "sapin-220-2.webp"
    ]
   }
  ],
