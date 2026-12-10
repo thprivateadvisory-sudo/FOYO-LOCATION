@@ -131,7 +131,8 @@ const out = /^const BUY=.*$/m.test(html) ? html.replace(/^const BUY=.*$/m, line)
 fs.writeFileSync(f, out);
 /* 4. Catalogue autorisé du service de paiement intégré (paiement/worker.js) */
 const W = path.join(ROOT, "paiement", "worker.js");
-const PRIX = Object.fromEntries(P.map((p) => [p.id, { price: st.products[p.id].price, name: full(p), install: !noInstall(p) }]));
-for (const m of MEUBLES) PRIX[m.id] = { price: st.products[m.id].price, name: m.name, install: false, meuble: true };
+const PRIX = Object.fromEntries(P.map((p) => [p.id, { price: st.products[p.id].price, name: full(p), install: !noInstall(p), img: IMG[p.id] ? IMG[p.id].u : "" }]));
+/* img : vignette JPEG 160 px de l'e-mail de confirmation (img/meubles/mail/, créée par seo/vignettes-mail.py) */
+for (const m of MEUBLES) PRIX[m.id] = { price: st.products[m.id].price, name: m.name, install: false, meuble: true, img: `img/meubles/mail/${m.id}.jpg` };
 fs.writeFileSync(W, fs.readFileSync(W, "utf8").replace(/\/\*PRIX\*\/.*\/\*\/PRIX\*\//, `/*PRIX*/const PRIX = ${JSON.stringify(PRIX)};/*/PRIX*/`));
 console.log(`${Object.keys(BUY).length} liens de paiement à jour.`);
