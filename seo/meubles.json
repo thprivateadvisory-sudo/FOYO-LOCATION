@@ -24,6 +24,7 @@
   "enfant": "Chambre d’enfant",
   "exterieur": "Extérieur",
   "tapis": "Tapis",
+  "deco": "Décoration",
   "literie": "Matelas et literie"
  },
  "items": [
@@ -2705,6 +2706,497 @@
     "couette-hiver-1.webp",
     "couette-hiver-2.webp",
     "couette-hiver-3.webp"
+   ]
+  },
+  {
+   "id": "tv-angle-atelier",
+   "cat": "meuble-tv",
+   "tv": {
+    "w": 105,
+    "maxIn": 55,
+    "angle": true
+   },
+   "name": "Meuble TV d’angle Atelier avec LED",
+   "tag": "Il prend le coin perdu du salon, et l’éclaire.",
+   "desc": "Meuble TV haut de 79 cm pensé pour se glisser dans un angle. Style industriel, bois vintage et métal noir, avec un éclairage LED intégré. En bas, deux portes à fermeture magnétique avec passe-câbles, autour, des étagères ouvertes pour la box, les livres ou les plantes. Prévu pour une télévision jusqu’à 55 pouces.",
+   "specs": [
+    [
+     "Dimensions",
+     "105 × 50 × 79 cm (côtés 50 et 35,5 cm)"
+    ],
+    [
+     "Téléviseur",
+     "Jusqu’à 55 pouces, posé en angle"
+    ],
+    [
+     "Rangement",
+     "2 portes avec passe-câbles, étagères ouvertes"
+    ],
+    [
+     "Éclairage",
+     "LED intégrée"
+    ],
+    [
+     "Finition",
+     "Brun vintage, métal noir"
+    ]
+   ],
+   "price": 319,
+   "badge": "Meuble haut",
+   "img": [
+    "tv-angle-atelier-1.webp",
+    "tv-angle-atelier-2.webp",
+    "tv-angle-atelier-3.webp"
+   ]
+  },
+  {
+   "id": "tv-rotin-noyer",
+   "cat": "meuble-tv",
+   "tv": {
+    "w": 160,
+    "maxIn": 65
+   },
+   "name": "Meuble TV Rotin noyer, pieds dorés",
+   "tag": "Le cannage et le noyer, perchés sur des pieds dorés.",
+   "desc": "Meuble TV de 60 cm de haut, monté sur des pieds dorés de 25 cm : la télé est à bonne hauteur et le sol reste dégagé. Façade en noyer avec deux portes coulissantes en cannage, deux tiroirs et des étagères réglables.",
+   "specs": [
+    [
+     "Dimensions",
+     "160 × 40 × 60 cm"
+    ],
+    [
+     "Hauteur des pieds",
+     "25 cm"
+    ],
+    [
+     "Rangement",
+     "2 portes coulissantes en rotin, 2 tiroirs, étagères réglables"
+    ],
+    [
+     "Tiroirs (intérieur)",
+     "44 × 28 × 8 cm"
+    ],
+    [
+     "Finition",
+     "Effet noyer, pieds dorés"
+    ]
+   ],
+   "price": 239,
+   "badge": "Meuble haut",
+   "img": [
+    "tv-rotin-noyer-1.webp",
+    "tv-rotin-noyer-2.webp",
+    "tv-rotin-noyer-3.webp",
+    "tv-rotin-noyer-4.webp"
+   ]
+  },
+  {
+   "id": "buffet-arches",
+   "cat": "meuble-tv",
+   "tv": {
+    "w": 140,
+    "maxIn": 55
+   },
+   "name": "Meuble TV haut Arches crème",
+   "tag": "Des arches douces, de la hauteur et de la place.",
+   "desc": "Meuble haut de 84 cm, en crème avec des façades en arches et des pieds dorés. Il sert de meuble TV haut ou de buffet. Deux portes avec étagère réglable et trois tiroirs au centre.",
+   "specs": [
+    [
+     "Dimensions",
+     "140 × 40 × 84 cm"
+    ],
+    [
+     "Rangement",
+     "2 portes, 3 tiroirs, étagère réglable"
+    ],
+    [
+     "Tiroirs (intérieur)",
+     "39 × 33 × 13,5 cm"
+    ],
+    [
+     "Finition",
+     "Blanc crème, pieds dorés"
+    ]
+   ],
+   "price": 269,
+   "badge": "Meuble haut",
+   "img": [
+    "buffet-arches-1.webp",
+    "buffet-arches-2.webp",
+    "buffet-arches-3.webp",
+    "buffet-arches-4.webp"
+   ]
+  },
+  {
+   "id": "plante-figuier",
+   "cat": "deco",
+   "name": "Figuier lyre artificiel 150 cm",
+   "tag": "La plante star d’Instagram. Sans arrosage.",
+   "desc": "Figuier lyre artificiel de 150 cm avec 71 grandes feuilles réalistes et un tronc d’aspect naturel. Les branches se mettent en forme comme vous le souhaitez. Livré avec son pot. Pas d’arrosage, pas d’engrais, pas de taille.",
+   "specs": [
+    [
+     "Hauteur",
+     "150 cm"
+    ],
+    [
+     "Feuilles",
+     "71, en PEVA"
+    ],
+    [
+     "Pot",
+     "Inclus"
+    ],
+    [
+     "Entretien",
+     "Aucun"
+    ]
+   ],
+   "price": 109,
+   "badge": "Zéro entretien",
+   "img": [
+    "plante-figuier-1.webp",
+    "plante-figuier-2.webp",
+    "plante-figuier-3.webp"
+   ]
+  },
+  {
+   "id": "plante-monstera",
+   "cat": "deco",
+   "name": "Monstera artificielle 180 cm",
+   "tag": "Une vraie présence dans la pièce. Et elle ne fanera jamais.",
+   "desc": "Grande monstera artificielle de 180 cm aux feuilles découpées, avec des tiges réalistes. Livrée dans son pot lesté au ciment, recouvert de fausse mousse, pour bien tenir debout.",
+   "specs": [
+    [
+     "Hauteur",
+     "180 cm"
+    ],
+    [
+     "Pot",
+     "Inclus, lesté au ciment"
+    ],
+    [
+     "Entretien",
+     "Aucun"
+    ]
+   ],
+   "price": 109,
+   "badge": "Grande taille",
+   "img": [
+    "plante-monstera-1.webp",
+    "plante-monstera-2.webp",
+    "plante-monstera-3.webp",
+    "plante-monstera-4.webp"
+   ]
+  },
+  {
+   "id": "plante-olivier",
+   "cat": "deco",
+   "name": "Olivier artificiel 183 cm",
+   "tag": "Un air de Provence, même en plein hiver.",
+   "desc": "Olivier artificiel de 183 cm au tronc courbé et aux fines feuilles. Il apporte de la lumière et de la douceur au salon, à la salle à manger ou dans l’entrée. Livré avec son pot.",
+   "specs": [
+    [
+     "Hauteur",
+     "183 cm"
+    ],
+    [
+     "Tronc",
+     "Courbé, aspect naturel"
+    ],
+    [
+     "Pot",
+     "Inclus"
+    ],
+    [
+     "Entretien",
+     "Aucun"
+    ]
+   ],
+   "price": 89,
+   "badge": "Tendance",
+   "img": [
+    "plante-olivier-1.webp",
+    "plante-olivier-2.webp",
+    "plante-olivier-3.webp",
+    "plante-olivier-4.webp"
+   ]
+  },
+  {
+   "id": "plante-lavande-duo",
+   "cat": "deco",
+   "name": "Lot de 2 boules de lavande artificielles 60 cm",
+   "tag": "Une de chaque côté de la porte. Et l’entrée a de l’allure.",
+   "desc": "Deux topiaires boule en lavande artificielle de 60 cm, avec tronc et pot. Pour encadrer une porte d’entrée, une cheminée ou un meuble. Ils vont à l’intérieur comme à l’extérieur.",
+   "specs": [
+    [
+     "Hauteur",
+     "60 cm"
+    ],
+    [
+     "Quantité",
+     "2 plantes"
+    ],
+    [
+     "Pot",
+     "Inclus"
+    ],
+    [
+     "Usage",
+     "Intérieur et extérieur"
+    ]
+   ],
+   "price": 79,
+   "badge": "Lot de 2",
+   "img": [
+    "plante-lavande-duo-1.webp",
+    "plante-lavande-duo-2.webp"
+   ]
+  },
+  {
+   "id": "applique-globe",
+   "cat": "luminaire",
+   "name": "Applique murale globe en verre et laiton",
+   "tag": "Une boule de lumière douce de chaque côté du lit.",
+   "desc": "Applique murale avec un globe en verre laiteux de 15 cm sur une tige en laiton brossé. Une lumière douce et diffuse pour la chambre, le salon ou la salle de bain. Culot E27, ampoule non incluse.",
+   "specs": [
+    [
+     "Dimensions",
+     "Hauteur 35 cm, profondeur 19 cm"
+    ],
+    [
+     "Globe",
+     "Verre laiteux, Ø 15 cm"
+    ],
+    [
+     "Culot",
+     "E27, ampoule non incluse"
+    ],
+    [
+     "Finition",
+     "Laiton brossé"
+    ]
+   ],
+   "price": 49,
+   "badge": "Lumière douce",
+   "img": [
+    "applique-globe-1.webp",
+    "applique-globe-2.webp",
+    "applique-globe-3.webp",
+    "applique-globe-4.webp"
+   ]
+  },
+  {
+   "id": "lampe-verre-fume",
+   "cat": "luminaire",
+   "name": "Lampe à poser en verre fumé",
+   "tag": "Éteinte, un bel objet. Allumée, une lueur ambrée.",
+   "desc": "Petite lampe à poser en verre fumé double couche sur un socle noir. Allumée, elle diffuse une lumière d’ambiance chaude, parfaite sur une table de chevet ou un buffet. Interrupteur sur le câble, culot E27, ampoule non incluse.",
+   "specs": [
+    [
+     "Verre",
+     "Fumé, double couche"
+    ],
+    [
+     "Culot",
+     "E27, ampoule non incluse"
+    ],
+    [
+     "Interrupteur",
+     "Sur le câble"
+    ]
+   ],
+   "price": 79,
+   "badge": "Ambiance",
+   "img": [
+    "lampe-verre-fume-1.webp",
+    "lampe-verre-fume-2.webp",
+    "lampe-verre-fume-3.webp",
+    "lampe-verre-fume-4.webp"
+   ]
+  },
+  {
+   "id": "lit-led-140",
+   "cat": "lit",
+   "name": "Lit coffre LED 140 × 190 cm",
+   "tag": "Le rangement sous le lit, la lumière et la recharge du téléphone.",
+   "desc": "Lit double avec un grand coffre de rangement à vérin : le sommier se soulève et tout le dessous du lit sert de rangement. Tête de lit capitonnée avec étagère, ports USB et USB-C, et bandeau LED avec télécommande. Revêtement effet lin gris foncé, lattes en bois. Matelas non inclus.",
+   "specs": [
+    [
+     "Couchage",
+     "140 × 190 cm"
+    ],
+    [
+     "Dimensions",
+     "148,5 × 204 cm, tête de lit 117 cm"
+    ],
+    [
+     "Rangement",
+     "Coffre avec vérins"
+    ],
+    [
+     "Plus",
+     "LED avec télécommande, USB et USB-C, étagère"
+    ],
+    [
+     "Livraison",
+     "En 2 colis"
+    ],
+    [
+     "Matelas",
+     "Non inclus"
+    ]
+   ],
+   "price": 299,
+   "badge": "Coffre + LED",
+   "img": [
+    "lit-led-140-1.webp",
+    "lit-led-140-2.webp",
+    "lit-led-140-3.webp"
+   ]
+  },
+  {
+   "id": "canape-lit-duo",
+   "cat": "canape",
+   "name": "Canapé convertible 2 places avec lit gigogne",
+   "tag": "Un canapé le jour, un lit pour deux le soir.",
+   "desc": "Canapé 2 places 3 en 1 : position canapé, dossier inclinable sur 7 positions, et lit avec le couchage gigogne qui se tire en un geste. Deux coussins traversins et une poche latérale. Il supporte 240 kg.",
+   "specs": [
+    [
+     "Dimensions",
+     "137,5 × 80,5 × 84 cm"
+    ],
+    [
+     "Couchage déplié",
+     "176,5 × 118,5 cm"
+    ],
+    [
+     "Hauteur d’assise",
+     "42,5 cm"
+    ],
+    [
+     "Dossier",
+     "Réglable sur 7 positions"
+    ],
+    [
+     "Charge",
+     "240 kg"
+    ],
+    [
+     "Coloris",
+     "Gris"
+    ]
+   ],
+   "price": 569,
+   "badge": "Convertible",
+   "img": [
+    "canape-lit-duo-1.webp",
+    "canape-lit-duo-2.webp",
+    "canape-lit-duo-3.webp",
+    "canape-lit-duo-4.webp"
+   ]
+  },
+  {
+   "id": "table-extensible",
+   "cat": "table",
+   "name": "Table extensible 6 à 8 personnes",
+   "tag": "À six tous les jours, à huit le dimanche.",
+   "desc": "Table à manger rectangulaire effet bois naturel. Elle passe de 140 à 180 cm de long : six couverts au quotidien, huit quand la famille débarque. Plateau de 80 cm de large.",
+   "specs": [
+    [
+     "Dimensions",
+     "140 à 180 × 80 × 75 cm"
+    ],
+    [
+     "Places",
+     "6 à 8 personnes"
+    ],
+    [
+     "Charge",
+     "50 kg"
+    ],
+    [
+     "Finition",
+     "Effet bois naturel"
+    ]
+   ],
+   "price": 259,
+   "badge": "Extensible",
+   "img": [
+    "table-extensible-1.webp",
+    "table-extensible-2.webp",
+    "table-extensible-3.webp"
+   ]
+  },
+  {
+   "id": "etagere-5-niveaux",
+   "cat": "bibliotheque",
+   "name": "Étagère métal 5 niveaux 150 cm",
+   "tag": "Garage, cellier ou bureau : 650 kg de rangement.",
+   "desc": "Étagère de rangement en métal noir et panneaux effet bois, à 5 niveaux réglables tous les 5 cm. Elle porte 130 kg par niveau, 650 kg au total. Montage sans vis, et elle peut se diviser en deux étagères plus basses.",
+   "specs": [
+    [
+     "Dimensions",
+     "75 × 30 × 150 cm"
+    ],
+    [
+     "Charge",
+     "130 kg par niveau, 650 kg au total"
+    ],
+    [
+     "Niveaux",
+     "5, réglables"
+    ],
+    [
+     "Montage",
+     "Sans vis"
+    ],
+    [
+     "Plus",
+     "Peut se diviser en deux"
+    ]
+   ],
+   "price": 79,
+   "badge": "Ultra solide",
+   "img": [
+    "etagere-5-niveaux-1.webp",
+    "etagere-5-niveaux-2.webp",
+    "etagere-5-niveaux-3.webp"
+   ]
+  },
+  {
+   "id": "fauteuil-gamer",
+   "cat": "bureau",
+   "name": "Fauteuil gamer avec repose-pieds",
+   "tag": "Pour jouer, travailler, ou faire une sieste entre les deux.",
+   "desc": "Fauteuil de bureau et de jeu en noir avec appui-tête et coussin lombaire. Le dossier s’incline de 90 à 135° et le repose-pieds télescopique se déplie pour s’allonger. Accoudoirs rembourrés. Il supporte 150 kg.",
+   "specs": [
+    [
+     "Inclinaison",
+     "90 à 135°"
+    ],
+    [
+     "Repose-pieds",
+     "Télescopique"
+    ],
+    [
+     "Confort",
+     "Appui-tête et coussin lombaire"
+    ],
+    [
+     "Charge",
+     "150 kg"
+    ],
+    [
+     "Coloris",
+     "Noir"
+    ]
+   ],
+   "price": 189,
+   "badge": "Repose-pieds",
+   "img": [
+    "fauteuil-gamer-1.webp",
+    "fauteuil-gamer-2.webp",
+    "fauteuil-gamer-3.webp"
    ]
   }
  ],

@@ -208,7 +208,7 @@ for (const c of CATS) {
 
 /* --- Meuble TV recommandé sous chaque télévision (règle : seo/meubles-tv.js) --- */
 const MTV = require("./meubles-tv.js");
-const MEUBLES_TV = JSON.parse(fs.readFileSync(path.join(__dirname, "meubles.json"), "utf8")).items.filter((m) => m.tv && !m.draft);
+const MEUBLES_TV = JSON.parse(fs.readFileSync(path.join(__dirname, "meubles.json"), "utf8")).items.filter((m) => m.tv && !m.tv.angle && !m.draft); // meuble d’angle : pas de conseil par largeur
 const meubleBlock = (p) => { if (p.cat !== "tv") return ""; const list = MTV.forInch(MEUBLES_TV, p.inch).slice(0, 2); if (!list.length) return "";
   return `
 <section class="s w" id="meuble-tv"><div class="wrap"><h2>Le meuble TV qui va avec</h2><p class="mtv-lead">Choisi pour cet écran de ${MTV.tvWidth(p.inch)} cm de large : la télévision ne dépasse pas, et il reste de la place pour la box et la console.</p>
