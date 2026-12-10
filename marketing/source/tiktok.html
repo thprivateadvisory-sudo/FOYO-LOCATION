@@ -1,0 +1,196 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- 5 vidéos TikTok Foyo (1080 × 1920). Rendu : node render-tiktok.js <1-5> (voir LISEZMOI.md) -->
+<style>
+@font-face{font-family:"Sora";src:url(../../fonts/sora.woff2) format("woff2");font-weight:100 800}
+@font-face{font-family:"Jak";src:url(../../fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800}
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Jak",sans-serif;color:#101A2C}
+.it{position:absolute;will-change:transform,opacity}
+.full{inset:0}
+.img{overflow:hidden}.img img{width:100%;height:100%;object-fit:cover;display:block}
+.prod{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:44px;box-shadow:0 30px 70px rgba(16,26,44,.18);padding:30px}
+.prod img{max-width:100%;max-height:100%;object-fit:contain}
+.cap{left:60px;right:60px;text-align:center;font:800 92px/1.06 "Sora";letter-spacing:-3px}
+.cap.s{font-size:70px;letter-spacing:-2px}.cap.xs{font:700 50px/1.25 "Jak";letter-spacing:-.5px}
+.box{display:inline;background:#fff;color:#101A2C;padding:6px 22px;border-radius:18px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.38}
+.w{color:#fff}.b{color:#183BCC}.y{color:#FFC93C}.r{color:#D33A1C}
+.sticker{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#FFC93C;color:#101A2C;border-radius:50%;font:800 120px/1 "Sora";letter-spacing:-5px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.sticker small{font:800 34px "Jak";letter-spacing:0;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:16px;background:#fff;border-radius:999px;padding:20px 34px;font:800 44px "Jak";color:#101A2C;box-shadow:0 14px 36px rgba(16,26,44,.16);white-space:nowrap}
+.chip i{width:40px;height:40px;border-radius:50%;background:#0F7A55;display:inline-flex;align-items:center;justify-content:center;font-style:normal;color:#fff;font-size:26px}
+.strike{position:relative;display:inline-block}.strike:after{content:"";position:absolute;left:-10px;right:-10px;top:52%;height:12px;background:#D33A1C;border-radius:6px;transform-origin:left;transform:scaleX(var(--k,0))}
+.card{background:#fff;border-radius:48px;box-shadow:0 30px 80px rgba(16,26,44,.25);padding:56px 60px}
+.row{display:flex;justify-content:space-between;align-items:center;font:700 46px "Jak";padding:18px 0;border-bottom:3px dashed #DFE2E9}
+.row b{font:800 50px "Sora";letter-spacing:-1px}
+.l{position:absolute}
+</style></head><body><div id="st"></div>
+<script>
+const LAY={"letters":[[532,145,738,557],[723,252,1048,568],[1024,254,1358,647],[1314,249,1640,568]],"roof":[738,144,1038,279]};
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),prog=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3),eBack=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const IMG="../../img/",M=IMG+"meubles/";
+const CHK=`<i>✓</i>`;
+
+/* ---------- Carte de fin commune (3,4 s) ---------- */
+function endCard(t0,line){return [
+  {h:"",cls:"full",css:"background:#fff",a:t0,in:"wipe"},
+  {logo:1,a:t0+.15},
+  {h:`<div style="width:420px;height:10px;border-radius:5px;background:#183BCC;margin:auto"></div>`,css:"left:0;right:0;top:1000px",a:t0+.7,in:"grow"},
+  {h:line,cls:"cap xs",css:"top:1050px;color:#3C475C",a:t0+.8,in:"up"},
+  {h:`<span style="font:800 64px 'Sora';letter-spacing:-2px;color:#101A2C">chezfoyo.fr</span>`,cls:"cap",css:"top:1250px",a:t0+1.2,in:"pop"},
+  {h:`<span style="display:inline-block;background:#183BCC;color:#fff;font:800 50px 'Sora';letter-spacing:-1px;padding:26px 52px;border-radius:999px">Lien en bio ↓</span>`,cls:"cap",css:"top:1370px",a:t0+1.5,in:"pop",pulse:1},
+]}
+
+/* ---------- Les 5 vidéos ---------- */
+const V={
+/* 1 · POV déménagement : Pack Essentiel */
+1:{dur:16.4,items:[
+  {h:"",cls:"full",css:"background:#101A2C",a:0},
+  {h:`POV : tu récupères <span class="y">les clés</span>`,cls:"cap w",css:"top:560px",a:0,d:2.6,in:"pop"},
+  {h:`…et l'appart est <span class="r">VIDE</span> 😭`,cls:"cap w",css:"top:820px",a:.8,d:2.6,in:"pop"},
+  {h:`<span class="strike" data-k="2.9">Pas de frigo</span>`,cls:"cap s w",css:"top:520px",a:2.6,d:5,in:"left"},
+  {h:`<span class="strike" data-k="3.4">Pas de machine à laver</span>`,cls:"cap s w",css:"top:680px",a:3.1,d:5,in:"left"},
+  {h:`<span class="strike" data-k="3.9">Pas de plaques</span>`,cls:"cap s w",css:"top:840px",a:3.6,d:5,in:"left"},
+  {h:`<span class="strike" data-k="4.4">Pas de micro-ondes</span>`,cls:"cap s w",css:"top:1000px",a:4.1,d:5,in:"left"},
+  {h:"",cls:"full",css:"background:#E9EDFB",a:5,in:"wipe"},
+  {h:`<span class="box">Sauf si tu as commandé<br>chez <span class="b">Foyo</span></span>`,cls:"cap s",css:"top:200px",a:5.1,d:9.6,in:"pop"},
+  {h:`<img src="${IMG}fr1.jpg">`,cls:"prod",css:"left:70px;top:470px;width:450px;height:450px",a:5.6,d:9.6,in:"drop"},
+  {h:`<img src="${IMG}ll1.jpg">`,cls:"prod",css:"left:560px;top:470px;width:450px;height:450px",a:5.9,d:9.6,in:"drop"},
+  {h:`<img src="${IMG}pl1.jpg">`,cls:"prod",css:"left:70px;top:960px;width:450px;height:450px",a:6.2,d:9.6,in:"drop"},
+  {h:`<img src="${IMG}mo1.jpg">`,cls:"prod",css:"left:560px;top:960px;width:450px;height:450px",a:6.5,d:9.6,in:"drop"},
+  {h:`<span class="box" style="background:#183BCC;color:#fff">Livré la VEILLE de ton arrivée</span>`,cls:"cap s",css:"top:1450px;left:30px;right:30px",a:7.2,d:9.6,in:"stamp"},
+  {h:`(commande au moins 15 jours avant)`,cls:"cap xs",css:"top:1560px;font-size:36px;color:#5D6577",a:7.6,d:9.6,in:"fade"},
+  {h:"",cls:"full",css:"background:#183BCC",a:9.6,in:"wipe"},
+  {h:`Pack Essentiel`,cls:"cap w",css:"top:300px",a:9.8,d:13,in:"up"},
+  {h:`Frigo · Lave-linge · Plaque induction · Micro-ondes`,cls:"cap xs w",css:"top:420px;opacity:.85",a:10,d:13,in:"up"},
+  {h:`1 316 €<small>livraison comprise</small>`,cls:"sticker",css:"left:240px;top:620px;width:600px;height:600px",a:10.4,d:13,in:"stamp",rot:-6},
+  {h:`<span class="chip">${CHK}En 3 ou 4 fois</span>`,css:"left:0;right:0;text-align:center;top:1300px",a:11,d:13,in:"up"},
+  {h:`<span class="chip">${CHK}14 jours pour changer d'avis</span>`,css:"left:0;right:0;text-align:center;top:1430px",a:11.3,d:13,in:"up"},
+  ...endCard(13,"Équipé avant même d'arriver.<br>Livraison offerte · En 3 ou 4 fois"),
+]},
+
+/* 2 · Canapé livré en 3 à 7 jours */
+2:{dur:15.4,items:[
+  {h:"",cls:"full",css:"background:#F3F4F7",a:0},
+  {h:`Commander un canapé…`,cls:"cap",css:"top:520px",a:0,d:2.7,in:"pop"},
+  {h:`et attendre`,cls:"cap s",css:"top:760px;color:#5D6577",a:.6,d:2.7,in:"up"},
+  {h:``,cls:"cap",css:"top:860px;font-size:220px;letter-spacing:-10px;color:#D33A1C",a:.8,d:2.7,in:"pop",count:[1,90,.9,2.2," j"]},
+  {h:`(3 mois. Sérieux ?)`,cls:"cap xs",css:"top:1130px;color:#5D6577",a:2,d:2.7,in:"up"},
+  {h:"",cls:"full",css:"background:#101A2C",a:2.7,in:"wipe"},
+  {h:`NON.`,cls:"cap",css:"top:740px;font-size:260px;letter-spacing:-12px;color:#fff",a:2.8,d:3.9,in:"stamp"},
+  {h:`<img src="${M}canape-lin-pouf-2.webp">`,cls:"img full",a:3.9,d:9.5,in:"wipe",kb:[1.25,1.05,-60,0]},
+  {h:`<span class="box">Chez <span class="b">Foyo</span> : livré en<br><span class="b">3 à 7 jours</span></span>`,cls:"cap",css:"top:240px",a:4.3,d:9.5,in:"pop"},
+  {h:`<span class="chip">${CHK}Le pouf devient méridienne</span>`,css:"left:0;right:0;text-align:center;top:1360px",a:6,d:9.5,in:"up"},
+  {h:`<span class="chip">${CHK}210 cm, tissu aspect lin</span>`,css:"left:0;right:0;text-align:center;top:1490px",a:6.4,d:9.5,in:"up"},
+  {h:"",cls:"full",css:"background:#F3F4F7",a:9.5,in:"wipe"},
+  {h:`<img src="${M}canape-lin-pouf-1.webp">`,cls:"prod",css:"left:90px;top:330px;width:900px;height:700px",a:9.6,d:12,in:"drop"},
+  {h:`Canapé Lin 3 places + pouf`,cls:"cap s",css:"top:200px",a:9.7,d:12,in:"up"},
+  {h:`489 €<small>livraison offerte</small>`,cls:"sticker",css:"left:600px;top:880px;width:400px;height:400px;font-size:100px",a:10.1,d:12,in:"stamp",rot:8},
+  {h:`<span class="box" style="background:#183BCC;color:#fff">ou 4 × 122,25 € sans frais</span>`,cls:"cap s",css:"top:1350px",a:10.6,d:12,in:"pop"},
+  ...endCard(12,"Ton salon, la semaine prochaine.<br>Livraison offerte · En 3 ou 4 fois"),
+]},
+
+/* 3 · Lit Lin en 4 fois */
+3:{dur:15.4,items:[
+  {h:"",cls:"full",css:"background:#101A2C",a:0},
+  {h:`Ton matelas est encore <span class="y">par terre</span> ?`,cls:"cap w",css:"top:600px",a:0,d:2.8,in:"pop"},
+  {h:`On a la solution 👇`,cls:"cap s w",css:"top:960px",a:1.3,d:2.8,in:"up"},
+  {h:`<img src="${M}lit-lin-2.webp">`,cls:"img full",a:2.8,d:7.6,in:"wipe",kb:[1.05,1.25,0,40]},
+  {h:`<span class="box">Lit + tête de lit<br>+ sommier</span>`,cls:"cap",css:"top:250px",a:3.1,d:7.6,in:"pop"},
+  {h:`<span class="box" style="background:#FFC93C">Il ne manque que toi.</span>`,cls:"cap s",css:"top:1420px",a:5,d:7.6,in:"stamp"},
+  {h:"",cls:"full",css:"background:#183BCC",a:7.6,in:"wipe"},
+  {h:`Lit Lin 140 × 190`,cls:"cap s w",css:"top:330px",a:7.7,d:12,in:"up"},
+  {h:`4 × 67,25 €`,cls:"cap w",css:"top:520px;font-size:170px;letter-spacing:-8px",a:8,d:12,in:"stamp"},
+  {h:`sans frais avec Klarna ou Scalapay`,cls:"cap xs w",css:"top:740px;opacity:.85",a:8.4,d:12,in:"up"},
+  {h:`<img src="${M}lit-lin-1.webp">`,cls:"prod",css:"left:190px;top:880px;width:700px;height:520px",a:8.7,d:12,in:"drop"},
+  {h:`<span class="chip">${CHK}269 € · livraison offerte</span>`,css:"left:0;right:0;text-align:center;top:1460px",a:9.3,d:12,in:"up"},
+  {h:`<span class="chip">${CHK}Chez toi en 3 à 7 jours</span>`,css:"left:0;right:0;text-align:center;top:1590px",a:9.6,d:12,in:"up"},
+  ...endCard(12,"Un vrai lit, sans vider ton compte.<br>Paiement en 4 fois sous réserve d'acceptation"),
+]},
+
+/* 4 · Friteuse : 1 achetée = 1 offerte (Noël) */
+4:{dur:14.4,items:[
+  {h:"",cls:"full",css:"background:#D33A1C",a:0},
+  {h:`1 achetée`,cls:"cap w",css:"top:560px;font-size:150px;letter-spacing:-6px",a:0,d:3,in:"pop"},
+  {h:`=`,cls:"cap y",css:"top:740px;font-size:150px",a:.4,d:3,in:"pop"},
+  {h:`1 offerte 🎁`,cls:"cap w",css:"top:920px;font-size:150px;letter-spacing:-6px",a:.7,d:3,in:"pop"},
+  {h:`Oui, vraiment.`,cls:"cap s y",css:"top:1200px",a:1.8,d:3,in:"up"},
+  {h:"",cls:"full",css:"background:#fff",a:3,in:"wipe"},
+  {h:`<img src="${M}friteuse-8l-duo-1.webp">`,cls:"it img",css:"left:60px;top:560px;width:960px;height:960px;border-radius:44px",a:3.1,d:8.6,in:"drop",kb:[1,1.08,0,0]},
+  {h:`2 friteuses sans huile<br><span class="r">8 litres</span>`,cls:"cap",css:"top:230px",a:3.3,d:8.6,in:"pop"},
+  {h:`109 €<small>les deux !</small>`,cls:"sticker",css:"left:640px;top:1280px;width:380px;height:380px;font-size:104px",a:5,d:8.6,in:"stamp",rot:10},
+  {h:"",cls:"full",css:"background:#101A2C",a:8.6,in:"wipe"},
+  {h:`Une pour ta cuisine 🍗`,cls:"cap s w",css:"top:560px",a:8.8,d:11,in:"left"},
+  {h:`Une sous le sapin 🎄`,cls:"cap s w",css:"top:720px",a:9.4,d:11,in:"right"},
+  {h:`Le cadeau de Noël<br>est <span class="y">réglé.</span>`,cls:"cap w",css:"top:960px",a:10,d:11,in:"pop"},
+  ...endCard(11,"Livraison offerte · ou 4 × 27,25 €<br>Dans la limite des stocks"),
+]},
+
+/* 5 · Pack Salon Cosy */
+5:{dur:15.4,items:[
+  {h:"",cls:"full",css:"background:#F3F4F7",a:0},
+  {h:`Le salon complet<br>en <span class="b">1 commande</span>`,cls:"cap",css:"top:180px",a:0,d:9.2,in:"pop"},
+  {h:`<img src="${M}canape-lin-pouf-1.webp">`,cls:"prod",css:"left:70px;top:480px;width:600px;height:420px;padding:10px",a:.9,d:9.2,in:"right"},
+  {h:`<span class="chip">Canapé + pouf · 489 €</span>`,css:"left:420px;top:880px",a:1.3,d:9.2,in:"up"},
+  {h:`<img src="${M}table-basse-studio-1.webp">`,cls:"prod",css:"left:470px;top:1020px;width:540px;height:380px;padding:10px",a:2.1,d:9.2,in:"left"},
+  {h:`<span class="chip">Table basse · 159 €</span>`,css:"left:70px;top:1140px",a:2.5,d:9.2,in:"up"},
+  {h:`<img src="${M}tv-bali-1.webp">`,cls:"prod",css:"left:70px;top:1440px;width:560px;height:300px;padding:10px",a:3.3,d:9.2,in:"right"},
+  {h:`<span class="chip">Meuble TV · 169 €</span>`,css:"left:560px;top:1560px",a:3.7,d:9.2,in:"up"},
+  {h:"",cls:"full",css:"background:rgba(16,26,44,.82)",a:5,d:9.2,in:"fade"},
+  {h:`Séparément :`,cls:"cap s w",css:"top:640px",a:5.2,d:9.2,in:"up"},
+  {h:`<span class="strike" data-k="6.4">817 €</span>`,cls:"cap w",css:"top:760px;font-size:150px;letter-spacing:-6px;opacity:.8",a:5.5,d:9.2,in:"pop"},
+  {h:`En pack :`,cls:"cap s y",css:"top:1000px",a:6.6,d:9.2,in:"up"},
+  {h:`759 €`,cls:"cap y",css:"top:1100px;font-size:210px;letter-spacing:-9px",a:6.9,d:9.2,in:"stamp"},
+  {h:`<span class="chip" style="background:#0F7A55;color:#fff">−58 € d'économie</span>`,css:"left:0;right:0;text-align:center;top:1380px",a:7.5,d:9.2,in:"pop"},
+  {h:"",cls:"full",css:"background:#183BCC",a:9.2,in:"wipe"},
+  {h:`<img src="${M}pack-salon-cosy-1.webp">`,cls:"prod",css:"left:90px;top:360px;width:900px;height:640px",a:9.3,d:12,in:"drop"},
+  {h:`ou 4 × 189,75 €`,cls:"cap w",css:"top:1080px",a:9.8,d:12,in:"pop"},
+  {h:`sans frais · livraison offerte`,cls:"cap xs w",css:"top:1210px;opacity:.9",a:10.1,d:12,in:"up"},
+  {h:`TV et décoration non incluses`,cls:"cap xs w",css:"top:1560px;font-size:34px;opacity:.7",a:10.3,d:12,in:"fade"},
+  ...endCard(12,"3 meubles assortis, livrés en 3 à 7 jours.<br>Livraison offerte · En 3 ou 4 fois"),
+]},
+};
+
+/* ---------- Moteur ---------- */
+let CUR,ELS=[];
+function build(n){CUR=V[n];const st=document.getElementById("st");st.innerHTML="";ELS=[];
+  CUR.items.forEach((it,i)=>{const e=document.createElement("div");e.className="it "+(it.cls||"");e.style.cssText+=";"+(it.css||"");
+    if(it.logo){e.style.cssText="left:0;top:0;width:1080px;height:1920px";
+      LAY.letters.forEach((b,j)=>{const im=new Image();im.src="l"+j+".png";im.className="l";e.appendChild(im)});
+      const r=new Image();r.src="roof.png";r.className="l";e.appendChild(r)}
+    else e.innerHTML=it.h;
+    st.appendChild(e);ELS.push(e)});
+  return Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))).then(()=>document.fonts.ready);
+}
+function logo(e,t){const X0=LAY.letters[0][0],Y0=LAY.roof[1],X1=LAY.letters[3][2],Y1=LAY.letters[2][3],s=.6,W=(X1-X0)*s,H=(Y1-Y0)*s,ox=540-W/2,oy=830-H/2;
+  const P=b=>[ox+(b[0]-X0)*s,oy+(b[1]-Y0)*s,(b[2]-b[0])*s,(b[3]-b[1])*s];
+  [...e.children].forEach((im,j)=>{const b=j<4?LAY.letters[j]:LAY.roof,[x,y,w,h]=P(b);
+    const p=j<4?prog(t,j*.07,.45+j*.07):prog(t,.4,.8);
+    const dy=j<4?(1-eBack(p))*140:-300*(1-eBack(p));
+    im.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:${clamp(p*3)};transform:translateY(${dy}px)`})}
+function render(t){
+  CUR.items.forEach((it,i)=>{const e=ELS[i],a=it.a,d=it.d??1e9;
+    if(t<a||t>=d+.25){e.style.display="none";return}e.style.display="";
+    const p=prog(t,a,a+.42),q=prog(t,d,d+.25),eo=eOut(p),eb=eBack(p);
+    let tx=0,ty=0,sc=1,op=1,rot=it.rot||0,clip="";
+    switch(it.in){
+      case"pop":sc=.6+.4*eb;op=clamp(p*4);break;
+      case"up":ty=80*(1-eo);op=eo;break;
+      case"left":tx=-700*(1-eo);op=clamp(p*3);break;
+      case"right":tx=700*(1-eo);op=clamp(p*3);break;
+      case"drop":ty=-260*(1-eb);op=clamp(p*4);break;
+      case"stamp":sc=1+1.4*(1-eb);op=clamp(p*4);rot+=(1-eo)*-14;break;
+      case"fade":op=eo;break;
+      case"grow":e.style.transform=`scaleX(${eo})`;break;
+      case"wipe":clip=`inset(${(1-eOut(prog(t,a,a+.38)))*100}% 0 0 0)`;break;}
+    if(it.pulse){sc*=1+.05*Math.max(0,Math.sin((t-a-.4)*6))}
+    if(q>0){op*=1-q;sc*=1-.08*q}
+    if(it.in!=="grow")e.style.transform=`translate(${tx}px,${ty}px) rotate(${rot}deg) scale(${sc})`;
+    e.style.opacity=op;e.style.clipPath=clip;
+    if(it.kb){const k=prog(t,a,d),im=e.querySelector("img"),[s0,s1,x1,y1]=it.kb;im.style.transform=`scale(${s0+(s1-s0)*k}) translate(${x1*k}px,${y1*k}px)`}
+    if(it.count){const[c0,c1,ta,tb,suf]=it.count;const v=Math.round(c0+(c1-c0)*eOut(prog(t,ta,tb)));e.textContent=v+suf}
+    e.querySelectorAll(".strike").forEach(s=>s.style.setProperty("--k",eOut(prog(t,+s.dataset.k,+s.dataset.k+.3))));
+    if(it.logo)logo(e,t-a);
+  });
+}
+</script></body></html>
