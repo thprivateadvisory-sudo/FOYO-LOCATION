@@ -1,5 +1,6 @@
 {
  "cats": {
+  "offre": "Offre spéciale",
   "canape": "Canapés",
   "canape-angle": "Canapés d’angle",
   "fauteuil": "Fauteuils",
@@ -26,6 +27,55 @@
   "literie": "Matelas et literie"
  },
  "items": [
+  {
+   "id": "friteuse-8l-duo",
+   "cat": "offre",
+   "name": "Friteuse sans huile 8 L : 1 achetée = 1 offerte",
+   "tag": "Une pour vous, une à offrir.",
+   "desc": "Deux friteuses sans huile de 8 litres pour le prix d’une. 12 programmes, 1 700 W, écran tactile LCD et une fenêtre pour surveiller la cuisson sans ouvrir le panier. Sans BPA. Gardez-en une, offrez l’autre : un cadeau de Noël réglé.",
+   "specs": [
+    [
+     "Dans la commande",
+     "2 friteuses sans huile identiques"
+    ],
+    [
+     "Capacité",
+     "8 L"
+    ],
+    [
+     "Puissance",
+     "1 700 W"
+    ],
+    [
+     "Programmes",
+     "12"
+    ],
+    [
+     "Commandes",
+     "Écran tactile LCD"
+    ],
+    [
+     "Fenêtre de cuisson",
+     "Oui"
+    ],
+    [
+     "Matériaux",
+     "Sans BPA"
+    ],
+    [
+     "Dimensions",
+     "29 × 32 × 35 cm"
+    ]
+   ],
+   "price": 109,
+   "badge": "1 achetée = 1 offerte",
+   "kit": false,
+   "img": [
+    "friteuse-8l-duo-1.webp",
+    "friteuse-8l-duo-2.webp",
+    "friteuse-8l-duo-3.webp"
+   ]
+  },
   {
    "id": "tv-nara",
    "cat": "meuble-tv",

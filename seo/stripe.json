@@ -614,6 +614,11 @@
    "product": "prod_Vmh01nZMWSSnhe",
    "price": "price_1Ul7cuRmrarRZT7egRPKE6JA",
    "amount": 12900
+  },
+  "friteuse-8l-duo": {
+   "product": "prod_VmikEwskhA3Zi2",
+   "price": "price_1Ul9JFRmrarRZT7erUYjFmqu",
+   "amount": 10900
   }
  },
  "links": {
@@ -1271,6 +1276,11 @@
    "id": "plink_1Ul7cuRmrarRZT7esnAqjYkI",
    "url": "https://buy.stripe.com/eVqcN73UCfgwa36frjaVa33",
    "sig": "[2,\"price_1Ul7cuRmrarRZT7egRPKE6JA\"]"
+  },
+  "friteuse-8l-duo": {
+   "id": "plink_1Ul9JFRmrarRZT7eCw65YzD4",
+   "url": "https://buy.stripe.com/bJedRbgHo1pGb7a92VaVa34",
+   "sig": "[2,\"price_1Ul9JFRmrarRZT7erUYjFmqu\"]"
   }
  }
 }
