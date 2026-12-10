@@ -42,7 +42,9 @@
     x.onclick = function () { d.remove(); try { sessionStorage.setItem("fy-hint", "1"); } catch (e) {} };
     d.appendChild(x); setTimeout(function () { document.body.appendChild(d); }, 2500);
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { pose(); rappel(); }); else { pose(); rappel(); }
+  /* Pop-up de l'offre spéciale du moment (voir /offre.js) */
+  function offre() { var s = document.createElement("script"); s.src = "/offre.js"; s.defer = true; document.head.appendChild(s); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { pose(); rappel(); offre(); }); else { pose(); rappel(); offre(); }
 })();
 
 /* Étape « Identification » avant le paiement (comme sur les grands sites) :
