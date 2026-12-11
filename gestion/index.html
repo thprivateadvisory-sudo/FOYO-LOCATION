@@ -293,21 +293,21 @@ a{color:var(--blue)}
     $("detail").innerHTML = '<div class="nv"><h2>Clients inscrits</h2><button class="btn l" id="cl-csv" type="button">Exporter (CSV)</button></div><div id="cl-z"><div class="empty">Chargement…</div></div>';
     api("/admin/clients").then(function (j) { CL = j.clients; cSel = {}; dessineClients(); }).catch(function (e) { $("cl-z").innerHTML = '<div class="empty err">' + esc(e.message) + "</div>"; });
   }
-  var CF = [["offre", "15 € pas utilisés"], ["sans", "Jamais commandé"], ["acheteurs", "Ont commandé"], ["promo", "Acceptent les promos"], ["tous", "Tous"]];
+  var CF = [["offre", "15 € pas utilisés"], ["sans", "Jamais commandé"], ["acheteurs", "Ont commandé"], ["promo", "Joignables"], ["tous", "Tous"]];
   function filtreC(f) { return CL.filter(function (c) {
     if (f === "offre") return c.verifie && c.offre === "dispo";
     if (f === "sans") return c.verifie && !c.commandes.n;
     if (f === "acheteurs") return c.commandes.n > 0;
-    if (f === "promo") return c.news;
+    if (f === "promo") return c.joignable;
     return true; }); }
-  var joignable = function (c) { return c.verifie && c.news; };
+  var joignable = function (c) { return c.joignable; };
   function dessineClients() {
     garde();
     var n = function (f) { return filtreC(f).length; }, L = filtreC(cFiltre);
     var sel = CL.filter(function (c) { return cSel[c.email]; }).length;
     var der = function (c) { var p = c.promos[c.promos.length - 1]; return p ? " · relancé le " + jd(p.date) : ""; };
     $("cl-z").innerHTML =
-      '<div class="kp"><div><b>' + CL.filter(function (c) { return c.verifie; }).length + '</b><span>comptes vérifiés</span></div><div><b>' + n("promo") + '</b><span>acceptent les promos</span></div><div><b>' + n("offre") + '</b><span>15 € pas utilisés</span></div><div><b>' + n("acheteurs") + '</b><span>ont commandé</span></div></div>' +
+      '<div class="kp"><div><b>' + CL.filter(function (c) { return c.verifie; }).length + '</b><span>comptes vérifiés</span></div><div><b>' + n("promo") + '</b><span>joignables par e-mail</span></div><div><b>' + n("offre") + '</b><span>15 € pas utilisés</span></div><div><b>' + n("acheteurs") + '</b><span>ont commandé</span></div></div>' +
       '<div class="filters" id="cl-f">' + CF.map(function (f) { return '<button data-f="' + f[0] + '" class="' + (cFiltre === f[0] ? "on" : "") + '">' + f[1] + " (" + n(f[0]) + ")</button>"; }).join("") + "</div>" +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px"><span><a href="#" id="cl-all">Cocher ceux qu’on peut contacter</a> · <a href="#" id="cl-none">Tout décocher</a></span><b>' + sel + " sélectionné" + (sel > 1 ? "s" : "") + "</b></div>" +
       '<div class="cll">' + (L.length ? L.map(function (c) {
@@ -315,9 +315,10 @@ a{color:var(--blue)}
         return '<label class="cl' + (ok ? "" : " off") + '"><input type="checkbox" data-e="' + esc(c.email) + '"' + (cSel[c.email] ? " checked" : "") + (ok ? "" : " disabled") + '><span><b>' + esc([c.prenom, c.nom].filter(Boolean).join(" ") || "—") + '</b><br><span class="m">' + esc(c.email) + (c.ville ? " · " + esc(c.ville) : "") + " · inscrit le " + (c.cree ? jd(c.cree) : "?") + der(c) + "</span></span>" +
           '<span class="tg">' + (c.offre === "dispo" ? '<span class="tag t-dispo">15 € dispo</span>' : c.offre === "utilisee" ? '<span class="tag t-ok">15 € utilisés</span>' : "") +
           (c.commandes.n ? '<span class="tag t-cmd">' + c.commandes.n + " cmd · " + eur(c.commandes.total) + "</span>" : "") +
-          (!c.verifie ? '<span class="tag t-non">non vérifié</span>' : c.desabo ? '<span class="tag t-non">désinscrit</span>' : !c.news ? '<span class="tag t-non">refuse les promos</span>' : "") + "</span></label>";
+          (!c.verifie ? '<span class="tag t-non">non vérifié</span>' : c.desabo ? '<span class="tag t-non">désinscrit</span>' : !c.news && c.commandes.n ? '<span class="tag t-ok">déjà client</span>' : !c.news ? '<span class="tag t-non">n’a pas coché les promos</span>' : "") +
+          (c.verifie ? '<button type="button" class="tag cl-cs" data-e="' + esc(c.email) + '" data-v="' + (c.joignable ? "0" : "1") + '" style="border:1px solid var(--rule);background:#fff;cursor:pointer;font:inherit;font-size:12px;font-weight:700">' + (c.joignable ? "Retirer des promos" : "Ajouter aux promos") + "</button>" : "") + "</span></label>";
       }).join("") : '<div class="empty">Aucun client ici.</div>') + "</div>" +
-      '<div class="act"><h3>Envoyer un e-mail</h3><p style="color:var(--muted);font-size:13px;margin:0">Seuls les clients qui ont coché « Recevoir les bons plans Foyo » à l’inscription peuvent le recevoir (les autres sont grisés). Chaque e-mail contient un lien « Ne plus recevoir ces e-mails ».</p>' +
+      '<div class="act"><h3>Envoyer un e-mail</h3><p style="color:var(--muted);font-size:13px;margin:0">Peuvent le recevoir : les clients qui ont coché « Recevoir les bons plans Foyo », ceux qui ont déjà commandé, et ceux que vous avez ajoutés avec « Ajouter aux promos » (s’ils vous ont dit oui). Les autres sont grisés. Chaque e-mail contient un lien « Ne plus recevoir ces e-mails ».</p>' +
       '<label for="cl-mod">Modèle</label><select id="cl-mod"><option value="offre">Relance 15 € : « Vous attendez quoi pour commander ? »</option><optgroup label="Avec humour (15 € mis en avant s’ils ne sont pas utilisés, sinon livraison offerte)"><option value="confidences">Le service client se confie</option><option value="canape">Lettre de votre futur canapé</option><option value="entrepot">Rapport d’incident : l’entrepôt déborde</option><option value="livreur">Le livreur qui s’ennuie</option><option value="matelas">Le matelas jaloux</option></optgroup><option value="libre">Message libre (promo, nouveauté…)</option></select>' +
       '<div id="cl-libre" hidden><label for="cl-suj">Objet de l’e-mail</label><input id="cl-suj" maxlength="150" placeholder="{prenom}, -20 % sur les canapés ce week-end">' +
       '<label for="cl-tit">Grand titre (facultatif, sinon l’objet)</label><input id="cl-tit" maxlength="150">' +
@@ -329,6 +330,14 @@ a{color:var(--blue)}
       '<p class="msg" id="cl-r"></p></div>';
     Array.prototype.forEach.call($("cl-f").children, function (b) { b.onclick = function () { cFiltre = b.dataset.f; dessineClients(); }; });
     Array.prototype.forEach.call($("cl-z").querySelectorAll(".cll input"), function (x) { x.onchange = function () { cSel[x.dataset.e] = x.checked; dessineClients(); }; });
+    Array.prototype.forEach.call($("cl-z").querySelectorAll(".cl-cs"), function (x) { x.onclick = function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var oui = x.dataset.v === "1";
+      if (!confirm(oui ? "Le client " + x.dataset.e + " est d’accord pour recevoir les bons plans Foyo ?" : "Ne plus envoyer de promos à " + x.dataset.e + " ?")) return;
+      x.disabled = true;
+      api("/admin/client", { method: "POST", body: JSON.stringify({ email: x.dataset.e, promos: oui }) }).then(function () { return api("/admin/clients"); })
+        .then(function (k) { CL = k.clients; if (!oui) delete cSel[x.dataset.e]; dessineClients(); }).catch(function (er) { x.disabled = false; alert(er.message); });
+    }; });
     $("cl-all").onclick = function (e) { e.preventDefault(); L.forEach(function (c) { if (joignable(c)) cSel[c.email] = true; }); dessineClients(); };
     $("cl-none").onclick = function (e) { e.preventDefault(); cSel = {}; dessineClients(); };
     restaure();
@@ -357,8 +366,8 @@ a{color:var(--blue)}
   document.addEventListener("click", function (ev) {
     if (!ev.target || ev.target.id !== "cl-csv") return;
     var q = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
-    var lignes = [["Prénom", "Nom", "E-mail", "Téléphone", "Ville", "Inscrit le", "Vérifié", "Accepte les promos", "Offre 15 €", "Commandes", "Total dépensé (€)"]].concat(CL.map(function (c) {
-      return [c.prenom, c.nom, c.email, c.tel, c.ville, c.cree ? c.cree.slice(0, 10) : "", c.verifie ? "oui" : "non", c.news ? "oui" : "non", c.offre === "dispo" ? "pas utilisée" : c.offre === "utilisee" ? "utilisée" : "", c.commandes.n, (c.commandes.total / 100).toFixed(2).replace(".", ",")];
+    var lignes = [["Prénom", "Nom", "E-mail", "Téléphone", "Ville", "Inscrit le", "Vérifié", "Joignable (promos)", "Offre 15 €", "Commandes", "Total dépensé (€)"]].concat(CL.map(function (c) {
+      return [c.prenom, c.nom, c.email, c.tel, c.ville, c.cree ? c.cree.slice(0, 10) : "", c.verifie ? "oui" : "non", c.joignable ? "oui" : "non", c.offre === "dispo" ? "pas utilisée" : c.offre === "utilisee" ? "utilisée" : "", c.commandes.n, (c.commandes.total / 100).toFixed(2).replace(".", ",")];
     }));
     var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + lignes.map(function (l) { return l.map(q).join(";"); }).join("\r\n")], { type: "text/csv;charset=utf-8" }));
     a.download = "clients-foyo-" + new Date().toISOString().slice(0, 10) + ".csv"; a.click();
