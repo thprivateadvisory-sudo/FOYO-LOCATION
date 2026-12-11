@@ -82,7 +82,7 @@ async function commande(env, id) {
     prenom: (cd.name || nom).trim().split(/\s+/)[0] || "", nom, email: cd.email || "", tel: cd.phone || "",
     adresse: [ad.line1, ad.line2, [ad.postal_code, ad.city].filter(Boolean).join(" ")].filter(Boolean),
     articles, total: s.amount_total || 0, paiement: type === "klarna" ? "klarna" : type === "scalapay" ? "scalapay" : type === "card" ? "carte" : "",
-    facture: inv && (inv.hosted_invoice_url || inv.invoice_pdf) || "", meubles, livraison: meubles ? fenetreLivraison(quand) : null, dateSouhaitee: ds, site: s.metadata.site, paye: s.payment_status };
+    facture: inv && (inv.hosted_invoice_url || inv.invoice_pdf) || "", meubles, livraison: fenetreLivraison(quand), dateSouhaitee: ds, site: s.metadata.site, paye: s.payment_status };
 }
 async function envoie(env, cle, to, m) {
   const r = await fetch("https://api.resend.com/emails", { method: "POST",
@@ -134,6 +134,7 @@ async function admin(req, env, url) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(req, { error: "Adresse e-mail invalide." }, 400);
     if (email !== c.email) { c.email = email; await range(env, c); }
     if (!env.RESEND_API_KEY) return json(req, { error: "Envoi d’e-mails non configuré." }, 500);
+    if (!c.livraison) { c.livraison = fenetreLivraison(new Date(c.cree || Date.now())); await range(env, c); }
     c.suiviUrl = lienSuivi(c);
     await envoie(env, `foyo-renvoi-${c.numero}-${Date.now()}`, email, mailCommande(c, c.etape || "confirmee"));
     return json(req, { ok: true, envoye: true, email, commande: c });
@@ -167,7 +168,7 @@ async function admin(req, env, url) {
     let numero; do { numero = "FY-M" + hex(crypto.getRandomValues(new Uint8Array(4))).toUpperCase().slice(0, 7); } while (await R.lit(numero));
     let c = { numero, date: now.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }),
       prenom, nom: [prenom, nomFamille].filter(Boolean).join(" "), email, tel: t(b.tel, 30), adresse, articles,
-      total: articles.reduce((n, a) => n + a.prix * a.qte, 0), paiement, facture: "", meubles, livraison: meubles ? fenetreLivraison(now) : null,
+      total: articles.reduce((n, a) => n + a.prix * a.qte, 0), paiement, facture: "", meubles, livraison: fenetreLivraison(now),
       dateSouhaitee: t(b.dateSouhaitee, 40), site: "chezfoyo.fr", paye: paiement === "a-regler" ? "unpaid" : "paid", session: "manuelle", manuelle: true,
       token: jeton(), etape: "confirmee", historique: [{ etape: "confirmee", date: now.toISOString() }], cree: now.toISOString() };
     await range(env, c);
@@ -268,7 +269,7 @@ export default {
           billing_address_collection: "auto",
           custom_fields: [],
           invoice_creation: { enabled: true, invoice_data: { description: "Commande Foyo", footer: "Foyo · chezfoyo.fr · contact@chezfoyo.fr", metadata: { site: "chezfoyo.fr" } } },
-          custom_text: { submit: { message: meubles ? "Livraison offerte à domicile en 3 à 7 jours ouvrés en France métropolitaine, avec suivi par e-mail. Meuble livré en kit avec notice. Droit de rétractation de 14 jours." : `Livraison comprise à domicile en France métropolitaine, avec suivi : le numéro de suivi vous est envoyé par e-mail dès l’expédition. Droit de rétractation de 14 jours.` } },
+          custom_text: { submit: { message: meubles ? "Livraison offerte à domicile en 3 à 7 jours ouvrés en France métropolitaine, avec suivi par e-mail. Meuble livré en kit avec notice. Droit de rétractation de 14 jours." : "Livraison offerte à domicile en 3 à 7 jours ouvrés en France métropolitaine, avec suivi par e-mail. Droit de rétractation de 14 jours." } },
           payment_intent_data: { description: "Commande Foyo", metadata: meta },
           metadata: meta,
           ...(cpt ? { customer_email: cpt.u.email } : {}),
