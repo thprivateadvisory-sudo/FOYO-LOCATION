@@ -18,6 +18,7 @@
   }
   function buy(btn) {
     var id = btn.dataset.id, link = btn.dataset.link;
+    try { sessionStorage.removeItem("foyo_paye_panier"); } catch (e) {} /* achat direct : le panier reste tel quel */
     if (!(P.api && P.pk)) { if (link) location.href = link; else location.href = "mailto:contact@chezfoyo.fr?subject=" + encodeURIComponent("Commande : " + document.title.split(" : ")[0]); return; }
     box.hidden = false; document.body.style.overflow = "hidden";
     var stripeJs = load("https://js.stripe.com/v3/");
