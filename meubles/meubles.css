@@ -27,7 +27,7 @@
 @media (prefers-reduced-motion:reduce){.mb-tick div{animation:none}}
 /* Sections */
 .mb-s{padding:56px 0}
-.mb-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px;scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--cream);padding-top:8px}
+.mb-chips{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;padding-bottom:6px;margin-bottom:22px;scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--cream);padding-top:8px}
 .mb-chips::-webkit-scrollbar{display:none}
 .mb-chips button{flex:none;font:inherit;font-weight:700;font-size:15px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer}
 .mb-chips button small{opacity:.7;font-weight:600;margin-left:2px}
@@ -79,7 +79,7 @@
 @media (max-width:880px){.mb-gal{position:static}}
 .mb-main{position:relative;border-radius:26px;overflow:hidden;background:#F3EEE7;aspect-ratio:1}
 .mb-main img{width:100%;height:100%;object-fit:cover}
-.mb-thumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto}
+.mb-thumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto;overflow-y:hidden}
 .mb-thumbs button{flex:none;width:84px;height:84px;padding:0;border:3px solid transparent;border-radius:14px;overflow:hidden;cursor:pointer;background:#fff}
 .mb-thumbs button.on{border-color:var(--flame)}
 .mb-thumbs img{width:100%;height:100%;object-fit:cover}
