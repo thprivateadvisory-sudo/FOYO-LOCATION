@@ -886,6 +886,16 @@ ol.tl{list-style:none;margin:0;padding:0}
     </div>
   </section>
 
+  <!-- AVIS CLIENTS : publiés depuis /gestion/ (onglet Avis). Section cachée tant qu'aucun avis n'est publié. -->
+  <section class="s" id="avis" hidden>
+    <div class="wrap">
+      <div class="shead">
+        <h2>Ils ont reçu leur commande</h2>
+        <p id="avisMoy">Les avis de nos clients, laissés après la livraison.</p>
+      </div>
+      <div class="avis-g" id="avisG"></div>
+    </div>
+  </section>
   <!-- CONSEILLER -->
   <section class="s" id="conseiller">
     <div class="wrap adv">
@@ -933,16 +943,6 @@ ol.tl{list-style:none;margin:0;padding:0}
   </section>
 
   <!-- FAQ -->
-  <!-- AVIS CLIENTS : publiés depuis /gestion/ (onglet Avis). Section cachée tant qu'aucun avis n'est publié. -->
-  <section class="s" id="avis" hidden>
-    <div class="wrap">
-      <div class="shead">
-        <h2>Ils ont reçu leur commande</h2>
-        <p id="avisMoy">Les avis de nos clients, laissés après la livraison.</p>
-      </div>
-      <div class="avis-g" id="avisG"></div>
-    </div>
-  </section>
   <!-- CONFIANCE -->
   <section class="s" id="confiance">
     <div class="wrap">
@@ -1978,7 +1978,7 @@ var esc=function(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){r
 var et=function(n){return'<span class="avis-s" aria-label="'+n+' sur 5">'+"★".repeat(n)+"<i>"+"★".repeat(5-n)+"</i></span>"};
 fetch(api+"/avis/publics").then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.avis||!d.avis.length)return;
 document.getElementById("avisG").innerHTML=d.avis.slice(0,9).map(function(a){return'<figure class="avis-c">'+et(a.note)+(a.commentaire?"<blockquote>"+esc(a.commentaire)+"</blockquote>":"")+"<figcaption><b>"+esc(a.nom)+"</b>"+(a.ville?", "+esc(a.ville):"")+"<br>"+esc(a.produit)+" · "+new Date(a.date).toLocaleDateString("fr-FR",{month:"long",year:"numeric"})+"</figcaption></figure>"}).join("");
-document.getElementById("avisMoy").innerHTML='<span class="avis-m">'+et(Math.floor(d.moyenne))+" "+String(d.moyenne).replace(".",",")+"/5</span> · "+d.n+" avis de clients livrés.";
+document.getElementById("avisMoy").innerHTML='<span class="avis-m">'+et(Math.round(d.moyenne))+" "+String(d.moyenne).replace(".",",")+"/5</span> · "+d.n+" avis de clients livrés.";
 sec.hidden=false}).catch(function(){})})();
 </script>
 </body>

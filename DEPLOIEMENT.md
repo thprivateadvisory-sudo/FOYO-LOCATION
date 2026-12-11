@@ -19,8 +19,6 @@ Le site est publié par GitHub Pages à partir de la branche `main`. GitHub Page
    - quatre enregistrements **A** pour `@` vers `185.199.108.153`, `185.199.109.153`, `185.199.110.153` et `185.199.111.153`.
 3. Une fois le DNS pris en compte (de quelques minutes à 24 h), cochez **Enforce HTTPS** dans GitHub Pages.
 
-**Mettre le site en maintenance** : en haut de `verrou.js`, passez `var MAINTENANCE = false;` à `true`. Tous les visiteurs voient alors une page « Site en maintenance » avec l'adresse de contact. Vous entrez quand même sur le site avec le mot de passe, en cliquant sur « Accès équipe ». Remettez `false` quand vous avez fini : les visiteurs qui avaient laissé la page ouverte voient le site revenir tout seul en 30 secondes environ.
-
 ## Plus tard : activer le serveur (e-mails automatiques, suivi, espace de gestion)
 
 Le serveur est déjà écrit et testé, dans le dossier `api/`. Il lui faut un hébergement PHP, par exemple une offre d'hébergement web IONOS sur `api.chezfoyo.fr`, pendant que le site reste sur GitHub. Une fois en place, indiquez son adresse dans `CONFIG.API` (par exemple `https://api.chezfoyo.fr/api/`) : le site bascule automatiquement sur le parcours complet. La suite de ce guide décrit cette installation. Dans ce cas, `site_url` dans `config.php` doit rester l'adresse du site (`https://chezfoyo.fr`), et le serveur accepte les requêtes venant de cette adresse.

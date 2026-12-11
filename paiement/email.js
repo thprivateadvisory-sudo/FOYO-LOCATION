@@ -75,7 +75,7 @@ const TEXTES = {
     sous: "Votre colis a quitté l’entrepôt. Suivez-le en temps réel avec le numéro ci-dessous.",
     objet: `Votre commande ${c.numero} est en route 🚚` }),
   livree: (c) => ({ kick: "Bien arrivé ?", titre: `${c.prenom ? esc(c.prenom) + ", v" : "V"}otre commande<br>est livrée.`,
-    sous: c.meubles ? "On espère qu’elle vous plaît déjà. Un souci au montage, une pièce manquante ? Répondez à cet e-mail, on s’en occupe." : "On espère qu’elle vous plaît déjà. Le moindre souci ? Répondez à cet e-mail, on s’en occupe.",
+    sous: "On espère qu’elle vous plaît déjà. Un souci au montage, une pièce manquante ? Répondez à cet e-mail, on s’en occupe.",
     objet: `Votre commande ${c.numero} est livrée` }),
 };
 
