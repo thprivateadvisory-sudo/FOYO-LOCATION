@@ -15,6 +15,7 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 .top nav a{text-decoration:none;color:var(--ink-2)}.top nav a:hover{color:var(--blue)}
 .top nav a.cta{color:#fff;min-height:40px;padding:0 16px;font-size:14px}.top nav a.cta:hover{color:#fff}
 .top nav{align-items:center}
+.top nav a.cta{white-space:nowrap}
 @media (max-width:1060px){.top nav{gap:14px;font-size:14px}.top nav a:nth-child(n+4):not(.cta){display:none}}
 @media (max-width:640px){.top nav{gap:8px}.top nav a:not(.cta):not([href="/meubles/"]){display:none}
 .top nav a[href="/meubles/"]{background:#D33A1C;color:#fff;min-height:40px;padding:0 14px;border-radius:8px;display:inline-flex;align-items:center;font-size:14px}
@@ -140,3 +141,6 @@ tr.sep td{border-top:2px solid var(--rule)}
 @media (max-width:480px){.top nav a.cta{display:none}}
 @media (max-width:340px){.top .wrap{gap:6px}.top nav{gap:4px}.top nav a[href="/meubles/"]{padding:0 9px;font-size:13px}}
 html,body{overflow-x:clip}
+/* En-tête sur écrans moyens : bouton « Mon pack » plus court et compte en icône, pour que le menu tienne sur une ligne sans être coupé */
+@media (min-width:641px) and (max-width:1180px){.top nav a.cta[href="/#packs"]{font-size:0;padding:0 14px}.top nav a.cta[href="/#packs"]::after{content:"Mon pack";font-size:14px}}
+@media (min-width:641px){.top nav a.fy-acct .fy-txt,.top nav a.fy-acct .fy-pill{display:none!important}}
