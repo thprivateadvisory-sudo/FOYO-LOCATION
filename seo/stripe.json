@@ -789,6 +789,41 @@
    "product": "prod_VnB8wMEoZBsdjI",
    "price": "price_1UlambRmrarRZT7ebGY7jlYQ",
    "amount": 2900
+  },
+  "canape-lit-pliable": {
+   "product": "prod_VnCzlHrb0CLyCw",
+   "price": "price_1UlcZSRmrarRZT7e8iraYRrz",
+   "amount": 44900
+  },
+  "coiffeuse-lumineuse": {
+   "product": "prod_VnCzVKPPm8Ilxh",
+   "price": "price_1UlcZTRmrarRZT7e4utwNUdi",
+   "amount": 24900
+  },
+  "coiffeuse-7-tiroirs": {
+   "product": "prod_VnCzxJnftGEv2R",
+   "price": "price_1UlcZURmrarRZT7eg0rTJsIb",
+   "amount": 21900
+  },
+  "machine-multi-capsules": {
+   "product": "prod_VnCzLJjO7EhaN9",
+   "price": "price_1UlcZVRmrarRZT7eXZUPBbur",
+   "amount": 17900
+  },
+  "expresso-20-bars": {
+   "product": "prod_VnCzsSF5iA9cmk",
+   "price": "price_1UlcZWRmrarRZT7eB69uqYzj",
+   "amount": 16900
+  },
+  "mousseur-lait": {
+   "product": "prod_VnCzfq00Xmofld",
+   "price": "price_1UlcZXRmrarRZT7eS1PUELVz",
+   "amount": 5900
+  },
+  "tete-de-lit-rangement": {
+   "product": "prod_VnCz0tvUitOH9L",
+   "price": "price_1UlcZYRmrarRZT7eLUGH85yg",
+   "amount": 14900
   }
  },
  "links": {
@@ -1621,6 +1656,41 @@
    "id": "plink_1Ulan7RmrarRZT7e60wHzjqk",
    "url": "https://buy.stripe.com/bJe14pbn4gkA2AE6UNaVb0V",
    "sig": "[2,\"price_1UlambRmrarRZT7ebGY7jlYQ\",\"sans-kit\"]"
+  },
+  "canape-lit-pliable": {
+   "id": "plink_1UlcZSRmrarRZT7eGATF0z6T",
+   "url": "https://buy.stripe.com/14AdRb0Iqfgw0swa6ZaVb0W",
+   "sig": "[2,\"price_1UlcZSRmrarRZT7e8iraYRrz\",\"sans-kit\"]"
+  },
+  "coiffeuse-lumineuse": {
+   "id": "plink_1UlcZURmrarRZT7eb8eUj9K5",
+   "url": "https://buy.stripe.com/eVqfZj4YGecs5MQ6UNaVb0X",
+   "sig": "[2,\"price_1UlcZTRmrarRZT7e4utwNUdi\"]"
+  },
+  "coiffeuse-7-tiroirs": {
+   "id": "plink_1UlcZVRmrarRZT7e6b6GFohq",
+   "url": "https://buy.stripe.com/cNibJ30Iqb0g7UY5QJaVb0Y",
+   "sig": "[2,\"price_1UlcZURmrarRZT7eg0rTJsIb\"]"
+  },
+  "machine-multi-capsules": {
+   "id": "plink_1UlcZWRmrarRZT7eatod8nIg",
+   "url": "https://buy.stripe.com/dRmaEZ76O7O4a364MFaVb0Z",
+   "sig": "[2,\"price_1UlcZVRmrarRZT7eXZUPBbur\",\"sans-kit\"]"
+  },
+  "expresso-20-bars": {
+   "id": "plink_1UlcZXRmrarRZT7e5dil6AI2",
+   "url": "https://buy.stripe.com/5kQaEZ2Qy4BSdfigvnaVb10",
+   "sig": "[2,\"price_1UlcZWRmrarRZT7eB69uqYzj\",\"sans-kit\"]"
+  },
+  "mousseur-lait": {
+   "id": "plink_1UlcZYRmrarRZT7eCIABaCJX",
+   "url": "https://buy.stripe.com/6oU8wR2Qyc4kgru4MFaVb11",
+   "sig": "[2,\"price_1UlcZXRmrarRZT7eS1PUELVz\",\"sans-kit\"]"
+  },
+  "tete-de-lit-rangement": {
+   "id": "plink_1UlcZZRmrarRZT7eJLTY0vgz",
+   "url": "https://buy.stripe.com/bJeaEZ9eW7O43EIgvnaVb12",
+   "sig": "[2,\"price_1UlcZYRmrarRZT7eLUGH85yg\"]"
   }
  }
 }

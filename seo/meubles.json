@@ -3909,6 +3909,242 @@
     "sapin-220-1.webp",
     "sapin-220-2.webp"
    ]
+  },
+  {
+   "id": "canape-lit-pliable",
+   "cat": "canape",
+   "name": "Canapé-lit pliable 2 places en velours côtelé, sans montage",
+   "tag": "Canapé le jour, lit double le soir. Et zéro vis à serrer.",
+   "desc": "Canapé 2 places en mousse à mémoire de forme, recouvert de velours côtelé. Il se déplie en lit double et se module en plusieurs positions : canapé, chaise longue, lit. Livré compressé, il n’y a rien à monter. Idéal pour un salon, une chambre d’amis ou un studio.",
+   "specs": [
+    [
+     "Places",
+     "2 places, se déplie en lit double"
+    ],
+    [
+     "Garnissage",
+     "Mousse à mémoire de forme"
+    ],
+    [
+     "Revêtement",
+     "Velours côtelé gris anthracite"
+    ],
+    [
+     "Positions",
+     "Canapé, chaise longue, lit"
+    ],
+    [
+     "Montage",
+     "Aucun, livré compressé"
+    ]
+   ],
+   "price": 449,
+   "badge": "Sans montage",
+   "kit": false,
+   "img": [
+    "canape-lit-pliable-1.webp",
+    "canape-lit-pliable-2.webp",
+    "canape-lit-pliable-3.webp"
+   ]
+  },
+  {
+   "id": "coiffeuse-lumineuse",
+   "cat": "coiffeuse",
+   "name": "Coiffeuse lumineuse avec miroir LED, vitrines et tabouret",
+   "tag": "La lumière d’un studio de maquillage. Dans votre chambre.",
+   "desc": "Coiffeuse blanche avec miroir éclairé par LED (3 modes de lumière), un miroir grossissant 10x et une prise électrique intégrée. 3 tiroirs, 2 vitrines, des étagères de chaque côté du miroir et un tabouret coffre assorti.",
+   "specs": [
+    [
+     "Dimensions",
+     "113 × 40 × 140 cm"
+    ],
+    [
+     "Éclairage",
+     "LED, 3 modes"
+    ],
+    [
+     "Rangement",
+     "3 tiroirs, 2 vitrines, étagères"
+    ],
+    [
+     "Équipements",
+     "Miroir grossissant 10x, prise intégrée"
+    ],
+    [
+     "Tabouret",
+     "Inclus, avec rangement"
+    ]
+   ],
+   "price": 249,
+   "badge": "Miroir LED",
+   "img": [
+    "coiffeuse-lumineuse-1.webp",
+    "coiffeuse-lumineuse-2.webp",
+    "coiffeuse-lumineuse-3.webp"
+   ]
+  },
+  {
+   "id": "coiffeuse-7-tiroirs",
+   "cat": "coiffeuse",
+   "name": "Coiffeuse blanche 7 tiroirs avec grand miroir LED",
+   "tag": "Sept tiroirs. Enfin une place pour chaque pinceau.",
+   "desc": "Coiffeuse blanche épurée avec un grand miroir entouré d’ampoules LED. Lumière réglable en 3 températures (chaude, naturelle, froide) et en intensité. 7 tiroirs pour ranger maquillage et bijoux, et un grand plateau.",
+   "specs": [
+    [
+     "Rangement",
+     "7 tiroirs"
+    ],
+    [
+     "Miroir",
+     "Grand miroir à ampoules LED"
+    ],
+    [
+     "Éclairage",
+     "3 températures, intensité réglable"
+    ],
+    [
+     "Couleur",
+     "Blanc"
+    ]
+   ],
+   "price": 219,
+   "badge": "7 tiroirs",
+   "img": [
+    "coiffeuse-7-tiroirs-1.webp",
+    "coiffeuse-7-tiroirs-2.webp",
+    "coiffeuse-7-tiroirs-3.webp"
+   ]
+  },
+  {
+   "id": "machine-multi-capsules",
+   "cat": "cuisine",
+   "name": "Machine à café 5 en 1 multi-capsules, chaud et froid, 20 bars",
+   "tag": "Nespresso, Dolce Gusto, café moulu… Elle prend tout.",
+   "desc": "Machine expresso 20 bars compatible avec 5 systèmes grâce à ses adaptateurs : capsules Nespresso, capsules Dolce Gusto, café moulu, dosettes ESE et K-Cup. Café chaud ou café froid d’une seule touche, avec 7 niveaux de quantité d’eau.",
+   "specs": [
+    [
+     "Pression",
+     "20 bars"
+    ],
+    [
+     "Compatible",
+     "Nespresso, Dolce Gusto, café moulu, dosettes ESE, K-Cup"
+    ],
+    [
+     "Modes",
+     "Chaud et froid"
+    ],
+    [
+     "Quantité d’eau",
+     "7 niveaux"
+    ]
+   ],
+   "price": 179,
+   "badge": "5 en 1",
+   "kit": false,
+   "img": [
+    "machine-multi-capsules-1.webp",
+    "machine-multi-capsules-2.webp",
+    "machine-multi-capsules-3.webp"
+   ]
+  },
+  {
+   "id": "expresso-20-bars",
+   "cat": "cuisine",
+   "name": "Machine à expresso 20 bars avec buse vapeur",
+   "tag": "Le cappuccino du café d’en bas. Sans descendre.",
+   "desc": "Machine à expresso en inox pour café moulu, avec une pompe 20 bars et un manomètre. Sa buse vapeur orientable à 270° fait mousser le lait pour les cappuccinos et les lattes. Format compact, 15 cm de large seulement.",
+   "specs": [
+    [
+     "Pression",
+     "20 bars, avec manomètre"
+    ],
+    [
+     "Puissance",
+     "1 450 W"
+    ],
+    [
+     "Café",
+     "Moulu"
+    ],
+    [
+     "Lait",
+     "Buse vapeur orientable 270°"
+    ],
+    [
+     "Dimensions",
+     "15 × 31 × 31 cm"
+    ]
+   ],
+   "price": 169,
+   "badge": "20 bars",
+   "kit": false,
+   "img": [
+    "expresso-20-bars-1.webp",
+    "expresso-20-bars-2.webp",
+    "expresso-20-bars-3.webp"
+   ]
+  },
+  {
+   "id": "mousseur-lait",
+   "cat": "cuisine",
+   "name": "Mousseur à lait électrique 5 en 1, chaud et froid",
+   "tag": "Une mousse de barista, en appuyant sur un bouton.",
+   "desc": "Mousseur à lait automatique avec écran tactile : mousse épaisse, mousse légère, chocolat chaud, lait chaud et mousse froide. Température réglable. Pour les lattes, cappuccinos et chocolats chauds.",
+   "specs": [
+    [
+     "Programmes",
+     "5 : mousse épaisse, mousse légère, chocolat, lait chaud, mousse froide"
+    ],
+    [
+     "Commande",
+     "Écran tactile, température réglable"
+    ],
+    [
+     "Dimensions",
+     "Ø 10 cm, hauteur 22 cm"
+    ]
+   ],
+   "price": 59,
+   "badge": "Chaud et froid",
+   "kit": false,
+   "img": [
+    "mousseur-lait-1.webp",
+    "mousseur-lait-2.webp"
+   ]
+  },
+  {
+   "id": "tete-de-lit-rangement",
+   "cat": "lit",
+   "name": "Tête de lit avec rangements 140 cm, effet bois naturel",
+   "tag": "La table de chevet, mais derrière la tête.",
+   "desc": "Tête de lit sur pieds avec 4 compartiments ouverts pour poser livres, réveil et lampe. Effet bois naturel, pour un lit de 140 cm. Livrée avec un kit anti-basculement.",
+   "specs": [
+    [
+     "Dimensions",
+     "140 × 19 × 103,5 cm"
+    ],
+    [
+     "Rangement",
+     "4 compartiments ouverts"
+    ],
+    [
+     "Finition",
+     "Effet bois naturel"
+    ],
+    [
+     "Sécurité",
+     "Kit anti-basculement fourni"
+    ]
+   ],
+   "price": 149,
+   "badge": "Rangement",
+   "img": [
+    "tete-de-lit-rangement-1.webp",
+    "tete-de-lit-rangement-2.webp",
+    "tete-de-lit-rangement-3.webp",
+    "tete-de-lit-rangement-4.webp"
+   ]
   }
  ],
  "packs": [
