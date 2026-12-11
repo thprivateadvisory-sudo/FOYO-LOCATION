@@ -824,6 +824,11 @@
    "product": "prod_VnCz0tvUitOH9L",
    "price": "price_1UlcZYRmrarRZT7eLUGH85yg",
    "amount": 14900
+  },
+  "moulin-cafe": {
+   "product": "prod_VnD49MOZbUPYlh",
+   "price": "price_1UlceeRmrarRZT7eb0ShiUK9",
+   "amount": 11900
   }
  },
  "links": {
@@ -1691,6 +1696,11 @@
    "id": "plink_1UlcZZRmrarRZT7eJLTY0vgz",
    "url": "https://buy.stripe.com/bJeaEZ9eW7O43EIgvnaVb12",
    "sig": "[2,\"price_1UlcZYRmrarRZT7eLUGH85yg\"]"
+  },
+  "moulin-cafe": {
+   "id": "plink_1UlcefRmrarRZT7e3TNPYodJ",
+   "url": "https://buy.stripe.com/dRm6oJgHo6K0fnq3IBaVb13",
+   "sig": "[2,\"price_1UlceeRmrarRZT7eb0ShiUK9\",\"sans-kit\"]"
   }
  }
 }

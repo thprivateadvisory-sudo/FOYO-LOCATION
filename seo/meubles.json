@@ -4145,6 +4145,44 @@
     "tete-de-lit-rangement-3.webp",
     "tete-de-lit-rangement-4.webp"
    ]
+  },
+  {
+   "id": "moulin-cafe",
+   "cat": "cuisine",
+   "name": "Moulin à café électrique à meules coniques, 48 réglages",
+   "tag": "Le café moulu à la minute. Le parfum, c’est cadeau.",
+   "desc": "Moulin à café électrique à meules coniques, avec 48 réglages de mouture : de la cafetière à piston à l’expresso. Écran tactile pour moudre au nombre de tasses (2 à 12) ou à la seconde (1 à 40 s). Récipient de 58 mm qui se vide directement dans un porte-filtre, support de porte-filtre amovible et brosse fournis.",
+   "specs": [
+    [
+     "Mouture",
+     "Meules coniques, 48 réglages"
+    ],
+    [
+     "Programmes",
+     "2 à 12 tasses ou 1 à 40 secondes"
+    ],
+    [
+     "Commande",
+     "Écran tactile"
+    ],
+    [
+     "Accessoires",
+     "Support porte-filtre amovible, brosse, récipient 58 mm"
+    ],
+    [
+     "Dimensions",
+     "13 × 19 × 39 cm"
+    ]
+   ],
+   "price": 119,
+   "badge": "48 réglages",
+   "kit": false,
+   "img": [
+    "moulin-cafe-1.webp",
+    "moulin-cafe-2.webp",
+    "moulin-cafe-3.webp",
+    "moulin-cafe-4.webp"
+   ]
   }
  ],
  "packs": [
