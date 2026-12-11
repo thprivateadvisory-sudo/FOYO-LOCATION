@@ -202,11 +202,16 @@ async function admin(req, env, url) {
   }
   /* Avis clients : liste complète, publication sur le site */
   if (req.method === "GET" && url.pathname === "/admin/avis") {
+    await importeAvis(R);
     const L = (await R.listePrefixe("avis:")).sort((a, b) => String(b.date).localeCompare(String(a.date)));
     return json(req, { avis: L });
   }
   if (req.method === "POST" && url.pathname === "/admin/avis") {
     const b = await req.json().catch(() => ({}));
+    if (b.action === "ajouter") {
+      const r = avisHorsSite(b); if (r.error) return json(req, r, 400);
+      await R.ecrire("avis:" + r.numero, r); return json(req, { ok: true, avis: r });
+    }
     const k = "avis:" + String(b.numero || ""), a = await R.lire(k);
     if (!a) return json(req, { error: "Avis introuvable." }, 404);
     if (b.action === "supprimer") { await R.effacer(k); return json(req, { ok: true, supprime: true }); }
@@ -227,9 +232,31 @@ async function suiviPublic(req, env, url) {
 }
 
 /* ---------- Avis clients (lien de l'e-mail « Livrée ») ---------- */
+/* Avis d'un client qui a commandé sans passer par le site (saisi depuis la gestion) : publié tout de suite */
+function avisHorsSite(b) {
+  const note = Math.round(Number(b.note)), nom = String(b.nom || "").replace(/\s+/g, " ").trim().slice(0, 60);
+  if (!nom) return { error: "Indiquez le prénom du client (ex. : Julie S.)." };
+  if (!(note >= 1 && note <= 5)) return { error: "Choisissez une note de 1 à 5 étoiles." };
+  const d = b.date ? new Date(b.date) : new Date();
+  return { numero: String(b.numero || "M-" + Date.now().toString(36).toUpperCase()), nom, ville: String(b.ville || "").trim().slice(0, 60), note,
+    commentaire: String(b.commentaire || "").replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim().slice(0, 1000),
+    produit: String(b.produit || "").trim().slice(0, 200), date: (isNaN(d) ? new Date() : d).toISOString(), statut: "publie", horsSite: true };
+}
+/* Avis reçus hors site, importés une seule fois (supprimables ensuite depuis la gestion) */
+const AVIS_IMPORT = [
+  { numero: "M-JULIE-S-202612", nom: "Julie S.", ville: "Bordeaux", note: 5, commentaire: "Excellent, assez rapide, belle découverte ce site !",
+    produit: "Oreiller cervical ergonomique papillon à mémoire de forme", date: "2026-12-11T12:00:00Z" },
+];
+async function importeAvis(R) {
+  for (const x of AVIS_IMPORT) {
+    if (await R.lire("import:" + x.numero)) continue;
+    await R.ecrire("avis:" + x.numero, avisHorsSite(x)); await R.ecrire("import:" + x.numero, 1);
+  }
+}
 async function avis(req, env, url) {
   const R = registre(env); if (!R) return json(req, { error: "Service indisponible." }, 500);
   if (req.method === "GET" && url.pathname === "/avis/publics") {
+    await importeAvis(R);
     const L = (await R.listePrefixe("avis:")).filter((a) => a.statut === "publie").sort((a, b) => String(b.date).localeCompare(String(a.date)))
       .map((a) => ({ nom: a.nom, ville: a.ville, note: a.note, commentaire: a.commentaire, produit: a.produit, date: a.date }));
     const n = L.length, moyenne = n ? Math.round(L.reduce((t, a) => t + a.note, 0) / n * 10) / 10 : 0;
