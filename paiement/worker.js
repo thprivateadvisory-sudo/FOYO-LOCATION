@@ -15,11 +15,14 @@
                  (en-tête Authorization: Bearer ADMIN_TOKEN, page /gestion/)  ->  met à jour l'étape et prévient le client
             GET  /avis?c=FY-…&t=…, POST /avis {c, t, note, commentaire}  ->  avis du client (lien de l'e-mail « Livrée », page /avis/)
             GET  /avis/publics                         ->  avis publiés depuis la gestion (affichés sur le site)
+            GET  /admin/clients, POST /admin/promo {modele: offre | libre, emails, sujet, titre, message, bouton, lien, test}
+                 ->  comptes inscrits et e-mails promotionnels (seulement aux clients qui ont accepté les bons plans)
+            GET|POST /desabo?e=…&t=…                   ->  lien « Ne plus recevoir ces e-mails » des e-mails promotionnels
    Commandes stockées dans un Durable Object « Registre » (binding REGISTRE, une seule instance, toujours à jour).
    E-mails (paiement/email.js) envoyés avec Resend : secrets RESEND_API_KEY et STRIPE_WEBHOOK_SECRET.
    Expéditeur commande@chezfoyo.fr (domaine chezfoyo.fr vérifié dans Resend), réponses vers contact@chezfoyo.fr. */
 import { DurableObject } from "cloudflare:workers";
-import { mailCommande, mailBoutique, fenetreLivraison, ETAPES } from "./email.js";
+import { mailCommande, mailBoutique, fenetreLivraison, ETAPES, mailRelanceOffre, mailPromo } from "./email.js";
 import { compte, session as sessionCompte, OFFRE } from "./compte.js";
 
 /* Registre des commandes : stockage cohérent (une écriture est lue tout de suite) */
@@ -33,6 +36,19 @@ export class Registre extends DurableObject {
   async commandesDe(email) { const m = await this.ctx.storage.list({ prefix: "cmd:" }), e = String(email).toLowerCase();
     return [...m.values()].filter((c) => String(c.email || "").toLowerCase() === e).sort((a, b) => String(b.cree).localeCompare(String(a.cree))); }
   async listePrefixe(p) { return [...(await this.ctx.storage.list({ prefix: p })).values()]; }
+  /* Comptes clients avec leurs commandes (nombre, montant), pour la gestion */
+  async clients() {
+    const cmd = [...(await this.ctx.storage.list({ prefix: "cmd:" })).values()], par = {};
+    for (const c of cmd) { const e = String(c.email || "").toLowerCase(); if (!e || c.session === "demo") continue;
+      const p = par[e] || (par[e] = { n: 0, total: 0, derniere: "" }); p.n++; p.total += c.total || 0; if (String(c.cree) > p.derniere) p.derniere = c.cree; }
+    return [...(await this.ctx.storage.list({ prefix: "u:" })).values()].map((u) => ({ email: u.email, prenom: u.prenom || "", nom: u.nom || "", tel: u.tel || "",
+      ville: (u.adresse && u.adresse.ville) || "", cree: u.cree, verifie: !!u.verifie, news: !!u.news && !u.desabo, desabo: u.desabo || null,
+      offre: u.offre ? (u.offre.utilisee ? "utilisee" : "dispo") : "aucune", promos: u.promos || [], commandes: par[u.email] || { n: 0, total: 0, derniere: "" } }));
+  }
+  async marquePromo(emails, info) { for (const e of emails) { const u = await this.ctx.storage.get("u:" + e); if (!u) continue;
+    u.promos = [...(u.promos || []), info].slice(-20); await this.ctx.storage.put("u:" + e, u); } }
+  async desabonne(email) { const u = await this.ctx.storage.get("u:" + email); if (!u) return false;
+    u.news = false; u.desabo = new Date().toISOString(); await this.ctx.storage.put("u:" + email, u); return true; }
   async liste() { const m = await this.ctx.storage.list({ prefix: "cmd:" });
     return [...m.values()].map((c) => ({ numero: c.numero, cree: c.cree, etape: c.etape, nom: c.nom, total: c.total, n: c.articles.length })); }
 }
@@ -97,6 +113,35 @@ async function envoie(env, cle, to, m) {
     body: JSON.stringify({ from: env.MAIL_FROM || EXPEDITEUR, to: [to], reply_to: REPONSE, subject: m.subject, html: m.html, text: m.text }) });
   if (!r.ok) throw new Error("Resend " + r.status + " " + (await r.text()).slice(0, 200));
 }
+/* Envoi groupé (API batch de Resend, 100 e-mails par appel), avec le lien de désinscription en un clic */
+async function envoieLot(env, cle, lot) {
+  for (let i = 0; i < lot.length; i += 100) {
+    const r = await fetch("https://api.resend.com/emails/batch", { method: "POST",
+      headers: { Authorization: "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json", "Idempotency-Key": cle + "-" + i },
+      body: JSON.stringify(lot.slice(i, i + 100).map(({ to, m, desabo }) => ({ from: env.MAIL_FROM || EXPEDITEUR, to: [to], reply_to: REPONSE, subject: m.subject, html: m.html, text: m.text,
+        headers: { "List-Unsubscribe": `<${desabo}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } }))) });
+    if (!r.ok) throw new Error("Resend " + r.status + " " + (await r.text()).slice(0, 200));
+  }
+}
+/* Lien de désinscription : signé (HMAC), il ne marche que pour l'adresse à laquelle il a été envoyé */
+async function jetonDesabo(env, email) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode("desabo:" + (env.DESABO_SECRET || env.ADMIN_TOKEN || "")), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(String(email).toLowerCase()))).slice(0, 32);
+}
+const lienDesabo = async (env, origine, email) => `${origine}/desabo?e=${encodeURIComponent(email)}&t=${await jetonDesabo(env, email)}`;
+async function desabo(req, env, url) {
+  const e = String(url.searchParams.get("e") || "").trim().toLowerCase(), t = url.searchParams.get("t") || "";
+  const ok = e && env.REGISTRE && egal(t, await jetonDesabo(env, e)) && await registre(env).desabonne(e);
+  if (req.method === "POST") return new Response(ok ? "ok" : "lien invalide", { status: ok ? 200 : 400 });
+  const page = (titre, texte) => new Response(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${titre} | Foyo</title></head>
+<body style="margin:0;background:#F3F4F7;font:500 16px/1.5 Helvetica,Arial,sans-serif;color:#101A2C"><div style="max-width:460px;margin:12vh auto;background:#fff;border:1px solid #DFE2E9;border-radius:18px;padding:30px 26px;text-align:center">
+<img src="${SITE}/img/logo-foyo.png" alt="Foyo" width="80" style="width:80px;height:auto"><h1 style="font-size:22px;margin:18px 0 8px">${titre}</h1><p style="color:#3C475C;margin:0 0 20px">${texte}</p>
+<a href="${SITE}/" style="display:inline-block;background:#183BCC;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 22px">Retour sur chezfoyo.fr</a></div></body></html>`,
+    { status: ok ? 200 : 400, headers: { "Content-Type": "text/html; charset=utf-8" } });
+  return ok ? page("C’est noté.", "Vous ne recevrez plus nos bons plans par e-mail. Les e-mails liés à vos commandes (confirmation, suivi) continuent d’arriver normalement.")
+    : page("Lien invalide", "Ce lien de désinscription ne fonctionne pas. Écrivez-nous à contact@chezfoyo.fr, on vous retire de la liste tout de suite.");
+}
+
 /* ---------- Commandes : stockage, suivi client, gestion ---------- */
 const jeton = () => hex(crypto.getRandomValues(new Uint8Array(12)));
 const lienSuivi = (c) => `${SITE}/suivi/?c=${encodeURIComponent(c.numero)}&t=${c.token}`;
@@ -222,6 +267,45 @@ async function admin(req, env, url) {
     if (b.action !== "publier" && b.action !== "masquer") return json(req, { error: "Action inconnue." }, 400);
     a.statut = b.action === "publier" ? "publie" : "masque"; await R.ecrire(k, a);
     return json(req, { ok: true, avis: a });
+  }
+  /* Clients inscrits (comptes) */
+  if (req.method === "GET" && url.pathname === "/admin/clients") {
+    const L = (await R.clients()).sort((a, b) => String(b.cree).localeCompare(String(a.cree)));
+    return json(req, { clients: L, envoi: !!env.RESEND_API_KEY });
+  }
+  /* E-mail promotionnel : modèle « offre » (15 € non utilisés) ou message libre. Seuls les comptes vérifiés qui ont accepté les bons plans le reçoivent. */
+  if (req.method === "POST" && url.pathname === "/admin/promo") {
+    const b = await req.json().catch(() => ({}));
+    if (!env.RESEND_API_KEY) return json(req, { error: "Envoi d’e-mails non configuré (RESEND_API_KEY)." }, 500);
+    const t = (x, n) => String(x == null ? "" : x).replace(/\r/g, "").trim().slice(0, n);
+    const modele = b.modele === "libre" ? "libre" : "offre";
+    const libre = { sujet: t(b.sujet, 150), titre: t(b.titre, 150), message: t(b.message, 5000), bouton: t(b.bouton, 40), lien: t(b.lien, 300) };
+    if (modele === "libre" && (!libre.sujet || !libre.message)) return json(req, { error: "Écrivez au moins l’objet et le message." }, 400);
+    const fait = (prenom, desabo) => modele === "offre" ? mailRelanceOffre(prenom, desabo) : mailPromo({ ...libre, prenom }, desabo);
+    const origine = url.origin;
+    if (b.test) { /* aperçu envoyé à la boutique */
+      const to = env.MAIL_ADMIN || BOUTIQUE, m = fait(t(b.prenomTest, 40) || "Camille", await lienDesabo(env, origine, "test@chezfoyo.fr"));
+      await envoie(env, "foyo-promo-test-" + Date.now(), to, { ...m, subject: "[TEST] " + m.subject }); return json(req, { ok: true, test: true, to });
+    }
+    const voulus = new Set((Array.isArray(b.emails) ? b.emails : []).map((e) => String(e).trim().toLowerCase()));
+    if (!voulus.size) return json(req, { error: "Sélectionnez au moins un client." }, 400);
+    const tous = await R.clients(), lot = [], ecartes = [];
+    for (const c of tous) {
+      if (!voulus.has(c.email)) continue;
+      if (!c.verifie) { ecartes.push({ email: c.email, raison: "adresse non vérifiée" }); continue; }
+      if (!c.news) { ecartes.push({ email: c.email, raison: c.desabo ? "désinscrit" : "n’a pas accepté les bons plans" }); continue; }
+      if (modele === "offre" && c.offre !== "dispo") { ecartes.push({ email: c.email, raison: "15 € déjà utilisés" }); continue; }
+      const recent = c.promos.filter((p) => p.modele === modele && Date.now() - new Date(p.date) < 7 * 86400000).length;
+      if (recent && !b.forcer) { ecartes.push({ email: c.email, raison: "déjà relancé il y a moins de 7 jours" }); continue; }
+      const d = await lienDesabo(env, origine, c.email);
+      lot.push({ to: c.email, desabo: d, m: fait(c.prenom, d) });
+    }
+    if (lot.length) {
+      const id = Date.now().toString(36);
+      await envoieLot(env, "foyo-promo-" + id, lot);
+      await R.marquePromo(lot.map((x) => x.to), { date: new Date().toISOString(), modele, sujet: lot[0].m.subject.slice(0, 150) });
+    }
+    return json(req, { ok: true, envoyes: lot.length, ecartes });
   }
   if (req.method === "DELETE" && url.pathname === "/admin/commande") {
     await R.efface(url.searchParams.get("c") || ""); return json(req, { ok: true });
@@ -362,6 +446,9 @@ export default {
       try { return await admin(req, env, url); } catch (e) { console.log("Admin :", e.message); return json(req, { error: "Erreur : " + e.message }, 500); }
     }
     if (req.method === "GET" && url.pathname === "/suivi") return suiviPublic(req, env, url);
+    if (url.pathname === "/desabo" && (req.method === "GET" || req.method === "POST")) {
+      try { return await desabo(req, env, url); } catch (e) { console.log("Désabonnement :", e.message); return new Response("Erreur", { status: 500 }); }
+    }
     if (req.method === "GET" && url.pathname.startsWith("/avis/photo/")) {
       try { return await servirPhoto(env, url); } catch (e) { console.log("Photo :", e.message); return new Response("Erreur", { status: 500 }); }
     }

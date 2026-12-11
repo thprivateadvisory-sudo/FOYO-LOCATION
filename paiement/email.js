@@ -46,7 +46,7 @@ const ligneArticle = (a) => `<tr>
 const btn = (href, label, bg = C.blue) => `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="${bg}" style="border-radius:999px">
   <a href="${esc(href)}" style="display:inline-block;padding:14px 26px;font:700 15px/20px ${BODY};color:${C.white};text-decoration:none;border-radius:999px">${label}</a></td></tr></table>`;
 
-const coque = (pre_, corps) => `<!DOCTYPE html><html lang="fr" xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="utf-8">
+const coque = (pre_, corps, pied = "Vous recevez cet e-mail suite à votre commande sur chezfoyo.fr.") => `<!DOCTYPE html><html lang="fr" xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light">
 <title>Foyo</title>
 <style>@font-face{font-family:"Sora";src:url(${SITE}/fonts/sora.woff2) format("woff2");font-weight:100 800}
@@ -60,7 +60,7 @@ body{margin:0;padding:0;background:${C.paper}} a{color:${C.blue}} img{border:0;o
 ${corps}
 <tr><td class="pad" style="padding:26px 32px 8px;font:500 12px/19px ${BODY};color:${C.muted};text-align:center">
 Foyo · <a href="${SITE}/" style="color:${C.muted}">chezfoyo.fr</a> · <a href="mailto:contact@chezfoyo.fr" style="color:${C.muted}">contact@chezfoyo.fr</a><br>
-Vous recevez cet e-mail suite à votre commande sur chezfoyo.fr.</td></tr>
+${pied}</td></tr>
 </table></td></tr></table></body></html>`;
 
 /* Textes propres à chaque étape. c.suivi = { transporteur, numero, lien } (étape « expediee ») */
@@ -198,13 +198,13 @@ export function mailBoutique(c) {
 }
 
 /* ---------- E-mails du compte client ---------- */
-const simple = ({ pretexte, kick, titre, sous, contenu = "", bouton, lien, apres = "" }) => coque(pretexte, `
+const simple = ({ pretexte, kick, titre, sous, contenu = "", bouton, lien, apres = "", pied }) => coque(pretexte, `
 <tr><td bgcolor="${C.ink}" style="background:${C.ink};border-radius:20px 20px 0 0;padding:0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="pad" style="padding:36px 32px 32px">
   <div style="font:800 12px/16px ${BODY};letter-spacing:1.6px;text-transform:uppercase;color:${C.yellow}">${kick}</div>
   <div class="h1" style="font:800 32px/38px ${DISPLAY};letter-spacing:-0.8px;color:${C.white};padding-top:12px">${titre}</div>
   ${sous ? `<div style="font:500 15px/23px ${BODY};color:#C9CFDB;padding-top:14px">${sous}</div>` : ""}</td></tr></table></td></tr>
 <tr><td bgcolor="${C.white}" class="pad" style="background:${C.white};border-radius:0 0 20px 20px;padding:28px 32px 32px">
-  ${contenu}${bouton ? `<div style="padding-top:20px">${btn(lien, bouton)}</div>` : ""}${apres}</td></tr>`);
+  ${contenu}${bouton ? `<div style="padding-top:20px">${btn(lien, bouton)}</div>` : ""}${apres}</td></tr>`, pied);
 
 export function mailCode(prenom, code) {
   const contenu = `<div style="font:500 15px/23px ${BODY};color:${C.ink2}">Voici votre code pour confirmer votre adresse e-mail :</div>
@@ -232,4 +232,34 @@ export function mailReinit(prenom, lien) {
   return { subject: "Réinitialiser votre mot de passe Foyo", text: `Pour choisir un nouveau mot de passe (lien valable 1 heure) : ${lien}\nSi vous n'avez rien demandé, ignorez cet e-mail.`,
     html: simple({ pretexte: "Lien valable 1 heure.", kick: "Mot de passe oublié", titre: "Ça arrive aux meilleurs.", sous: `${prenom ? esc(prenom) + ", c" : "C"}liquez sur le bouton pour choisir un nouveau mot de passe. Le lien est valable 1 heure.`,
       bouton: "Choisir un nouveau mot de passe", lien, apres: `<div style="font:500 13px/20px ${BODY};color:${C.muted};padding-top:18px">Vous n’avez rien demandé ? Ignorez cet e-mail, votre mot de passe actuel reste valable.</div>` }) };
+}
+
+/* ---------- E-mails promotionnels (envoyés depuis /gestion/, uniquement aux clients qui ont accepté les bons plans) ---------- */
+const piedPromo = (desabo) => `Vous recevez cet e-mail car vous avez accepté les bons plans Foyo en créant votre compte.<br><a href="${esc(desabo)}" style="color:${C.muted}">Ne plus recevoir ces e-mails</a>`;
+const paragraphes = (t) => String(t || "").split(/\n{2,}/).map((p) => p.trim()).filter(Boolean)
+  .map((p) => `<div style="font:500 15px/23px ${BODY};color:${C.ink2};padding:0 0 12px">${esc(p).replace(/\n/g, "<br>")}</div>`).join("");
+const lienSite = (l) => /^https:\/\//.test(l || "") ? l : SITE + "/" + String(l || "meubles/").replace(/^\/+/, "");
+
+/* Relance « 15 € de bienvenue pas encore utilisés » */
+export function mailRelanceOffre(prenom, desabo) {
+  const contenu = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.yellow};border-radius:16px"><tr><td style="padding:22px 22px">
+    <div style="font:800 12px/16px ${BODY};letter-spacing:1px;text-transform:uppercase;color:${C.ink}">Toujours là, toujours pour vous</div>
+    <div style="font:800 30px/36px ${DISPLAY};color:${C.ink};padding-top:4px">15&nbsp;€ offerts</div>
+    <div style="font:600 14px/21px ${BODY};color:${C.ink};padding-top:4px">sur votre commande dès 150&nbsp;€. Pas de code à retenir : connectez-vous, la remise s’applique toute seule au paiement.</div></td></tr></table>`
+    + `<div style="font:800 18px/24px ${DISPLAY};color:${C.ink};padding:24px 0 10px">Pourquoi attendre ?</div>`
+    + [["🚚", "Livraison offerte", "partout en France."], ["🛋️", "Des meubles livrés en 3 à 7 jours", "depuis nos entrepôts en France."], ["📦", "Suivi en direct", "de « confirmée » à « livrée », depuis votre compte."]]
+      .map(([i, t, d]) => `<div style="font:500 14px/21px ${BODY};color:${C.ink2};padding:0 0 10px">${i}&nbsp; <b style="color:${C.ink}">${t}</b>, ${d}</div>`).join("");
+  return { subject: `${prenom ? prenom + ", v" : "V"}ous attendez quoi pour commander ? 15 € vous attendent`,
+    text: `${prenom ? prenom + ", v" : "V"}ous attendez quoi pour commander ?\nVos 15 € de bienvenue sont toujours là : ils s'appliquent tout seuls dès 150 € d'achat, quand vous êtes connecté.\nDécouvrir : ${SITE}/meubles/\n\nNe plus recevoir ces e-mails : ${desabo}`,
+    html: simple({ pretexte: "Vos 15 € de bienvenue n’ont pas encore servi. Ils s’appliquent tout seuls au paiement.", kick: "Vos 15 € vous attendent",
+      titre: `${prenom ? esc(prenom) + ", v" : "V"}ous attendez quoi pour commander&nbsp;?`,
+      sous: "Vos 15&nbsp;€ de bienvenue n’ont pas encore servi. Ce serait dommage de les laisser filer.", contenu, bouton: "J’en profite", lien: SITE + "/meubles/", pied: piedPromo(desabo) }) };
+}
+
+/* Message libre écrit dans la gestion */
+export function mailPromo({ prenom, sujet, titre, message, bouton, lien }, desabo) {
+  const perso = (t) => String(t || "").replace(/\{prenom\}/g, prenom || "").replace(/^[\s,]+/, "").replace(/\s+,/g, ",");
+  const s = perso(sujet), ti = perso(titre || sujet), m = perso(message), l = lienSite(lien);
+  return { subject: s, text: `${ti}\n\n${m}${bouton ? `\n\n${bouton} : ${l}` : ""}\n\nNe plus recevoir ces e-mails : ${desabo}`,
+    html: simple({ pretexte: m.slice(0, 120), kick: "Les bons plans Foyo", titre: esc(ti), sous: "", contenu: paragraphes(m), bouton: bouton ? esc(bouton) : "", lien: l, pied: piedPromo(desabo) }) };
 }
