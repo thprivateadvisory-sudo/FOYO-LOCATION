@@ -43,6 +43,11 @@ label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px;color:var(-
 .msg{margin-top:12px;font-weight:700}.ok{color:var(--green)}.err{color:var(--red)}
 .empty{color:var(--muted);text-align:center;padding:30px 10px}
 a{color:var(--blue)}
+.nv{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media (max-width:560px){.r2{grid-template-columns:1fr}}
+.ln{display:grid;grid-template-columns:1fr 64px 96px 34px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.ln input{padding:7px 8px}.ln .x{border:0;background:var(--paper);border-radius:8px;height:34px;cursor:pointer;font-size:16px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:17px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -59,6 +64,7 @@ a{color:var(--blue)}
   <div id="main" hidden>
     <div class="grid">
       <div>
+        <div class="nv"><b style="font-family:Sora">Commandes</b><button class="btn" id="nouv" type="button">+ Nouvelle commande</button></div>
         <div class="filters" id="filters"></div>
         <div id="list"></div>
       </div>
@@ -137,7 +143,7 @@ a{color:var(--blue)}
           '<p style="margin:14px 0 0"><button class="btn g" id="valide">Marquer comme ' + N[i + 1].toLowerCase() + "</button></p><p class=\"msg\" id=\"amsg\"></p></div>";
       }
       $("detail").innerHTML = '<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h2>' + esc(c.numero) + '</h2><span class="tag t-' + c.etape + '">' + N[i] + "</span></div>" +
-        '<div style="color:var(--muted);font-size:14px">' + esc(c.date) + " · " + eur(c.total) + " · " + (c.paiement === "klarna" ? "Klarna" : c.paiement === "scalapay" ? "Scalapay" : c.paiement === "carte" ? "Carte" : "Payé") + "</div>" + steps + act +
+        '<div style="color:var(--muted);font-size:14px">' + esc(c.date) + " · " + eur(c.total) + " · " + (c.paiement === "klarna" ? "Klarna" : c.paiement === "scalapay" ? "Scalapay" : c.paiement === "carte" ? "Carte" : c.paiement === "virement" ? "Virement" : c.paiement === "especes" ? "Espèces" : c.paiement === "a-regler" ? "À régler" : "Payé") + (c.manuelle ? " · saisie à la main" : "") + "</div>" + steps + act +
         '<div class="cols"><div><div class="k">Client et livraison</div>' + [c.nom].concat(c.adresse || []).map(esc).join("<br>") + "<br>" + esc(c.tel || "") + '<br><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a>" + (c.dateSouhaitee ? "<br>Date souhaitée : <b>" + esc(c.dateSouhaitee) + "</b>" : "") + "</div>" +
         '<div><div class="k">Suivi</div>' + (s.numero ? esc(s.transporteur) + " · <b>" + esc(s.numero) + "</b>" + (s.lien ? '<br><a href="' + esc(s.lien) + '" target="_blank" rel="noopener">Suivre le colis</a>' : "") + "<br>" : "Pas encore expédié<br>") + '<a href="' + esc(c.suiviUrl) + '" target="_blank" rel="noopener">Page de suivi du client</a></div></div>' +
         '<div style="margin-top:16px"><div class="k">Articles</div>' + its + "</div>";
@@ -157,6 +163,63 @@ a{color:var(--blue)}
       };
     }
   }
+
+  /* ---------- Nouvelle commande saisie à la main ---------- */
+  var cat = null, lignes = [];
+  function totalL() { return lignes.reduce(function (n, l) { return n + l.prix * l.qte; }, 0); }
+  function dessineL() {
+    $("lns").innerHTML = lignes.length ? lignes.map(function (l, k) {
+      return '<div class="ln"><span>' + esc(l.nom) + '</span><input type="number" min="1" max="50" value="' + l.qte + '" data-k="' + k + '" data-f="qte" aria-label="Quantité"><input type="number" min="0" step="0.01" value="' + (l.prix / 100) + '" data-k="' + k + '" data-f="prix" aria-label="Prix unitaire en euros"><button class="x" type="button" data-k="' + k + '" aria-label="Retirer">×</button></div>';
+    }).join("") : '<div class="empty" style="padding:12px">Aucun produit pour l’instant.</div>';
+    $("tot").textContent = eur(totalL());
+    Array.prototype.forEach.call($("lns").querySelectorAll("input"), function (x) { x.oninput = function () {
+      var l = lignes[x.dataset.k]; if (x.dataset.f === "qte") l.qte = Math.max(1, Math.round(Number(x.value) || 1)); else l.prix = Math.max(0, Math.round((Number(String(x.value).replace(",", ".")) || 0) * 100));
+      $("tot").textContent = eur(totalL()); }; });
+    Array.prototype.forEach.call($("lns").querySelectorAll(".x"), function (x) { x.onclick = function () { lignes.splice(x.dataset.k, 1); dessineL(); }; });
+  }
+  function formulaire() {
+    courant = null; liste(); lignes = [];
+    $("detail").innerHTML = '<h2>Nouvelle commande</h2><p style="color:var(--muted);margin:4px 0 0">Pour une vente faite en direct ou par téléphone. Le client reçoit le même e-mail de confirmation qu’une commande du site, puis vous la suivez ici comme les autres.</p>' +
+      '<div class="r2"><div><label for="m-pre">Prénom</label><input id="m-pre" autocomplete="off"></div><div><label for="m-nom">Nom</label><input id="m-nom" autocomplete="off"></div></div>' +
+      '<div class="r2"><div><label for="m-mail">E-mail du client</label><input id="m-mail" type="email" autocomplete="off" placeholder="client@exemple.fr"></div><div><label for="m-tel">Téléphone</label><input id="m-tel" type="tel" autocomplete="off"></div></div>' +
+      '<label for="m-a1">Adresse de livraison</label><input id="m-a1" placeholder="N° et rue" autocomplete="off"><input id="m-a2" placeholder="Complément (bâtiment, étage…)" style="margin-top:6px" autocomplete="off">' +
+      '<div class="r2"><div><label for="m-cp">Code postal</label><input id="m-cp" inputmode="numeric" autocomplete="off"></div><div><label for="m-ville">Ville</label><input id="m-ville" autocomplete="off"></div></div>' +
+      '<label for="m-prod">Produits</label><div style="display:flex;gap:6px"><input id="m-prod" list="m-liste" placeholder="Tapez pour chercher un produit…" autocomplete="off"><button class="btn l" id="m-add" type="button">Ajouter</button></div><datalist id="m-liste"></datalist>' +
+      '<div style="display:grid;grid-template-columns:1fr 64px 96px 34px;gap:6px;font-size:12px;color:var(--muted);margin-top:10px"><span>Produit</span><span>Qté</span><span>Prix unit. €</span><span></span></div><div id="lns"></div><div class="tot"><span>Total TTC</span><span id="tot">0 €</span></div>' +
+      '<label for="m-pay">Paiement</label><select id="m-pay"><option value="carte">Payé par carte bancaire</option><option value="virement">Payé par virement</option><option value="especes">Payé en espèces</option><option value="">Paiement reçu (sans préciser)</option><option value="a-regler">Pas encore payé (à régler)</option></select>' +
+      '<label class="chk"><input type="checkbox" id="m-env" checked> Envoyer l’e-mail de confirmation au client</label>' +
+      '<label class="chk"><input type="checkbox" id="m-copie" checked> M’envoyer la copie boutique</label>' +
+      '<p style="margin:14px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn g" id="m-ok" type="button">Créer la commande</button><button class="btn l" id="m-annule" type="button">Annuler</button></p><p class="msg" id="m-msg"></p>';
+    dessineL();
+    var prets = function () { $("m-liste").innerHTML = cat.map(function (p) { return '<option value="' + esc(p.nom) + '">' + eur(p.prix) + "</option>"; }).join(""); };
+    if (cat) prets(); else api("/admin/catalogue").then(function (j) { cat = j.produits; prets(); }).catch(function (e) { $("m-msg").className = "msg err"; $("m-msg").textContent = e.message; });
+    var ajoute = function () {
+      var v = $("m-prod").value.trim(); if (!v) return; var p = cat && cat.filter(function (x) { return x.nom === v; })[0];
+      if (!p) { $("m-msg").className = "msg err"; $("m-msg").textContent = "Choisissez un produit dans la liste proposée."; return; }
+      var deja = lignes.filter(function (l) { return l.id === p.id; })[0];
+      if (deja) deja.qte++; else lignes.push({ id: p.id, nom: p.nom, qte: 1, prix: p.prix });
+      $("m-prod").value = ""; $("m-msg").textContent = ""; dessineL(); $("m-prod").focus();
+    };
+    $("m-add").onclick = ajoute; $("m-prod").onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); ajoute(); } };
+    $("m-prod").onchange = function () { if (cat && cat.some(function (x) { return x.nom === $("m-prod").value.trim(); })) ajoute(); };
+    $("m-annule").onclick = function () { $("detail").innerHTML = '<div class="empty">Choisissez une commande à gauche.</div>'; };
+    $("m-ok").onclick = function () {
+      var b = this, m = $("m-msg"), v = function (i) { return $(i).value.trim(); };
+      var body = { prenom: v("m-pre"), nom: v("m-nom"), email: v("m-mail"), tel: v("m-tel"), adresse: [v("m-a1"), v("m-a2"), (v("m-cp") + " " + v("m-ville")).trim()].filter(Boolean),
+        articles: lignes.map(function (l) { return { id: l.id, qte: l.qte, prix: l.prix }; }), paiement: $("m-pay").value, envoyer: $("m-env").checked, copie: $("m-copie").checked };
+      var err = !body.prenom ? "Indiquez le prénom du client." : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email) ? "Adresse e-mail invalide." : !v("m-a1") || !v("m-cp") || !v("m-ville") ? "Indiquez l’adresse complète (rue, code postal, ville)." : !lignes.length ? "Ajoutez au moins un produit." : "";
+      if (err) { m.className = "msg err"; m.textContent = err; return; }
+      if (body.envoyer && !confirm("Créer la commande de " + eur(totalL()) + " et envoyer l’e-mail de confirmation à " + body.email + " ?")) return;
+      b.disabled = true; m.className = "msg"; m.textContent = "Création…";
+      api("/admin/manuelle", { method: "POST", body: JSON.stringify(body) }).then(function (j) {
+        all.unshift({ numero: j.numero, cree: j.commande.cree, etape: "confirmee", nom: j.commande.nom, total: j.commande.total, n: j.commande.articles.length });
+        courant = j.numero; liste(); affiche(j.commande);
+        var p = document.createElement("p"); p.className = "msg ok"; p.textContent = "Commande " + j.numero + " créée." + (j.envoye ? " E-mail de confirmation envoyé à " + body.email + "." : " Aucun e-mail envoyé.");
+        $("detail").insertBefore(p, $("detail").firstChild);
+      }).catch(function (e) { b.disabled = false; m.className = "msg err"; m.textContent = e.message; });
+    };
+  }
+  $("nouv").onclick = formulaire;
   if (tok) charge().catch(function () { deco(); });
 })();
 </script>

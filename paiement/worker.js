@@ -9,7 +9,8 @@
             GET  /statut?id=cs_...                     ->  {status, email}
             POST /stripe   (webhook Stripe)            ->  enregistre la commande, e-mail de confirmation + copie boutique
             GET  /suivi?c=FY-…&t=…                     ->  suivi public d'une commande (page /suivi/)
-            GET  /admin/commandes, GET /admin/commande?c=…, POST /admin/etape {numero, etape, transporteur, suivi, lien}
+            GET  /admin/commandes, GET /admin/commande?c=…, POST /admin/etape {numero, etape, transporteur, suivi, lien},
+                 GET /admin/catalogue, POST /admin/manuelle {prenom, nom, email, tel, adresse, articles:[{id, qte, prix}], paiement, envoyer}
                  (en-tête Authorization: Bearer ADMIN_TOKEN, page /gestion/)  ->  met à jour l'étape et prévient le client
    Commandes stockées dans un Durable Object « Registre » (binding REGISTRE, une seule instance, toujours à jour).
    E-mails (paiement/email.js) envoyés avec Resend : secrets RESEND_API_KEY et STRIPE_WEBHOOK_SECRET.
@@ -123,6 +124,49 @@ async function admin(req, env, url) {
     let envoye = false;
     if (c.email && b.envoyer !== false && env.RESEND_API_KEY) { await envoie(env, `foyo-${b.etape}-${c.numero}-${c.historique.length}`, c.email, mailCommande(c, b.etape)); envoye = true; }
     return json(req, { ok: true, etape: c.etape, envoye, commande: c });
+  }
+  /* Produits vendables, pour le formulaire de commande manuelle */
+  if (req.method === "GET" && url.pathname === "/admin/catalogue") {
+    return json(req, { produits: Object.entries(PRIX).map(([id, p]) => ({ id, nom: p.name, prix: p.amount })).sort((a, b) => a.nom.localeCompare(b.nom, "fr")) });
+  }
+  /* Commande saisie à la main (vente par téléphone, en direct…) : même e-mail de confirmation et même suivi qu'une commande du site */
+  if (req.method === "POST" && url.pathname === "/admin/manuelle") {
+    const b = await req.json().catch(() => ({}));
+    const t = (x, n) => String(x == null ? "" : x).replace(/\s+/g, " ").trim().slice(0, n);
+    const email = t(b.email, 120).toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(req, { error: "Adresse e-mail invalide." }, 400);
+    const prenom = t(b.prenom, 60), nomFamille = t(b.nom, 80);
+    if (!prenom) return json(req, { error: "Indiquez le prénom du client." }, 400);
+    const adresse = (Array.isArray(b.adresse) ? b.adresse : []).map((l) => t(l, 120)).filter(Boolean).slice(0, 4);
+    if (!adresse.length) return json(req, { error: "Indiquez l’adresse de livraison." }, 400);
+    const lignes = (Array.isArray(b.articles) ? b.articles : []).slice(0, 30);
+    const articles = [];
+    for (const l of lignes) {
+      const p = PRIX[l && l.id]; if (!p) return json(req, { error: "Produit inconnu : " + t(l && l.id, 40) }, 400);
+      const qte = Math.round(Number(l.qte) || 1); if (qte < 1 || qte > 50) return json(req, { error: "Quantité invalide pour " + p.name + "." }, 400);
+      const prix = l.prix === undefined || l.prix === null || l.prix === "" ? p.amount : Math.round(Number(l.prix));
+      if (!(prix >= 0 && prix <= 10000000)) return json(req, { error: "Prix invalide pour " + p.name + "." }, 400);
+      articles.push({ nom: p.name, qte, prix, img: p.img ? SITE + "/" + p.img : "", coloris: t(l.coloris, 60), meuble: !!p.meuble });
+    }
+    if (!articles.length) return json(req, { error: "Ajoutez au moins un produit." }, 400);
+    const paiement = ["carte", "virement", "especes", "a-regler"].includes(b.paiement) ? b.paiement : "";
+    const now = new Date(), meubles = articles.every((a) => a.meuble);
+    let numero; do { numero = "FY-M" + hex(crypto.getRandomValues(new Uint8Array(4))).toUpperCase().slice(0, 7); } while (await R.lit(numero));
+    let c = { numero, date: now.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }),
+      prenom, nom: [prenom, nomFamille].filter(Boolean).join(" "), email, tel: t(b.tel, 30), adresse, articles,
+      total: articles.reduce((n, a) => n + a.prix * a.qte, 0), paiement, facture: "", meubles, livraison: meubles ? fenetreLivraison(now) : null,
+      dateSouhaitee: t(b.dateSouhaitee, 40), site: "chezfoyo.fr", paye: paiement === "a-regler" ? "unpaid" : "paid", session: "manuelle", manuelle: true,
+      token: jeton(), etape: "confirmee", historique: [{ etape: "confirmee", date: now.toISOString() }], cree: now.toISOString() };
+    await range(env, c);
+    c.suiviUrl = lienSuivi(c);
+    const u = await R.lire("u:" + email);
+    c = { ...c, compte: !!(u && u.verifie) };
+    let envoye = false;
+    if (b.envoyer !== false && env.RESEND_API_KEY) {
+      await envoie(env, "foyo-manuelle-" + numero, email, mailCommande(c, "confirmee")); envoye = true;
+      if (b.copie !== false) await envoie(env, "foyo-manuelle-boutique-" + numero, env.MAIL_ADMIN || BOUTIQUE, mailBoutique(c));
+    }
+    return json(req, { ok: true, numero, envoye, commande: c });
   }
   /* Commande de démonstration (adressée à la boutique) pour essayer le suivi sans vraie vente */
   if (req.method === "POST" && url.pathname === "/admin/demo") {
