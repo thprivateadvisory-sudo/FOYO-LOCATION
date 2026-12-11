@@ -137,6 +137,6 @@ tr.sep td{border-top:2px solid var(--rule)}
 .pay-logos{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pay-logos .pl,.pl{display:inline-flex;align-items:center;justify-content:center;height:24px;min-width:40px;padding:0 7px;background:#fff;border:1px solid #DFE2E9;border-radius:6px;vertical-align:middle;box-sizing:border-box}.pl img{height:12px;width:auto;display:block}.pl-k{height:24px;width:auto;display:inline-block;vertical-align:middle}.pay-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:18px 0;border-top:1px solid rgba(127,127,127,.22);margin-top:8px}.pay-foot .pay-t{font-weight:700;font-size:13px;color:inherit}.pay-logos .pl img{height:12px!important;width:auto!important;margin:0!important}.pay-logos .pl-k,.mb-klarna .pl-k{height:24px!important;width:auto!important;margin:0!important}.pay-logos img[alt="Apple Pay"]{background:#fff;border-radius:5px}
 /* Petits écrans : l'en-tête (Meubles, compte, panier, bouton) tient sur une ligne, sans défilement horizontal */
 @media (max-width:640px){.top nav a.cta[href="#vendre"]{font-size:0;padding:0 13px}.top nav a.cta[href="#vendre"]::after{content:"Vendre";font-size:13px}}
-@media (max-width:400px){.top nav a.cta{display:none}}
+@media (max-width:480px){.top nav a.cta{display:none}}
 @media (max-width:340px){.top .wrap{gap:6px}.top nav{gap:4px}.top nav a[href="/meubles/"]{padding:0 9px;font-size:13px}}
 html,body{overflow-x:clip}
