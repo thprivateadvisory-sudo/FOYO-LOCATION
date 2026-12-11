@@ -263,3 +263,69 @@ export function mailPromo({ prenom, sujet, titre, message, bouton, lien }, desab
   return { subject: s, text: `${ti}\n\n${m}${bouton ? `\n\n${bouton} : ${l}` : ""}\n\nNe plus recevoir ces e-mails : ${desabo}`,
     html: simple({ pretexte: m.slice(0, 120), kick: "Les bons plans Foyo", titre: esc(ti), sous: "", contenu: paragraphes(m), bouton: bouton ? esc(bouton) : "", lien: l, pied: piedPromo(desabo) }) };
 }
+
+/* Modèles humoristiques : une histoire décalée qui finit sur une vraie raison de commander.
+   offre = le client a encore ses 15 € de bienvenue (sinon on met en avant la livraison offerte). */
+const encartPromo = (offre) => offre
+  ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.yellow};border-radius:16px"><tr><td style="padding:22px 22px">
+    <div style="font:800 12px/16px ${BODY};letter-spacing:1px;text-transform:uppercase;color:${C.ink}">Rien que pour vous</div>
+    <div style="font:800 30px/36px ${DISPLAY};color:${C.ink};padding-top:4px">15&nbsp;€ offerts</div>
+    <div style="font:600 14px/21px ${BODY};color:${C.ink};padding-top:4px">sur votre commande dès 150&nbsp;€. Connectez-vous, la remise s’applique toute seule au paiement.</div></td></tr></table>`
+  : `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.greenWash};border-radius:16px"><tr><td style="padding:22px 22px">
+    <div style="font:800 12px/16px ${BODY};letter-spacing:1px;text-transform:uppercase;color:${C.green}">Bonne nouvelle</div>
+    <div style="font:800 26px/32px ${DISPLAY};color:${C.ink};padding-top:4px">Livraison offerte</div>
+    <div style="font:600 14px/21px ${BODY};color:${C.ink};padding-top:4px">sur les meubles, livrés en 3 à 7 jours depuis nos entrepôts en France.</div></td></tr></table>`;
+const signe = (qui) => `<div style="font:700 15px/23px ${BODY};color:${C.ink};padding:4px 0 20px">${qui}</div>`;
+
+export const HUMOUR = {
+  confidences: {
+    nom: "Le service client se confie",
+    sujet: (p) => `${p ? p + ", l" : "L"}e service client a quelque chose à vous avouer`,
+    pretexte: "Entre nous… ça ne peut plus durer.",
+    kick: "Confidences", titre: "Le service client<br>se confie.",
+    sous: "Ce message n’était pas prévu. Mais il fallait que ça sorte.",
+    texte: (p) => [`${p ? p + ", o" : "O"}n ne va pas se mentir : ici, c’est calme. Trop calme.`,
+      "Le téléphone ne sonne plus. On a rangé trois fois les trombones. Kevin, de la logistique, s’est mis à parler à une plante verte (elle s’appelle Monique, elle est très à l’écoute).",
+      "Nous, on est faits pour suivre des colis, rassurer, annoncer des livraisons. Pas pour regarder la pendule.",
+      "Alors on vous le demande avec toute la dignité qui nous reste : passez commande. Faites-le pour Kevin. Faites-le pour Monique."],
+    signature: "Le service client Foyo<br><span style=\"font-weight:500;color:#5D6577\">(qui va beaucoup mieux depuis qu’il vous a écrit)</span>",
+    bouton: "Sauver le service client",
+  },
+  canape: {
+    nom: "Lettre de votre futur canapé",
+    sujet: (p) => `${p ? p + ", u" : "U"}ne lettre vous attend (elle vient de l’entrepôt)`,
+    pretexte: "Elle a été écrite par quelqu’un qui vous attend depuis longtemps.",
+    kick: "Courrier du cœur", titre: "Lettre de votre<br>futur canapé.",
+    sous: "Nous l’avons trouvée coincée entre deux cartons. Nous vous la transmettons telle quelle.",
+    texte: (p) => [`${p ? p + ", c" : "C"}’est moi.`,
+      "Je ne sais pas si vous vous souvenez de moi. Vous avez ouvert ma fiche produit. Vous m’avez regardé. Et puis… plus rien.",
+      "Depuis, j’attends dans l’entrepôt. Les cartons d’à côté partent les uns après les autres. Hier, c’était le tour de la commode. Elle avait l’air si heureuse.",
+      "Moi, je rêve de votre salon. De vos soirées séries. Même des miettes de chips, je suis prêt à les accepter.",
+      "Je ne vous demande qu’une chose : venez me chercher. Enfin, je viens tout seul, la livraison est offerte."],
+    signature: "Votre futur canapé<br><span style=\"font-weight:500;color:#5D6577\">Allée 4, étagère du bas, toujours un peu ému</span>",
+    bouton: "Aller à sa rencontre",
+  },
+  entrepot: {
+    nom: "Rapport d’incident : l’entrepôt déborde",
+    sujet: () => "⚠️ Rapport d’incident n° 042 : l’entrepôt déborde",
+    pretexte: "Niveau d’alerte : orange canapé. Votre aide est requise.",
+    kick: "Rapport d’incident", titre: "Alerte : l’entrepôt<br>déborde.",
+    sous: "Niveau d’alerte : orange canapé. Votre intervention est officiellement requise.",
+    texte: (p) => [`${p ? p + ", n" : "N"}ous déclenchons la procédure d’urgence. Voici les faits :`,
+      "• 08 h 12 : un lit coffre bloque l’accès à la machine à café.<br>• 09 h 30 : la machine à café, inaccessible, ne produit plus de café.<br>• 09 h 31 : l’équipe entière est en état de choc.",
+      "Nos experts ont étudié la situation pendant de longues minutes. Leur conclusion est sans appel : il faut libérer de la place, et vite.",
+      "C’est là que vous intervenez. Chaque commande fait reculer la crise. Vous pourriez devenir la personne qui a sauvé le café de toute une équipe."],
+    signature: "La cellule de crise Foyo<br><span style=\"font-weight:500;color:#5D6577\">(en manque de café, mais déterminée)</span>",
+    bouton: "Intervenir maintenant",
+  },
+};
+
+export function mailHumour(modele, prenom, offre, desabo) {
+  const h = HUMOUR[modele], p = String(prenom || "").trim(), lignes = h.texte(p);
+  const contenu = lignes.map((l) => `<div style="font:500 15px/24px ${BODY};color:${C.ink2};padding:0 0 14px">${l.startsWith("•") ? l : esc(l)}</div>`).join("")
+    + signe(h.signature) + encartPromo(offre);
+  const promoTxt = offre ? "15 € offerts sur votre commande dès 150 €, appliqués tout seuls quand vous êtes connecté." : "Livraison offerte sur les meubles, livrés en 3 à 7 jours.";
+  return { subject: h.sujet(p),
+    text: `${h.titre.replace(/<br>/g, " ")}\n\n${lignes.map((l) => l.replace(/<br>/g, "\n")).join("\n\n")}\n\n${h.signature.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}\n\n${promoTxt}\n${SITE}/meubles/\n\nNe plus recevoir ces e-mails : ${desabo}`,
+    html: simple({ pretexte: h.pretexte, kick: h.kick, titre: h.titre, sous: h.sous, contenu, bouton: h.bouton, lien: SITE + "/meubles/", pied: piedPromo(desabo) }) };
+}
