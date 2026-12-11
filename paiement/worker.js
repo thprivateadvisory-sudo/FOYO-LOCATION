@@ -11,7 +11,10 @@
             GET  /suivi?c=FY-…&t=…                     ->  suivi public d'une commande (page /suivi/)
             GET  /admin/commandes, GET /admin/commande?c=…, POST /admin/etape {numero, etape, transporteur, suivi, lien},
                  GET /admin/catalogue, POST /admin/manuelle {prenom, nom, email, tel, adresse, articles:[{id, qte, prix}], paiement, envoyer}
+                 GET /admin/avis, POST /admin/avis {numero, action: publier | masquer | supprimer}
                  (en-tête Authorization: Bearer ADMIN_TOKEN, page /gestion/)  ->  met à jour l'étape et prévient le client
+            GET  /avis?c=FY-…&t=…, POST /avis {c, t, note, commentaire}  ->  avis du client (lien de l'e-mail « Livrée », page /avis/)
+            GET  /avis/publics                         ->  avis publiés depuis la gestion (affichés sur le site)
    Commandes stockées dans un Durable Object « Registre » (binding REGISTRE, une seule instance, toujours à jour).
    E-mails (paiement/email.js) envoyés avec Resend : secrets RESEND_API_KEY et STRIPE_WEBHOOK_SECRET.
    Expéditeur commande@chezfoyo.fr (domaine chezfoyo.fr vérifié dans Resend), réponses vers contact@chezfoyo.fr. */
@@ -29,6 +32,7 @@ export class Registre extends DurableObject {
   async effacer(k) { await this.ctx.storage.delete(k); }
   async commandesDe(email) { const m = await this.ctx.storage.list({ prefix: "cmd:" }), e = String(email).toLowerCase();
     return [...m.values()].filter((c) => String(c.email || "").toLowerCase() === e).sort((a, b) => String(b.cree).localeCompare(String(a.cree))); }
+  async listePrefixe(p) { return [...(await this.ctx.storage.list({ prefix: p })).values()]; }
   async liste() { const m = await this.ctx.storage.list({ prefix: "cmd:" });
     return [...m.values()].map((c) => ({ numero: c.numero, cree: c.cree, etape: c.etape, nom: c.nom, total: c.total, n: c.articles.length })); }
 }
@@ -58,6 +62,9 @@ async function signatureValide(env, corps, entete) {
   const attendu = hex(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(`${t}.${corps}`)));
   return v1.some((s) => s.length === attendu.length && [...s].reduce((d, c, i) => d | (c.charCodeAt(0) ^ attendu.charCodeAt(i)), 0) === 0);
 }
+/* Produits épuisés sur le site mais utilisables dans une commande saisie à la main (gestion) */
+const HORS_VENTE = { gta6: { name: "GTA VI · PS5 et Xbox Series", amount: 4000, img: "img/sm/gta6.jpg", epuise: true } };
+const produitGestion = (id) => (Object.prototype.hasOwnProperty.call(PRIX, id) && PRIX[id]) || (Object.prototype.hasOwnProperty.call(HORS_VENTE, id) && HORS_VENTE[id]) || null;
 const PAR_PRIX = Object.fromEntries(Object.entries(PRIX).map(([id, p]) => [p.price, { id, ...p }]));
 async function commande(env, id) {
   let s;
@@ -141,7 +148,7 @@ async function admin(req, env, url) {
   }
   /* Produits vendables, pour le formulaire de commande manuelle */
   if (req.method === "GET" && url.pathname === "/admin/catalogue") {
-    return json(req, { produits: Object.entries(PRIX).map(([id, p]) => ({ id, nom: p.name, prix: p.amount, img: p.img || "" })).sort((a, b) => a.nom.localeCompare(b.nom, "fr")) });
+    return json(req, { produits: Object.entries({ ...PRIX, ...HORS_VENTE }).map(([id, p]) => ({ id, nom: p.name, prix: p.amount, img: p.img || "", epuise: !!p.epuise })).sort((a, b) => a.nom.localeCompare(b.nom, "fr")) });
   }
   /* Commande saisie à la main (vente par téléphone, en direct…) : même e-mail de confirmation et même suivi qu'une commande du site */
   if (req.method === "POST" && url.pathname === "/admin/manuelle") {
@@ -156,7 +163,7 @@ async function admin(req, env, url) {
     const lignes = (Array.isArray(b.articles) ? b.articles : []).slice(0, 30);
     const articles = [];
     for (const l of lignes) {
-      const p = PRIX[l && l.id]; if (!p) return json(req, { error: "Produit inconnu : " + t(l && l.id, 40) }, 400);
+      const p = produitGestion(l && l.id); if (!p) return json(req, { error: "Produit inconnu : " + t(l && l.id, 40) }, 400);
       const qte = Math.round(Number(l.qte) || 1); if (qte < 1 || qte > 50) return json(req, { error: "Quantité invalide pour " + p.name + "." }, 400);
       const prix = l.prix === undefined || l.prix === null || l.prix === "" ? p.amount : Math.round(Number(l.prix));
       if (!(prix >= 0 && prix <= 10000000)) return json(req, { error: "Prix invalide pour " + p.name + "." }, 400);
@@ -164,20 +171,21 @@ async function admin(req, env, url) {
     }
     if (!articles.length) return json(req, { error: "Ajoutez au moins un produit." }, 400);
     const paiement = ["carte", "virement", "especes", "a-regler"].includes(b.paiement) ? b.paiement : "";
+    const livree = b.etape === "livree"; /* commande déjà livrée : on l'enregistre livrée et on n'envoie que l'e-mail « Livrée » */
     const now = new Date(), meubles = articles.every((a) => a.meuble);
     let numero; do { numero = "FY-M" + hex(crypto.getRandomValues(new Uint8Array(4))).toUpperCase().slice(0, 7); } while (await R.lit(numero));
     let c = { numero, date: now.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }),
       prenom, nom: [prenom, nomFamille].filter(Boolean).join(" "), email, tel: t(b.tel, 30), adresse, articles,
       total: articles.reduce((n, a) => n + a.prix * a.qte, 0), paiement, facture: "", meubles, livraison: fenetreLivraison(now),
       dateSouhaitee: t(b.dateSouhaitee, 40), site: "chezfoyo.fr", paye: paiement === "a-regler" ? "unpaid" : "paid", session: "manuelle", manuelle: true,
-      token: jeton(), etape: "confirmee", historique: [{ etape: "confirmee", date: now.toISOString() }], cree: now.toISOString() };
+      token: jeton(), etape: livree ? "livree" : "confirmee", historique: [{ etape: "confirmee", date: now.toISOString() }, ...(livree ? [{ etape: "livree", date: now.toISOString() }] : [])], cree: now.toISOString() };
     await range(env, c);
     c.suiviUrl = lienSuivi(c);
     const u = await R.lire("u:" + email);
     c = { ...c, compte: !!(u && u.verifie) };
     let envoye = false;
     if (b.envoyer !== false && env.RESEND_API_KEY) {
-      await envoie(env, "foyo-manuelle-" + numero, email, mailCommande(c, "confirmee")); envoye = true;
+      await envoie(env, "foyo-manuelle-" + numero, email, mailCommande(c, c.etape)); envoye = true;
       if (b.copie !== false) await envoie(env, "foyo-manuelle-boutique-" + numero, env.MAIL_ADMIN || BOUTIQUE, mailBoutique(c));
     }
     return json(req, { ok: true, numero, envoye, commande: c });
@@ -192,6 +200,20 @@ async function admin(req, env, url) {
       historique: [{ etape: "confirmee", date: now.toISOString() }], cree: now.toISOString() };
     await range(env, c); return json(req, { ok: true, numero: c.numero });
   }
+  /* Avis clients : liste complète, publication sur le site */
+  if (req.method === "GET" && url.pathname === "/admin/avis") {
+    const L = (await R.listePrefixe("avis:")).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    return json(req, { avis: L });
+  }
+  if (req.method === "POST" && url.pathname === "/admin/avis") {
+    const b = await req.json().catch(() => ({}));
+    const k = "avis:" + String(b.numero || ""), a = await R.lire(k);
+    if (!a) return json(req, { error: "Avis introuvable." }, 404);
+    if (b.action === "supprimer") { await R.effacer(k); return json(req, { ok: true, supprime: true }); }
+    if (b.action !== "publier" && b.action !== "masquer") return json(req, { error: "Action inconnue." }, 400);
+    a.statut = b.action === "publier" ? "publie" : "masque"; await R.ecrire(k, a);
+    return json(req, { ok: true, avis: a });
+  }
   if (req.method === "DELETE" && url.pathname === "/admin/commande") {
     await R.efface(url.searchParams.get("c") || ""); return json(req, { ok: true });
   }
@@ -202,6 +224,44 @@ async function suiviPublic(req, env, url) {
   if (!c || !egal(url.searchParams.get("t") || "", c.token)) return json(req, { error: "Commande introuvable. Vérifiez le lien reçu par e-mail." }, 404);
   return json(req, { numero: c.numero, date: c.date, prenom: c.prenom, etape: c.etape, historique: c.historique, meubles: c.meubles, livraison: c.livraison,
     suivi: c.suivi || null, total: c.total, articles: c.articles.map((a) => ({ nom: a.nom, qte: a.qte, img: a.img, coloris: a.coloris })), ville: c.adresse[c.adresse.length - 1] || "" });
+}
+
+/* ---------- Avis clients (lien de l'e-mail « Livrée ») ---------- */
+async function avis(req, env, url) {
+  const R = registre(env); if (!R) return json(req, { error: "Service indisponible." }, 500);
+  if (req.method === "GET" && url.pathname === "/avis/publics") {
+    const L = (await R.listePrefixe("avis:")).filter((a) => a.statut === "publie").sort((a, b) => String(b.date).localeCompare(String(a.date)))
+      .map((a) => ({ nom: a.nom, ville: a.ville, note: a.note, commentaire: a.commentaire, produit: a.produit, date: a.date }));
+    const n = L.length, moyenne = n ? Math.round(L.reduce((t, a) => t + a.note, 0) / n * 10) / 10 : 0;
+    return new Response(JSON.stringify({ avis: L.slice(0, 30), n, moyenne }), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=300", ...cors(req) } });
+  }
+  const b = req.method === "POST" ? await req.json().catch(() => ({})) : {};
+  const numero = String(req.method === "POST" ? b.c || "" : url.searchParams.get("c") || ""), t = String(req.method === "POST" ? b.t || "" : url.searchParams.get("t") || "");
+  const c = await R.lit(numero);
+  if (!c || !egal(t, c.token)) return json(req, { error: "Lien invalide. Utilisez le lien reçu par e-mail." }, 404);
+  const k = "avis:" + c.numero, deja = await R.lire(k);
+  if (req.method === "GET" && url.pathname === "/avis") {
+    return json(req, { prenom: c.prenom, articles: c.articles.map((a) => ({ nom: a.nom, img: a.img })), avis: deja ? { note: deja.note, commentaire: deja.commentaire } : null });
+  }
+  if (req.method === "POST" && url.pathname === "/avis") {
+    const note = Math.round(Number(b.note));
+    if (!(note >= 1 && note <= 5)) return json(req, { error: "Choisissez une note de 1 à 5 étoiles." }, 400);
+    const commentaire = String(b.commentaire || "").replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim().slice(0, 1000);
+    const parts = String(c.nom || c.prenom || "").trim().split(/\s+/).filter(Boolean);
+    const nom = parts.length ? parts[0] + (parts.length > 1 ? " " + parts[parts.length - 1][0].toUpperCase() + "." : "") : "Client Foyo";
+    const ville = String((c.adresse || [])[(c.adresse || []).length - 1] || "").replace(/^\d{4,5}\s*/, "").trim();
+    const a = { numero: c.numero, nom, ville, note, commentaire, produit: c.articles.map((x) => x.nom).join(", ").slice(0, 200), email: c.email,
+      date: new Date().toISOString(), statut: "attente" };
+    await R.ecrire(k, a);
+    if (env.RESEND_API_KEY) {
+      const etoiles = "★".repeat(note) + "☆".repeat(5 - note), e = (x) => String(x).replace(/[&<>"']/g, (y) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[y]));
+      await envoie(env, `foyo-avis-${c.numero}-${Date.now()}`, env.MAIL_ADMIN || BOUTIQUE, { subject: `${etoiles} Nouvel avis de ${nom} (${c.numero})`,
+        text: `${etoiles} ${nom}${ville ? ", " + ville : ""}\n${commentaire || "(sans commentaire)"}\n\nPublier ou masquer : ${SITE}/gestion/`,
+        html: `<p style="font:20px sans-serif;color:#FFB400">${etoiles}</p><p><b>${e(nom)}</b>${ville ? ", " + e(ville) : ""} · ${e(c.numero)}</p><p style="white-space:pre-line">${e(commentaire || "(sans commentaire)")}</p><p><a href="${SITE}/gestion/">Publier ou masquer cet avis dans la gestion</a></p>` }).catch((x) => console.log("Avis mail :", x.message));
+    }
+    return json(req, { ok: true });
+  }
+  return json(req, { error: "Introuvable." }, 404);
 }
 
 async function webhook(req, env) {
@@ -237,6 +297,9 @@ export default {
       try { return await admin(req, env, url); } catch (e) { console.log("Admin :", e.message); return json(req, { error: "Erreur : " + e.message }, 500); }
     }
     if (req.method === "GET" && url.pathname === "/suivi") return suiviPublic(req, env, url);
+    if (url.pathname === "/avis" || url.pathname === "/avis/publics") {
+      try { return await avis(req, env, url); } catch (e) { console.log("Avis :", e.message); return json(req, { error: "Petit souci technique de notre côté. Réessayez dans un instant." }, 500); }
+    }
     if (url.pathname.startsWith("/compte/")) {
       try { return await compte(req, env, url, { R: registre(env), json, envoie }); } catch (e) { console.log("Compte :", e.message); return json(req, { error: "Petit souci technique de notre côté. Réessayez dans un instant." }, 500); }
     }

@@ -84,6 +84,16 @@ const surtitre = (t, coul = C.green) => `<div style="font:800 13px/18px ${BODY};
 const gros = (t) => `<div style="font:700 18px/25px ${DISPLAY};color:${C.ink};padding-top:4px">${t}</div>`;
 const petit = (t) => `<div style="font:500 14px/21px ${BODY};color:${C.ink2};padding-top:6px">${t}</div>`;
 
+/* Encart avis de l'e-mail « Livrée » : 5 étoiles cliquables qui ouvrent /avis/ avec la note déjà choisie */
+const lienAvis = (c, n) => `${SITE}/avis/?c=${encodeURIComponent(c.numero)}&t=${encodeURIComponent(c.token || "")}${n ? "&n=" + n : ""}`;
+const blocAvis = (c) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.cream};border-radius:14px"><tr><td align="center" style="padding:24px 18px">
+  <div style="font:800 12px/16px ${BODY};letter-spacing:1px;text-transform:uppercase;color:${C.muted}">Votre avis compte</div>
+  <div style="font:800 20px/27px ${DISPLAY};color:${C.ink};padding-top:6px">Comment s’est passée votre commande&nbsp;?</div>
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:14px auto 4px"><tr>${[1, 2, 3, 4, 5].map((n) =>
+    `<td style="padding:0 3px"><a href="${esc(lienAvis(c, n))}" title="${n} étoile${n > 1 ? "s" : ""} sur 5" style="display:block;font:400 38px/42px Arial,sans-serif;color:${C.yellow};text-decoration:none">&#9733;</a></td>`).join("")}</tr></table>
+  <div style="font:500 13px/19px ${BODY};color:${C.muted};padding-bottom:14px">Touchez une étoile pour noter, puis laissez un commentaire si vous le souhaitez.</div>
+  ${btn(lienAvis(c), "Laisser mon avis", C.ink)}</td></tr></table>`;
+
 export function mailCommande(c, etape = "confirmee") {
   const idx = Math.max(0, ETAPES.indexOf(etape)), T = TEXTES[ETAPES[idx]](c);
   const fen = c.livraison;
@@ -144,6 +154,7 @@ export function mailCommande(c, etape = "confirmee") {
     + (premier && c.compte === false ? blanc("16px 32px 0", bloc("#FFF6DB", `<div style="font:800 16px/22px ${DISPLAY};color:${C.ink}">Créez votre compte en 20 secondes</div>
       <div style="font:500 14px/21px ${BODY};color:${C.ink2};padding:6px 0 12px">Retrouvez cette commande et son suivi sur chezfoyo.fr, et gagnez <b>15&nbsp;€ sur la prochaine</b> (dès 150&nbsp;€). Votre e-mail est déjà rempli, il ne manque qu’un mot de passe.</div>
       ${btn(`${SITE}/compte/?inscription=1&email=${encodeURIComponent(c.email || "")}${c.prenom ? "&prenom=" + encodeURIComponent(c.prenom) : ""}`, "Créer mon compte", C.ink)}`)) : "")
+    + (etape === "livree" && c.token ? blanc("16px 32px 0", blocAvis(c)) : "")
     + (c.suiviUrl && etape !== "livree" ? blanc("16px 32px 0", `<a href="${esc(c.suiviUrl)}" style="font:700 14px/20px ${BODY};color:${C.blue}">Voir le suivi de ma commande →</a>`) : "")
     + blanc("28px 32px 0", `<div style="font:800 20px/26px ${DISPLAY};color:${C.ink}">${premier ? "Votre commande" : "Dans votre commande"}</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:6px">${c.articles.map(ligneArticle).join("")}</table>${premier ? totaux : ""}`)
@@ -164,7 +175,8 @@ export function mailCommande(c, etape = "confirmee") {
     ...c.articles.map((a) => `- ${a.nom}${a.coloris ? ` (${a.coloris})` : ""} x${a.qte}${premier ? " : " + euros(a.prix * a.qte) : ""}`),
     ...(premier ? ["Livraison : offerte", `Total TTC : ${euros(c.total)} (${paye})`, "",
       `Adresse : ${[c.nom, ...c.adresse].filter(Boolean).join(", ")}`, c.facture ? `Facture : ${c.facture}` : ""] : []),
-    livTxt && etape !== "livree" ? `Livraison prévue ${livTxt}.` : "", c.suiviUrl ? `Suivi de commande : ${c.suiviUrl}` : "", "",
+    livTxt && etape !== "livree" ? `Livraison prévue ${livTxt}.` : "",
+    etape === "livree" && c.token ? `Votre avis compte : notez votre commande en 1 clic sur ${lienAvis(c)}` : "", c.suiviUrl ? `Suivi de commande : ${c.suiviUrl}` : "", "",
     "Une question ? Répondez à cet e-mail ou écrivez à contact@chezfoyo.fr.", "Foyo · chezfoyo.fr"].filter((l, i, t) => l || t[i - 1]).join("\n");
   return { subject: T.objet, html, text };
 }

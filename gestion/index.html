@@ -52,6 +52,10 @@ a{color:var(--blue)}
 .pi{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);background:#fff;padding:8px 10px;font:inherit;color:inherit;cursor:pointer}
 .pi:last-child{border-bottom:0}.pi:active,.pi:hover{background:var(--bw)}.pi img{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#FBF6EF;flex:none}
 .pi .n{flex:1;font-size:14px;font-weight:600;line-height:1.3}.pi .p{font-weight:800;font-size:14px;white-space:nowrap}.pi .plus{width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.ep{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#FDE8E4;color:var(--red);font-size:11px;font-weight:800;vertical-align:middle}
+.av{border:1px solid var(--rule);border-radius:14px;padding:14px;margin-top:10px}.av .s{color:#FFB400;font-size:20px;letter-spacing:2px}.av .c{white-space:pre-line;margin:6px 0 10px}
+.av .meta{color:var(--muted);font-size:13px}.av .bt{display:flex;gap:8px;flex-wrap:wrap}.av .bt .btn{padding:8px 14px;font-size:13px}
+.t-attente{background:#FFF3D1;color:#8A5A00}.t-publie{background:var(--gw);color:var(--green)}.t-masque{background:var(--paper);color:var(--muted)}
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:17px;margin-top:10px}
 </style>
 </head>
@@ -69,7 +73,7 @@ a{color:var(--blue)}
   <div id="main" hidden>
     <div class="grid">
       <div>
-        <div class="nv"><b style="font-family:Sora">Commandes</b><button class="btn" id="nouv" type="button">+ Nouvelle commande</button></div>
+        <div class="nv"><b style="font-family:Sora">Commandes</b><span style="display:flex;gap:6px"><button class="btn l" id="avis" type="button">Avis</button><button class="btn" id="nouv" type="button">+ Nouvelle commande</button></span></div>
         <div class="filters" id="filters"></div>
         <div id="list"></div>
       </div>
@@ -201,8 +205,9 @@ a{color:var(--blue)}
       '<div class="r2"><div><label for="m-cp">Code postal</label><input id="m-cp" inputmode="numeric" autocomplete="off"></div><div><label for="m-ville">Ville</label><input id="m-ville" autocomplete="off"></div></div>' +
       '<label for="m-prod">Produits</label><input id="m-prod" type="search" placeholder="Rechercher (ex. sapin, canapé, iPhone)…" autocomplete="off"><div class="pl" id="m-pl"><div class="empty" style="padding:12px">Chargement des produits…</div></div><p style="margin:4px 0 0;font-size:12px;color:var(--muted)">Touchez un produit pour l’ajouter. Touchez-le encore pour en ajouter un de plus.</p>' +
       '<div style="display:grid;grid-template-columns:1fr 64px 96px 34px;gap:6px;font-size:12px;color:var(--muted);margin-top:10px"><span>Produit</span><span>Qté</span><span>Prix unit. €</span><span></span></div><div id="lns"></div><div class="tot"><span>Total TTC</span><span id="tot">0 €</span></div>' +
+      '<label for="m-et">Où en est la commande ?</label><select id="m-et"><option value="confirmee">Nouvelle commande : envoyer l’e-mail de confirmation</option><option value="livree">Déjà livrée : envoyer seulement l’e-mail « Livrée » (avec demande d’avis)</option></select>' +
       '<label for="m-pay">Paiement</label><select id="m-pay"><option value="carte">Payé par carte bancaire</option><option value="virement">Payé par virement</option><option value="especes">Payé en espèces</option><option value="">Paiement reçu (sans préciser)</option><option value="a-regler">Pas encore payé (à régler)</option></select>' +
-      '<label class="chk"><input type="checkbox" id="m-env" checked> Envoyer l’e-mail de confirmation au client</label>' +
+      '<label class="chk"><input type="checkbox" id="m-env" checked> <span id="m-envt">Envoyer l’e-mail de confirmation au client</span></label>' +
       '<label class="chk"><input type="checkbox" id="m-copie" checked> M’envoyer la copie boutique</label>' +
       '<p style="margin:14px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn g" id="m-ok" type="button">Créer la commande</button><button class="btn l" id="m-annule" type="button">Annuler</button></p><p class="msg" id="m-msg"></p>';
     dessineL();
@@ -211,7 +216,7 @@ a{color:var(--blue)}
       var q = norm($("m-prod").value.trim()).split(/\s+/).filter(Boolean);
       var L = cat.filter(function (p) { var n = norm(p.nom); return q.every(function (w) { return n.indexOf(w) >= 0; }); });
       $("m-pl").innerHTML = L.length ? L.map(function (p) {
-        return '<button type="button" class="pi" data-id="' + esc(p.id) + '">' + (p.img ? '<img src="/' + esc(p.img) + '" alt="" loading="lazy">' : '<img alt="">') + '<span class="n">' + esc(p.nom) + '</span><span class="p">' + eur(p.prix) + '</span><span class="plus">+</span></button>';
+        return '<button type="button" class="pi" data-id="' + esc(p.id) + '">' + (p.img ? '<img src="/' + esc(p.img) + '" alt="" loading="lazy">' : '<img alt="">') + '<span class="n">' + esc(p.nom) + (p.epuise ? '<span class="ep">épuisé sur le site</span>' : "") + '</span><span class="p">' + eur(p.prix) + '</span><span class="plus">+</span></button>';
       }).join("") : '<div class="empty" style="padding:12px">Aucun produit ne correspond.</div>';
       Array.prototype.forEach.call($("m-pl").querySelectorAll(".pi"), function (x) { x.onclick = function () { ajoute(x.dataset.id); }; });
     };
@@ -224,25 +229,49 @@ a{color:var(--blue)}
     };
     if (cat) prets(); else api("/admin/catalogue").then(function (j) { cat = j.produits; prets(); }).catch(function (e) { $("m-pl").innerHTML = '<div class="empty err" style="padding:12px">' + esc(e.message) + "</div>"; });
     $("m-prod").oninput = function () { if (cat) prets(); };
+    $("m-et").onchange = function () { var l = this.value === "livree"; $("m-envt").textContent = l ? "Envoyer l’e-mail « Livrée » au client" : "Envoyer l’e-mail de confirmation au client"; $("m-copie").checked = !l; };
     $("m-prod").onkeydown = function (e) { if (e.key === "Enter") e.preventDefault(); };
     $("m-annule").onclick = function () { $("detail").innerHTML = '<div class="empty">Choisissez une commande à gauche.</div>'; };
     $("m-ok").onclick = function () {
       var b = this, m = $("m-msg"), v = function (i) { return $(i).value.trim(); };
       var body = { prenom: v("m-pre"), nom: v("m-nom"), email: v("m-mail"), tel: v("m-tel"), adresse: [v("m-a1"), v("m-a2"), (v("m-cp") + " " + v("m-ville")).trim()].filter(Boolean),
-        articles: lignes.map(function (l) { return { id: l.id, qte: l.qte, prix: l.prix }; }), paiement: $("m-pay").value, envoyer: $("m-env").checked, copie: $("m-copie").checked };
+        articles: lignes.map(function (l) { return { id: l.id, qte: l.qte, prix: l.prix }; }), paiement: $("m-pay").value, etape: $("m-et").value, envoyer: $("m-env").checked, copie: $("m-copie").checked };
       var err = !body.prenom ? "Indiquez le prénom du client." : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email) ? "Adresse e-mail invalide." : !v("m-a1") || !v("m-cp") || !v("m-ville") ? "Indiquez l’adresse complète (rue, code postal, ville)." : !lignes.length ? "Ajoutez au moins un produit." : "";
       if (err) { m.className = "msg err"; m.textContent = err; return; }
-      if (body.envoyer && !confirm("Créer la commande de " + eur(totalL()) + " et envoyer l’e-mail de confirmation à " + body.email + " ?")) return;
+      var quoi = body.etape === "livree" ? "l’e-mail « Livrée »" : "l’e-mail de confirmation";
+      if (body.envoyer && !confirm("Créer la commande de " + eur(totalL()) + " et envoyer " + quoi + " à " + body.email + " ?")) return;
       b.disabled = true; m.className = "msg"; m.textContent = "Création…";
       api("/admin/manuelle", { method: "POST", body: JSON.stringify(body) }).then(function (j) {
-        all.unshift({ numero: j.numero, cree: j.commande.cree, etape: "confirmee", nom: j.commande.nom, total: j.commande.total, n: j.commande.articles.length });
+        all.unshift({ numero: j.numero, cree: j.commande.cree, etape: j.commande.etape, nom: j.commande.nom, total: j.commande.total, n: j.commande.articles.length });
         courant = j.numero; liste(); affiche(j.commande);
-        var p = document.createElement("p"); p.className = "msg ok"; p.textContent = "Commande " + j.numero + " créée." + (j.envoye ? " E-mail de confirmation envoyé à " + body.email + "." : " Aucun e-mail envoyé.");
+        var p = document.createElement("p"); p.className = "msg ok"; p.textContent = "Commande " + j.numero + " créée." + (j.envoye ? " " + (body.etape === "livree" ? "E-mail « Livrée »" : "E-mail de confirmation") + " envoyé à " + body.email + "." : " Aucun e-mail envoyé.");
         $("detail").insertBefore(p, $("detail").firstChild);
       }).catch(function (e) { b.disabled = false; m.className = "msg err"; m.textContent = e.message; });
     };
   }
   $("nouv").onclick = formulaire;
+
+  /* ---------- Avis clients ---------- */
+  function avis() {
+    courant = null; liste();
+    $("detail").innerHTML = '<h2>Avis clients</h2><p style="color:var(--muted);margin:4px 0 0">Les clients notent leur commande depuis l’e-mail « Livrée ». Un avis n’apparaît sur le site qu’une fois publié ici.</p><div id="avl"><div class="empty">Chargement…</div></div>';
+    api("/admin/avis").then(function (j) {
+      var S = { attente: "En attente", publie: "Publié sur le site", masque: "Masqué" };
+      $("avl").innerHTML = j.avis.length ? j.avis.map(function (a) {
+        return '<div class="av"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="s">' + "★★★★★".slice(0, a.note) + '<span style="color:var(--rule)">' + "★★★★★".slice(a.note) + '</span></span><span class="tag t-' + a.statut + '">' + S[a.statut] + "</span></div>" +
+          '<div class="meta"><b style="color:var(--ink)">' + esc(a.nom) + "</b>" + (a.ville ? ", " + esc(a.ville) : "") + " · " + jd(a.date) + " · " + esc(a.numero) + "<br>" + esc(a.produit) + "</div>" +
+          '<div class="c">' + (a.commentaire ? esc(a.commentaire) : '<i style="color:var(--muted)">Sans commentaire</i>') + "</div>" +
+          '<div class="bt">' + (a.statut !== "publie" ? '<button class="btn g" data-a="publier" data-n="' + esc(a.numero) + '">Publier sur le site</button>' : '<button class="btn l" data-a="masquer" data-n="' + esc(a.numero) + '">Retirer du site</button>') +
+          '<button class="btn l" data-a="supprimer" data-n="' + esc(a.numero) + '">Supprimer</button></div></div>';
+      }).join("") : '<div class="empty">Aucun avis pour l’instant. Ils arrivent ici dès qu’un client note sa commande.</div>';
+      Array.prototype.forEach.call($("avl").querySelectorAll("[data-a]"), function (b) { b.onclick = function () {
+        if (b.dataset.a === "supprimer" && !confirm("Supprimer définitivement cet avis ?")) return;
+        b.disabled = true;
+        api("/admin/avis", { method: "POST", body: JSON.stringify({ numero: b.dataset.n, action: b.dataset.a }) }).then(avis).catch(function (e) { b.disabled = false; alert(e.message); });
+      }; });
+    }).catch(function (e) { $("avl").innerHTML = '<div class="empty err">' + esc(e.message) + "</div>"; });
+  }
+  $("avis").onclick = avis;
   if (tok) charge().catch(function () { deco(); });
 })();
 </script>
