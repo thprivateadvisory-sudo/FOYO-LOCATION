@@ -260,12 +260,13 @@ a{color:var(--blue)}
       '<div class="r2"><div><label for="an-note">Note</label><select id="an-note"><option value="5">★★★★★ 5/5</option><option value="4">★★★★ 4/5</option><option value="3">★★★ 3/5</option><option value="2">★★ 2/5</option><option value="1">★ 1/5</option></select></div><div><label for="an-date">Date</label><input id="an-date" type="date"></div></div>' +
       '<label for="an-prod">Produit (nom exact, comme sur la fiche)</label><input id="an-prod" autocomplete="off" placeholder="Oreiller cervical ergonomique papillon à mémoire de forme">' +
       '<label for="an-com">Ce qu’il ou elle a dit</label><textarea id="an-com" rows="3" style="width:100%"></textarea>' +
+      '<label for="an-ph">Photo (facultatif)</label><input id="an-ph" type="file" accept="image/*"><img id="an-apercu" alt="" hidden style="display:block;max-width:180px;border-radius:10px;margin-top:8px">' +
       '<div class="bt" style="margin-top:10px"><button class="btn g" id="an-ok" type="button">Publier cet avis</button></div></details><div id="avl"><div class="empty">Chargement…</div></div>';
     api("/admin/avis").then(function (j) {
       var S = { attente: "En attente", publie: "Publié sur le site", masque: "Masqué" };
       $("avl").innerHTML = j.avis.length ? j.avis.map(function (a) {
         return '<div class="av"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="s">' + "★★★★★".slice(0, a.note) + '<span style="color:var(--rule)">' + "★★★★★".slice(a.note) + '</span></span><span class="tag t-' + a.statut + '">' + S[a.statut] + "</span></div>" +
-          '<div class="meta"><b style="color:var(--ink)">' + esc(a.nom) + "</b>" + (a.ville ? ", " + esc(a.ville) : "") + " · " + jd(a.date) + " · " + esc(a.numero) + "<br>" + esc(a.produit) + "</div>" + (a.photo ? '<img src="' + esc(a.photo) + '" alt="" style="display:block;max-width:180px;border-radius:10px;margin-top:8px">' : "") +
+          '<div class="meta"><b style="color:var(--ink)">' + esc(a.nom) + "</b>" + (a.ville ? ", " + esc(a.ville) : "") + " · " + jd(a.date) + " · " + esc(a.numero) + "<br>" + esc(a.produit) + "</div>" + (a.photo ? '<img src="' + esc((/^\/avis\/photo\//.test(a.photo) ? API : "") + a.photo) + '" alt="" style="display:block;max-width:180px;border-radius:10px;margin-top:8px">' : "") +
           '<div class="c">' + (a.commentaire ? esc(a.commentaire) : '<i style="color:var(--muted)">Sans commentaire</i>') + "</div>" +
           '<div class="bt">' + (a.statut !== "publie" ? '<button class="btn g" data-a="publier" data-n="' + esc(a.numero) + '">Publier sur le site</button>' : '<button class="btn l" data-a="masquer" data-n="' + esc(a.numero) + '">Retirer du site</button>') +
           '<button class="btn l" data-a="supprimer" data-n="' + esc(a.numero) + '">Supprimer</button></div></div>';
@@ -278,12 +279,35 @@ a{color:var(--blue)}
     }).catch(function (e) { $("avl").innerHTML = '<div class="empty err">' + esc(e.message) + "</div>"; });
   }
   $("avis").onclick = avis;
+  /* Photo de l'avis : réduite dans le navigateur (1200 px, JPEG) avant l'envoi */
+  var photoAvis = null;
+  function reduit(f) {
+    return new Promise(function (ok, ko) {
+      var u = URL.createObjectURL(f), im = new Image();
+      im.onload = function () {
+        var r = Math.min(1, 1200 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
+        c.width = Math.round(im.naturalWidth * r); c.height = Math.round(im.naturalHeight * r);
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+        var q = 0.82, d = c.toDataURL("image/jpeg", q);
+        while (d.length > 1000000 && q > 0.4) { q -= 0.12; d = c.toDataURL("image/jpeg", q); }
+        ok(d);
+      };
+      im.onerror = function () { URL.revokeObjectURL(u); ko(new Error("Cette image ne peut pas être lue. Essayez une photo JPEG ou PNG.")); };
+      im.src = u;
+    });
+  }
+  document.addEventListener("change", function (ev) {
+    if (!ev.target || ev.target.id !== "an-ph") return;
+    var f = ev.target.files && ev.target.files[0], ap = $("an-apercu"); photoAvis = null; ap.hidden = true;
+    if (!f) return;
+    reduit(f).then(function (d) { photoAvis = d; ap.src = d; ap.hidden = false; }).catch(function (e) { ev.target.value = ""; alert(e.message); });
+  });
   document.addEventListener("click", function (ev) {
     if (!ev.target || ev.target.id !== "an-ok") return;
     var b = ev.target, v = function (i) { return $(i).value.trim(); };
     b.disabled = true;
-    api("/admin/avis", { method: "POST", body: JSON.stringify({ action: "ajouter", nom: v("an-nom"), ville: v("an-ville"), note: v("an-note"), date: v("an-date") || undefined, produit: v("an-prod"), commentaire: v("an-com") }) })
-      .then(avis).catch(function (e) { b.disabled = false; alert(e.message); });
+    api("/admin/avis", { method: "POST", body: JSON.stringify({ action: "ajouter", nom: v("an-nom"), ville: v("an-ville"), note: v("an-note"), date: v("an-date") || undefined, produit: v("an-prod"), commentaire: v("an-com"), photoData: photoAvis || undefined }) })
+      .then(function () { photoAvis = null; avis(); }).catch(function (e) { b.disabled = false; alert(e.message); });
   });
   if (tok) charge().catch(function () { deco(); });
 })();
