@@ -18,12 +18,14 @@
             GET  /admin/clients, POST /admin/promo {modele: offre | libre | confidences | canape | entrepot | livreur | matelas, emails, sujet, titre, message, bouton, lien, test}
                  ->  comptes inscrits et e-mails promotionnels (seulement aux clients qui ont accepté les bons plans)
             GET|POST /desabo?e=…&t=…                   ->  lien « Ne plus recevoir ces e-mails » des e-mails promotionnels
+   Parrainage (voir compte.js) : 15 € pour le filleul (offre de bienvenue), 15 € pour le parrain à la première commande payée du filleul,
+            appliqués au paiement dès 150 € (coupon Stripe FOYO-PARRAIN-15, un crédit par commande).
    Commandes stockées dans un Durable Object « Registre » (binding REGISTRE, une seule instance, toujours à jour).
    E-mails (paiement/email.js) envoyés avec Resend : secrets RESEND_API_KEY et STRIPE_WEBHOOK_SECRET.
    Expéditeur commande@chezfoyo.fr (domaine chezfoyo.fr vérifié dans Resend), réponses vers contact@chezfoyo.fr. */
 import { DurableObject } from "cloudflare:workers";
-import { mailCommande, mailBoutique, fenetreLivraison, ETAPES, mailRelanceOffre, mailPromo, mailHumour, HUMOUR } from "./email.js";
-import { compte, session as sessionCompte, OFFRE } from "./compte.js";
+import { mailCommande, mailBoutique, fenetreLivraison, ETAPES, mailRelanceOffre, mailPromo, mailHumour, HUMOUR, mailInviteParrainage } from "./email.js";
+import { compte, session as sessionCompte, OFFRE, PARRAIN, creditsDispo, recompenseParrain, lienParrain } from "./compte.js";
 
 /* Registre des commandes : stockage cohérent (une écriture est lue tout de suite) */
 export class Registre extends DurableObject {
@@ -36,6 +38,15 @@ export class Registre extends DurableObject {
   async commandesDe(email) { const m = await this.ctx.storage.list({ prefix: "cmd:" }), e = String(email).toLowerCase();
     return [...m.values()].filter((c) => String(c.email || "").toLowerCase() === e).sort((a, b) => String(b.cree).localeCompare(String(a.cree))); }
   async listePrefixe(p) { return [...(await this.ctx.storage.list({ prefix: p })).values()]; }
+  /* Code de parrainage du compte (créé au premier besoin, unique) : PRENOM-XXXX */
+  async codeParrain(email) {
+    const u = await this.ctx.storage.get("u:" + email); if (!u) return "";
+    if (u.code) return u.code;
+    const base = (String(u.prenom || "").normalize("NFD").replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 8) || "FOYO").padEnd(2, "O");
+    const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let code;
+    do { code = base + "-" + [...crypto.getRandomValues(new Uint8Array(4))].map((x) => A[x % A.length]).join(""); } while (await this.ctx.storage.get("p:" + code));
+    u.code = code; await this.ctx.storage.put({ ["p:" + code]: { email }, ["u:" + email]: u }); return code;
+  }
   /* Comptes clients avec leurs commandes (nombre, montant), pour la gestion */
   async clients() {
     const cmd = [...(await this.ctx.storage.list({ prefix: "cmd:" })).values()], par = {};
@@ -43,7 +54,9 @@ export class Registre extends DurableObject {
       const p = par[e] || (par[e] = { n: 0, total: 0, derniere: "" }); p.n++; p.total += c.total || 0; if (String(c.cree) > p.derniere) p.derniere = c.cree; }
     return [...(await this.ctx.storage.list({ prefix: "u:" })).values()].map((u) => ({ email: u.email, prenom: u.prenom || "", nom: u.nom || "", tel: u.tel || "",
       ville: (u.adresse && u.adresse.ville) || "", cree: u.cree, verifie: !!u.verifie, news: !!u.news && !u.desabo, desabo: u.desabo || null,
-      offre: u.offre ? (u.offre.utilisee ? "utilisee" : "dispo") : "aucune", promos: u.promos || [], commandes: par[u.email] || { n: 0, total: 0, derniere: "" } }))
+      offre: u.offre ? (u.offre.utilisee ? "utilisee" : "dispo") : "aucune", promos: u.promos || [], commandes: par[u.email] || { n: 0, total: 0, derniere: "" },
+      parrain: u.parrain || "", filleuls: (u.filleuls || []).length, filleulsClients: (u.filleuls || []).filter((f) => f.commande).length,
+      credits: (u.credits || []).filter((x) => !x.utilise).length, creditsUtilises: (u.credits || []).filter((x) => x.utilise).length }))
       /* Joignable : a accepté les bons plans, ou est déjà client (offres pour des produits similaires, art. L34-5 du CPCE), et ne s'est pas désinscrit */
       .map((c) => ({ ...c, joignable: c.verifie && !c.desabo && (c.news || c.commandes.n > 0) }));
   }
@@ -54,7 +67,8 @@ export class Registre extends DurableObject {
     await this.ctx.storage.put("u:" + email, u); return true; }
   /* Suppression d'un compte depuis la gestion : le compte, ses sessions et codes en cours. Les commandes restent (comptabilité). */
   async supprimeCompte(email) { if (!(await this.ctx.storage.get("u:" + email))) return false;
-    const s = await this.ctx.storage.list({ prefix: "s:" }), k = ["u:" + email, "v:" + email];
+    const u = await this.ctx.storage.get("u:" + email);
+    const s = await this.ctx.storage.list({ prefix: "s:" }), k = ["u:" + email, "v:" + email, ...(u.code ? ["p:" + u.code] : [])];
     for (const [cle, v] of s) if (v && v.email === email) k.push(cle);
     for (const [cle, v] of await this.ctx.storage.list({ prefix: "r:" })) if (v && v.email === email) k.push(cle);
     await this.ctx.storage.delete(k); return true; }
@@ -237,6 +251,7 @@ async function admin(req, env, url) {
       token: jeton(), etape: livree ? "livree" : "confirmee", historique: [{ etape: "confirmee", date: now.toISOString() }, ...(livree ? [{ etape: "livree", date: now.toISOString() }] : [])], cree: now.toISOString() };
     await range(env, c);
     c.suiviUrl = lienSuivi(c);
+    if (c.paye === "paid") await recompenseParrain(env, R, c, envoie).catch((e) => console.log("Parrainage :", e.message));
     const u = await R.lire("u:" + email);
     c = { ...c, compte: !!(u && u.verifie) };
     let envoye = false;
@@ -289,14 +304,15 @@ async function admin(req, env, url) {
     const b = await req.json().catch(() => ({}));
     if (!env.RESEND_API_KEY) return json(req, { error: "Envoi d’e-mails non configuré (RESEND_API_KEY)." }, 500);
     const t = (x, n) => String(x == null ? "" : x).replace(/\r/g, "").trim().slice(0, n);
-    const modele = b.modele === "libre" || HUMOUR[b.modele] ? b.modele : "offre";
+    const modele = b.modele === "libre" || b.modele === "parrainage" || HUMOUR[b.modele] ? b.modele : "offre";
     const libre = { sujet: t(b.sujet, 150), titre: t(b.titre, 150), message: t(b.message, 5000), bouton: t(b.bouton, 40), lien: t(b.lien, 300) };
     if (modele === "libre" && (!libre.sujet || !libre.message)) return json(req, { error: "Écrivez au moins l’objet et le message." }, 400);
-    const fait = (prenom, desabo, offre = true) => modele === "offre" ? mailRelanceOffre(prenom, desabo)
+    const fait = (prenom, desabo, offre = true, lien = SITE + "/compte/") => modele === "offre" ? mailRelanceOffre(prenom, desabo)
+      : modele === "parrainage" ? mailInviteParrainage(prenom, lien, desabo)
       : HUMOUR[modele] ? mailHumour(modele, prenom, offre, desabo) : mailPromo({ ...libre, prenom }, desabo);
     const origine = url.origin;
     if (b.test) { /* aperçu envoyé à la boutique */
-      const to = env.MAIL_ADMIN || BOUTIQUE, m = fait(t(b.prenomTest, 40) || "Camille", await lienDesabo(env, origine, "test@chezfoyo.fr"));
+      const to = env.MAIL_ADMIN || BOUTIQUE, m = fait(t(b.prenomTest, 40) || "Camille", await lienDesabo(env, origine, "test@chezfoyo.fr"), true, lienParrain("CAMILLE-TEST"));
       await envoie(env, "foyo-promo-test-" + Date.now(), to, { ...m, subject: "[TEST] " + m.subject }); return json(req, { ok: true, test: true, to });
     }
     const voulus = new Set((Array.isArray(b.emails) ? b.emails : []).map((e) => String(e).trim().toLowerCase()));
@@ -310,7 +326,8 @@ async function admin(req, env, url) {
       const recent = c.promos.filter((p) => p.modele === modele && Date.now() - new Date(p.date) < 7 * 86400000).length;
       if (recent && !b.forcer) { ecartes.push({ email: c.email, raison: "déjà relancé il y a moins de 7 jours" }); continue; }
       const d = await lienDesabo(env, origine, c.email);
-      lot.push({ to: c.email, desabo: d, m: fait(c.prenom, d, c.offre === "dispo") });
+      const lien = modele === "parrainage" ? lienParrain(await R.codeParrain(c.email)) : undefined;
+      lot.push({ to: c.email, desabo: d, m: fait(c.prenom, d, c.offre === "dispo", lien) });
     }
     if (lot.length) {
       const id = Date.now().toString(36);
@@ -451,6 +468,11 @@ async function webhook(req, env) {
     const u = c.email ? await R.lire(cle) : null;
     c = { ...c, compte: !!(u && u.verifie) };
     if (u && o.metadata.offre === "bienvenue" && u.offre && !u.offre.utilisee) { u.offre = { utilisee: true, commande: c.numero }; await R.ecrire(cle, u); }
+    /* 15 € de parrainage utilisés sur cette commande : on consomme le plus ancien crédit (compte qui a payé, metadata.compte) */
+    const cleP = o.metadata.compte ? "u:" + String(o.metadata.compte).toLowerCase() : cle, up = o.metadata.offre === "parrainage" ? await R.lire(cleP) : null;
+    if (up && !(up.credits || []).some((x) => x.utilise === c.numero)) { const x = (up.credits || []).find((y) => !y.utilise); if (x) { x.utilise = c.numero; await R.ecrire(cleP, up); } }
+    /* Première commande d'un filleul : 15 € pour son parrain */
+    await recompenseParrain(env, R, c, envoie).catch((e) => console.log("Parrainage :", e.message));
   }
   if (c.email) await envoie(env, "foyo-client-" + o.id, c.email, mailCommande(c, "confirmee"));
   await envoie(env, "foyo-boutique-" + o.id, env.MAIL_ADMIN || BOUTIQUE, mailBoutique(c));
@@ -496,7 +518,9 @@ export default {
         const R = registre(env), cpt = R ? await sessionCompte(req, R).catch(() => null) : null;
         const sousTotal = [...qty].reduce((t, [id, q]) => t + (PRIX[id].amount || 0) * q, 0);
         const offre = cpt && cpt.u.offre && !cpt.u.offre.utilisee && sousTotal >= OFFRE.seuil;
-        const meta = { site: "chezfoyo.fr", ...(cpt ? { compte: cpt.u.email } : {}), ...(offre ? { offre: "bienvenue" } : {}), articles: [...qty].map(([id, q]) => q > 1 ? `${id}x${q}` : id).join(",").slice(0, 500), coloris: colors.join(" | ").slice(0, 500), date_souhaitee: date };
+        /* Sinon, 15 € gagnés en parrainant un ami (un seul crédit par commande : Stripe n'applique qu'une remise) */
+        const credit = !offre && cpt && creditsDispo(cpt.u).length > 0 && sousTotal >= PARRAIN.seuil;
+        const meta = { site: "chezfoyo.fr", ...(cpt ? { compte: cpt.u.email } : {}), ...(offre ? { offre: "bienvenue" } : credit ? { offre: "parrainage" } : {}), articles: [...qty].map(([id, q]) => q > 1 ? `${id}x${q}` : id).join(",").slice(0, 500), coloris: colors.join(" | ").slice(0, 500), date_souhaitee: date };
         const params = {
           ui_mode: "embedded_page", mode: "payment", locale: "fr", adaptive_pricing: { enabled: false },
           return_url: `${SITE}/merci/?commande={CHECKOUT_SESSION_ID}`,
@@ -510,7 +534,7 @@ export default {
           payment_intent_data: { description: "Commande Foyo", metadata: meta },
           metadata: meta,
           ...(cpt ? { customer_email: cpt.u.email } : {}),
-          ...(offre ? { discounts: [{ coupon: OFFRE.coupon }] } : {}),
+          ...(offre ? { discounts: [{ coupon: OFFRE.coupon }] } : credit ? { discounts: [{ coupon: PARRAIN.coupon }] } : {}),
         };
         /* Habillage Foyo de la page de paiement (couleurs, logo, coins arrondis du site).
            Par sécurité : si Stripe refuse un réglage, on réessaie plus simple, puis sans habillage. */

@@ -56,7 +56,7 @@ a{color:var(--blue)}
 .av{border:1px solid var(--rule);border-radius:14px;padding:14px;margin-top:10px}.av .s{color:#FFB400;font-size:20px;letter-spacing:2px}.av .c{white-space:pre-line;margin:6px 0 10px}
 .av .meta{color:var(--muted);font-size:13px}.av .bt{display:flex;gap:8px;flex-wrap:wrap}.av .bt .btn{padding:8px 14px;font-size:13px}
 .t-attente{background:#FFF3D1;color:#8A5A00}.t-publie{background:var(--gw);color:var(--green)}.t-masque{background:var(--paper);color:var(--muted)}
-.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}@media (max-width:560px){.kp{grid-template-columns:1fr 1fr}}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:14px 0}@media (max-width:560px){.kp{grid-template-columns:1fr 1fr}}
 .kp div{background:var(--paper);border-radius:12px;padding:10px 12px}.kp b{display:block;font:800 22px Sora,sans-serif}.kp span{font-size:12px;color:var(--muted);font-weight:700}
 .cl{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--rule);font-size:14px}.cl input{width:18px;height:18px}
 .cl .m{color:var(--muted);font-size:12.5px}.cl .tg{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.cl.off{opacity:.55}
@@ -307,7 +307,7 @@ a{color:var(--blue)}
     var sel = CL.filter(function (c) { return cSel[c.email]; }).length;
     var der = function (c) { var p = c.promos[c.promos.length - 1]; return p ? " · relancé le " + jd(p.date) : ""; };
     $("cl-z").innerHTML =
-      '<div class="kp"><div><b>' + CL.filter(function (c) { return c.verifie; }).length + '</b><span>comptes vérifiés</span></div><div><b>' + n("promo") + '</b><span>joignables par e-mail</span></div><div><b>' + n("offre") + '</b><span>15 € pas utilisés</span></div><div><b>' + n("acheteurs") + '</b><span>ont commandé</span></div></div>' +
+      '<div class="kp"><div><b>' + CL.filter(function (c) { return c.verifie; }).length + '</b><span>comptes vérifiés</span></div><div><b>' + n("promo") + '</b><span>joignables par e-mail</span></div><div><b>' + n("offre") + '</b><span>15 € pas utilisés</span></div><div><b>' + n("acheteurs") + '</b><span>ont commandé</span></div><div><b>' + CL.filter(function (c) { return c.parrain; }).length + '</b><span>inscrits par parrainage</span></div></div>' +
       '<div class="filters" id="cl-f">' + CF.map(function (f) { return '<button data-f="' + f[0] + '" class="' + (cFiltre === f[0] ? "on" : "") + '">' + f[1] + " (" + n(f[0]) + ")</button>"; }).join("") + "</div>" +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px"><span><a href="#" id="cl-all">Cocher ceux qu’on peut contacter</a> · <a href="#" id="cl-none">Tout décocher</a></span><b>' + sel + " sélectionné" + (sel > 1 ? "s" : "") + "</b></div>" +
       '<div class="cll">' + (L.length ? L.map(function (c) {
@@ -315,12 +315,15 @@ a{color:var(--blue)}
         return '<label class="cl' + (ok ? "" : " off") + '"><input type="checkbox" data-e="' + esc(c.email) + '"' + (cSel[c.email] ? " checked" : "") + (ok ? "" : " disabled") + '><span><b>' + esc([c.prenom, c.nom].filter(Boolean).join(" ") || "—") + '</b><br><span class="m">' + esc(c.email) + (c.ville ? " · " + esc(c.ville) : "") + " · inscrit le " + (c.cree ? jd(c.cree) : "?") + der(c) + "</span></span>" +
           '<span class="tg">' + (c.offre === "dispo" ? '<span class="tag t-dispo">15 € dispo</span>' : c.offre === "utilisee" ? '<span class="tag t-ok">15 € utilisés</span>' : "") +
           (c.commandes.n ? '<span class="tag t-cmd">' + c.commandes.n + " cmd · " + eur(c.commandes.total) + "</span>" : "") +
+          (c.parrain ? '<span class="tag t-cmd" title="Parrainé par ' + esc(c.parrain) + '">parrainé</span>' : "") +
+          (c.filleuls ? '<span class="tag t-ok">' + c.filleuls + " filleul" + (c.filleuls > 1 ? "s" : "") + " · " + c.filleulsClients + " client" + (c.filleulsClients > 1 ? "s" : "") + "</span>" : "") +
+          (c.credits ? '<span class="tag t-dispo">' + c.credits + " × 15 € parrainage</span>" : "") +
           (!c.verifie ? '<span class="tag t-non">non vérifié</span>' : c.desabo ? '<span class="tag t-non">désinscrit</span>' : !c.news && c.commandes.n ? '<span class="tag t-ok">déjà client</span>' : !c.news ? '<span class="tag t-non">n’a pas coché les promos</span>' : "") +
           (c.verifie ? '<button type="button" class="tag cl-cs" data-e="' + esc(c.email) + '" data-v="' + (c.joignable ? "0" : "1") + '" style="border:1px solid var(--rule);background:#fff;cursor:pointer;font:inherit;font-size:12px;font-weight:700">' + (c.joignable ? "Retirer des promos" : "Ajouter aux promos") + "</button>" : "") +
           '<button type="button" class="tag cl-del" data-e="' + esc(c.email) + '" style="border:1px solid #F3C7BD;background:#fff;color:var(--red);cursor:pointer;font:inherit;font-size:12px;font-weight:700">Supprimer</button>' + "</span></label>";
       }).join("") : '<div class="empty">Aucun client ici.</div>') + "</div>" +
       '<div class="act"><h3>Envoyer un e-mail</h3><p style="color:var(--muted);font-size:13px;margin:0">Peuvent le recevoir : les clients qui ont coché « Recevoir les bons plans Foyo », ceux qui ont déjà commandé, et ceux que vous avez ajoutés avec « Ajouter aux promos » (s’ils vous ont dit oui). Les autres sont grisés. Chaque e-mail contient un lien « Ne plus recevoir ces e-mails ».</p>' +
-      '<label for="cl-mod">Modèle</label><select id="cl-mod"><option value="offre">Relance 15 € : « Vous attendez quoi pour commander ? »</option><optgroup label="Avec humour (15 € mis en avant s’ils ne sont pas utilisés, sinon livraison offerte)"><option value="confidences">Le service client se confie</option><option value="canape">Lettre de votre futur canapé</option><option value="entrepot">Rapport d’incident : l’entrepôt déborde</option><option value="livreur">Le livreur qui s’ennuie</option><option value="matelas">Le matelas jaloux</option></optgroup><option value="libre">Message libre (promo, nouveauté…)</option></select>' +
+      '<label for="cl-mod">Modèle</label><select id="cl-mod"><option value="offre">Relance 15 € : « Vous attendez quoi pour commander ? »</option><option value="parrainage">Parrainage : « 15 € pour votre ami, 15 € pour vous » (lien personnel de chaque client)</option><optgroup label="Avec humour (15 € mis en avant s’ils ne sont pas utilisés, sinon livraison offerte)"><option value="confidences">Le service client se confie</option><option value="canape">Lettre de votre futur canapé</option><option value="entrepot">Rapport d’incident : l’entrepôt déborde</option><option value="livreur">Le livreur qui s’ennuie</option><option value="matelas">Le matelas jaloux</option></optgroup><option value="libre">Message libre (promo, nouveauté…)</option></select>' +
       '<div id="cl-libre" hidden><label for="cl-suj">Objet de l’e-mail</label><input id="cl-suj" maxlength="150" placeholder="{prenom}, -20 % sur les canapés ce week-end">' +
       '<label for="cl-tit">Grand titre (facultatif, sinon l’objet)</label><input id="cl-tit" maxlength="150">' +
       '<label for="cl-msg">Message</label><textarea id="cl-msg" rows="6" placeholder="Bonjour {prenom},&#10;&#10;…"></textarea>' +
@@ -374,8 +377,8 @@ a{color:var(--blue)}
   document.addEventListener("click", function (ev) {
     if (!ev.target || ev.target.id !== "cl-csv") return;
     var q = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
-    var lignes = [["Prénom", "Nom", "E-mail", "Téléphone", "Ville", "Inscrit le", "Vérifié", "Joignable (promos)", "Offre 15 €", "Commandes", "Total dépensé (€)"]].concat(CL.map(function (c) {
-      return [c.prenom, c.nom, c.email, c.tel, c.ville, c.cree ? c.cree.slice(0, 10) : "", c.verifie ? "oui" : "non", c.joignable ? "oui" : "non", c.offre === "dispo" ? "pas utilisée" : c.offre === "utilisee" ? "utilisée" : "", c.commandes.n, (c.commandes.total / 100).toFixed(2).replace(".", ",")];
+    var lignes = [["Prénom", "Nom", "E-mail", "Téléphone", "Ville", "Inscrit le", "Vérifié", "Joignable (promos)", "Offre 15 €", "Commandes", "Total dépensé (€)", "Parrainé par", "Filleuls inscrits", "Filleuls clients", "Crédits parrainage dispo"]].concat(CL.map(function (c) {
+      return [c.prenom, c.nom, c.email, c.tel, c.ville, c.cree ? c.cree.slice(0, 10) : "", c.verifie ? "oui" : "non", c.joignable ? "oui" : "non", c.offre === "dispo" ? "pas utilisée" : c.offre === "utilisee" ? "utilisée" : "", c.commandes.n, (c.commandes.total / 100).toFixed(2).replace(".", ","), c.parrain || "", c.filleuls || 0, c.filleulsClients || 0, c.credits || 0];
     }));
     var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + lignes.map(function (l) { return l.map(q).join(";"); }).join("\r\n")], { type: "text/csv;charset=utf-8" }));
     a.download = "clients-foyo-" + new Date().toISOString().slice(0, 10) + ".csv"; a.click();

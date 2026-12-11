@@ -94,6 +94,12 @@ const blocAvis = (c) => `<table role="presentation" width="100%" cellpadding="0"
   <div style="font:500 13px/19px ${BODY};color:${C.muted};padding-bottom:14px">Touchez une étoile pour noter, puis laissez un commentaire si vous le souhaitez.</div>
   ${btn(lienAvis(c), "Laisser mon avis", C.ink)}</td></tr></table>`;
 
+/* Encart « Parrainez un ami » (e-mails de commande) : le lien personnel est dans l'espace client */
+const blocParrainage = () => bloc(C.blueWash, `<div style="font:800 12px/16px ${BODY};letter-spacing:1px;text-transform:uppercase;color:${C.blue}">Parrainage</div>
+  <div style="font:800 18px/24px ${DISPLAY};color:${C.ink};padding-top:4px">15&nbsp;€ pour votre ami, 15&nbsp;€ pour vous</div>
+  <div style="font:500 14px/21px ${BODY};color:${C.ink2};padding:6px 0 12px">Partagez votre lien : votre ami a 15&nbsp;€ sur sa première commande, et vous gagnez 15&nbsp;€ dès qu’il commande. Sans limite d’amis.</div>
+  ${btn(SITE + "/compte/?parrainage=1", "Récupérer mon lien", C.blue)}`);
+
 export function mailCommande(c, etape = "confirmee") {
   const idx = Math.max(0, ETAPES.indexOf(etape)), T = TEXTES[ETAPES[idx]](c);
   const fen = c.livraison;
@@ -155,6 +161,7 @@ export function mailCommande(c, etape = "confirmee") {
       <div style="font:500 14px/21px ${BODY};color:${C.ink2};padding:6px 0 12px">Retrouvez cette commande et son suivi sur chezfoyo.fr, et gagnez <b>15&nbsp;€ sur la prochaine</b> (dès 150&nbsp;€). Votre e-mail est déjà rempli, il ne manque qu’un mot de passe.</div>
       ${btn(`${SITE}/compte/?inscription=1&email=${encodeURIComponent(c.email || "")}${c.prenom ? "&prenom=" + encodeURIComponent(c.prenom) : ""}`, "Créer mon compte", C.ink)}`)) : "")
     + (etape === "livree" && c.token ? blanc("16px 32px 0", blocAvis(c)) : "")
+    + (etape === "livree" || (premier && c.compte === true) ? blanc("16px 32px 0", blocParrainage()) : "")
     + (c.suiviUrl && etape !== "livree" ? blanc("16px 32px 0", `<a href="${esc(c.suiviUrl)}" style="font:700 14px/20px ${BODY};color:${C.blue}">Voir le suivi de ma commande →</a>`) : "")
     + blanc("28px 32px 0", `<div style="font:800 20px/26px ${DISPLAY};color:${C.ink}">${premier ? "Votre commande" : "Dans votre commande"}</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:6px">${c.articles.map(ligneArticle).join("")}</table>${premier ? totaux : ""}`)
@@ -176,7 +183,8 @@ export function mailCommande(c, etape = "confirmee") {
     ...(premier ? ["Livraison : offerte", `Total TTC : ${euros(c.total)} (${paye})`, "",
       `Adresse : ${[c.nom, ...c.adresse].filter(Boolean).join(", ")}`, c.facture ? `Facture : ${c.facture}` : ""] : []),
     livTxt && etape !== "livree" ? `Livraison prévue ${livTxt}.` : "",
-    etape === "livree" && c.token ? `Votre avis compte : notez votre commande en 1 clic sur ${lienAvis(c)}` : "", c.suiviUrl ? `Suivi de commande : ${c.suiviUrl}` : "", "",
+    etape === "livree" && c.token ? `Votre avis compte : notez votre commande en 1 clic sur ${lienAvis(c)}` : "",
+    etape === "livree" || (premier && c.compte === true) ? `Parrainez un ami : 15 € pour lui, 15 € pour vous. Votre lien : ${SITE}/compte/?parrainage=1` : "", c.suiviUrl ? `Suivi de commande : ${c.suiviUrl}` : "", "",
     "Une question ? Répondez à cet e-mail ou écrivez à contact@chezfoyo.fr.", "Foyo · chezfoyo.fr"].filter((l, i, t) => l || t[i - 1]).join("\n");
   return { subject: T.objet, html, text };
 }
@@ -232,6 +240,44 @@ export function mailReinit(prenom, lien) {
   return { subject: "Réinitialiser votre mot de passe Foyo", text: `Pour choisir un nouveau mot de passe (lien valable 1 heure) : ${lien}\nSi vous n'avez rien demandé, ignorez cet e-mail.`,
     html: simple({ pretexte: "Lien valable 1 heure.", kick: "Mot de passe oublié", titre: "Ça arrive aux meilleurs.", sous: `${prenom ? esc(prenom) + ", c" : "C"}liquez sur le bouton pour choisir un nouveau mot de passe. Le lien est valable 1 heure.`,
       bouton: "Choisir un nouveau mot de passe", lien, apres: `<div style="font:500 13px/20px ${BODY};color:${C.muted};padding-top:18px">Vous n’avez rien demandé ? Ignorez cet e-mail, votre mot de passe actuel reste valable.</div>` }) };
+}
+
+/* ---------- Parrainage ---------- */
+const partage = (lien) => `Je te fais gagner 15 € chez Foyo (meubles livrés en 3 à 7 jours, livraison offerte) : crée ton compte avec mon lien ${lien}`;
+const boutonsPartage = (lien) => `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:14px"><tr>
+  <td style="padding-right:8px">${btn("https://wa.me/?text=" + encodeURIComponent(partage(lien)), "WhatsApp", "#1DA851")}</td>
+  <td>${btn("mailto:?subject=" + encodeURIComponent("15 € offerts chez Foyo") + "&body=" + encodeURIComponent(partage(lien)), "Par e-mail", C.ink)}</td></tr></table>`;
+const encartLien = (lien) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.paper};border-radius:14px"><tr><td style="padding:16px 18px">
+  <div style="font:800 12px/16px ${BODY};letter-spacing:1px;text-transform:uppercase;color:${C.muted}">Votre lien personnel</div>
+  <div style="font:700 16px/24px monospace;color:${C.blue};padding-top:4px;word-break:break-all"><a href="${esc(lien)}" style="color:${C.blue};text-decoration:none">${esc(lien.replace(/^https:\/\//, ""))}</a></div></td></tr></table>`;
+
+/* Au parrain : un ami vient de passer sa première commande */
+export function mailParrainGagne(prenom, filleul, dispo, lien) {
+  const ami = filleul ? esc(filleul) : "Votre ami";
+  const contenu = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.yellow};border-radius:16px"><tr><td style="padding:22px 22px">
+    <div style="font:800 12px/16px ${BODY};letter-spacing:1px;text-transform:uppercase;color:${C.ink}">Parrainage réussi</div>
+    <div style="font:800 30px/36px ${DISPLAY};color:${C.ink};padding-top:4px">+15&nbsp;€ pour vous</div>
+    <div style="font:600 14px/21px ${BODY};color:${C.ink};padding-top:4px">${dispo > 1 ? `Vous avez maintenant <b>${dispo} × 15&nbsp;€</b> à utiliser, un par commande dès 150&nbsp;€.` : "À utiliser sur votre prochaine commande dès 150&nbsp;€."} Connectez-vous : la remise s’applique toute seule au paiement.</div></td></tr></table>
+    <div style="font:500 15px/23px ${BODY};color:${C.ink2};padding:22px 0 12px">Un ami, 15&nbsp;€. Deux amis, 30&nbsp;€. Vous voyez où on veut en venir. Continuez à partager votre lien :</div>${encartLien(lien)}${boutonsPartage(lien)}`;
+  return { subject: `${filleul || "Votre ami"} a commandé : 15 € pour vous${prenom ? ", " + prenom : ""} !`,
+    text: `${filleul || "Votre ami"} vient de passer sa première commande chez Foyo grâce à vous : 15 € offerts sur votre prochaine commande dès 150 € (appliqués automatiquement quand vous êtes connecté).\nVotre lien de parrainage : ${lien}\nVotre compte : ${SITE}/compte/`,
+    html: simple({ pretexte: `${filleul || "Votre ami"} a commandé grâce à vous. 15 € vous attendent.`, kick: "Merci pour le coup de pouce",
+      titre: `${ami} a commandé.<br>Vous gagnez 15&nbsp;€.`, sous: `${prenom ? esc(prenom) + ", m" : "M"}erci de parler de Foyo autour de vous. C’est la plus belle pub du monde, et elle ne nous coûte que des remerciements (et 15&nbsp;€).`,
+      contenu, bouton: "Dépenser mes 15 €", lien: SITE + "/meubles/", pied: "Vous recevez cet e-mail car un ami a commandé avec votre lien de parrainage Foyo." }) };
+}
+
+/* Invitation à parrainer (modèle de la gestion) : lien personnel du client */
+export function mailInviteParrainage(prenom, lien, desabo) {
+  const contenu = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.yellow};border-radius:16px"><tr><td style="padding:22px 22px">
+    <div style="font:800 12px/16px ${BODY};letter-spacing:1px;text-transform:uppercase;color:${C.ink}">Parrainage Foyo</div>
+    <div style="font:800 28px/34px ${DISPLAY};color:${C.ink};padding-top:4px">15&nbsp;€ pour votre ami,<br>15&nbsp;€ pour vous</div>
+    <div style="font:600 14px/21px ${BODY};color:${C.ink};padding-top:6px">Votre ami crée son compte avec votre lien : 15&nbsp;€ sur sa première commande dès 150&nbsp;€. Dès qu’il a commandé, vous recevez 15&nbsp;€ à votre tour. Sans limite d’amis.</div></td></tr></table>
+    <div style="font:500 15px/23px ${BODY};color:${C.ink2};padding:22px 0 12px">Un collègue qui emménage, une sœur qui cherche un canapé, un cousin qui dort encore sur un matelas gonflable : ils ont besoin de vous.</div>${encartLien(lien)}${boutonsPartage(lien)}`;
+  return { subject: `${prenom ? prenom + ", o" : "O"}ffrez 15 € à un ami (et gagnez-en 15)`,
+    text: `Parrainage Foyo : 15 € pour votre ami, 15 € pour vous dès qu'il a commandé.\nVotre lien personnel : ${lien}\n\nNe plus recevoir ces e-mails : ${desabo}`,
+    html: simple({ pretexte: "Votre lien personnel : 15 € pour votre ami, 15 € pour vous.", kick: "Faites des heureux",
+      titre: `${prenom ? esc(prenom) + ", v" : "V"}os amis méritent mieux qu’un matelas gonflable.`, sous: "Partagez votre lien Foyo : tout le monde y gagne, vous compris.",
+      contenu, bouton: "Voir mon espace parrainage", lien: SITE + "/compte/?parrainage=1", pied: piedPromo(desabo) }) };
 }
 
 /* ---------- E-mails promotionnels (envoyés depuis /gestion/, uniquement aux clients qui ont accepté les bons plans) ---------- */
