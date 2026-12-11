@@ -240,16 +240,21 @@ function avisHorsSite(b) {
   const d = b.date ? new Date(b.date) : new Date();
   return { numero: String(b.numero || "M-" + Date.now().toString(36).toUpperCase()), nom, ville: String(b.ville || "").trim().slice(0, 60), note,
     commentaire: String(b.commentaire || "").replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim().slice(0, 1000),
-    produit: String(b.produit || "").trim().slice(0, 200), date: (isNaN(d) ? new Date() : d).toISOString(), statut: "publie", horsSite: true };
+    produit: String(b.produit || "").trim().slice(0, 200), photo: /^\/img\/avis\/[\w.-]+$/.test(b.photo || "") ? b.photo : undefined, date: (isNaN(d) ? new Date() : d).toISOString(), statut: "publie", horsSite: true };
 }
 /* Avis reçus hors site, importés une seule fois (supprimables ensuite depuis la gestion) */
 const AVIS_IMPORT = [
   { numero: "M-JULIE-S-202612", nom: "Julie S.", ville: "Bordeaux", note: 5, commentaire: "Excellent, assez rapide, belle découverte ce site !",
-    produit: "Oreiller cervical ergonomique papillon à mémoire de forme", date: "2026-12-11T12:00:00Z" },
+    produit: "Oreiller cervical ergonomique papillon à mémoire de forme", date: "2026-12-11T12:00:00Z", photo: "/img/avis/julie-s-oreiller.jpg" },
 ];
 async function importeAvis(R) {
   for (const x of AVIS_IMPORT) {
-    if (await R.lire("import:" + x.numero)) continue;
+    if (await R.lire("import:" + x.numero)) {
+      /* Déjà importé : on complète seulement la photo si elle a été ajoutée depuis (un avis supprimé n'est pas recréé) */
+      const a = x.photo && await R.lire("avis:" + x.numero);
+      if (a && a.photo !== x.photo) { a.photo = x.photo; await R.ecrire("avis:" + x.numero, a); }
+      continue;
+    }
     await R.ecrire("avis:" + x.numero, avisHorsSite(x)); await R.ecrire("import:" + x.numero, 1);
   }
 }
@@ -258,7 +263,7 @@ async function avis(req, env, url) {
   if (req.method === "GET" && url.pathname === "/avis/publics") {
     await importeAvis(R);
     const L = (await R.listePrefixe("avis:")).filter((a) => a.statut === "publie").sort((a, b) => String(b.date).localeCompare(String(a.date)))
-      .map((a) => ({ nom: a.nom, ville: a.ville, note: a.note, commentaire: a.commentaire, produit: a.produit, date: a.date }));
+      .map((a) => ({ nom: a.nom, ville: a.ville, note: a.note, commentaire: a.commentaire, produit: a.produit, date: a.date, photo: a.photo || undefined }));
     const n = L.length, moyenne = n ? Math.round(L.reduce((t, a) => t + a.note, 0) / n * 10) / 10 : 0;
     return new Response(JSON.stringify({ avis: L.slice(0, 30), n, moyenne }), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=300", ...cors(req) } });
   }
