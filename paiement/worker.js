@@ -125,6 +125,19 @@ async function admin(req, env, url) {
     if (c.email && b.envoyer !== false && env.RESEND_API_KEY) { await envoie(env, `foyo-${b.etape}-${c.numero}-${c.historique.length}`, c.email, mailCommande(c, b.etape)); envoye = true; }
     return json(req, { ok: true, etape: c.etape, envoye, commande: c });
   }
+  /* Corriger l'e-mail du client et/ou renvoyer l'e-mail de l'étape en cours */
+  if (req.method === "POST" && url.pathname === "/admin/renvoi") {
+    const b = await req.json().catch(() => ({}));
+    const c = await R.lit(b.numero || "");
+    if (!c) return json(req, { error: "Commande introuvable." }, 404);
+    const email = String(b.email || c.email || "").trim().toLowerCase().slice(0, 120);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(req, { error: "Adresse e-mail invalide." }, 400);
+    if (email !== c.email) { c.email = email; await range(env, c); }
+    if (!env.RESEND_API_KEY) return json(req, { error: "Envoi d’e-mails non configuré." }, 500);
+    c.suiviUrl = lienSuivi(c);
+    await envoie(env, `foyo-renvoi-${c.numero}-${Date.now()}`, email, mailCommande(c, c.etape || "confirmee"));
+    return json(req, { ok: true, envoye: true, email, commande: c });
+  }
   /* Produits vendables, pour le formulaire de commande manuelle */
   if (req.method === "GET" && url.pathname === "/admin/catalogue") {
     return json(req, { produits: Object.entries(PRIX).map(([id, p]) => ({ id, nom: p.name, prix: p.amount })).sort((a, b) => a.nom.localeCompare(b.nom, "fr")) });
