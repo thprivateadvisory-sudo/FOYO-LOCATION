@@ -122,7 +122,7 @@ export function mailCommande(c, etape = "confirmee") {
       + petit("Vous avez <b>14 jours</b> pour changer d’avis, et nos produits ont une <b>garantie légale de 2 ans</b>. Le moindre souci : répondez simplement à cet e-mail."));
   } else {
     info = bloc(C.greenWash, surtitre("Livraison offerte") + gros(livTxt ? "Prévue " + livTxt : "Sous 3 à 7 jours ouvrés")
-      + petit(etape === "preparee" ? "Dès que votre colis part, vous recevez un e-mail avec le transporteur et le numéro de suivi." : "Livré à domicile avec suivi. Vous recevez le numéro de suivi par e-mail dès l’expédition." + (c.meubles ? " Meuble livré en kit, avec sa notice." : "")));
+      + petit(etape === "preparee" ? "Dès que votre colis part, vous recevez un e-mail avec le transporteur et le numéro de suivi." : "Livré à domicile avec suivi. Vous recevez le numéro de suivi par e-mail dès l’expédition." + (c.meubles && c.articles.some((a) => a.kit ?? a.meuble) ? " Meuble livré en kit, avec sa notice." : "")));
   }
 
   const sous = c.articles.reduce((t, a) => t + a.prix * a.qte, 0);
