@@ -35,6 +35,7 @@
   function rappel() {
     if (!/^\/meubles\/[^/]+\/?$/.test(location.pathname) || /\/compte\//.test(location.pathname)) return;
     try { if (sessionStorage.getItem("fy-hint")) return; } catch (e) {}
+    if (document.querySelector(".fy-parr") || (!(c && c.jeton) && window.FOYO_PARRAIN && window.FOYO_PARRAIN())) return;
     var d = document.createElement("div"); d.className = "fy-hint"; d.setAttribute("role", "status");
     if (c && c.jeton) { if (!c.offre) return; d.innerHTML = "🎁 " + (c.prenom ? c.prenom.replace(/[<>&]/g, "") + ", vos" : "Vos") + " <b>15 € offerts</b> s’appliquent tout seuls au paiement dès 150 €."; }
     else d.innerHTML = "🎁 <b>15 € offerts</b> sur votre commande dès 150 € en créant votre compte. <a href=\"/compte/?inscription=1\">C’est par ici</a> (20 secondes, montre en main).";
@@ -42,11 +43,41 @@
     x.onclick = function () { d.remove(); try { sessionStorage.setItem("fy-hint", "1"); } catch (e) {} };
     d.appendChild(x); setTimeout(function () { document.body.appendChild(d); }, 2500);
   }
+  /* Parrainage : un lien chezfoyo.fr/?p=CODE est gardé 60 jours ; l'inscription l'envoie au serveur.
+     Tant que la personne n'a pas de compte, un bandeau rappelle « Camille vous offre 15 € ». */
+  var P = "foyo-parrain", API = "https://foyo-paiement.muddy-fog-dddb.workers.dev";
+  function parrain() {
+    var q = new URLSearchParams(location.search), code = (q.get("p") || q.get("parrain") || "").trim().toUpperCase(), p = null;
+    try { p = JSON.parse(localStorage.getItem(P) || "null"); } catch (e) {}
+    if (p && Date.now() - p.t > 60 * 864e5) { p = null; try { localStorage.removeItem(P); } catch (e) {} }
+    if (/^[A-Z0-9]{2,8}-[A-Z0-9]{4}$/.test(code)) {
+      q.delete("p"); q.delete("parrain"); try { history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); } catch (e) {}
+      if (c && c.jeton) return; /* déjà client : le parrainage est pour les nouveaux */
+      return fetch(API + "/compte/parrain?code=" + encodeURIComponent(code)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || !j.prenom) return;
+        p = { code: j.code, prenom: j.prenom, t: Date.now() }; try { localStorage.setItem(P, JSON.stringify(p)); sessionStorage.removeItem("fy-parr"); } catch (e) {}
+        try { dispatchEvent(new Event("foyo-parrain")); } catch (e) {}
+        bandeauParrain(p);
+      }).catch(function () {});
+    }
+    if (p && !(c && c.jeton)) bandeauParrain(p);
+  }
+  function bandeauParrain(p) {
+    if (/^\/(compte|gestion|merci)\//.test(location.pathname) || document.querySelector(".fy-parr")) return;
+    try { if (sessionStorage.getItem("fy-parr")) return; sessionStorage.setItem("fy-hint", "1"); } catch (e) {}
+    var d = document.createElement("div"); d.className = "fy-hint fy-parr"; d.setAttribute("role", "status");
+    d.innerHTML = "🎁 <b>" + String(p.prenom).replace(/[<>&]/g, "") + " vous offre 15 €</b> sur votre première commande dès 150 €. <a href=\"/compte/?inscription=1\">Créer mon compte</a> (20 secondes), la remise s’applique toute seule au paiement.";
+    var x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", "Fermer"); x.textContent = "×";
+    x.onclick = function () { d.remove(); try { sessionStorage.setItem("fy-parr", "1"); } catch (e) {} };
+    d.appendChild(x); setTimeout(function () { document.body.appendChild(d); }, 900);
+  }
+  window.FOYO_PARRAIN = function () { try { var p = JSON.parse(localStorage.getItem(P) || "null"); return p && Date.now() - p.t < 60 * 864e5 ? p : null; } catch (e) { return null; } };
   /* Pop-up de l'offre spéciale du moment (voir /offre.js) */
   function offre() { var s = document.createElement("script"); s.src = "/offre.js?v=6"; s.defer = true; document.head.appendChild(s); }
   /* Panier partagé sur les pages statiques (voir /panier.js) */
   function panier() { if (document.getElementById("cartBtn") || /^\/(gestion|vendre\/admin)\//.test(location.pathname)) return; var s = document.createElement("script"); s.src = "/panier.js?v=1"; s.defer = true; document.head.appendChild(s); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { pose(); rappel(); offre(); panier(); }); else { pose(); rappel(); offre(); panier(); }
+  function tout() { pose(); parrain(); rappel(); offre(); panier(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tout); else tout();
 })();
 
 /* Étape « Identification » avant le paiement (comme sur les grands sites) :
@@ -106,13 +137,17 @@
       if ((u && u.jeton) || invite || !el) { bandeau(el, u && u.jeton ? u : null, o.barre); return fini(u); }
       var etat = { onglet: "ins", email: "" };
       function promo() {
+        var pp = window.FOYO_PARRAIN && window.FOYO_PARRAIN();
+        if (pp) return total >= 150
+          ? '<div class="fi-promo">🎁 <b>' + h(pp.prenom) + " vous offre 15 €</b> : créez votre compte et payez <b>" + eur(total - 15) + "</b> au lieu de <s>" + eur(total) + "</s>.</div>"
+          : '<div class="fi-promo">🎁 <b>' + h(pp.prenom) + " vous offre 15 €</b> sur votre commande dès 150 €. Créez votre compte pour en profiter.</div>";
         return total >= 150
           ? '<div class="fi-promo">🎁 Nouveau client ? Créez votre compte et payez <b>' + eur(total - 15) + "</b> au lieu de <s>" + eur(total) + "</s>. Oui, 15 € de moins, tout de suite, sur cette commande.</div>"
           : '<div class="fi-promo">🎁 Créez votre compte : suivi de votre commande en direct, et <b>15 € offerts</b> sur une prochaine commande dès 150 €.</div>';
       }
       function ok(j) {
         var v = { jeton: j.jeton, prenom: j.compte && j.compte.prenom, offre: !!(j.compte && j.compte.offre) };
-        try { localStorage.setItem(K, JSON.stringify(v)); } catch (e) {}
+        try { localStorage.setItem(K, JSON.stringify(v)); localStorage.removeItem("foyo-parrain"); } catch (e) {}
         if (window.FOYO_COMPTE_MAJ) window.FOYO_COMPTE_MAJ();
         el.innerHTML = '<div class="fi">' + etapes(1) + '<p class="fi-msg ok" style="font-size:15px">✓ ' + (j.nouveau ? "Compte créé, bienvenue " : "Content de vous revoir, ") + h(v.prenom || "") + " ! On passe au paiement…</p></div>";
         setTimeout(function () { el.innerHTML = '<p class="fi-fine" style="padding:30px 0">Chargement du paiement sécurisé…</p>'; bandeau(el, v, o.barre); fini(v); }, 700);
@@ -153,6 +188,7 @@
         if (ins) form("fi-ins", function (d) {
           if (!d.prenom) throw new Error("Comment doit-on vous appeler ? Indiquez votre prénom.");
           etat.email = d.email;
+          var pp = window.FOYO_PARRAIN && window.FOYO_PARRAIN(); if (pp) d.parrain = pp.code;
           return appel("inscription", d).then(code, function (e) {
             if (e.status === 409) { etat.onglet = "cnx"; choix(); var m = el.querySelector(".fi-msg"); m.className = "fi-msg ok"; m.textContent = "Vous avez déjà un compte avec cette adresse. Connectez-vous ici."; el.querySelector("input[name=mdp]").focus(); return; }
             throw e;

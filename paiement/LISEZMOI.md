@@ -89,3 +89,18 @@ Les produits épuisés sur le site mais vendables à la main sont dans `HORS_VEN
 - Chaque e-mail a un lien « Ne plus recevoir ces e-mails » (route `/desabo`, lien signé) et l'en-tête de désinscription en un clic (Gmail, Apple Mail).
 - Bouton « Supprimer » par client : efface le compte (connexion, sessions, offre de bienvenue). Ses commandes restent dans « Commandes ».
 - Routes : `GET /admin/clients`, `POST /admin/promo`, `POST /admin/client` (`promos` ou `supprimer`), `GET|POST /desabo`. Envoi par l'API groupée de Resend (100 par appel).
+
+## Parrainage (« 15 € pour votre ami, 15 € pour vous »)
+
+- Chaque compte a un code personnel (ex. `CAMILLE-7KQ2`, créé au premier passage sur /compte/) et un lien **`https://chezfoyo.fr/?p=CODE`**.
+  Dans /compte/, bloc « Parrainage » : lien à copier, partage WhatsApp, SMS, e-mail (et bouton Partager du téléphone), amis inscrits, amis qui ont commandé, montant gagné.
+- **L'ami** qui ouvre le lien voit « Camille vous offre 15 € » (bandeau sur tout le site, encart dans /compte/ et à l'étape Identification du paiement).
+  Le code est gardé 60 jours dans son navigateur et envoyé à l'inscription. Il a les 15 € de bienvenue habituels (dès 150 €).
+- **Le parrain** gagne 15 € quand l'ami passe sa **première commande payée** (site ou commande saisie dans la gestion), et reçoit l'e-mail « Julie a commandé : 15 € pour vous ».
+  Les 15 € s'appliquent tout seuls au paiement dès 150 €, quand il est connecté : un crédit par commande, après l'offre de bienvenue (coupon Stripe **`FOYO-PARRAIN-15`**, déjà créé).
+  Sans limite d'amis, avec un garde-fou à 50 récompenses par compte (`PARRAIN.max` dans `compte.js`).
+- Règles anti-abus : pas d'auto-parrainage, le lien ne compte pas pour une adresse qui a déjà commandé, une seule récompense par ami.
+- Rappels : encart « Parrainez un ami » dans l'e-mail « Livrée » (et dans la confirmation si le client a un compte), et sur la page /merci/ quand le client est connecté.
+- Gestion, bouton « Clients » : étiquettes « parrainé », « n filleuls · n clients », « n × 15 € parrainage » ; modèle d'e-mail **« Parrainage »** qui envoie à chaque client son lien personnel ; colonnes parrainage dans l'export CSV.
+- Stockage : `u.code`, index `p:<CODE>` → e-mail, `u.parrain` (e-mail du parrain), `u.filleuls`, `u.credits` (`utilise` = numéro de la commande où les 15 € ont servi), `u.parrainRecompense`.
+- Routes : `GET /compte/parrain?code=…` (prénom du parrain seulement), `parrain` dans `POST /compte/inscription`, `parrainage` dans `GET /compte/moi`.

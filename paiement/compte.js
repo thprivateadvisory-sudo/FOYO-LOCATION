@@ -2,11 +2,20 @@
    Données dans le Durable Object Registre : u:<email> compte, s:<jeton> session (30 jours), v:<email> code de vérification,
    r:<jeton> lien de réinitialisation. Mots de passe hachés (PBKDF2-SHA256, sel aléatoire), jamais stockés en clair.
    Routes (POST sauf mention) : /compte/inscription, /compte/verifier, /compte/code, /compte/connexion, /compte/oubli,
-   /compte/reinit, GET /compte/moi, /compte/moi (mise à jour), /compte/mdp, /compte/deconnexion, /compte/supprimer. */
-import { mailCode, mailBienvenue, mailReinit } from "./email.js";
+   /compte/reinit, GET /compte/moi, /compte/moi (mise à jour), /compte/mdp, /compte/deconnexion, /compte/supprimer.
+   Parrainage : chaque compte a un code (u.code, index p:<CODE> -> email). GET /compte/parrain?code=… donne le prénom du parrain
+   (bandeau « Camille vous offre 15 € »). À l'inscription, le code envoyé (b.parrain) relie le filleul (u.parrain = email du parrain).
+   À la première commande payée du filleul, le parrain gagne 15 € (u.credits), utilisables dès 150 € (coupon PARRAIN.coupon). */
+import { mailCode, mailBienvenue, mailReinit, mailParrainGagne } from "./email.js";
 
 const SITE = "https://chezfoyo.fr";
 export const OFFRE = { seuil: 15000, remise: 1500, coupon: "FOYO-BIENVENUE-15" };
+export const PARRAIN = { remise: 1500, seuil: 15000, coupon: "FOYO-PARRAIN-15", max: 50 };
+export const lienParrain = (code) => `${SITE}/?p=${encodeURIComponent(code)}`;
+const codeValide = (c) => /^[A-Z0-9]{2,8}-[A-Z0-9]{4}$/.test(c);
+export const normalCode = (c) => String(c || "").trim().toUpperCase().replace(/\s+/g, "").slice(0, 20);
+/* Crédits de parrainage pas encore utilisés */
+export const creditsDispo = (u) => (u.credits || []).filter((x) => !x.utilise);
 const JOUR = 86400000, ITER = 100000;
 const enc = new TextEncoder();
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
@@ -28,7 +37,40 @@ async function verifie(mdp, stocke) {
 
 /* Vue publique d'un compte (jamais le hachage) */
 const vue = (u) => ({ email: u.email, prenom: u.prenom || "", nom: u.nom || "", tel: u.tel || "", adresse: u.adresse || {}, cree: u.cree,
-  offre: u.offre && !u.offre.utilisee ? { montant: OFFRE.remise, seuil: OFFRE.seuil } : null });
+  offre: u.offre && !u.offre.utilisee ? { montant: OFFRE.remise, seuil: OFFRE.seuil } : null,
+  credits: creditsDispo(u).length ? { n: creditsDispo(u).length, montant: PARRAIN.remise, seuil: PARRAIN.seuil } : null });
+
+/* Le filleul vient de confirmer son adresse : il apparaît chez son parrain (« inscrit, pas encore commandé ») */
+async function annonceFilleul(R, u) {
+  if (!u.parrain) return;
+  const p = await R.lire("u:" + u.parrain); if (!p) return;
+  const L = p.filleuls || [];
+  if (L.some((f) => f.email === u.email)) return;
+  p.filleuls = [...L, { email: u.email, prenom: u.prenom || "", date: new Date().toISOString(), commande: null }].slice(-200);
+  await R.ecrire("u:" + p.email, p);
+}
+
+/* Première commande payée d'un filleul : 15 € pour le parrain (une seule fois par filleul), e-mail au parrain.
+   Appelé par le webhook Stripe et par les commandes saisies dans la gestion. */
+export async function recompenseParrain(env, R, c, envoie) {
+  const email = String(c.email || "").toLowerCase(); if (!email || !R) return false;
+  const u = await R.lire("u:" + email);
+  if (!u || !u.parrain || u.parrainRecompense || u.parrain === email) return false;
+  u.parrainRecompense = c.numero; await R.ecrire("u:" + email, u);
+  const p = await R.lire("u:" + u.parrain); if (!p) return false;
+  const gagnes = (p.credits || []).length;
+  if (gagnes >= PARRAIN.max) return false; /* garde-fou contre les abus */
+  p.credits = [...(p.credits || []), { id: c.numero, montant: PARRAIN.remise, filleul: u.prenom || "", date: new Date().toISOString(), utilise: null }];
+  const L = p.filleuls || [], f = L.find((x) => x.email === email);
+  if (f) f.commande = c.numero; else L.push({ email, prenom: u.prenom || "", date: u.cree, commande: c.numero });
+  p.filleuls = L.slice(-200);
+  await R.ecrire("u:" + p.email, p);
+  if (env.RESEND_API_KEY && envoie && p.verifie) {
+    const code = p.code || (await R.codeParrain(p.email));
+    await envoie(env, "foyo-parrain-" + c.numero, p.email, mailParrainGagne(p.prenom, u.prenom, creditsDispo(p).length, lienParrain(code))).catch((e) => console.log("Parrain mail :", e.message));
+  }
+  return true;
+}
 
 /* Session à partir de l'en-tête Authorization (utilisé aussi par le paiement) */
 export async function session(req, R) {
@@ -65,6 +107,9 @@ export async function compte(req, env, url, { R, json, envoie }) {
     const deja = await R.lire("u:" + email);
     if (deja && deja.verifie) return json(req, { error: "Vous avez déjà un compte avec cette adresse. Connectez-vous, ou cliquez sur « Mot de passe oublié ».", deja: true }, 409);
     const u = { email, prenom, nom: "", tel: "", adresse: {}, hash: await hache(mdp), verifie: false, cree: new Date().toISOString(), offre: { utilisee: false }, news: !!b.news };
+    /* Parrainage : seulement pour un nouveau client (aucune commande avec cette adresse), et pas soi-même */
+    const code = normalCode(b.parrain), parrain = codeValide(code) && await R.lire("p:" + code);
+    if (parrain && parrain.email !== email && !(await R.commandesDe(email)).length) u.parrain = parrain.email;
     await R.ecrire("u:" + email, u); await envoieCode(u);
     return json(req, { ok: true, etape: "code", email });
   }
@@ -79,6 +124,7 @@ export async function compte(req, env, url, { R, json, envoie }) {
     if (!egal(String(b.code || "").replace(/\D/g, ""), v.code)) { v.essais++; await R.ecrire("v:" + email, v); return json(req, { error: "Ce code ne correspond pas. Vérifiez l’e-mail le plus récent." }, 400); }
     await R.effacer("v:" + email);
     const premiere = !u.verifie; u.verifie = true; await R.ecrire("u:" + email, u);
+    if (premiere) await annonceFilleul(R, u).catch((e) => console.log("Filleul :", e.message));
     if (premiere) await envoie(env, "foyo-bienvenue-" + email, email, mailBienvenue(u.prenom, !u.offre.utilisee)).catch(() => {});
     return json(req, { ok: true, ...(await nouvelleSession(u)) });
   }
@@ -105,8 +151,17 @@ export async function compte(req, env, url, { R, json, envoie }) {
     if (String(b.mdp || "").length < 8) return json(req, { error: "Votre mot de passe doit faire au moins 8 caractères." }, 400);
     const u = await R.lire("u:" + r.email); if (!u) return json(req, { error: "Compte introuvable." }, 404);
     u.hash = await hache(String(b.mdp)); const premiere = !u.verifie; u.verifie = true; await R.ecrire("u:" + u.email, u); await R.effacer("r:" + t);
+    if (premiere) await annonceFilleul(R, u).catch((e) => console.log("Filleul :", e.message));
     if (premiere) await envoie(env, "foyo-bienvenue-" + u.email, u.email, mailBienvenue(u.prenom, !u.offre.utilisee)).catch(() => {});
     return json(req, { ok: true, ...(await nouvelleSession(u)) });
+  }
+
+  /* Prénom du parrain d'après son code (bandeau d'accueil du filleul) : rien d'autre n'est donné */
+  if (route === "parrain" && req.method === "GET") {
+    const code = normalCode(url.searchParams.get("code")), p = codeValide(code) && await R.lire("p:" + code);
+    const u = p && await R.lire("u:" + p.email);
+    if (!u || !u.verifie) return json(req, { error: "Code de parrainage inconnu." }, 404);
+    return json(req, { code, prenom: u.prenom || "", montant: OFFRE.remise, seuil: OFFRE.seuil });
   }
 
   /* Routes connectées */
@@ -117,7 +172,10 @@ export async function compte(req, env, url, { R, json, envoie }) {
     const commandes = (await R.commandesDe(u.email)).map((c) => ({ numero: c.numero, date: c.date, cree: c.cree, etape: c.etape, total: c.total, historique: c.historique,
       suivi: c.suivi || null, livraison: c.livraison, meubles: c.meubles, articles: c.articles.map((a) => ({ nom: a.nom, qte: a.qte, img: a.img, prix: a.prix })),
       suiviUrl: `${SITE}/suivi/?c=${encodeURIComponent(c.numero)}&t=${c.token}` }));
-    return json(req, { compte: vue(u), commandes });
+    const code = u.code || (await R.codeParrain(u.email)), dispo = creditsDispo(u);
+    const parrainage = { code, lien: lienParrain(code), remise: PARRAIN.remise, seuil: PARRAIN.seuil, dispo: dispo.length,
+      gagnes: (u.credits || []).length, filleuls: (u.filleuls || []).map((f) => ({ prenom: f.prenom, date: f.date, commande: !!f.commande })).reverse() };
+    return json(req, { compte: vue(u), commandes, parrainage });
   }
   if (route === "moi" && req.method === "POST") {
     u.prenom = propre(b.prenom, 40) || u.prenom; u.nom = propre(b.nom, 60); u.tel = propre(b.tel, 30);
@@ -132,7 +190,7 @@ export async function compte(req, env, url, { R, json, envoie }) {
   if (route === "deconnexion" && req.method === "POST") { await R.effacer("s:" + s.jeton); return json(req, { ok: true }); }
   if (route === "supprimer" && req.method === "POST") {
     if (!(await verifie(String(b.mdp || ""), u.hash))) return json(req, { error: "Mot de passe incorrect." }, 400);
-    await R.effacer("u:" + u.email); await R.effacer("s:" + s.jeton); return json(req, { ok: true });
+    await R.effacer("u:" + u.email); await R.effacer("s:" + s.jeton); if (u.code) await R.effacer("p:" + u.code); return json(req, { ok: true });
   }
   return json(req, { error: "Introuvable." }, 404);
 }

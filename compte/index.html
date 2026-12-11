@@ -75,6 +75,21 @@
 .cp-acts{margin:14px 0 0;display:flex;gap:8px;flex-wrap:wrap}
 .cp-empty{text-align:center;padding:26px 10px;color:#3C475C}.cp-empty .btn{margin-top:6px}
 .cp-danger{color:#D33A1C!important}
+.cp-parr{background:#101A2C;color:#fff;border-radius:22px;padding:26px;display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start;scroll-margin-top:90px}
+@media (max-width:860px){.cp-parr{grid-template-columns:1fr;padding:22px}}
+.cp-parr h2{margin:4px 0 6px;font-size:24px;color:#fff}.cp-parr .cp-gift-k{color:#FFC93C}.cp-parr p{color:#C9CFDB;margin:0 0 14px;font-size:15px}
+.cp-lien{display:flex;gap:8px;background:#fff;border-radius:14px;padding:6px 6px 6px 14px;align-items:center}
+.cp-lien input{flex:1;min-width:0;border:0;font:700 15px/1.2 ui-monospace,Menlo,monospace;color:#183BCC;background:none;padding:8px 0}
+.cp-lien input:focus{outline:none}.cp-lien button{border:0;border-radius:10px;background:#183BCC;color:#fff;font-weight:800;font-size:14px;padding:10px 14px;cursor:pointer;white-space:nowrap}
+.cp-share{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.cp-share a,.cp-share button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(255,255,255,.28);background:none;color:#fff;border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;font-family:inherit}
+.cp-share a:hover,.cp-share button:hover{background:rgba(255,255,255,.1)}.cp-share .wa{background:#1DA851;border-color:#1DA851}
+.cp-how{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;font-size:14px;color:#C9CFDB}.cp-how b{color:#fff}
+.cp-pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cp-pstats div{background:rgba(255,255,255,.07);border-radius:14px;padding:12px;text-align:center}.cp-pstats b{display:block;font-family:var(--font-display,inherit);font-size:26px;color:#FFC93C}.cp-pstats span{font-size:12px;color:#C9CFDB}
+.cp-amis{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;font-size:14px;max-height:240px;overflow:auto}
+.cp-amis li{display:flex;justify-content:space-between;gap:8px;background:rgba(255,255,255,.05);border-radius:10px;padding:8px 12px}.cp-amis em{font-style:normal;font-weight:700;font-size:12px;color:#FFC93C}.cp-amis em.ok{color:#6EE0AE}
+.cp-amis-vide{font-size:14px;color:#C9CFDB;background:rgba(255,255,255,.05);border-radius:12px;padding:12px 14px;margin:14px 0 0}
+.cp-parr-hello{background:#E9EDFB;color:#101A2C;border-radius:14px;padding:12px 14px;font-size:14px;margin:0 0 6px}
 </style>
 
 </head>
@@ -97,6 +112,7 @@
     <p class="cp-trust">🔒 Vos données restent chez Foyo : jamais revendues, jamais de spam. Mot de passe chiffré, paiement sécurisé par Stripe. Et vous pouvez supprimer votre compte en un clic.</p>
   </div>
   <div class="cp-card">
+    <p class="cp-parr-hello" id="i-parr" hidden></p>
     <div class="cp-tabs" role="tablist"><button type="button" data-tab="ins" role="tab">Créer mon compte</button><button type="button" data-tab="cnx" role="tab">Me connecter</button></div>
     <form id="f-ins" class="cp-form" novalidate>
       <label for="i-prenom">Prénom</label><input id="i-prenom" name="prenom" autocomplete="given-name" required maxlength="40" placeholder="Camille">
@@ -156,11 +172,26 @@
 <template id="t-moi">
 <div class="cp-dash">
   <div class="cp-offre" hidden><div><span class="cp-gift-k">Votre cadeau de bienvenue</span><b>15 € offerts</b> sur votre prochaine commande dès 150 €. Rien à faire : c’est appliqué automatiquement au paiement.</div><a class="btn" href="/meubles/">Je vais les dépenser</a></div>
+  <div class="cp-offre" id="cp-credits" hidden><div><span class="cp-gift-k">Gagnés grâce à vos amis</span><b id="cp-credits-t">15 € offerts</b> sur votre prochaine commande dès 150 €. Appliqués automatiquement au paiement (un par commande).</div><a class="btn" href="/meubles/">Je les dépense</a></div>
   <div class="cp-block">
     <h2>Mes commandes</h2>
     <p class="cp-sub">Les commandes passées avec <b class="cp-mail"></b> apparaissent ici, même celles d’avant votre compte.</p>
     <div id="cmds"></div>
   </div>
+  <section class="cp-parr" id="parrainage" hidden>
+    <div>
+      <span class="cp-gift-k">Parrainage</span>
+      <h2>15 € pour votre ami, 15 € pour vous</h2>
+      <p>Partagez votre lien. Votre ami reçoit 15 € sur sa première commande dès 150 €, et vous gagnez 15 € dès qu’il a commandé. Sans limite d’amis : 10 amis, 150 €.</p>
+      <div class="cp-lien"><input id="p-lien" readonly aria-label="Votre lien de parrainage"><button type="button" id="p-copie">Copier</button></div>
+      <div class="cp-share"><button type="button" id="p-natif" hidden>📤 Partager</button><a class="wa" id="p-wa" target="_blank" rel="noopener">WhatsApp</a><a id="p-sms">SMS</a><a id="p-mail">E-mail</a></div>
+      <ul class="cp-how"><li>1. <b>Votre ami crée son compte</b> avec votre lien (il voit votre prénom).</li><li>2. <b>Il commande</b> et paie 15 € de moins dès 150 €.</li><li>3. <b>Vous recevez 15 €</b> par e-mail, appliqués tout seuls à votre prochaine commande dès 150 €.</li></ul>
+    </div>
+    <div>
+      <div class="cp-pstats"><div><b id="p-n">0</b><span>amis inscrits</span></div><div><b id="p-c">0</b><span>ont commandé</span></div><div><b id="p-g">0 €</b><span>gagnés</span></div></div>
+      <div id="p-amis"></div>
+    </div>
+  </section>
   <div class="cp-2">
     <div class="cp-block"><h2>Mes informations</h2>
       <form id="f-moi" class="cp-form" novalidate>
@@ -191,7 +222,7 @@
   var jd = function (d) { return new Date(d).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long", timeZone: "Europe/Paris" }); };
   var moi = null;
   try { moi = JSON.parse(localStorage.getItem(K) || "null"); } catch (e) {}
-  function garde(j) { moi = { jeton: j.jeton || (moi && moi.jeton), prenom: j.compte.prenom, offre: !!j.compte.offre }; localStorage.setItem(K, JSON.stringify(moi)); if (window.FOYO_COMPTE_MAJ) window.FOYO_COMPTE_MAJ(); }
+  function garde(j) { moi = { jeton: j.jeton || (moi && moi.jeton), prenom: j.compte.prenom, offre: !!j.compte.offre }; localStorage.setItem(K, JSON.stringify(moi)); localStorage.removeItem("foyo-parrain"); if (window.FOYO_COMPTE_MAJ) window.FOYO_COMPTE_MAJ(); }
   function oublie() { localStorage.removeItem(K); moi = null; if (window.FOYO_COMPTE_MAJ) window.FOYO_COMPTE_MAJ(); }
   function hero(k, t, l) { document.getElementById("kick").textContent = k; document.getElementById("titre").textContent = t; document.getElementById("lead").textContent = l; }
   function appel(chemin, corps, methode) {
@@ -226,7 +257,11 @@
     var mdp = document.getElementById("i-mdp"), force = document.getElementById("i-force");
     mdp.oninput = function () { var v = mdp.value, n = (v.length >= 8) + (v.length >= 12) + /[A-Z]/.test(v) + /[0-9]/.test(v) + /[^A-Za-z0-9]/.test(v);
       force.textContent = !v ? "8 caractères minimum." : v.length < 8 ? "Encore " + (8 - v.length) + " caractère" + (8 - v.length > 1 ? "s" : "") + ", vous y êtes presque." : n >= 4 ? "Excellent. Même nous, on ne le devinerait pas." : "C’est bon. Un chiffre ou une majuscule, et ce serait parfait."; };
-    formulaire("f-ins", function (d) { etat.email = d.email.trim(); return appel("/compte/inscription", d).then(code, function (e) { if (/déjà un compte/.test(e.message)) { montre("cnx"); document.getElementById("c-email").value = d.email; } throw e; }); });
+    /* Parrainage : code gardé par /compte.js (lien chezfoyo.fr/?p=CODE), lu au moment voulu car compte.js se charge après cette page */
+    var lirePP = function () { try { var p = JSON.parse(localStorage.getItem("foyo-parrain") || "null"); return p && Date.now() - p.t < 60 * 864e5 ? p : null; } catch (e) { return null; } };
+    var montrePP = function () { var pp = lirePP(), hp = document.getElementById("i-parr"); if (!pp || !hp) return; hp.hidden = false; hp.innerHTML = "🎁 <b>" + esc(pp.prenom) + " vous offre 15 €</b> sur votre première commande dès 150 €. Créez votre compte, c’est appliqué tout seul."; };
+    montrePP(); addEventListener("foyo-parrain", montrePP);
+    formulaire("f-ins", function (d) { etat.email = d.email.trim(); var pp = lirePP(); if (pp) d.parrain = pp.code; return appel("/compte/inscription", d).then(code, function (e) { if (/déjà un compte/.test(e.message)) { montre("cnx"); document.getElementById("c-email").value = d.email; } throw e; }); });
     formulaire("f-cnx", function (d) { etat.email = d.email.trim(); return appel("/compte/connexion", d).then(function (j) { if (j.etape === "code") return code(); garde(j); return tableau(); }); });
   }
   function code() {
@@ -236,11 +271,31 @@
     formulaire("f-code", function (d) { return appel("/compte/verifier", { email: etat.email, code: d.code }).then(function (j) { garde(j); bienvenue = true; return tableau(); }); });
   }
   var bienvenue = false;
+  /* Bloc parrainage : lien personnel, partage, amis inscrits */
+  function parrainage(p) {
+    var z = document.getElementById("parrainage"); z.hidden = false;
+    var lien = p.lien, txt = "Je te fais gagner 15 € chez Foyo (meubles livrés en 3 à 7 jours, livraison offerte) : crée ton compte avec mon lien " + lien;
+    var i = document.getElementById("p-lien"); i.value = lien.replace(/^https:\/\//, ""); i.onclick = function () { i.select(); };
+    var cp = document.getElementById("p-copie");
+    cp.onclick = function () { var ok = function () { cp.textContent = "Copié ✓"; setTimeout(function () { cp.textContent = "Copier"; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(lien).then(ok, function () { i.value = lien; i.select(); document.execCommand("copy"); ok(); }); else { i.value = lien; i.select(); document.execCommand("copy"); ok(); } };
+    document.getElementById("p-wa").href = "https://wa.me/?text=" + encodeURIComponent(txt);
+    document.getElementById("p-sms").href = "sms:?&body=" + encodeURIComponent(txt);
+    document.getElementById("p-mail").href = "mailto:?subject=" + encodeURIComponent("15 € offerts chez Foyo") + "&body=" + encodeURIComponent(txt);
+    if (navigator.share) { var n = document.getElementById("p-natif"); n.hidden = false; n.onclick = function () { navigator.share({ title: "15 € offerts chez Foyo", text: "Je te fais gagner 15 € chez Foyo (meubles livrés en 3 à 7 jours, livraison offerte) :", url: lien }).catch(function () {}); }; }
+    var F = p.filleuls || [], nc = F.filter(function (f) { return f.commande; }).length;
+    document.getElementById("p-n").textContent = F.length; document.getElementById("p-c").textContent = nc; document.getElementById("p-g").textContent = eur(p.gagnes * p.remise);
+    document.getElementById("p-amis").innerHTML = F.length
+      ? '<ul class="cp-amis">' + F.map(function (f) { return "<li><span>" + esc(f.prenom || "Un ami") + "</span>" + (f.commande ? '<em class="ok">A commandé · +15 €</em>' : "<em>Inscrit · pas encore commandé</em>") + "</li>"; }).join("") + "</ul>"
+      : '<p class="cp-amis-vide">Aucun ami inscrit pour l’instant. Le premier à qui vous envoyez votre lien a peut-être justement besoin d’un canapé.</p>';
+  }
   function tableau() {
     return appel("/compte/moi").then(function (j) {
       garde(j); var c = j.compte; etat.email = c.email; vue("moi");
       hero(bienvenue ? "Compte créé 🎉" : "Content de vous revoir", "Bonjour " + (c.prenom || "") + " 👋", bienvenue ? "Bienvenue chez Foyo ! Un e-mail de bienvenue vient de partir, avec votre cadeau." : "Voici où en sont vos commandes. Spoiler : on s’en occupe.");
       if (c.offre) app.querySelector(".cp-offre").hidden = false;
+      else if (c.credits) { document.getElementById("cp-credits").hidden = false; document.getElementById("cp-credits-t").textContent = c.credits.n > 1 ? c.credits.n + " × 15 € offerts" : "15 € offerts"; }
+      if (j.parrainage) parrainage(j.parrainage);
       app.querySelector(".cp-mail-in").value = c.email;
       document.getElementById("m-prenom").value = c.prenom || ""; document.getElementById("m-nom").value = c.nom || "";
       var L = j.commandes || [];
@@ -258,13 +313,14 @@
       document.getElementById("deco").onclick = function (e) { e.preventDefault(); appel("/compte/deconnexion", {}).catch(function () {}).then(function () { oublie(); location.href = "/compte/"; }); };
       document.getElementById("suppr").onclick = function (e) { e.preventDefault(); var p = prompt("C’est triste, mais on respecte. Pour confirmer la suppression, entrez votre mot de passe :"); if (!p) return;
         appel("/compte/supprimer", { mdp: p }).then(function () { oublie(); alert("Votre compte est supprimé. Vos commandes restent suivies par e-mail."); location.href = "/"; }, function (er) { alert(er.message); }); };
-      if (q.get("inscription") || q.get("reinit")) history.replaceState(null, "", "/compte/");
+      if (q.get("parrainage") && j.parrainage) setTimeout(function () { document.getElementById("parrainage").scrollIntoView({ behavior: "smooth" }); }, 300);
+      if (q.get("inscription") || q.get("reinit") || q.get("parrainage")) history.replaceState(null, "", "/compte/");
     }).catch(function (e) { if (!moi) return auth("cnx"); app.innerHTML = '<p class="cp-msg err">' + esc(e.message) + "</p>"; });
   }
   if (q.get("reinit")) { vue("reinit"); hero("Nouveau départ", "Choisissez un nouveau mot de passe.", "Et cette fois, on le note quelque part.");
     formulaire("f-reinit", function (d) { return appel("/compte/reinit", { jeton: q.get("reinit"), mdp: d.mdp }).then(function (j) { garde(j); return tableau(); }); }); }
   else if (moi && moi.jeton) tableau();
-  else auth(q.has("connexion") ? "cnx" : "ins");
+  else auth(q.has("connexion") || q.has("parrainage") ? "cnx" : "ins");
 })();
 </script>
 </main>
