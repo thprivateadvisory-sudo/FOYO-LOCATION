@@ -78,3 +78,13 @@ curl -X PUT ".../accounts/<compte>/workers/scripts/foyo-paiement" \
 
 Dans « + Nouvelle commande », « Où en est la commande ? » → « Déjà livrée » : la commande est enregistrée livrée et le client ne reçoit que l'e-mail « Livrée » (avec la demande d'avis).
 Les produits épuisés sur le site mais vendables à la main sont dans `HORS_VENTE` (worker.js), par exemple GTA VI.
+
+## Clients inscrits et e-mails promotionnels (/gestion/, bouton « Clients »)
+
+- Liste de tous les comptes : prénom, e-mail, ville, date d'inscription, 15 € utilisés ou non, nombre de commandes et montant dépensé, dernière relance. Export CSV.
+- Filtres : 15 € pas utilisés, jamais commandé, ont commandé, acceptent les promos, tous.
+- Modèles humoristiques (`HUMOUR` dans `email.js`) : « Le service client se confie », « Lettre de votre futur canapé », « Rapport d’incident : l’entrepôt déborde », « Le livreur qui s’ennuie », « Le matelas jaloux ». Ils finissent sur les 15 € si le client ne les a pas utilisés, sinon sur la livraison offerte. Pour en ajouter un, copier un bloc de `HUMOUR` et ajouter l’option dans `/gestion/`.
+- Envoi : modèle « Relance 15 € » (« Vous attendez quoi pour commander ? ») ou message libre (objet, titre, texte, bouton ; `{prenom}` est remplacé). Bouton « M'envoyer un test » (vers contact@chezfoyo.fr).
+- Règles (RGPD) : seuls les comptes vérifiés qui ont coché « Recevoir les bons plans Foyo » reçoivent l'e-mail ; la relance 15 € ne part qu'à ceux qui ne les ont pas utilisés ; pas deux fois le même modèle en moins de 7 jours (sauf case cochée).
+- Chaque e-mail a un lien « Ne plus recevoir ces e-mails » (route `/desabo`, lien signé) et l'en-tête de désinscription en un clic (Gmail, Apple Mail).
+- Routes : `GET /admin/clients`, `POST /admin/promo`, `GET|POST /desabo`. Envoi par l'API groupée de Resend (100 par appel).

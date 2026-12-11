@@ -46,7 +46,7 @@ const ligneArticle = (a) => `<tr>
 const btn = (href, label, bg = C.blue) => `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="${bg}" style="border-radius:999px">
   <a href="${esc(href)}" style="display:inline-block;padding:14px 26px;font:700 15px/20px ${BODY};color:${C.white};text-decoration:none;border-radius:999px">${label}</a></td></tr></table>`;
 
-const coque = (pre_, corps) => `<!DOCTYPE html><html lang="fr" xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="utf-8">
+const coque = (pre_, corps, pied = "Vous recevez cet e-mail suite à votre commande sur chezfoyo.fr.") => `<!DOCTYPE html><html lang="fr" xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light">
 <title>Foyo</title>
 <style>@font-face{font-family:"Sora";src:url(${SITE}/fonts/sora.woff2) format("woff2");font-weight:100 800}
@@ -60,7 +60,7 @@ body{margin:0;padding:0;background:${C.paper}} a{color:${C.blue}} img{border:0;o
 ${corps}
 <tr><td class="pad" style="padding:26px 32px 8px;font:500 12px/19px ${BODY};color:${C.muted};text-align:center">
 Foyo · <a href="${SITE}/" style="color:${C.muted}">chezfoyo.fr</a> · <a href="mailto:contact@chezfoyo.fr" style="color:${C.muted}">contact@chezfoyo.fr</a><br>
-Vous recevez cet e-mail suite à votre commande sur chezfoyo.fr.</td></tr>
+${pied}</td></tr>
 </table></td></tr></table></body></html>`;
 
 /* Textes propres à chaque étape. c.suivi = { transporteur, numero, lien } (étape « expediee ») */
@@ -198,13 +198,13 @@ export function mailBoutique(c) {
 }
 
 /* ---------- E-mails du compte client ---------- */
-const simple = ({ pretexte, kick, titre, sous, contenu = "", bouton, lien, apres = "" }) => coque(pretexte, `
+const simple = ({ pretexte, kick, titre, sous, contenu = "", bouton, lien, apres = "", pied }) => coque(pretexte, `
 <tr><td bgcolor="${C.ink}" style="background:${C.ink};border-radius:20px 20px 0 0;padding:0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="pad" style="padding:36px 32px 32px">
   <div style="font:800 12px/16px ${BODY};letter-spacing:1.6px;text-transform:uppercase;color:${C.yellow}">${kick}</div>
   <div class="h1" style="font:800 32px/38px ${DISPLAY};letter-spacing:-0.8px;color:${C.white};padding-top:12px">${titre}</div>
   ${sous ? `<div style="font:500 15px/23px ${BODY};color:#C9CFDB;padding-top:14px">${sous}</div>` : ""}</td></tr></table></td></tr>
 <tr><td bgcolor="${C.white}" class="pad" style="background:${C.white};border-radius:0 0 20px 20px;padding:28px 32px 32px">
-  ${contenu}${bouton ? `<div style="padding-top:20px">${btn(lien, bouton)}</div>` : ""}${apres}</td></tr>`);
+  ${contenu}${bouton ? `<div style="padding-top:20px">${btn(lien, bouton)}</div>` : ""}${apres}</td></tr>`, pied);
 
 export function mailCode(prenom, code) {
   const contenu = `<div style="font:500 15px/23px ${BODY};color:${C.ink2}">Voici votre code pour confirmer votre adresse e-mail :</div>
@@ -232,4 +232,127 @@ export function mailReinit(prenom, lien) {
   return { subject: "Réinitialiser votre mot de passe Foyo", text: `Pour choisir un nouveau mot de passe (lien valable 1 heure) : ${lien}\nSi vous n'avez rien demandé, ignorez cet e-mail.`,
     html: simple({ pretexte: "Lien valable 1 heure.", kick: "Mot de passe oublié", titre: "Ça arrive aux meilleurs.", sous: `${prenom ? esc(prenom) + ", c" : "C"}liquez sur le bouton pour choisir un nouveau mot de passe. Le lien est valable 1 heure.`,
       bouton: "Choisir un nouveau mot de passe", lien, apres: `<div style="font:500 13px/20px ${BODY};color:${C.muted};padding-top:18px">Vous n’avez rien demandé ? Ignorez cet e-mail, votre mot de passe actuel reste valable.</div>` }) };
+}
+
+/* ---------- E-mails promotionnels (envoyés depuis /gestion/, uniquement aux clients qui ont accepté les bons plans) ---------- */
+const piedPromo = (desabo) => `Vous recevez cet e-mail car vous avez accepté les bons plans Foyo en créant votre compte.<br><a href="${esc(desabo)}" style="color:${C.muted}">Ne plus recevoir ces e-mails</a>`;
+const paragraphes = (t) => String(t || "").split(/\n{2,}/).map((p) => p.trim()).filter(Boolean)
+  .map((p) => `<div style="font:500 15px/23px ${BODY};color:${C.ink2};padding:0 0 12px">${esc(p).replace(/\n/g, "<br>")}</div>`).join("");
+const lienSite = (l) => /^https:\/\//.test(l || "") ? l : SITE + "/" + String(l || "meubles/").replace(/^\/+/, "");
+
+/* Relance « 15 € de bienvenue pas encore utilisés » */
+export function mailRelanceOffre(prenom, desabo) {
+  const contenu = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.yellow};border-radius:16px"><tr><td style="padding:22px 22px">
+    <div style="font:800 12px/16px ${BODY};letter-spacing:1px;text-transform:uppercase;color:${C.ink}">Toujours là, toujours pour vous</div>
+    <div style="font:800 30px/36px ${DISPLAY};color:${C.ink};padding-top:4px">15&nbsp;€ offerts</div>
+    <div style="font:600 14px/21px ${BODY};color:${C.ink};padding-top:4px">sur votre commande dès 150&nbsp;€. Pas de code à retenir : connectez-vous, la remise s’applique toute seule au paiement.</div></td></tr></table>`
+    + `<div style="font:800 18px/24px ${DISPLAY};color:${C.ink};padding:24px 0 10px">Pourquoi attendre ?</div>`
+    + [["🚚", "Livraison offerte", "partout en France."], ["🛋️", "Des meubles livrés en 3 à 7 jours", "depuis nos entrepôts en France."], ["📦", "Suivi en direct", "de « confirmée » à « livrée », depuis votre compte."]]
+      .map(([i, t, d]) => `<div style="font:500 14px/21px ${BODY};color:${C.ink2};padding:0 0 10px">${i}&nbsp; <b style="color:${C.ink}">${t}</b>, ${d}</div>`).join("");
+  return { subject: `${prenom ? prenom + ", v" : "V"}ous attendez quoi pour commander ? 15 € vous attendent`,
+    text: `${prenom ? prenom + ", v" : "V"}ous attendez quoi pour commander ?\nVos 15 € de bienvenue sont toujours là : ils s'appliquent tout seuls dès 150 € d'achat, quand vous êtes connecté.\nDécouvrir : ${SITE}/meubles/\n\nNe plus recevoir ces e-mails : ${desabo}`,
+    html: simple({ pretexte: "Vos 15 € de bienvenue n’ont pas encore servi. Ils s’appliquent tout seuls au paiement.", kick: "Vos 15 € vous attendent",
+      titre: `${prenom ? esc(prenom) + ", v" : "V"}ous attendez quoi pour commander&nbsp;?`,
+      sous: "Vos 15&nbsp;€ de bienvenue n’ont pas encore servi. Ce serait dommage de les laisser filer.", contenu, bouton: "J’en profite", lien: SITE + "/meubles/", pied: piedPromo(desabo) }) };
+}
+
+/* Message libre écrit dans la gestion */
+export function mailPromo({ prenom, sujet, titre, message, bouton, lien }, desabo) {
+  const perso = (t) => String(t || "").replace(/\{prenom\}/g, prenom || "").replace(/^[\s,]+/, "").replace(/\s+,/g, ",");
+  const s = perso(sujet), ti = perso(titre || sujet), m = perso(message), l = lienSite(lien);
+  return { subject: s, text: `${ti}\n\n${m}${bouton ? `\n\n${bouton} : ${l}` : ""}\n\nNe plus recevoir ces e-mails : ${desabo}`,
+    html: simple({ pretexte: m.slice(0, 120), kick: "Les bons plans Foyo", titre: esc(ti), sous: "", contenu: paragraphes(m), bouton: bouton ? esc(bouton) : "", lien: l, pied: piedPromo(desabo) }) };
+}
+
+/* Modèles humoristiques : une histoire décalée qui finit sur une vraie raison de commander.
+   offre = le client a encore ses 15 € de bienvenue (sinon on met en avant la livraison offerte). */
+const encartPromo = (offre) => offre
+  ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.yellow};border-radius:16px"><tr><td style="padding:22px 22px">
+    <div style="font:800 12px/16px ${BODY};letter-spacing:1px;text-transform:uppercase;color:${C.ink}">Rien que pour vous</div>
+    <div style="font:800 30px/36px ${DISPLAY};color:${C.ink};padding-top:4px">15&nbsp;€ offerts</div>
+    <div style="font:600 14px/21px ${BODY};color:${C.ink};padding-top:4px">sur votre commande dès 150&nbsp;€. Connectez-vous, la remise s’applique toute seule au paiement.</div></td></tr></table>`
+  : `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.greenWash};border-radius:16px"><tr><td style="padding:22px 22px">
+    <div style="font:800 12px/16px ${BODY};letter-spacing:1px;text-transform:uppercase;color:${C.green}">Bonne nouvelle</div>
+    <div style="font:800 26px/32px ${DISPLAY};color:${C.ink};padding-top:4px">Livraison offerte</div>
+    <div style="font:600 14px/21px ${BODY};color:${C.ink};padding-top:4px">sur les meubles, livrés en 3 à 7 jours depuis nos entrepôts en France.</div></td></tr></table>`;
+const signe = (qui) => `<div style="font:700 15px/23px ${BODY};color:${C.ink};padding:4px 0 20px">${qui}</div>`;
+
+export const HUMOUR = {
+  confidences: {
+    nom: "Le service client se confie",
+    sujet: (p) => `${p ? p + ", l" : "L"}e service client a quelque chose à vous avouer`,
+    pretexte: "Entre nous… ça ne peut plus durer.",
+    kick: "Confidences", titre: "Le service client<br>se confie.",
+    sous: "Ce message n’était pas prévu. Mais il fallait que ça sorte.",
+    texte: (p) => [`${p ? p + ", o" : "O"}n ne va pas se mentir : ici, c’est calme. Trop calme.`,
+      "Le téléphone ne sonne plus. On a rangé trois fois les trombones. Kevin, de la logistique, s’est mis à parler à une plante verte (elle s’appelle Monique, elle est très à l’écoute).",
+      "Nous, on est faits pour suivre des colis, rassurer, annoncer des livraisons. Pas pour regarder la pendule.",
+      "Alors on vous le demande avec toute la dignité qui nous reste : passez commande. Faites-le pour Kevin. Faites-le pour Monique."],
+    signature: "Le service client Foyo<br><span style=\"font-weight:500;color:#5D6577\">(qui va beaucoup mieux depuis qu’il vous a écrit)</span>",
+    bouton: "Sauver le service client",
+  },
+  canape: {
+    nom: "Lettre de votre futur canapé",
+    sujet: (p) => `${p ? p + ", u" : "U"}ne lettre vous attend (elle vient de l’entrepôt)`,
+    pretexte: "Elle a été écrite par quelqu’un qui vous attend depuis longtemps.",
+    kick: "Courrier du cœur", titre: "Lettre de votre<br>futur canapé.",
+    sous: "Nous l’avons trouvée coincée entre deux cartons. Nous vous la transmettons telle quelle.",
+    texte: (p) => [`${p ? p + ", c" : "C"}’est moi.`,
+      "Je ne sais pas si vous vous souvenez de moi. Vous avez ouvert ma fiche produit. Vous m’avez regardé. Et puis… plus rien.",
+      "Depuis, j’attends dans l’entrepôt. Les cartons d’à côté partent les uns après les autres. Hier, c’était le tour de la commode. Elle avait l’air si heureuse.",
+      "Moi, je rêve de votre salon. De vos soirées séries. Même des miettes de chips, je suis prêt à les accepter.",
+      "Je ne vous demande qu’une chose : venez me chercher. Enfin, je viens tout seul, la livraison est offerte."],
+    signature: "Votre futur canapé<br><span style=\"font-weight:500;color:#5D6577\">Allée 4, étagère du bas, toujours un peu ému</span>",
+    bouton: "Aller à sa rencontre",
+  },
+  entrepot: {
+    nom: "Rapport d’incident : l’entrepôt déborde",
+    sujet: () => "⚠️ Rapport d’incident n° 042 : l’entrepôt déborde",
+    pretexte: "Niveau d’alerte : orange canapé. Votre aide est requise.",
+    kick: "Rapport d’incident", titre: "Alerte : l’entrepôt<br>déborde.",
+    sous: "Niveau d’alerte : orange canapé. Votre intervention est officiellement requise.",
+    texte: (p) => [`${p ? p + ", n" : "N"}ous déclenchons la procédure d’urgence. Voici les faits :`,
+      "• 08 h 12 : un lit coffre bloque l’accès à la machine à café.<br>• 09 h 30 : la machine à café, inaccessible, ne produit plus de café.<br>• 09 h 31 : l’équipe entière est en état de choc.",
+      "Nos experts ont étudié la situation pendant de longues minutes. Leur conclusion est sans appel : il faut libérer de la place, et vite.",
+      "C’est là que vous intervenez. Chaque commande fait reculer la crise. Vous pourriez devenir la personne qui a sauvé le café de toute une équipe."],
+    signature: "La cellule de crise Foyo<br><span style=\"font-weight:500;color:#5D6577\">(en manque de café, mais déterminée)</span>",
+    bouton: "Intervenir maintenant",
+  },
+  livreur: {
+    nom: "Le livreur qui s’ennuie",
+    sujet: (p) => `${p ? p + ", n" : "N"}otre livreur a besoin de vous (c’est sérieux)`,
+    pretexte: "Il a nettoyé son camion quatre fois cette semaine.",
+    kick: "Avis de recherche", titre: "Notre livreur<br>s’ennuie.",
+    sous: "Il s’appelle Jérôme. Et il commence à nous inquiéter.",
+    texte: (p) => [`${p ? p + ", J" : "J"}érôme adore son métier. Monter un buffet au 4ᵉ sans ascenseur ? Il sourit. Une armoire dans un escalier en colimaçon ? Il siffle.`,
+      "Mais ces derniers temps, les tournées sont courtes. Trop courtes.",
+      "Cette semaine, il a lavé son camion quatre fois. Il a appris à faire des origamis avec les bons de livraison. Ce matin, on l’a surpris en train de sonner chez lui-même, « pour garder la main ».",
+      "Jérôme a besoin d’une adresse. La vôtre ferait très bien l’affaire. Il promet de s’essuyer les pieds."],
+    signature: "Jérôme, livreur Foyo<br><span style=\"font-weight:500;color:#5D6577\">(camion propre, moral en baisse, GPS prêt)</span>",
+    bouton: "Donner du travail à Jérôme",
+  },
+  matelas: {
+    nom: "Le matelas jaloux",
+    sujet: (p) => `${p ? p + ", v" : "V"}otre matelas actuel ne doit pas lire cet e-mail`,
+    pretexte: "Fermez la porte de la chambre avant d’ouvrir. Il pourrait mal le prendre.",
+    kick: "Strictement confidentiel", titre: "Votre matelas<br>est jaloux.",
+    sous: "Lisez ceci loin de la chambre. Il a l’oreille fine (enfin, l’oreiller).",
+    texte: (p) => [`${p ? p + ", s" : "S"}oyons honnêtes : votre matelas sait. Il a senti que vous tourniez un peu plus la nuit. Que vous soupiriez au réveil. Qu’un mal de dos s’installait.`,
+      "Et surtout, il a vu passer l’historique de navigation. Les matelas à mémoire de forme. Les couettes douillettes. Les oreillers ergonomiques.",
+      "Depuis, il fait la tête. Il grince exprès. Il a même tenté de creuser une bosse pile au milieu, par pure vengeance.",
+      "Nous, on ne juge pas. On dit juste qu’après des années de bons et loyaux services, tout le monde mérite une retraite. Lui aussi. Vous aussi, vous méritez mieux."],
+    signature: "L’équipe Foyo<br><span style=\"font-weight:500;color:#5D6577\">(on ne dira rien à votre matelas, promis)</span>",
+    bouton: "Voir les matelas (discrètement)",
+    lien: "meubles/matelas-160/",
+  },
+};
+
+export function mailHumour(modele, prenom, offre, desabo) {
+  const h = HUMOUR[modele], p = String(prenom || "").trim(), lignes = h.texte(p);
+  const contenu = lignes.map((l) => `<div style="font:500 15px/24px ${BODY};color:${C.ink2};padding:0 0 14px">${l.startsWith("•") ? l : esc(l)}</div>`).join("")
+    + signe(h.signature) + encartPromo(offre);
+  const promoTxt = offre ? "15 € offerts sur votre commande dès 150 €, appliqués tout seuls quand vous êtes connecté." : "Livraison offerte sur les meubles, livrés en 3 à 7 jours.";
+  return { subject: h.sujet(p),
+    text: `${h.titre.replace(/<br>/g, " ")}\n\n${lignes.map((l) => l.replace(/<br>/g, "\n")).join("\n\n")}\n\n${h.signature.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}\n\n${promoTxt}\n${lienSite(h.lien)}\n\nNe plus recevoir ces e-mails : ${desabo}`,
+    html: simple({ pretexte: h.pretexte, kick: h.kick, titre: h.titre, sous: h.sous, contenu, bouton: h.bouton, lien: lienSite(h.lien), pied: piedPromo(desabo) }) };
 }

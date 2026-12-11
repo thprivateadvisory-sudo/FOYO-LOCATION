@@ -56,6 +56,12 @@ a{color:var(--blue)}
 .av{border:1px solid var(--rule);border-radius:14px;padding:14px;margin-top:10px}.av .s{color:#FFB400;font-size:20px;letter-spacing:2px}.av .c{white-space:pre-line;margin:6px 0 10px}
 .av .meta{color:var(--muted);font-size:13px}.av .bt{display:flex;gap:8px;flex-wrap:wrap}.av .bt .btn{padding:8px 14px;font-size:13px}
 .t-attente{background:#FFF3D1;color:#8A5A00}.t-publie{background:var(--gw);color:var(--green)}.t-masque{background:var(--paper);color:var(--muted)}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}@media (max-width:560px){.kp{grid-template-columns:1fr 1fr}}
+.kp div{background:var(--paper);border-radius:12px;padding:10px 12px}.kp b{display:block;font:800 22px Sora,sans-serif}.kp span{font-size:12px;color:var(--muted);font-weight:700}
+.cl{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--rule);font-size:14px}.cl input{width:18px;height:18px}
+.cl .m{color:var(--muted);font-size:12.5px}.cl .tg{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.cl.off{opacity:.55}
+.t-dispo{background:#FFF3D1;color:#8A5A00}.t-ok{background:var(--gw);color:var(--green)}.t-non{background:var(--paper);color:var(--muted)}.t-cmd{background:var(--bw);color:var(--blue)}
+.cll{max-height:420px;overflow-y:auto;border:1px solid var(--rule);border-radius:12px;padding:0 10px;margin-top:8px}
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:17px;margin-top:10px}
 </style>
 </head>
@@ -73,7 +79,7 @@ a{color:var(--blue)}
   <div id="main" hidden>
     <div class="grid">
       <div>
-        <div class="nv"><b style="font-family:Sora">Commandes</b><span style="display:flex;gap:6px"><button class="btn l" id="avis" type="button">Avis</button><button class="btn" id="nouv" type="button">+ Nouvelle commande</button></span></div>
+        <div class="nv"><b style="font-family:Sora">Commandes</b><span style="display:flex;gap:6px"><button class="btn l" id="clients" type="button">Clients</button><button class="btn l" id="avis" type="button">Avis</button><button class="btn" id="nouv" type="button">+ Nouvelle commande</button></span></div>
         <div class="filters" id="filters"></div>
         <div id="list"></div>
       </div>
@@ -279,6 +285,84 @@ a{color:var(--blue)}
     }).catch(function (e) { $("avl").innerHTML = '<div class="empty err">' + esc(e.message) + "</div>"; });
   }
   $("avis").onclick = avis;
+
+  /* ---------- Clients inscrits et e-mails promotionnels ---------- */
+  var CL = [], cFiltre = "offre", cSel = {};
+  function clients() {
+    courant = null; liste();
+    $("detail").innerHTML = '<div class="nv"><h2>Clients inscrits</h2><button class="btn l" id="cl-csv" type="button">Exporter (CSV)</button></div><div id="cl-z"><div class="empty">Chargement…</div></div>';
+    api("/admin/clients").then(function (j) { CL = j.clients; cSel = {}; dessineClients(); }).catch(function (e) { $("cl-z").innerHTML = '<div class="empty err">' + esc(e.message) + "</div>"; });
+  }
+  var CF = [["offre", "15 € pas utilisés"], ["sans", "Jamais commandé"], ["acheteurs", "Ont commandé"], ["promo", "Acceptent les promos"], ["tous", "Tous"]];
+  function filtreC(f) { return CL.filter(function (c) {
+    if (f === "offre") return c.verifie && c.offre === "dispo";
+    if (f === "sans") return c.verifie && !c.commandes.n;
+    if (f === "acheteurs") return c.commandes.n > 0;
+    if (f === "promo") return c.news;
+    return true; }); }
+  var joignable = function (c) { return c.verifie && c.news; };
+  function dessineClients() {
+    garde();
+    var n = function (f) { return filtreC(f).length; }, L = filtreC(cFiltre);
+    var sel = CL.filter(function (c) { return cSel[c.email]; }).length;
+    var der = function (c) { var p = c.promos[c.promos.length - 1]; return p ? " · relancé le " + jd(p.date) : ""; };
+    $("cl-z").innerHTML =
+      '<div class="kp"><div><b>' + CL.filter(function (c) { return c.verifie; }).length + '</b><span>comptes vérifiés</span></div><div><b>' + n("promo") + '</b><span>acceptent les promos</span></div><div><b>' + n("offre") + '</b><span>15 € pas utilisés</span></div><div><b>' + n("acheteurs") + '</b><span>ont commandé</span></div></div>' +
+      '<div class="filters" id="cl-f">' + CF.map(function (f) { return '<button data-f="' + f[0] + '" class="' + (cFiltre === f[0] ? "on" : "") + '">' + f[1] + " (" + n(f[0]) + ")</button>"; }).join("") + "</div>" +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px"><span><a href="#" id="cl-all">Cocher ceux qu’on peut contacter</a> · <a href="#" id="cl-none">Tout décocher</a></span><b>' + sel + " sélectionné" + (sel > 1 ? "s" : "") + "</b></div>" +
+      '<div class="cll">' + (L.length ? L.map(function (c) {
+        var ok = joignable(c);
+        return '<label class="cl' + (ok ? "" : " off") + '"><input type="checkbox" data-e="' + esc(c.email) + '"' + (cSel[c.email] ? " checked" : "") + (ok ? "" : " disabled") + '><span><b>' + esc([c.prenom, c.nom].filter(Boolean).join(" ") || "—") + '</b><br><span class="m">' + esc(c.email) + (c.ville ? " · " + esc(c.ville) : "") + " · inscrit le " + (c.cree ? jd(c.cree) : "?") + der(c) + "</span></span>" +
+          '<span class="tg">' + (c.offre === "dispo" ? '<span class="tag t-dispo">15 € dispo</span>' : c.offre === "utilisee" ? '<span class="tag t-ok">15 € utilisés</span>' : "") +
+          (c.commandes.n ? '<span class="tag t-cmd">' + c.commandes.n + " cmd · " + eur(c.commandes.total) + "</span>" : "") +
+          (!c.verifie ? '<span class="tag t-non">non vérifié</span>' : c.desabo ? '<span class="tag t-non">désinscrit</span>' : !c.news ? '<span class="tag t-non">refuse les promos</span>' : "") + "</span></label>";
+      }).join("") : '<div class="empty">Aucun client ici.</div>') + "</div>" +
+      '<div class="act"><h3>Envoyer un e-mail</h3><p style="color:var(--muted);font-size:13px;margin:0">Seuls les clients qui ont coché « Recevoir les bons plans Foyo » à l’inscription peuvent le recevoir (les autres sont grisés). Chaque e-mail contient un lien « Ne plus recevoir ces e-mails ».</p>' +
+      '<label for="cl-mod">Modèle</label><select id="cl-mod"><option value="offre">Relance 15 € : « Vous attendez quoi pour commander ? »</option><optgroup label="Avec humour (15 € mis en avant s’ils ne sont pas utilisés, sinon livraison offerte)"><option value="confidences">Le service client se confie</option><option value="canape">Lettre de votre futur canapé</option><option value="entrepot">Rapport d’incident : l’entrepôt déborde</option><option value="livreur">Le livreur qui s’ennuie</option><option value="matelas">Le matelas jaloux</option></optgroup><option value="libre">Message libre (promo, nouveauté…)</option></select>' +
+      '<div id="cl-libre" hidden><label for="cl-suj">Objet de l’e-mail</label><input id="cl-suj" maxlength="150" placeholder="{prenom}, -20 % sur les canapés ce week-end">' +
+      '<label for="cl-tit">Grand titre (facultatif, sinon l’objet)</label><input id="cl-tit" maxlength="150">' +
+      '<label for="cl-msg">Message</label><textarea id="cl-msg" rows="6" placeholder="Bonjour {prenom},&#10;&#10;…"></textarea>' +
+      '<div class="r2"><div><label for="cl-bt">Texte du bouton</label><input id="cl-bt" maxlength="40" value="Voir les offres"></div><div><label for="cl-ln">Lien du bouton</label><input id="cl-ln" value="https://chezfoyo.fr/meubles/"></div></div>' +
+      '<p style="color:var(--muted);font-size:12.5px;margin:6px 0 0">{prenom} est remplacé par le prénom de chaque client.</p></div>' +
+      '<label class="chk"><input type="checkbox" id="cl-force"> Renvoyer même à ceux relancés avec ce modèle il y a moins de 7 jours</label>' +
+      '<div class="bt" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn l" id="cl-test" type="button">M’envoyer un test</button><button class="btn g" id="cl-go" type="button"' + (sel ? "" : " disabled") + ">Envoyer à " + sel + " client" + (sel > 1 ? "s" : "") + "</button></div>" +
+      '<p class="msg" id="cl-r"></p></div>';
+    Array.prototype.forEach.call($("cl-f").children, function (b) { b.onclick = function () { cFiltre = b.dataset.f; dessineClients(); }; });
+    Array.prototype.forEach.call($("cl-z").querySelectorAll(".cll input"), function (x) { x.onchange = function () { cSel[x.dataset.e] = x.checked; dessineClients(); }; });
+    $("cl-all").onclick = function (e) { e.preventDefault(); L.forEach(function (c) { if (joignable(c)) cSel[c.email] = true; }); dessineClients(); };
+    $("cl-none").onclick = function (e) { e.preventDefault(); cSel = {}; dessineClients(); };
+    restaure();
+    $("cl-mod").onchange = function () { $("cl-libre").hidden = $("cl-mod").value !== "libre"; garde(); };
+    $("cl-test").onclick = function () { envoiPromo(true); };
+    $("cl-go").onclick = function () { envoiPromo(false); };
+  }
+  /* Le formulaire est redessiné à chaque clic : on garde ce qui a été tapé */
+  var brouillon = {};
+  function garde() { if (!$("cl-mod")) return; ["cl-mod", "cl-suj", "cl-tit", "cl-msg", "cl-bt", "cl-ln"].forEach(function (i) { brouillon[i] = $(i).value; }); brouillon.force = $("cl-force").checked; }
+  function restaure() { ["cl-mod", "cl-suj", "cl-tit", "cl-msg", "cl-bt", "cl-ln"].forEach(function (i) { if (brouillon[i] != null) $(i).value = brouillon[i]; }); $("cl-force").checked = !!brouillon.force; $("cl-libre").hidden = $("cl-mod").value !== "libre"; }
+  function envoiPromo(test) {
+    garde();
+    var emails = CL.filter(function (c) { return cSel[c.email]; }).map(function (c) { return c.email; }), r = $("cl-r");
+    var corps = { modele: brouillon["cl-mod"], sujet: brouillon["cl-suj"], titre: brouillon["cl-tit"], message: brouillon["cl-msg"], bouton: brouillon["cl-bt"], lien: brouillon["cl-ln"], forcer: brouillon.force, test: test, emails: emails };
+    if (!test && !confirm("Envoyer cet e-mail à " + emails.length + " client" + (emails.length > 1 ? "s" : "") + " ?")) return;
+    $("cl-go").disabled = $("cl-test").disabled = true; r.className = "msg"; r.textContent = "Envoi en cours…";
+    api("/admin/promo", { method: "POST", body: JSON.stringify(corps) }).then(function (j) {
+      if (j.test) { r.className = "msg ok"; r.textContent = "Test envoyé à " + j.to + "."; $("cl-go").disabled = !emails.length; $("cl-test").disabled = false; return; }
+      var t = "✓ " + j.envoyes + " e-mail" + (j.envoyes > 1 ? "s" : "") + " envoyé" + (j.envoyes > 1 ? "s" : "") + ".";
+      if (j.ecartes.length) t += " " + j.ecartes.length + " non envoyé" + (j.ecartes.length > 1 ? "s" : "") + " : " + j.ecartes.map(function (x) { return x.email + " (" + x.raison + ")"; }).join(", ") + ".";
+      return api("/admin/clients").then(function (k) { CL = k.clients; cSel = {}; dessineClients(); $("cl-r").className = "msg ok"; $("cl-r").textContent = t; });
+    }).catch(function (e) { r.className = "msg err"; r.textContent = e.message; $("cl-go").disabled = !emails.length; $("cl-test").disabled = false; });
+  }
+  $("clients").onclick = clients;
+  document.addEventListener("click", function (ev) {
+    if (!ev.target || ev.target.id !== "cl-csv") return;
+    var q = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
+    var lignes = [["Prénom", "Nom", "E-mail", "Téléphone", "Ville", "Inscrit le", "Vérifié", "Accepte les promos", "Offre 15 €", "Commandes", "Total dépensé (€)"]].concat(CL.map(function (c) {
+      return [c.prenom, c.nom, c.email, c.tel, c.ville, c.cree ? c.cree.slice(0, 10) : "", c.verifie ? "oui" : "non", c.news ? "oui" : "non", c.offre === "dispo" ? "pas utilisée" : c.offre === "utilisee" ? "utilisée" : "", c.commandes.n, (c.commandes.total / 100).toFixed(2).replace(".", ",")];
+    }));
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + lignes.map(function (l) { return l.map(q).join(";"); }).join("\r\n")], { type: "text/csv;charset=utf-8" }));
+    a.download = "clients-foyo-" + new Date().toISOString().slice(0, 10) + ".csv"; a.click();
+  });
   /* Photo de l'avis : réduite dans le navigateur (1200 px, JPEG) avant l'envoi */
   var photoAvis = null;
   function reduit(f) {
