@@ -318,6 +318,33 @@ export const HUMOUR = {
     signature: "La cellule de crise Foyo<br><span style=\"font-weight:500;color:#5D6577\">(en manque de café, mais déterminée)</span>",
     bouton: "Intervenir maintenant",
   },
+  livreur: {
+    nom: "Le livreur qui s’ennuie",
+    sujet: (p) => `${p ? p + ", n" : "N"}otre livreur a besoin de vous (c’est sérieux)`,
+    pretexte: "Il a nettoyé son camion quatre fois cette semaine.",
+    kick: "Avis de recherche", titre: "Notre livreur<br>s’ennuie.",
+    sous: "Il s’appelle Jérôme. Et il commence à nous inquiéter.",
+    texte: (p) => [`${p ? p + ", J" : "J"}érôme adore son métier. Monter un buffet au 4ᵉ sans ascenseur ? Il sourit. Une armoire dans un escalier en colimaçon ? Il siffle.`,
+      "Mais ces derniers temps, les tournées sont courtes. Trop courtes.",
+      "Cette semaine, il a lavé son camion quatre fois. Il a appris à faire des origamis avec les bons de livraison. Ce matin, on l’a surpris en train de sonner chez lui-même, « pour garder la main ».",
+      "Jérôme a besoin d’une adresse. La vôtre ferait très bien l’affaire. Il promet de s’essuyer les pieds."],
+    signature: "Jérôme, livreur Foyo<br><span style=\"font-weight:500;color:#5D6577\">(camion propre, moral en baisse, GPS prêt)</span>",
+    bouton: "Donner du travail à Jérôme",
+  },
+  matelas: {
+    nom: "Le matelas jaloux",
+    sujet: (p) => `${p ? p + ", v" : "V"}otre matelas actuel ne doit pas lire cet e-mail`,
+    pretexte: "Fermez la porte de la chambre avant d’ouvrir. Il pourrait mal le prendre.",
+    kick: "Strictement confidentiel", titre: "Votre matelas<br>est jaloux.",
+    sous: "Lisez ceci loin de la chambre. Il a l’oreille fine (enfin, l’oreiller).",
+    texte: (p) => [`${p ? p + ", s" : "S"}oyons honnêtes : votre matelas sait. Il a senti que vous tourniez un peu plus la nuit. Que vous soupiriez au réveil. Qu’un mal de dos s’installait.`,
+      "Et surtout, il a vu passer l’historique de navigation. Les matelas à mémoire de forme. Les couettes douillettes. Les oreillers ergonomiques.",
+      "Depuis, il fait la tête. Il grince exprès. Il a même tenté de creuser une bosse pile au milieu, par pure vengeance.",
+      "Nous, on ne juge pas. On dit juste qu’après des années de bons et loyaux services, tout le monde mérite une retraite. Lui aussi. Vous aussi, vous méritez mieux."],
+    signature: "L’équipe Foyo<br><span style=\"font-weight:500;color:#5D6577\">(on ne dira rien à votre matelas, promis)</span>",
+    bouton: "Voir les matelas (discrètement)",
+    lien: "meubles/matelas-160/",
+  },
 };
 
 export function mailHumour(modele, prenom, offre, desabo) {
@@ -326,6 +353,6 @@ export function mailHumour(modele, prenom, offre, desabo) {
     + signe(h.signature) + encartPromo(offre);
   const promoTxt = offre ? "15 € offerts sur votre commande dès 150 €, appliqués tout seuls quand vous êtes connecté." : "Livraison offerte sur les meubles, livrés en 3 à 7 jours.";
   return { subject: h.sujet(p),
-    text: `${h.titre.replace(/<br>/g, " ")}\n\n${lignes.map((l) => l.replace(/<br>/g, "\n")).join("\n\n")}\n\n${h.signature.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}\n\n${promoTxt}\n${SITE}/meubles/\n\nNe plus recevoir ces e-mails : ${desabo}`,
-    html: simple({ pretexte: h.pretexte, kick: h.kick, titre: h.titre, sous: h.sous, contenu, bouton: h.bouton, lien: SITE + "/meubles/", pied: piedPromo(desabo) }) };
+    text: `${h.titre.replace(/<br>/g, " ")}\n\n${lignes.map((l) => l.replace(/<br>/g, "\n")).join("\n\n")}\n\n${h.signature.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}\n\n${promoTxt}\n${lienSite(h.lien)}\n\nNe plus recevoir ces e-mails : ${desabo}`,
+    html: simple({ pretexte: h.pretexte, kick: h.kick, titre: h.titre, sous: h.sous, contenu, bouton: h.bouton, lien: lienSite(h.lien), pied: piedPromo(desabo) }) };
 }

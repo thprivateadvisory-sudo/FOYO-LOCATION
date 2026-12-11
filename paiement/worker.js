@@ -15,7 +15,7 @@
                  (en-tête Authorization: Bearer ADMIN_TOKEN, page /gestion/)  ->  met à jour l'étape et prévient le client
             GET  /avis?c=FY-…&t=…, POST /avis {c, t, note, commentaire}  ->  avis du client (lien de l'e-mail « Livrée », page /avis/)
             GET  /avis/publics                         ->  avis publiés depuis la gestion (affichés sur le site)
-            GET  /admin/clients, POST /admin/promo {modele: offre | libre | confidences | canape | entrepot, emails, sujet, titre, message, bouton, lien, test}
+            GET  /admin/clients, POST /admin/promo {modele: offre | libre | confidences | canape | entrepot | livreur | matelas, emails, sujet, titre, message, bouton, lien, test}
                  ->  comptes inscrits et e-mails promotionnels (seulement aux clients qui ont accepté les bons plans)
             GET|POST /desabo?e=…&t=…                   ->  lien « Ne plus recevoir ces e-mails » des e-mails promotionnels
    Commandes stockées dans un Durable Object « Registre » (binding REGISTRE, une seule instance, toujours à jour).
