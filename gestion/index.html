@@ -146,7 +146,17 @@ a{color:var(--blue)}
         '<div style="color:var(--muted);font-size:14px">' + esc(c.date) + " · " + eur(c.total) + " · " + (c.paiement === "klarna" ? "Klarna" : c.paiement === "scalapay" ? "Scalapay" : c.paiement === "carte" ? "Carte" : c.paiement === "virement" ? "Virement" : c.paiement === "especes" ? "Espèces" : c.paiement === "a-regler" ? "À régler" : "Payé") + (c.manuelle ? " · saisie à la main" : "") + "</div>" + steps + act +
         '<div class="cols"><div><div class="k">Client et livraison</div>' + [c.nom].concat(c.adresse || []).map(esc).join("<br>") + "<br>" + esc(c.tel || "") + '<br><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a>" + (c.dateSouhaitee ? "<br>Date souhaitée : <b>" + esc(c.dateSouhaitee) + "</b>" : "") + "</div>" +
         '<div><div class="k">Suivi</div>' + (s.numero ? esc(s.transporteur) + " · <b>" + esc(s.numero) + "</b>" + (s.lien ? '<br><a href="' + esc(s.lien) + '" target="_blank" rel="noopener">Suivre le colis</a>' : "") + "<br>" : "Pas encore expédié<br>") + '<a href="' + esc(c.suiviUrl) + '" target="_blank" rel="noopener">Page de suivi du client</a></div></div>' +
-        '<div style="margin-top:16px"><div class="k">Articles</div>' + its + "</div>";
+        '<div style="margin-top:16px"><div class="k">Articles</div>' + its + "</div>" +
+        '<div class="act"><h3>E-mail du client</h3><p style="margin:0;color:var(--ink2)">Corrigez l’adresse si besoin, puis renvoyez l’e-mail « ' + N[i] + ' ».</p><label for="r-mail">Adresse e-mail</label><input id="r-mail" type="email" value="' + esc(c.email || "") + '"><p style="margin:12px 0 0"><button class="btn l" id="r-ok" type="button">Renvoyer l’e-mail « ' + N[i] + ' »</button></p><p class="msg" id="r-msg"></p></div>';
+      $("r-ok").onclick = function () {
+        var bt = this, em = $("r-mail").value.trim(), m = $("r-msg");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { m.className = "msg err"; m.textContent = "Adresse e-mail invalide."; return; }
+        if (!confirm("Envoyer l’e-mail « " + N[i] + " » à " + em + " ?")) return;
+        bt.disabled = true; m.className = "msg"; m.textContent = "Envoi…";
+        api("/admin/renvoi", { method: "POST", body: JSON.stringify({ numero: c.numero, email: em }) }).then(function (j) {
+          bt.disabled = false; c.email = j.email; m.className = "msg ok"; m.textContent = "E-mail « " + N[i] + " » envoyé à " + j.email + ".";
+        }).catch(function (e) { bt.disabled = false; m.className = "msg err"; m.textContent = e.message; });
+      };
       var tr = $("tr"), num = $("num"), lien = $("lien");
       var auto = function () { var u = TR[tr.value]; if (u && num.value.trim()) lien.value = u.replace("{n}", encodeURIComponent(num.value.trim())); };
       if (tr) { tr.onchange = auto; num.oninput = auto; }
