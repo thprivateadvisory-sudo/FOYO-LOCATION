@@ -10,7 +10,7 @@ const { fs, path, ROOT, SITE, P, IMG, COL, PACKS, PACKS_ETU } = require("./catal
 const STATE = path.join(__dirname, "stripe.json");
 const st = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, "utf8")) : { products: {}, links: {} };
 const save = () => fs.writeFileSync(STATE, JSON.stringify(st, null, 1) + "\n"); // après chaque création : une erreur ne crée jamais de doublon
-const VERSION_TECH = 3; // liens électronique (texte livraison avec suivi)
+const VERSION_TECH = 4; // liens électronique (texte livraison avec suivi)
 const VERSION = 2; // à incrémenter si les options des liens changent : tous les liens sont alors recréés
 
 const flat = (o, pre = "", out = []) => { for (const [k, v] of Object.entries(o)) { const key = pre ? `${pre}[${k}]` : k;
@@ -63,7 +63,7 @@ for (const [key, ids, label] of groups) {
     const fields = [];
     if (cols) fields.unshift({ key: "coloris", label: { type: "custom", custom: "Coloris" }, type: "dropdown",
       dropdown: { options: cols.map((c, i) => ({ label: c[0], value: "c" + i + c[0].normalize("NFD").replace(/[^A-Za-z0-9]/g, "").slice(0, 40) })) } });
-    const install = "Livraison comprise";
+    const install = "Livraison offerte";
     const link = api("POST", "payment_links", {
       line_items: items.map((p) => ({ price: st.products[p.id].price, quantity: 1 })),
       after_completion: { type: "redirect", redirect: { url: `${SITE}/merci/?commande={CHECKOUT_SESSION_ID}` } },
@@ -72,7 +72,7 @@ for (const [key, ids, label] of groups) {
       billing_address_collection: "auto",
       invoice_creation: { enabled: true, invoice_data: { description: `Foyo · ${label}`, footer: "Foyo · chezfoyo.fr · contact@chezfoyo.fr", metadata: META } },
       custom_fields: fields,
-      custom_text: { submit: { message: `Foyo (chezfoyo.fr). ${install} en France métropolitaine. Livraison à domicile avec suivi : le numéro de suivi vous est envoyé par e-mail dès l’expédition. Droit de rétractation de 14 jours.` } },
+      custom_text: { submit: { message: `Foyo (chezfoyo.fr). ${install} à domicile en 3 à 7 jours ouvrés en France métropolitaine, avec suivi par e-mail. Droit de rétractation de 14 jours.` } },
       payment_intent_data: { description: `Foyo · ${label}`, metadata: { ...META, foyo: key } },
       metadata: { ...META, foyo: key },
     });

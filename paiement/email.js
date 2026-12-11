@@ -13,7 +13,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 export const euros = (cents) => (cents / 100).toLocaleString("fr-FR", { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 }).replace(/ /g, " ") + " €";
 const jour = (d) => new Date(d).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long", timeZone: "Europe/Paris" });
 
-/* Livraison meubles : 3 à 7 jours ouvrés (comme sur le site) */
+/* Livraison : 3 à 7 jours ouvrés (comme sur le site) */
 export const fenetreLivraison = (depuis = new Date()) => {
   const ajoute = (n) => { const d = new Date(depuis); let k = 0; while (k < n) { d.setUTCDate(d.getUTCDate() + 1); const w = d.getUTCDay(); if (w && w !== 6) k++; } return d; };
   return { debut: ajoute(3), fin: ajoute(7) };
@@ -87,7 +87,7 @@ const petit = (t) => `<div style="font:500 14px/21px ${BODY};color:${C.ink2};pad
 export function mailCommande(c, etape = "confirmee") {
   const idx = Math.max(0, ETAPES.indexOf(etape)), T = TEXTES[ETAPES[idx]](c);
   const fen = c.livraison;
-  const livTxt = c.meubles && fen ? `entre le ${jour(new Date(fen.debut))} et le ${jour(new Date(fen.fin))}` : "";
+  const livTxt = fen ? `entre le ${jour(new Date(fen.debut))} et le ${jour(new Date(fen.fin))}` : "";
   const paye = c.paiement === "klarna" ? "Payé avec Klarna" : c.paiement === "scalapay" ? "Payé avec Scalapay" : c.paiement === "carte" ? "Payé par carte bancaire" : c.paiement === "virement" ? "Payé par virement" : c.paiement === "especes" ? "Payé en espèces" : c.paiement === "a-regler" ? "Paiement à régler" : "Paiement reçu";
   const s = c.suivi || {};
 
@@ -110,18 +110,15 @@ export function mailCommande(c, etape = "confirmee") {
   } else if (etape === "livree") {
     info = bloc(C.greenWash, surtitre("Livré") + gros("Votre commande est arrivée chez vous")
       + petit("Vous avez <b>14 jours</b> pour changer d’avis, et nos produits ont une <b>garantie légale de 2 ans</b>. Le moindre souci : répondez simplement à cet e-mail."));
-  } else if (c.meubles) {
-    info = bloc(C.greenWash, surtitre("Livraison offerte") + gros(livTxt ? "Prévue " + livTxt : "Sous 3 à 7 jours ouvrés")
-      + petit(etape === "preparee" ? "Dès que votre colis part, vous recevez un e-mail avec le transporteur et le numéro de suivi." : "Livré à domicile avec suivi. Vous recevez le numéro de suivi par e-mail dès l’expédition. Meuble livré en kit, avec sa notice."));
   } else {
-    info = bloc(C.greenWash, surtitre("Livraison comprise") + gros(etape === "preparee" ? "Votre commande se prépare" : "Livrée chez vous, avec suivi")
-      + petit("Livraison à domicile par transporteur, partout en France métropolitaine. Dès que votre colis part, vous recevez un e-mail avec le transporteur et le numéro de suivi."));
+    info = bloc(C.greenWash, surtitre("Livraison offerte") + gros(livTxt ? "Prévue " + livTxt : "Sous 3 à 7 jours ouvrés")
+      + petit(etape === "preparee" ? "Dès que votre colis part, vous recevez un e-mail avec le transporteur et le numéro de suivi." : "Livré à domicile avec suivi. Vous recevez le numéro de suivi par e-mail dès l’expédition." + (c.meubles ? " Meuble livré en kit, avec sa notice." : "")));
   }
 
   const sous = c.articles.reduce((t, a) => t + a.prix * a.qte, 0);
   const totaux = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:6px">
     <tr><td style="padding:12px 0 4px;font:500 14px/20px ${BODY};color:${C.ink2}">Sous-total</td><td align="right" style="padding:12px 0 4px;font:500 14px/20px ${BODY};color:${C.ink2}">${euros(sous)}</td></tr>
-    <tr><td style="padding:4px 0;font:500 14px/20px ${BODY};color:${C.ink2}">Livraison</td><td align="right" style="padding:4px 0;font:700 14px/20px ${BODY};color:${C.green}">${c.meubles ? "Offerte" : "Comprise"}</td></tr>
+    <tr><td style="padding:4px 0;font:500 14px/20px ${BODY};color:${C.ink2}">Livraison</td><td align="right" style="padding:4px 0;font:700 14px/20px ${BODY};color:${C.green}">Offerte</td></tr>
     <tr><td style="padding:12px 0 0;border-top:2px solid ${C.ink};font:800 17px/24px ${DISPLAY};color:${C.ink}">Total TTC</td><td align="right" style="padding:12px 0 0;border-top:2px solid ${C.ink};font:800 22px/28px ${DISPLAY};color:${C.red}">${euros(c.total)}</td></tr>
     <tr><td colspan="2" style="padding:6px 0 0;font:500 13px/19px ${BODY};color:${C.muted}">${paye}${c.paiement === "klarna" ? " : vos échéances se gèrent dans l’application Klarna." : c.paiement === "scalapay" ? " : vos échéances se gèrent dans l’application Scalapay." : "."}</td></tr></table>`;
 
@@ -133,7 +130,7 @@ export function mailCommande(c, etape = "confirmee") {
       <div style="font:500 14px/21px ${BODY};color:${C.ink};padding-top:6px">${c.facture ? `<a href="${esc(c.facture)}" style="color:${C.blue};font-weight:700">Télécharger la facture</a><br>` : "Sur simple demande à contact@chezfoyo.fr<br>"}${esc(c.email || "")}</div></td>`;
 
   const suite = [
-    ["1", "Préparation", c.meubles ? "Votre commande part de notre entrepôt en France." : "Votre commande est préparée puis confiée au transporteur."],
+    ["1", "Préparation", "Votre commande part de notre entrepôt en France."],
     ["2", "Expédition", "Un e-mail avec le numéro de suivi, pour savoir où il en est."],
     ["3", "Profitez", "14 jours pour changer d’avis, garantie légale de 2 ans."],
   ].map(([n, t, d]) => `<tr><td width="36" style="vertical-align:top;padding:0 0 14px"><div style="width:26px;height:26px;border-radius:13px;background:${C.yellow};font:800 13px/26px ${BODY};color:${C.ink};text-align:center">${n}</div></td>
@@ -165,7 +162,7 @@ export function mailCommande(c, etape = "confirmee") {
     T.sous, "",
     ...(etape === "expediee" ? [s.transporteur ? "Transporteur : " + s.transporteur : "", s.numero ? "Numéro de suivi : " + s.numero : "", s.lien ? "Suivre le colis : " + s.lien : "", ""] : []),
     ...c.articles.map((a) => `- ${a.nom}${a.coloris ? ` (${a.coloris})` : ""} x${a.qte}${premier ? " : " + euros(a.prix * a.qte) : ""}`),
-    ...(premier ? [`Livraison : ${c.meubles ? "offerte" : "comprise"}`, `Total TTC : ${euros(c.total)} (${paye})`, "",
+    ...(premier ? ["Livraison : offerte", `Total TTC : ${euros(c.total)} (${paye})`, "",
       `Adresse : ${[c.nom, ...c.adresse].filter(Boolean).join(", ")}`, c.facture ? `Facture : ${c.facture}` : ""] : []),
     livTxt && etape !== "livree" ? `Livraison prévue ${livTxt}.` : "", c.suiviUrl ? `Suivi de commande : ${c.suiviUrl}` : "", "",
     "Une question ? Répondez à cet e-mail ou écrivez à contact@chezfoyo.fr.", "Foyo · chezfoyo.fr"].filter((l, i, t) => l || t[i - 1]).join("\n");
