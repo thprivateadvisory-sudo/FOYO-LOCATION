@@ -280,6 +280,27 @@ export function mailInviteParrainage(prenom, lien, desabo) {
       contenu, bouton: "Voir mon espace parrainage", lien: SITE + "/compte/?parrainage=1", pied: piedPromo(desabo) }) };
 }
 
+/* Version humoristique : « Mission spéciale », avec le lien personnel du client */
+export function mailParrainageMission(prenom, lien, desabo) {
+  const p = String(prenom || "").trim();
+  const lignes = [`${p ? p + ", v" : "V"}oici votre objectif : trouver dans votre entourage une personne qui mérite mieux que son canapé actuel.`,
+    "Indices pour la repérer : elle s’assoit sur un pouf « en attendant ». Elle range ses pulls sur une chaise. Elle dort sur un matelas qui a connu trois déménagements et deux colocations. Elle dit « c’est provisoire » depuis 2019.",
+    "Une fois la cible identifiée, envoyez-lui votre lien secret. Elle recevra 15 € sur sa première commande. Et dès qu’elle aura commandé, vous recevrez 15 € à votre tour. Sans limite d’agents recrutés : 10 amis, 150 €.",
+    "Ce message ne s’autodétruira pas. Mais votre lien, lui, ne demande qu’à être partagé."];
+  const contenu = lignes.map((l) => `<div style="font:500 15px/24px ${BODY};color:${C.ink2};padding:0 0 14px">${esc(l)}</div>`).join("")
+    + signe(`Le QG Foyo<br><span style="font-weight:500;color:${C.muted}">(lunettes noires, budget limité, ambitions immenses)</span>`)
+    + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.yellow};border-radius:16px"><tr><td style="padding:22px 22px">
+    <div style="font:800 12px/16px ${BODY};letter-spacing:1px;text-transform:uppercase;color:${C.ink}">Prime de mission</div>
+    <div style="font:800 28px/34px ${DISPLAY};color:${C.ink};padding-top:4px">15&nbsp;€ pour votre ami,<br>15&nbsp;€ pour vous</div>
+    <div style="font:600 14px/21px ${BODY};color:${C.ink};padding-top:6px">Dès 150&nbsp;€ de commande, appliqués tout seuls au paiement. Rien à recopier.</div></td></tr></table>
+    <div style="padding-top:16px">${encartLien(lien)}</div>${boutonsPartage(lien)}`;
+  return { subject: `${p ? p + ", v" : "V"}otre mission secrète (récompense : 15 €)`,
+    text: `Mission spéciale Foyo\n\n${lignes.join("\n\n")}\n\nLe QG Foyo\n\nVotre lien secret : ${lien}\n15 € pour votre ami, 15 € pour vous dès qu'il a commandé.\n\nNe plus recevoir ces e-mails : ${desabo}`,
+    html: simple({ pretexte: "Ce message contient un lien secret qui vaut 15 €. Deux fois.", kick: "Mission spéciale", titre: "Votre mission,<br>si vous l’acceptez.",
+      sous: "Objectif : sauver un proche d’un canapé fatigué. Récompense : 15&nbsp;€ pour lui, 15&nbsp;€ pour vous.", contenu,
+      bouton: "Voir mon espace parrainage", lien: SITE + "/compte/?parrainage=1", pied: piedPromo(desabo) }) };
+}
+
 /* ---------- E-mails promotionnels (envoyés depuis /gestion/, uniquement aux clients qui ont accepté les bons plans) ---------- */
 const piedPromo = (desabo) => `Vous recevez cet e-mail car vous avez un compte client sur chezfoyo.fr.<br><a href="${esc(desabo)}" style="color:${C.muted}">Ne plus recevoir ces e-mails</a>`;
 const paragraphes = (t) => String(t || "").split(/\n{2,}/).map((p) => p.trim()).filter(Boolean)

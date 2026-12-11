@@ -15,7 +15,7 @@
                  (en-tête Authorization: Bearer ADMIN_TOKEN, page /gestion/)  ->  met à jour l'étape et prévient le client
             GET  /avis?c=FY-…&t=…, POST /avis {c, t, note, commentaire}  ->  avis du client (lien de l'e-mail « Livrée », page /avis/)
             GET  /avis/publics                         ->  avis publiés depuis la gestion (affichés sur le site)
-            GET  /admin/clients, POST /admin/promo {modele: offre | libre | confidences | canape | entrepot | livreur | matelas, emails, sujet, titre, message, bouton, lien, test}
+            GET  /admin/clients, POST /admin/promo {modele: offre | parrainage | parrainage-mission | libre | confidences | canape | entrepot | livreur | matelas, emails, sujet, titre, message, bouton, lien, test}
                  ->  comptes inscrits et e-mails promotionnels (seulement aux clients qui ont accepté les bons plans)
             GET|POST /desabo?e=…&t=…                   ->  lien « Ne plus recevoir ces e-mails » des e-mails promotionnels
    Parrainage (voir compte.js) : 15 € pour le filleul (offre de bienvenue), 15 € pour le parrain à la première commande payée du filleul,
@@ -24,7 +24,7 @@
    E-mails (paiement/email.js) envoyés avec Resend : secrets RESEND_API_KEY et STRIPE_WEBHOOK_SECRET.
    Expéditeur commande@chezfoyo.fr (domaine chezfoyo.fr vérifié dans Resend), réponses vers contact@chezfoyo.fr. */
 import { DurableObject } from "cloudflare:workers";
-import { mailCommande, mailBoutique, fenetreLivraison, ETAPES, mailRelanceOffre, mailPromo, mailHumour, HUMOUR, mailInviteParrainage } from "./email.js";
+import { mailCommande, mailBoutique, fenetreLivraison, ETAPES, mailRelanceOffre, mailPromo, mailHumour, HUMOUR, mailInviteParrainage, mailParrainageMission } from "./email.js";
 import { compte, session as sessionCompte, OFFRE, PARRAIN, creditsDispo, recompenseParrain, lienParrain } from "./compte.js";
 
 /* Registre des commandes : stockage cohérent (une écriture est lue tout de suite) */
@@ -304,11 +304,12 @@ async function admin(req, env, url) {
     const b = await req.json().catch(() => ({}));
     if (!env.RESEND_API_KEY) return json(req, { error: "Envoi d’e-mails non configuré (RESEND_API_KEY)." }, 500);
     const t = (x, n) => String(x == null ? "" : x).replace(/\r/g, "").trim().slice(0, n);
-    const modele = b.modele === "libre" || b.modele === "parrainage" || HUMOUR[b.modele] ? b.modele : "offre";
+    const PARR = { parrainage: mailInviteParrainage, "parrainage-mission": mailParrainageMission };
+    const modele = b.modele === "libre" || PARR[b.modele] || HUMOUR[b.modele] ? b.modele : "offre";
     const libre = { sujet: t(b.sujet, 150), titre: t(b.titre, 150), message: t(b.message, 5000), bouton: t(b.bouton, 40), lien: t(b.lien, 300) };
     if (modele === "libre" && (!libre.sujet || !libre.message)) return json(req, { error: "Écrivez au moins l’objet et le message." }, 400);
     const fait = (prenom, desabo, offre = true, lien = SITE + "/compte/") => modele === "offre" ? mailRelanceOffre(prenom, desabo)
-      : modele === "parrainage" ? mailInviteParrainage(prenom, lien, desabo)
+      : PARR[modele] ? PARR[modele](prenom, lien, desabo)
       : HUMOUR[modele] ? mailHumour(modele, prenom, offre, desabo) : mailPromo({ ...libre, prenom }, desabo);
     const origine = url.origin;
     if (b.test) { /* aperçu envoyé à la boutique */
@@ -326,7 +327,7 @@ async function admin(req, env, url) {
       const recent = c.promos.filter((p) => p.modele === modele && Date.now() - new Date(p.date) < 7 * 86400000).length;
       if (recent && !b.forcer) { ecartes.push({ email: c.email, raison: "déjà relancé il y a moins de 7 jours" }); continue; }
       const d = await lienDesabo(env, origine, c.email);
-      const lien = modele === "parrainage" ? lienParrain(await R.codeParrain(c.email)) : undefined;
+      const lien = PARR[modele] ? lienParrain(await R.codeParrain(c.email)) : undefined;
       lot.push({ to: c.email, desabo: d, m: fait(c.prenom, d, c.offre === "dispo", lien) });
     }
     if (lot.length) {

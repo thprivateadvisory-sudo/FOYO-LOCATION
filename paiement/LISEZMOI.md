@@ -101,6 +101,6 @@ Les produits épuisés sur le site mais vendables à la main sont dans `HORS_VEN
   Sans limite d'amis, avec un garde-fou à 50 récompenses par compte (`PARRAIN.max` dans `compte.js`).
 - Règles anti-abus : pas d'auto-parrainage, le lien ne compte pas pour une adresse qui a déjà commandé, une seule récompense par ami.
 - Rappels : encart « Parrainez un ami » dans l'e-mail « Livrée » (et dans la confirmation si le client a un compte), et sur la page /merci/ quand le client est connecté.
-- Gestion, bouton « Clients » : étiquettes « parrainé », « n filleuls · n clients », « n × 15 € parrainage » ; modèle d'e-mail **« Parrainage »** qui envoie à chaque client son lien personnel ; colonnes parrainage dans l'export CSV.
+- Gestion, bouton « Clients » : étiquettes « parrainé », « n filleuls · n clients », « n × 15 € parrainage » ; deux modèles d'e-mail qui envoient à chaque client son lien personnel : **« Parrainage avec humour : Votre mission secrète »** et **« Parrainage simple »** ; colonnes parrainage dans l'export CSV.
 - Stockage : `u.code`, index `p:<CODE>` → e-mail, `u.parrain` (e-mail du parrain), `u.filleuls`, `u.credits` (`utilise` = numéro de la commande où les 15 € ont servi), `u.parrainRecompense`.
 - Routes : `GET /compte/parrain?code=…` (prénom du parrain seulement), `parrain` dans `POST /compte/inscription`, `parrainage` dans `GET /compte/moi`.
