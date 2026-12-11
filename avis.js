@@ -14,7 +14,7 @@
   var norm = function (s) { return String(s || "").replace(/\s+/g, " ").trim().toLowerCase(); };
   var carte = function (a, avecProduit) {
     return '<figure class="av-c">' + et(a.note) + (a.commentaire ? "<blockquote>" + esc(a.commentaire) + "</blockquote>" : "") +
-      (/^\/img\/avis\/[\w.-]+$/.test(a.photo || "") ? '<a class="av-ph" href="' + esc(a.photo) + '" target="_blank" rel="noopener"><img src="' + esc(a.photo) + '" alt="Photo envoyée par ' + esc(a.nom) + '" loading="lazy" decoding="async"></a>' : "") +
+      (/^\/img\/avis\/[\w.-]+$/.test(a.photo || "") || /^\/avis\/photo\/[\w-]+$/.test(String(a.photo || "").replace(API, "")) ? '<a class="av-ph" href="' + esc(a.photo) + '" target="_blank" rel="noopener"><img src="' + esc(a.photo) + '" alt="Photo envoyée par ' + esc(a.nom) + '" loading="lazy" decoding="async"></a>' : "") +
       "<figcaption><b>" + esc(a.nom) + "</b>" + (a.ville ? ", " + esc(a.ville) : "") + '<span class="av-v">✓ Achat vérifié</span><br>' +
       (avecProduit && a.produit ? esc(a.produit) + " · " : "") + esc(quand(a.date)) + "</figcaption></figure>";
   };

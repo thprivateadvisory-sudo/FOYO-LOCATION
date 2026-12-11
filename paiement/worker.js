@@ -210,11 +210,15 @@ async function admin(req, env, url) {
     const b = await req.json().catch(() => ({}));
     if (b.action === "ajouter") {
       const r = avisHorsSite(b); if (r.error) return json(req, r, 400);
+      if (b.photoData) {
+        const ph = photoDepuis(b.photoData); if (ph.error) return json(req, ph, 400);
+        await rangePhoto(R, r.numero, ph); r.photo = "/avis/photo/" + r.numero;
+      }
       await R.ecrire("avis:" + r.numero, r); return json(req, { ok: true, avis: r });
     }
     const k = "avis:" + String(b.numero || ""), a = await R.lire(k);
     if (!a) return json(req, { error: "Avis introuvable." }, 404);
-    if (b.action === "supprimer") { await R.effacer(k); return json(req, { ok: true, supprime: true }); }
+    if (b.action === "supprimer") { await effacePhoto(R, a.numero); await R.effacer(k); return json(req, { ok: true, supprime: true }); }
     if (b.action !== "publier" && b.action !== "masquer") return json(req, { error: "Action inconnue." }, 400);
     a.statut = b.action === "publier" ? "publie" : "masque"; await R.ecrire(k, a);
     return json(req, { ok: true, avis: a });
@@ -242,6 +246,32 @@ function avisHorsSite(b) {
     commentaire: String(b.commentaire || "").replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim().slice(0, 1000),
     produit: String(b.produit || "").trim().slice(0, 200), photo: /^\/img\/avis\/[\w.-]+$/.test(b.photo || "") ? b.photo : undefined, date: (isNaN(d) ? new Date() : d).toISOString(), statut: "publie", horsSite: true };
 }
+/* Photo jointe à un avis (gestion) : JPEG, PNG ou WebP réduit par le navigateur, découpé en morceaux de 100 Ko dans le Registre */
+const PHOTO_MAX = 800 * 1024, PHOTO_BLOC = 100 * 1024;
+function photoDepuis(d) {
+  const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(d || ""));
+  if (!m) return { error: "Photo illisible : choisissez une image JPEG, PNG ou WebP." };
+  const bin = atob(m[2]); if (bin.length > PHOTO_MAX) return { error: "Photo trop lourde (800 Ko maximum)." };
+  const o = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) o[i] = bin.charCodeAt(i);
+  return { type: m[1], octets: o };
+}
+async function rangePhoto(R, numero, ph) {
+  const n = Math.ceil(ph.octets.length / PHOTO_BLOC);
+  for (let i = 0; i < n; i++) await R.ecrire(`ph:${numero}:${i}`, ph.octets.slice(i * PHOTO_BLOC, (i + 1) * PHOTO_BLOC));
+  await R.ecrire("ph:" + numero, { type: ph.type, n, taille: ph.octets.length });
+}
+async function effacePhoto(R, numero) {
+  const m = await R.lire("ph:" + numero); if (!m) return;
+  for (let i = 0; i < m.n; i++) await R.effacer(`ph:${numero}:${i}`);
+  await R.effacer("ph:" + numero);
+}
+async function servirPhoto(env, url) {
+  const R = registre(env), numero = decodeURIComponent(url.pathname.slice("/avis/photo/".length)), m = R && /^[\w-]{1,40}$/.test(numero) && await R.lire("ph:" + numero);
+  if (!m) return new Response("Photo introuvable", { status: 404 });
+  const o = new Uint8Array(m.taille); let p = 0;
+  for (let i = 0; i < m.n; i++) { const b = new Uint8Array(await R.lire(`ph:${numero}:${i}`) || []); o.set(b, p); p += b.length; }
+  return new Response(o, { headers: { "Content-Type": m.type, "Cache-Control": "public, max-age=31536000, immutable", "Access-Control-Allow-Origin": "*" } });
+}
 /* Avis reçus hors site, importés une seule fois (supprimables ensuite depuis la gestion) */
 const AVIS_IMPORT = [
   { numero: "M-JULIE-S-202612", nom: "Julie S.", ville: "Bordeaux", note: 5, commentaire: "Excellent, assez rapide, belle découverte ce site !",
@@ -263,7 +293,7 @@ async function avis(req, env, url) {
   if (req.method === "GET" && url.pathname === "/avis/publics") {
     await importeAvis(R);
     const L = (await R.listePrefixe("avis:")).filter((a) => a.statut === "publie").sort((a, b) => String(b.date).localeCompare(String(a.date)))
-      .map((a) => ({ nom: a.nom, ville: a.ville, note: a.note, commentaire: a.commentaire, produit: a.produit, date: a.date, photo: a.photo || undefined }));
+      .map((a) => ({ nom: a.nom, ville: a.ville, note: a.note, commentaire: a.commentaire, produit: a.produit, date: a.date, photo: !a.photo ? undefined : a.photo.startsWith("/avis/photo/") ? url.origin + a.photo : a.photo }));
     const n = L.length, moyenne = n ? Math.round(L.reduce((t, a) => t + a.note, 0) / n * 10) / 10 : 0;
     return new Response(JSON.stringify({ avis: L.slice(0, 30), n, moyenne }), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=300", ...cors(req) } });
   }
@@ -329,6 +359,9 @@ export default {
       try { return await admin(req, env, url); } catch (e) { console.log("Admin :", e.message); return json(req, { error: "Erreur : " + e.message }, 500); }
     }
     if (req.method === "GET" && url.pathname === "/suivi") return suiviPublic(req, env, url);
+    if (req.method === "GET" && url.pathname.startsWith("/avis/photo/")) {
+      try { return await servirPhoto(env, url); } catch (e) { console.log("Photo :", e.message); return new Response("Erreur", { status: 500 }); }
+    }
     if (url.pathname === "/avis" || url.pathname === "/avis/publics") {
       try { return await avis(req, env, url); } catch (e) { console.log("Avis :", e.message); return json(req, { error: "Petit souci technique de notre côté. Réessayez dans un instant." }, 500); }
     }
