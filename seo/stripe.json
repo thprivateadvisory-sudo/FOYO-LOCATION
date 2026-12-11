@@ -784,6 +784,11 @@
    "product": "prod_VmqBfS9gLZUXY7",
    "price": "price_1UlGUoRmrarRZT7eOv91y4HG",
    "amount": 22900
+  },
+  "oreiller-cervical": {
+   "product": "prod_VnB8wMEoZBsdjI",
+   "price": "price_1UlambRmrarRZT7ebGY7jlYQ",
+   "amount": 2900
   }
  },
  "links": {
@@ -1443,9 +1448,9 @@
    "sig": "[2,\"price_1Ul7cuRmrarRZT7egRPKE6JA\"]"
   },
   "friteuse-8l-duo": {
-   "id": "plink_1Ul9JFRmrarRZT7eCw65YzD4",
-   "url": "https://buy.stripe.com/bJedRbgHo1pGb7a92VaVa34",
-   "sig": "[2,\"price_1Ul9JFRmrarRZT7erUYjFmqu\"]"
+   "id": "plink_1Ulan6RmrarRZT7ezgheadjN",
+   "url": "https://buy.stripe.com/00w4gB1Mu1pG4IM6UNaVb0U",
+   "sig": "[2,\"price_1Ul9JFRmrarRZT7erUYjFmqu\",\"sans-kit\"]"
   },
   "tv-angle-atelier": {
    "id": "plink_1UlFl6RmrarRZT7eDZXu2vDX",
@@ -1611,6 +1616,11 @@
    "id": "plink_1UlGUpRmrarRZT7eJfKxqCJP",
    "url": "https://buy.stripe.com/bJebJ3fDk4BS5MQ7YRaVa3C",
    "sig": "[2,\"price_1UlGUoRmrarRZT7eOv91y4HG\"]"
+  },
+  "oreiller-cervical": {
+   "id": "plink_1Ulan7RmrarRZT7e60wHzjqk",
+   "url": "https://buy.stripe.com/bJe14pbn4gkA2AE6UNaVb0V",
+   "sig": "[2,\"price_1UlambRmrarRZT7ebGY7jlYQ\",\"sans-kit\"]"
   }
  }
 }

@@ -79,6 +79,43 @@
    ]
   },
   {
+   "id": "oreiller-cervical",
+   "cat": "literie",
+   "name": "Oreiller cervical ergonomique papillon à mémoire de forme",
+   "tag": "La nuque soutenue, les épaules libres. Le réveil change.",
+   "desc": "Oreiller ergonomique en forme de papillon, en mousse à mémoire de forme à reprise lente. Un creux au centre pour la tête, des appuis pour la nuque et des découpes pour les épaules. Pour dormir sur le côté ou sur le dos. Housse respirante amovible, avec fermeture éclair, lavable en machine.",
+   "specs": [
+    [
+     "Dimensions",
+     "64 × 38 × 14 cm"
+    ],
+    [
+     "Garnissage",
+     "Mousse à mémoire de forme à reprise lente"
+    ],
+    [
+     "Forme",
+     "Papillon, creux central pour la tête"
+    ],
+    [
+     "Position",
+     "Sur le côté ou sur le dos"
+    ],
+    [
+     "Housse",
+     "Respirante, amovible, lavable en machine"
+    ]
+   ],
+   "price": 29,
+   "badge": "Prix choc",
+   "kit": false,
+   "img": [
+    "oreiller-cervical-1.webp",
+    "oreiller-cervical-2.webp",
+    "oreiller-cervical-3.webp"
+   ]
+  },
+  {
    "id": "tv-nara",
    "cat": "meuble-tv",
    "name": "Meuble TV Nara 160 cm",

@@ -100,7 +100,7 @@ for (const m of MEUBLES) {
     api("POST", "products/" + s.product, { default_price: price.id });
     Object.assign(s, { price: price.id, amount }); save(); console.log("prix :", m.name, m.price, "€");
   }
-  const sig = JSON.stringify([VERSION, s.price]);
+  const sig = JSON.stringify([VERSION, s.price, ...(m.kit === false ? ["sans-kit"] : [])]);
   let l = st.links[m.id];
   if (!l || l.sig !== sig) {
     const link = api("POST", "payment_links", {
@@ -110,7 +110,7 @@ for (const m of MEUBLES) {
       phone_number_collection: { enabled: true },
       billing_address_collection: "auto",
       invoice_creation: { enabled: true, invoice_data: { description: `Foyo · ${m.name}`, footer: "Foyo · chezfoyo.fr · contact@chezfoyo.fr", metadata: META } },
-      custom_text: { submit: { message: MSG_MEUBLE } },
+      custom_text: { submit: { message: m.kit === false ? MSG_MEUBLE.replace(" Meuble livré en kit avec notice.", "") : MSG_MEUBLE } },
       payment_intent_data: { description: `Foyo · ${m.name}`, metadata: { ...META, foyo: m.id } },
       metadata: { ...META, foyo: m.id },
     });
@@ -134,6 +134,6 @@ fs.writeFileSync(f, out);
 const W = path.join(ROOT, "paiement", "worker.js");
 const PRIX = Object.fromEntries(P.map((p) => [p.id, { price: st.products[p.id].price, name: full(p), install: !noInstall(p), img: IMG[p.id] ? IMG[p.id].u : "", amount: st.products[p.id].amount }]));
 /* img : vignette JPEG 160 px de l'e-mail de confirmation (img/meubles/mail/, créée par seo/vignettes-mail.py) */
-for (const m of MEUBLES) PRIX[m.id] = { price: st.products[m.id].price, name: m.name, install: false, meuble: true, img: `img/meubles/mail/${m.id}.jpg`, amount: st.products[m.id].amount };
+for (const m of MEUBLES) PRIX[m.id] = { price: st.products[m.id].price, name: m.name, install: false, meuble: true, ...(m.kit === false ? { kit: false } : {}), img: `img/meubles/mail/${m.id}.jpg`, amount: st.products[m.id].amount };
 fs.writeFileSync(W, fs.readFileSync(W, "utf8").replace(/\/\*PRIX\*\/.*\/\*\/PRIX\*\//, `/*PRIX*/const PRIX = ${JSON.stringify(PRIX)};/*/PRIX*/`));
 console.log(`${Object.keys(BUY).length} liens de paiement à jour.`);
