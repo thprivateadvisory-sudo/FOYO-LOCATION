@@ -140,7 +140,7 @@ async function admin(req, env, url) {
   }
   /* Produits vendables, pour le formulaire de commande manuelle */
   if (req.method === "GET" && url.pathname === "/admin/catalogue") {
-    return json(req, { produits: Object.entries(PRIX).map(([id, p]) => ({ id, nom: p.name, prix: p.amount })).sort((a, b) => a.nom.localeCompare(b.nom, "fr")) });
+    return json(req, { produits: Object.entries(PRIX).map(([id, p]) => ({ id, nom: p.name, prix: p.amount, img: p.img || "" })).sort((a, b) => a.nom.localeCompare(b.nom, "fr")) });
   }
   /* Commande saisie à la main (vente par téléphone, en direct…) : même e-mail de confirmation et même suivi qu'une commande du site */
   if (req.method === "POST" && url.pathname === "/admin/manuelle") {

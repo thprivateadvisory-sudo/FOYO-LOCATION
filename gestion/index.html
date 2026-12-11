@@ -47,6 +47,10 @@ a{color:var(--blue)}
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media (max-width:560px){.r2{grid-template-columns:1fr}}
 .ln{display:grid;grid-template-columns:1fr 64px 96px 34px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule);font-size:14px}
 .ln input{padding:7px 8px}.ln .x{border:0;background:var(--paper);border-radius:8px;height:34px;cursor:pointer;font-size:16px}
+.pl{max-height:300px;overflow-y:auto;border:1px solid var(--rule);border-radius:12px;margin-top:6px;background:#fff;-webkit-overflow-scrolling:touch}
+.pi{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);background:#fff;padding:8px 10px;font:inherit;color:inherit;cursor:pointer}
+.pi:last-child{border-bottom:0}.pi:active,.pi:hover{background:var(--bw)}.pi img{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#FBF6EF;flex:none}
+.pi .n{flex:1;font-size:14px;font-weight:600;line-height:1.3}.pi .p{font-weight:800;font-size:14px;white-space:nowrap}.pi .plus{width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:17px;margin-top:10px}
 </style>
 </head>
@@ -194,24 +198,32 @@ a{color:var(--blue)}
       '<div class="r2"><div><label for="m-mail">E-mail du client</label><input id="m-mail" type="email" autocomplete="off" placeholder="client@exemple.fr"></div><div><label for="m-tel">Téléphone</label><input id="m-tel" type="tel" autocomplete="off"></div></div>' +
       '<label for="m-a1">Adresse de livraison</label><input id="m-a1" placeholder="N° et rue" autocomplete="off"><input id="m-a2" placeholder="Complément (bâtiment, étage…)" style="margin-top:6px" autocomplete="off">' +
       '<div class="r2"><div><label for="m-cp">Code postal</label><input id="m-cp" inputmode="numeric" autocomplete="off"></div><div><label for="m-ville">Ville</label><input id="m-ville" autocomplete="off"></div></div>' +
-      '<label for="m-prod">Produits</label><div style="display:flex;gap:6px"><input id="m-prod" list="m-liste" placeholder="Tapez pour chercher un produit…" autocomplete="off"><button class="btn l" id="m-add" type="button">Ajouter</button></div><datalist id="m-liste"></datalist>' +
+      '<label for="m-prod">Produits</label><input id="m-prod" type="search" placeholder="Rechercher (ex. sapin, canapé, iPhone)…" autocomplete="off"><div class="pl" id="m-pl"><div class="empty" style="padding:12px">Chargement des produits…</div></div><p style="margin:4px 0 0;font-size:12px;color:var(--muted)">Touchez un produit pour l’ajouter. Touchez-le encore pour en ajouter un de plus.</p>' +
       '<div style="display:grid;grid-template-columns:1fr 64px 96px 34px;gap:6px;font-size:12px;color:var(--muted);margin-top:10px"><span>Produit</span><span>Qté</span><span>Prix unit. €</span><span></span></div><div id="lns"></div><div class="tot"><span>Total TTC</span><span id="tot">0 €</span></div>' +
       '<label for="m-pay">Paiement</label><select id="m-pay"><option value="carte">Payé par carte bancaire</option><option value="virement">Payé par virement</option><option value="especes">Payé en espèces</option><option value="">Paiement reçu (sans préciser)</option><option value="a-regler">Pas encore payé (à régler)</option></select>' +
       '<label class="chk"><input type="checkbox" id="m-env" checked> Envoyer l’e-mail de confirmation au client</label>' +
       '<label class="chk"><input type="checkbox" id="m-copie" checked> M’envoyer la copie boutique</label>' +
       '<p style="margin:14px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn g" id="m-ok" type="button">Créer la commande</button><button class="btn l" id="m-annule" type="button">Annuler</button></p><p class="msg" id="m-msg"></p>';
     dessineL();
-    var prets = function () { $("m-liste").innerHTML = cat.map(function (p) { return '<option value="' + esc(p.nom) + '">' + eur(p.prix) + "</option>"; }).join(""); };
-    if (cat) prets(); else api("/admin/catalogue").then(function (j) { cat = j.produits; prets(); }).catch(function (e) { $("m-msg").className = "msg err"; $("m-msg").textContent = e.message; });
-    var ajoute = function () {
-      var v = $("m-prod").value.trim(); if (!v) return; var p = cat && cat.filter(function (x) { return x.nom === v; })[0];
-      if (!p) { $("m-msg").className = "msg err"; $("m-msg").textContent = "Choisissez un produit dans la liste proposée."; return; }
+    var norm = function (t) { return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
+    var prets = function () {
+      var q = norm($("m-prod").value.trim()).split(/\s+/).filter(Boolean);
+      var L = cat.filter(function (p) { var n = norm(p.nom); return q.every(function (w) { return n.indexOf(w) >= 0; }); });
+      $("m-pl").innerHTML = L.length ? L.map(function (p) {
+        return '<button type="button" class="pi" data-id="' + esc(p.id) + '">' + (p.img ? '<img src="/' + esc(p.img) + '" alt="" loading="lazy">' : '<img alt="">') + '<span class="n">' + esc(p.nom) + '</span><span class="p">' + eur(p.prix) + '</span><span class="plus">+</span></button>';
+      }).join("") : '<div class="empty" style="padding:12px">Aucun produit ne correspond.</div>';
+      Array.prototype.forEach.call($("m-pl").querySelectorAll(".pi"), function (x) { x.onclick = function () { ajoute(x.dataset.id); }; });
+    };
+    var ajoute = function (id) {
+      var p = cat.filter(function (x) { return x.id === id; })[0]; if (!p) return;
       var deja = lignes.filter(function (l) { return l.id === p.id; })[0];
       if (deja) deja.qte++; else lignes.push({ id: p.id, nom: p.nom, qte: 1, prix: p.prix });
-      $("m-prod").value = ""; $("m-msg").textContent = ""; dessineL(); $("m-prod").focus();
+      $("m-msg").className = "msg ok"; $("m-msg").textContent = "Ajouté : " + p.nom + (deja ? " (x" + deja.qte + ")" : "");
+      dessineL();
     };
-    $("m-add").onclick = ajoute; $("m-prod").onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); ajoute(); } };
-    $("m-prod").onchange = function () { if (cat && cat.some(function (x) { return x.nom === $("m-prod").value.trim(); })) ajoute(); };
+    if (cat) prets(); else api("/admin/catalogue").then(function (j) { cat = j.produits; prets(); }).catch(function (e) { $("m-pl").innerHTML = '<div class="empty err" style="padding:12px">' + esc(e.message) + "</div>"; });
+    $("m-prod").oninput = function () { if (cat) prets(); };
+    $("m-prod").onkeydown = function (e) { if (e.key === "Enter") e.preventDefault(); };
     $("m-annule").onclick = function () { $("detail").innerHTML = '<div class="empty">Choisissez une commande à gauche.</div>'; };
     $("m-ok").onclick = function () {
       var b = this, m = $("m-msg"), v = function (i) { return $(i).value.trim(); };
