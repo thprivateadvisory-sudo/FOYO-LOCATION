@@ -316,7 +316,8 @@ a{color:var(--blue)}
           '<span class="tg">' + (c.offre === "dispo" ? '<span class="tag t-dispo">15 € dispo</span>' : c.offre === "utilisee" ? '<span class="tag t-ok">15 € utilisés</span>' : "") +
           (c.commandes.n ? '<span class="tag t-cmd">' + c.commandes.n + " cmd · " + eur(c.commandes.total) + "</span>" : "") +
           (!c.verifie ? '<span class="tag t-non">non vérifié</span>' : c.desabo ? '<span class="tag t-non">désinscrit</span>' : !c.news && c.commandes.n ? '<span class="tag t-ok">déjà client</span>' : !c.news ? '<span class="tag t-non">n’a pas coché les promos</span>' : "") +
-          (c.verifie ? '<button type="button" class="tag cl-cs" data-e="' + esc(c.email) + '" data-v="' + (c.joignable ? "0" : "1") + '" style="border:1px solid var(--rule);background:#fff;cursor:pointer;font:inherit;font-size:12px;font-weight:700">' + (c.joignable ? "Retirer des promos" : "Ajouter aux promos") + "</button>" : "") + "</span></label>";
+          (c.verifie ? '<button type="button" class="tag cl-cs" data-e="' + esc(c.email) + '" data-v="' + (c.joignable ? "0" : "1") + '" style="border:1px solid var(--rule);background:#fff;cursor:pointer;font:inherit;font-size:12px;font-weight:700">' + (c.joignable ? "Retirer des promos" : "Ajouter aux promos") + "</button>" : "") +
+          '<button type="button" class="tag cl-del" data-e="' + esc(c.email) + '" style="border:1px solid #F3C7BD;background:#fff;color:var(--red);cursor:pointer;font:inherit;font-size:12px;font-weight:700">Supprimer</button>' + "</span></label>";
       }).join("") : '<div class="empty">Aucun client ici.</div>') + "</div>" +
       '<div class="act"><h3>Envoyer un e-mail</h3><p style="color:var(--muted);font-size:13px;margin:0">Peuvent le recevoir : les clients qui ont coché « Recevoir les bons plans Foyo », ceux qui ont déjà commandé, et ceux que vous avez ajoutés avec « Ajouter aux promos » (s’ils vous ont dit oui). Les autres sont grisés. Chaque e-mail contient un lien « Ne plus recevoir ces e-mails ».</p>' +
       '<label for="cl-mod">Modèle</label><select id="cl-mod"><option value="offre">Relance 15 € : « Vous attendez quoi pour commander ? »</option><optgroup label="Avec humour (15 € mis en avant s’ils ne sont pas utilisés, sinon livraison offerte)"><option value="confidences">Le service client se confie</option><option value="canape">Lettre de votre futur canapé</option><option value="entrepot">Rapport d’incident : l’entrepôt déborde</option><option value="livreur">Le livreur qui s’ennuie</option><option value="matelas">Le matelas jaloux</option></optgroup><option value="libre">Message libre (promo, nouveauté…)</option></select>' +
@@ -337,6 +338,13 @@ a{color:var(--blue)}
       x.disabled = true;
       api("/admin/client", { method: "POST", body: JSON.stringify({ email: x.dataset.e, promos: oui }) }).then(function () { return api("/admin/clients"); })
         .then(function (k) { CL = k.clients; if (!oui) delete cSel[x.dataset.e]; dessineClients(); }).catch(function (er) { x.disabled = false; alert(er.message); });
+    }; });
+    Array.prototype.forEach.call($("cl-z").querySelectorAll(".cl-del"), function (x) { x.onclick = function (e) {
+      e.preventDefault(); e.stopPropagation();
+      if (!confirm("Supprimer définitivement le compte " + x.dataset.e + " ?\n\nLa personne ne pourra plus se connecter et perd ses 15 € de bienvenue. Ses commandes restent dans « Commandes ».")) return;
+      x.disabled = true;
+      api("/admin/client", { method: "POST", body: JSON.stringify({ email: x.dataset.e, supprimer: true }) }).then(function () { return api("/admin/clients"); })
+        .then(function (k) { CL = k.clients; delete cSel[x.dataset.e]; dessineClients(); }).catch(function (er) { x.disabled = false; alert(er.message); });
     }; });
     $("cl-all").onclick = function (e) { e.preventDefault(); L.forEach(function (c) { if (joignable(c)) cSel[c.email] = true; }); dessineClients(); };
     $("cl-none").onclick = function (e) { e.preventDefault(); cSel = {}; dessineClients(); };

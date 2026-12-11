@@ -52,6 +52,12 @@ export class Registre extends DurableObject {
   async consentement(email, oui) { const u = await this.ctx.storage.get("u:" + email); if (!u) return false;
     u.news = !!oui; if (oui) delete u.desabo; else u.desabo = new Date().toISOString(); u.consentement = { oui: !!oui, par: "gestion", date: new Date().toISOString() };
     await this.ctx.storage.put("u:" + email, u); return true; }
+  /* Suppression d'un compte depuis la gestion : le compte, ses sessions et codes en cours. Les commandes restent (comptabilité). */
+  async supprimeCompte(email) { if (!(await this.ctx.storage.get("u:" + email))) return false;
+    const s = await this.ctx.storage.list({ prefix: "s:" }), k = ["u:" + email, "v:" + email];
+    for (const [cle, v] of s) if (v && v.email === email) k.push(cle);
+    for (const [cle, v] of await this.ctx.storage.list({ prefix: "r:" })) if (v && v.email === email) k.push(cle);
+    await this.ctx.storage.delete(k); return true; }
   async desabonne(email) { const u = await this.ctx.storage.get("u:" + email); if (!u) return false;
     u.news = false; u.desabo = new Date().toISOString(); await this.ctx.storage.put("u:" + email, u); return true; }
   async liste() { const m = await this.ctx.storage.list({ prefix: "cmd:" });
@@ -316,6 +322,7 @@ async function admin(req, env, url) {
   /* Le client a dit oui (ou non) aux bons plans par un autre moyen : on l'enregistre depuis la gestion */
   if (req.method === "POST" && url.pathname === "/admin/client") {
     const b = await req.json().catch(() => ({}));
+    if (b.supprimer) return (await R.supprimeCompte(String(b.email || "").trim().toLowerCase())) ? json(req, { ok: true, supprime: true }) : json(req, { error: "Compte introuvable." }, 404);
     if (!(await R.consentement(String(b.email || "").trim().toLowerCase(), !!b.promos))) return json(req, { error: "Compte introuvable." }, 404);
     return json(req, { ok: true });
   }

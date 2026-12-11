@@ -87,4 +87,5 @@ Les produits épuisés sur le site mais vendables à la main sont dans `HORS_VEN
 - Envoi : modèle « Relance 15 € » (« Vous attendez quoi pour commander ? ») ou message libre (objet, titre, texte, bouton ; `{prenom}` est remplacé). Bouton « M'envoyer un test » (vers contact@chezfoyo.fr).
 - Règles : reçoivent l'e-mail les comptes vérifiés qui ont coché « Recevoir les bons plans Foyo », ou qui ont déjà commandé (offres pour des produits similaires, art. L34-5 du CPCE), sauf s'ils se sont désinscrits. Bouton « Ajouter aux promos » / « Retirer des promos » par client (accord donné par téléphone, message…), enregistré avec la date. La relance 15 € ne part qu'à ceux qui ne les ont pas utilisés ; pas deux fois le même modèle en moins de 7 jours (sauf case cochée).
 - Chaque e-mail a un lien « Ne plus recevoir ces e-mails » (route `/desabo`, lien signé) et l'en-tête de désinscription en un clic (Gmail, Apple Mail).
-- Routes : `GET /admin/clients`, `POST /admin/promo`, `GET|POST /desabo`. Envoi par l'API groupée de Resend (100 par appel).
+- Bouton « Supprimer » par client : efface le compte (connexion, sessions, offre de bienvenue). Ses commandes restent dans « Commandes ».
+- Routes : `GET /admin/clients`, `POST /admin/promo`, `POST /admin/client` (`promos` ou `supprimer`), `GET|POST /desabo`. Envoi par l'API groupée de Resend (100 par appel).
