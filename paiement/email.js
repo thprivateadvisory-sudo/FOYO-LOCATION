@@ -66,7 +66,7 @@ Vous recevez cet e-mail suite à votre commande sur chezfoyo.fr.</td></tr>
 /* Textes propres à chaque étape. c.suivi = { transporteur, numero, lien } (étape « expediee ») */
 const TEXTES = {
   confirmee: (c) => ({ kick: "Excellent choix. Vraiment.", titre: `Merci${c.prenom ? " " + esc(c.prenom) : ""},<br>votre commande est confirmée.`,
-    sous: c.meubles ? "On s’occupe de tout. Vous n’avez plus qu’à faire de la place." : "On s’occupe de tout. Vous n’avez plus qu’à nous dire quand passer.",
+    sous: "On s’occupe de tout. Vous n’avez plus qu’à faire de la place.",
     objet: `Commande ${c.numero} confirmée${c.prenom ? " · Merci " + c.prenom : ""}` }),
   preparee: (c) => ({ kick: "Ça avance", titre: `${c.prenom ? esc(c.prenom) + ", v" : "V"}otre commande<br>est en préparation.`,
     sous: "Elle est en cours de préparation dans notre entrepôt en France. Prochaine étape : l’expédition, et vous recevrez le numéro de suivi par e-mail.",
@@ -114,8 +114,8 @@ export function mailCommande(c, etape = "confirmee") {
     info = bloc(C.greenWash, surtitre("Livraison offerte") + gros(livTxt ? "Prévue " + livTxt : "Sous 3 à 7 jours ouvrés")
       + petit(etape === "preparee" ? "Dès que votre colis part, vous recevez un e-mail avec le transporteur et le numéro de suivi." : "Livré à domicile avec suivi. Vous recevez le numéro de suivi par e-mail dès l’expédition. Meuble livré en kit, avec sa notice."));
   } else {
-    info = bloc(C.greenWash, surtitre("Livraison comprise") + gros(etape === "preparee" ? "Votre commande se prépare" : "On vous appelle sous 24 h ouvrées")
-      + petit(`Pour fixer ensemble le jour de livraison${c.dateSouhaitee ? ` (date souhaitée : <b>${esc(c.dateSouhaitee)}</b>)` : ""}. Livraison partout en France métropolitaine.`));
+    info = bloc(C.greenWash, surtitre("Livraison comprise") + gros(etape === "preparee" ? "Votre commande se prépare" : "Livrée chez vous, avec suivi")
+      + petit("Livraison à domicile par transporteur, partout en France métropolitaine. Dès que votre colis part, vous recevez un e-mail avec le transporteur et le numéro de suivi."));
   }
 
   const sous = c.articles.reduce((t, a) => t + a.prix * a.qte, 0);
@@ -133,8 +133,8 @@ export function mailCommande(c, etape = "confirmee") {
       <div style="font:500 14px/21px ${BODY};color:${C.ink};padding-top:6px">${c.facture ? `<a href="${esc(c.facture)}" style="color:${C.blue};font-weight:700">Télécharger la facture</a><br>` : "Sur simple demande à contact@chezfoyo.fr<br>"}${esc(c.email || "")}</div></td>`;
 
   const suite = [
-    ["1", c.meubles ? "Préparation" : "Prise de rendez-vous", c.meubles ? "Votre commande part de notre entrepôt en France." : "Un conseiller Foyo vous appelle pour choisir le jour."],
-    ["2", c.meubles ? "Expédition" : "Livraison", c.meubles ? "Un e-mail avec le numéro de suivi, pour savoir où il en est." : "Livré chez vous, déballé et vérifié avec vous."],
+    ["1", "Préparation", c.meubles ? "Votre commande part de notre entrepôt en France." : "Votre commande est préparée puis confiée au transporteur."],
+    ["2", "Expédition", "Un e-mail avec le numéro de suivi, pour savoir où il en est."],
     ["3", "Profitez", "14 jours pour changer d’avis, garantie légale de 2 ans."],
   ].map(([n, t, d]) => `<tr><td width="36" style="vertical-align:top;padding:0 0 14px"><div style="width:26px;height:26px;border-radius:13px;background:${C.yellow};font:800 13px/26px ${BODY};color:${C.ink};text-align:center">${n}</div></td>
     <td style="vertical-align:top;padding:2px 0 14px;font:500 14px/21px ${BODY};color:${C.ink2}"><b style="color:${C.ink}">${t}</b> · ${d}</td></tr>`).join("");

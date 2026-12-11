@@ -10,6 +10,7 @@ const { fs, path, ROOT, SITE, P, IMG, COL, PACKS, PACKS_ETU } = require("./catal
 const STATE = path.join(__dirname, "stripe.json");
 const st = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, "utf8")) : { products: {}, links: {} };
 const save = () => fs.writeFileSync(STATE, JSON.stringify(st, null, 1) + "\n"); // après chaque création : une erreur ne crée jamais de doublon
+const VERSION_TECH = 3; // liens électronique (texte livraison avec suivi)
 const VERSION = 2; // à incrémenter si les options des liens changent : tous les liens sont alors recréés
 
 const flat = (o, pre = "", out = []) => { for (const [k, v] of Object.entries(o)) { const key = pre ? `${pre}[${k}]` : k;
@@ -54,12 +55,12 @@ const groups = [
 const BUY = {};
 for (const [key, ids, label] of groups) {
   const items = ids.map((id) => P.find((p) => p.id === id));
-  const sig = JSON.stringify([VERSION, ids.map((id) => st.products[id].price)]);
+  const sig = JSON.stringify([VERSION_TECH, ids.map((id) => st.products[id].price)]);
   let l = st.links[key];
   if (!l || l.sig !== sig) {
     const one = items.length === 1 ? items[0] : null;
     const cols = one && COL[one.id] && COL[one.id].length > 1 ? COL[one.id] : null;
-    const fields = [{ key: "livraison", label: { type: "custom", custom: "Date de livraison souhaitée" }, type: "text", optional: true, text: { maximum_length: 60 } }];
+    const fields = [];
     if (cols) fields.unshift({ key: "coloris", label: { type: "custom", custom: "Coloris" }, type: "dropdown",
       dropdown: { options: cols.map((c, i) => ({ label: c[0], value: "c" + i + c[0].normalize("NFD").replace(/[^A-Za-z0-9]/g, "").slice(0, 40) })) } });
     const install = "Livraison comprise";
@@ -71,7 +72,7 @@ for (const [key, ids, label] of groups) {
       billing_address_collection: "auto",
       invoice_creation: { enabled: true, invoice_data: { description: `Foyo · ${label}`, footer: "Foyo · chezfoyo.fr · contact@chezfoyo.fr", metadata: META } },
       custom_fields: fields,
-      custom_text: { submit: { message: `Foyo (chezfoyo.fr). ${install} en France métropolitaine. Nous vous contactons sous 24 heures ouvrées pour fixer la date de livraison. Droit de rétractation de 14 jours.` } },
+      custom_text: { submit: { message: `Foyo (chezfoyo.fr). ${install} en France métropolitaine. Livraison à domicile avec suivi : le numéro de suivi vous est envoyé par e-mail dès l’expédition. Droit de rétractation de 14 jours.` } },
       payment_intent_data: { description: `Foyo · ${label}`, metadata: { ...META, foyo: key } },
       metadata: { ...META, foyo: key },
     });
