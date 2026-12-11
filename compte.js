@@ -44,7 +44,9 @@
   }
   /* Pop-up de l'offre spéciale du moment (voir /offre.js) */
   function offre() { var s = document.createElement("script"); s.src = "/offre.js?v=6"; s.defer = true; document.head.appendChild(s); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { pose(); rappel(); offre(); }); else { pose(); rappel(); offre(); }
+  /* Panier partagé sur les pages statiques (voir /panier.js) */
+  function panier() { if (document.getElementById("cartBtn") || /^\/(gestion|vendre\/admin)\//.test(location.pathname)) return; var s = document.createElement("script"); s.src = "/panier.js?v=1"; s.defer = true; document.head.appendChild(s); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { pose(); rappel(); offre(); panier(); }); else { pose(); rappel(); offre(); panier(); }
 })();
 
 /* Étape « Identification » avant le paiement (comme sur les grands sites) :
