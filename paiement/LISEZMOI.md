@@ -66,3 +66,15 @@ curl -X PUT ".../accounts/<compte>/workers/scripts/foyo-paiement" \
 - Offre de bienvenue : 15 € dès 150 € (coupon Stripe `FOYO-BIENVENUE-15`), appliquée automatiquement au paiement
   quand le client est connecté, une seule fois par compte.
 - Mots de passe hachés (PBKDF2-SHA256), essais limités. Code : `paiement/compte.js` ; sur le site : `compte.js` et `/compte/`.
+
+## Avis clients
+
+- L'e-mail « Livrée » contient un encart « Votre avis compte » : 5 étoiles cliquables qui ouvrent **/avis/** (note déjà choisie, commentaire facultatif). Lien personnel par commande, comme le suivi.
+- Chaque avis arrive en attente dans **/gestion/**, bouton « Avis » : Publier sur le site, Retirer du site ou Supprimer. La boutique reçoit aussi un e-mail à chaque nouvel avis.
+- Les avis publiés s'affichent sur la page d'accueil (section « Ils ont reçu leur commande », cachée tant qu'il n'y en a aucun), avec le prénom, l'initiale du nom et la ville.
+- Routes : `GET /avis?c&t`, `POST /avis`, `GET /avis/publics`, `GET /admin/avis`, `POST /admin/avis`. Stockage : clés `avis:<numéro>` du Registre.
+
+## Commande manuelle déjà livrée
+
+Dans « + Nouvelle commande », « Où en est la commande ? » → « Déjà livrée » : la commande est enregistrée livrée et le client ne reçoit que l'e-mail « Livrée » (avec la demande d'avis).
+Les produits épuisés sur le site mais vendables à la main sont dans `HORS_VENTE` (worker.js), par exemple GTA VI.

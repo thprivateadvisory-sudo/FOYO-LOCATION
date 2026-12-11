@@ -387,6 +387,11 @@ section.s{padding:64px 0}
 .end h3{font-size:20px}
 .trust{display:grid;gap:14px;grid-template-columns:1fr}@media(min-width:640px){.trust{grid-template-columns:1fr 1fr}}@media(min-width:980px){.trust{grid-template-columns:repeat(3,1fr)}}
 .tr{background:var(--white);border:1px solid var(--rule);border-radius:12px;padding:20px 20px 22px;display:grid;gap:6px;align-content:start}
+.avis-g{display:grid;gap:14px;grid-template-columns:1fr}@media(min-width:640px){.avis-g{grid-template-columns:1fr 1fr}}@media(min-width:980px){.avis-g{grid-template-columns:repeat(3,1fr)}}
+.avis-c{background:var(--white);border:1px solid var(--rule);border-radius:12px;padding:20px;display:grid;gap:8px;align-content:start;margin:0}
+.avis-s{color:#FFB400;font-size:19px;letter-spacing:2px;line-height:1}.avis-s i{color:var(--rule);font-style:normal}
+.avis-c blockquote{margin:0;color:var(--ink);white-space:pre-line}.avis-c figcaption{font-size:14px;color:var(--muted)}.avis-c figcaption b{color:var(--ink)}
+.avis-m{display:inline-flex;align-items:center;gap:8px;font-weight:700;margin-top:6px}
 .tr svg{width:26px;height:26px;padding:5px;border-radius:50%;background:var(--green-wash);color:var(--green);margin-bottom:4px}
 .tr h3{font-size:18px}.tr .linkbtn{font-size:inherit;font-weight:600;text-decoration:none}.tr p{color:var(--ink-2);font-size:15px}.tr a{color:var(--blue);font-weight:600}
 .end p{color:var(--ink-2);font-size:15.5px}
@@ -928,6 +933,16 @@ ol.tl{list-style:none;margin:0;padding:0}
   </section>
 
   <!-- FAQ -->
+  <!-- AVIS CLIENTS : publiés depuis /gestion/ (onglet Avis). Section cachée tant qu'aucun avis n'est publié. -->
+  <section class="s" id="avis" hidden>
+    <div class="wrap">
+      <div class="shead">
+        <h2>Ils ont reçu leur commande</h2>
+        <p id="avisMoy">Les avis de nos clients, laissés après la livraison.</p>
+      </div>
+      <div class="avis-g" id="avisG"></div>
+    </div>
+  </section>
   <!-- CONFIANCE -->
   <section class="s" id="confiance">
     <div class="wrap">
@@ -1956,5 +1971,15 @@ var started=0,anim=0;function fallback(){if(done||started||anim)return;anim=1;tr
 b.onclick=close;v.onended=close;v.onerror=fallback;document.addEventListener("keydown",k);var pl=v.play();if(pl&&pl.catch)pl.catch(fallback);
 v.addEventListener("playing",function(){if(started||anim)return;started=1;setTimeout(close,16000)});
 setTimeout(function(){if(!(v.currentTime>0))fallback()},2500);setTimeout(close,25000)})();</script>
+<script>
+/* Avis clients publiés (service foyo-paiement, GET /avis/publics) */
+(function(){var api=(typeof CONFIG!=="undefined"&&CONFIG.PAY_API||"").replace(/\/$/,""),sec=document.getElementById("avis");if(!api||!sec||!window.fetch)return;
+var esc=function(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var et=function(n){return'<span class="avis-s" aria-label="'+n+' sur 5">'+"★".repeat(n)+"<i>"+"★".repeat(5-n)+"</i></span>"};
+fetch(api+"/avis/publics").then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.avis||!d.avis.length)return;
+document.getElementById("avisG").innerHTML=d.avis.slice(0,9).map(function(a){return'<figure class="avis-c">'+et(a.note)+(a.commentaire?"<blockquote>"+esc(a.commentaire)+"</blockquote>":"")+"<figcaption><b>"+esc(a.nom)+"</b>"+(a.ville?", "+esc(a.ville):"")+"<br>"+esc(a.produit)+" · "+new Date(a.date).toLocaleDateString("fr-FR",{month:"long",year:"numeric"})+"</figcaption></figure>"}).join("");
+document.getElementById("avisMoy").innerHTML='<span class="avis-m">'+et(Math.floor(d.moyenne))+" "+String(d.moyenne).replace(".",",")+"/5</span> · "+d.n+" avis de clients livrés.";
+sec.hidden=false}).catch(function(){})})();
+</script>
 </body>
 </html>
