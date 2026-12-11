@@ -43,10 +43,15 @@ export class Registre extends DurableObject {
       const p = par[e] || (par[e] = { n: 0, total: 0, derniere: "" }); p.n++; p.total += c.total || 0; if (String(c.cree) > p.derniere) p.derniere = c.cree; }
     return [...(await this.ctx.storage.list({ prefix: "u:" })).values()].map((u) => ({ email: u.email, prenom: u.prenom || "", nom: u.nom || "", tel: u.tel || "",
       ville: (u.adresse && u.adresse.ville) || "", cree: u.cree, verifie: !!u.verifie, news: !!u.news && !u.desabo, desabo: u.desabo || null,
-      offre: u.offre ? (u.offre.utilisee ? "utilisee" : "dispo") : "aucune", promos: u.promos || [], commandes: par[u.email] || { n: 0, total: 0, derniere: "" } }));
+      offre: u.offre ? (u.offre.utilisee ? "utilisee" : "dispo") : "aucune", promos: u.promos || [], commandes: par[u.email] || { n: 0, total: 0, derniere: "" } }))
+      /* Joignable : a accepté les bons plans, ou est déjà client (offres pour des produits similaires, art. L34-5 du CPCE), et ne s'est pas désinscrit */
+      .map((c) => ({ ...c, joignable: c.verifie && !c.desabo && (c.news || c.commandes.n > 0) }));
   }
   async marquePromo(emails, info) { for (const e of emails) { const u = await this.ctx.storage.get("u:" + e); if (!u) continue;
     u.promos = [...(u.promos || []), info].slice(-20); await this.ctx.storage.put("u:" + e, u); } }
+  async consentement(email, oui) { const u = await this.ctx.storage.get("u:" + email); if (!u) return false;
+    u.news = !!oui; if (oui) delete u.desabo; else u.desabo = new Date().toISOString(); u.consentement = { oui: !!oui, par: "gestion", date: new Date().toISOString() };
+    await this.ctx.storage.put("u:" + email, u); return true; }
   async desabonne(email) { const u = await this.ctx.storage.get("u:" + email); if (!u) return false;
     u.news = false; u.desabo = new Date().toISOString(); await this.ctx.storage.put("u:" + email, u); return true; }
   async liste() { const m = await this.ctx.storage.list({ prefix: "cmd:" });
@@ -294,7 +299,7 @@ async function admin(req, env, url) {
     for (const c of tous) {
       if (!voulus.has(c.email)) continue;
       if (!c.verifie) { ecartes.push({ email: c.email, raison: "adresse non vérifiée" }); continue; }
-      if (!c.news) { ecartes.push({ email: c.email, raison: c.desabo ? "désinscrit" : "n’a pas accepté les bons plans" }); continue; }
+      if (!c.joignable) { ecartes.push({ email: c.email, raison: c.desabo ? "désinscrit" : "n’a pas accepté les bons plans et n’a jamais commandé" }); continue; }
       if (modele === "offre" && c.offre !== "dispo") { ecartes.push({ email: c.email, raison: "15 € déjà utilisés" }); continue; }
       const recent = c.promos.filter((p) => p.modele === modele && Date.now() - new Date(p.date) < 7 * 86400000).length;
       if (recent && !b.forcer) { ecartes.push({ email: c.email, raison: "déjà relancé il y a moins de 7 jours" }); continue; }
@@ -307,6 +312,12 @@ async function admin(req, env, url) {
       await R.marquePromo(lot.map((x) => x.to), { date: new Date().toISOString(), modele, sujet: lot[0].m.subject.slice(0, 150) });
     }
     return json(req, { ok: true, envoyes: lot.length, ecartes });
+  }
+  /* Le client a dit oui (ou non) aux bons plans par un autre moyen : on l'enregistre depuis la gestion */
+  if (req.method === "POST" && url.pathname === "/admin/client") {
+    const b = await req.json().catch(() => ({}));
+    if (!(await R.consentement(String(b.email || "").trim().toLowerCase(), !!b.promos))) return json(req, { error: "Compte introuvable." }, 404);
+    return json(req, { ok: true });
   }
   if (req.method === "DELETE" && url.pathname === "/admin/commande") {
     await R.efface(url.searchParams.get("c") || ""); return json(req, { ok: true });

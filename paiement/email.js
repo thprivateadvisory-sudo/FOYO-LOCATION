@@ -235,7 +235,7 @@ export function mailReinit(prenom, lien) {
 }
 
 /* ---------- E-mails promotionnels (envoyés depuis /gestion/, uniquement aux clients qui ont accepté les bons plans) ---------- */
-const piedPromo = (desabo) => `Vous recevez cet e-mail car vous avez accepté les bons plans Foyo en créant votre compte.<br><a href="${esc(desabo)}" style="color:${C.muted}">Ne plus recevoir ces e-mails</a>`;
+const piedPromo = (desabo) => `Vous recevez cet e-mail car vous avez un compte client sur chezfoyo.fr.<br><a href="${esc(desabo)}" style="color:${C.muted}">Ne plus recevoir ces e-mails</a>`;
 const paragraphes = (t) => String(t || "").split(/\n{2,}/).map((p) => p.trim()).filter(Boolean)
   .map((p) => `<div style="font:500 15px/23px ${BODY};color:${C.ink2};padding:0 0 12px">${esc(p).replace(/\n/g, "<br>")}</div>`).join("");
 const lienSite = (l) => /^https:\/\//.test(l || "") ? l : SITE + "/" + String(l || "meubles/").replace(/^\/+/, "");
