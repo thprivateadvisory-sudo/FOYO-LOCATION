@@ -9,7 +9,7 @@
    "name": "Guirlande lumineuse 20 LED fil de cuivre, 2 m, à piles",
    "court": "Guirlande 20 LED, 2 m",
    "tag": "La lumière douce qui change un salon en 10 secondes.",
-   "desc": "Un fil de cuivre souple de 2 mètres avec 20 micro-LED blanc chaud. Il se tord comme on veut : autour d'un miroir, dans un bocal, sur une étagère ou au sapin. Fonctionne avec 2 piles bouton (fournies).",
+   "desc": "Un fil de cuivre souple de 2 mètres avec 20 micro-LED blanc chaud. Il se tord comme on veut : autour d'un miroir, dans un bocal, sur une étagère ou au sapin. Petit boîtier à piles, sans prise ni fil à brancher. Fonctionne avec des piles AA (non fournies).",
    "specs": [
     [
      "Longueur",
@@ -21,7 +21,7 @@
     ],
     [
      "Alimentation",
-     "2 piles bouton CR2032 fournies"
+     "Boîtier à piles AA (non fournies)"
     ]
    ],
    "img": "cadeau-guirlande"
