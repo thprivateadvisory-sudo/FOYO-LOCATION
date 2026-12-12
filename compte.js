@@ -72,11 +72,31 @@
     d.appendChild(x); setTimeout(function () { document.body.appendChild(d); }, 900);
   }
   window.FOYO_PARRAIN = function () { try { var p = JSON.parse(localStorage.getItem(P) || "null"); return p && Date.now() - p.t < 60 * 864e5 ? p : null; } catch (e) { return null; } };
+  /* Offre de bienvenue à 0,50 € (/offre-bienvenue/) : bandeau en haut de chaque page pour les visiteurs qui n'ont jamais commandé.
+     « Déjà client » : compte connecté dont l'offre de bienvenue est utilisée, ou paiement déjà fait dans ce navigateur (page /merci/). */
+  window.FOYO_NOUVEAU = function () {
+    try { if (localStorage.getItem("foyo-deja-client")) return false; } catch (e) {}
+    return !(c && c.jeton && !c.offre);
+  };
+  function bandeauBienvenue() {
+    if (!window.FOYO_NOUVEAU() || /^\/(offre-bienvenue|compte|gestion|merci|suivi|avis|questionnaire|vendre\/admin)\//.test(location.pathname) || document.querySelector(".fy-bv")) return;
+    try { if (+sessionStorage.getItem("fy-bv-ferme")) return; } catch (e) {}
+    css(".fy-bv{background:#FFC93C;color:#101A2C;font-size:15px;line-height:1.3;position:relative;z-index:60}" +
+      ".fy-bv a.fy-bv-l{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px 46px;text-decoration:none;color:#101A2C;text-align:center}" +
+      ".fy-bv b{font-weight:800}.fy-bv .fy-bv-go{background:#101A2C;color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;white-space:nowrap}" +
+      ".fy-bv button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:22px;line-height:1;cursor:pointer;color:#101A2C;padding:4px 8px}" +
+      "@media (max-width:640px){.fy-bv{font-size:13px}.fy-bv a.fy-bv-l{padding:8px 38px 8px 12px;gap:6px}.fy-bv .fy-bv-go{font-size:12px;padding:5px 11px}}");
+    var d = document.createElement("div"); d.className = "fy-bv"; d.setAttribute("role", "region"); d.setAttribute("aria-label", "Offre de bienvenue");
+    d.innerHTML = '<a class="fy-bv-l" href="/offre-bienvenue/"><span>🎁 <b>Nouveau client ?</b> Votre premier achat à <b>0,50&nbsp;€</b>, livraison offerte.</span><span class="fy-bv-go">Je choisis →</span></a>';
+    var x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", "Fermer"); x.textContent = "×";
+    x.onclick = function () { d.remove(); try { sessionStorage.setItem("fy-bv-ferme", "1"); } catch (e) {} };
+    d.appendChild(x); document.body.insertBefore(d, document.body.firstChild);
+  }
   /* Pop-up de l'offre spéciale du moment (voir /offre.js) */
-  function offre() { var s = document.createElement("script"); s.src = "/offre.js?v=6"; s.defer = true; document.head.appendChild(s); }
+  function offre() { var s = document.createElement("script"); s.src = "/offre.js?v=7"; s.defer = true; document.head.appendChild(s); }
   /* Panier partagé sur les pages statiques (voir /panier.js) */
   function panier() { if (document.getElementById("cartBtn") || /^\/(gestion|vendre\/admin)\//.test(location.pathname)) return; var s = document.createElement("script"); s.src = "/panier.js?v=1"; s.defer = true; document.head.appendChild(s); }
-  function tout() { pose(); parrain(); rappel(); offre(); panier(); }
+  function tout() { pose(); bandeauBienvenue(); parrain(); rappel(); offre(); panier(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tout); else tout();
 })();
 

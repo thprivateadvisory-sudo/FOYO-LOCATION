@@ -24,6 +24,26 @@
       fin: "Promis, on ne vous embête plus."
     }
   };
+  /* Visiteur qui n'a jamais commandé (window.FOYO_NOUVEAU, compte.js) : on lui montre l'offre de bienvenue à 0,50 € à la place */
+  var OB = {
+    url: "/offre-bienvenue/",
+    img: "/img/cadeaux/sm/cadeau-mousseur.webp",
+    badge: "Nouveau client",
+    titre: "Votre premier achat à 0,50\u202f€. Livraison offerte.",
+    texte: "Mousseur à lait, guirlande LED, crochets, patins ou attaches-câbles : choisissez-en un, on vous l’envoie pour 50 centimes.",
+    prix: "0,50 €", sous: "livré chez vous · 1 par client, 1re commande",
+    cta: "Je choisis mon produit",
+    r: {
+      badge: "Toujours 0,50 €",
+      kick: "Attendez… ☕",
+      titre: "Vous avez dit non à un cappuccino à 50 centimes\u202f?",
+      texte: "On ne juge pas. Enfin, un peu. Le mousseur, la guirlande et les autres sont toujours à 0,50 €, livrés, pour votre première commande.",
+      cta: "Bon, d’accord, je regarde",
+      non: "Non, je bois mon café noir",
+      fin: "Promis, on ne vous embête plus."
+    }
+  };
+  if (window.FOYO_NOUVEAU && window.FOYO_NOUVEAU()) O = OB;
   var KS = "fy-offre-vu", KL = "fy-offre-non", p = location.pathname;
   if (!ACTIF || p.indexOf(O.url) === 0 || /^\/(gestion|vendre\/admin|compte|suivi)\//.test(p) || /paiement/.test(location.hash)) return;
   /* sessionStorage KS : "1" déjà montré · "relance:<heure>" refusé une fois · "fini" */
