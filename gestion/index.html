@@ -62,6 +62,8 @@ a{color:var(--blue)}
 .cl .m{color:var(--muted);font-size:12.5px}.cl .tg{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.cl.off{opacity:.55}
 .t-dispo{background:#FFF3D1;color:#8A5A00}.t-ok{background:var(--gw);color:var(--green)}.t-non{background:var(--paper);color:var(--muted)}.t-cmd{background:var(--bw);color:var(--blue)}
 .cll{max-height:420px;overflow-y:auto;border:1px solid var(--rule);border-radius:12px;padding:0 10px;margin-top:8px}
+.qb{display:grid;grid-template-columns:minmax(0,150px) 1fr 28px;gap:8px;align-items:center;font-size:13px;margin-top:6px}.qb i{display:block;height:10px;background:var(--paper);border-radius:999px;overflow:hidden}.qb i b{display:block;height:100%;background:var(--blue);border-radius:999px}.qb em{font-style:normal;font-weight:800;text-align:right}
+.t-rouge{background:#FDE8E4;color:var(--red)}
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:17px;margin-top:10px}
 </style>
 </head>
@@ -79,7 +81,7 @@ a{color:var(--blue)}
   <div id="main" hidden>
     <div class="grid">
       <div>
-        <div class="nv"><b style="font-family:Sora">Commandes</b><span style="display:flex;gap:6px"><button class="btn l" id="clients" type="button">Clients</button><button class="btn l" id="avis" type="button">Avis</button><button class="btn" id="nouv" type="button">+ Nouvelle commande</button></span></div>
+        <div class="nv"><b style="font-family:Sora">Commandes</b><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn l" id="clients" type="button">Clients</button><button class="btn l" id="avis" type="button">Avis</button><button class="btn l" id="questionnaire" type="button">Questionnaire</button><button class="btn" id="nouv" type="button">+ Nouvelle commande</button></span></div>
         <div class="filters" id="filters"></div>
         <div id="list"></div>
       </div>
@@ -412,6 +414,99 @@ a{color:var(--blue)}
     b.disabled = true;
     api("/admin/avis", { method: "POST", body: JSON.stringify({ action: "ajouter", nom: v("an-nom"), ville: v("an-ville"), note: v("an-note"), date: v("an-date") || undefined, produit: v("an-prod"), commentaire: v("an-com"), photoData: photoAvis || undefined }) })
       .then(function () { photoAvis = null; avis(); }).catch(function (e) { b.disabled = false; alert(e.message); });
+  });
+
+  /* ---------- Questionnaire « Donnez-nous votre avis » ---------- */
+  var QC = [], QR = [], qSel = {}, qFiltre = "jamais", qForce = false;
+  var QS = { google: "Google", tiktok: "TikTok", instagram: "Instagram", facebook: "Facebook", ami: "Un proche", parrainage: "Lien de parrainage", pub: "Une publicité", autre: "Autre" };
+  var QV = { prix: "Les prix", livraison: "La livraison rapide", "plusieurs-fois": "Le paiement en 3 ou 4 fois", choix: "Le choix de produits", site: "Le site simple", avis: "Les avis clients", service: "Le service client", autre: "Autre" };
+  var QL = { oui: "Oui", "peut-etre": "Peut-être", non: "Non" };
+  function questionnaire() {
+    courant = null; liste();
+    $("detail").innerHTML = '<div class="nv"><h2>Questionnaire clients</h2><button class="btn l" id="q-csv" type="button">Exporter (CSV)</button></div>' +
+      '<p style="color:var(--muted);margin:0">Un e-mail sincère, sans promo, qui demande aux clients leur vrai avis : comment ils vous ont connus, ce qui les a décidés ou freinés, ce qu’il faut améliorer, les produits qu’ils aimeraient trouver. Ils peuvent répondre anonymement. Les réponses arrivent ici (et par e-mail à la boutique).</p><div id="q-z"><div class="empty">Chargement…</div></div>';
+    api("/admin/questionnaire").then(function (j) { QC = j.contacts; QR = j.reponses; qSel = {}; dessineQ(); }).catch(function (e) { $("q-z").innerHTML = '<div class="empty err">' + esc(e.message) + "</div>"; });
+  }
+  var QF = [["jamais", "Jamais reçu"], ["clients", "Ont commandé"], ["comptes", "Inscrits sans commande"], ["repondu", "Ont répondu"], ["tous", "Tous"]];
+  function filtreQ(f) { return QC.filter(function (c) {
+    if (f === "jamais") return !c.envois.length && !c.desabo;
+    if (f === "clients") return c.commandes > 0;
+    if (f === "comptes") return !c.commandes;
+    if (f === "repondu") return !!c.repondu;
+    return true; }); }
+  var barres = function (titre, compte, noms) {
+    var L = Object.keys(compte).sort(function (a, b) { return compte[b] - compte[a]; }), max = Math.max.apply(null, L.map(function (k) { return compte[k]; }).concat(1));
+    return '<div><div class="k">' + titre + "</div>" + (L.length ? L.map(function (k) {
+      return '<div class="qb"><span>' + esc(noms[k] || k) + '</span><i><b style="width:' + Math.round(compte[k] / max * 100) + '%"></b></i><em>' + compte[k] + "</em></div>"; }).join("") : '<p style="color:var(--muted);font-size:13px;margin:4px 0">Pas encore de réponse.</p>') + "</div>";
+  };
+  function dessineQ() {
+    var R = QR.filter(function (r) { return !r.test; }), n = R.length;
+    var envoyes = QC.filter(function (c) { return c.envois.length; }).length, repondus = QC.filter(function (c) { return c.repondu && c.envois.length; }).length;
+    var N = R.filter(function (r) { return r.nps != null; }), P = N.filter(function (r) { return r.nps >= 9; }).length, D = N.filter(function (r) { return r.nps <= 6; }).length;
+    var nps = N.length ? Math.round((P - D) / N.length * 100) : null;
+    var Lo = R.filter(function (r) { return r.loa; }), loa = Lo.length ? Math.round(Lo.filter(function (r) { return r.loa !== "non"; }).length / Lo.length * 100) : null;
+    var src = {}, conv = {};
+    R.forEach(function (r) { if (r.source) src[r.source] = (src[r.source] || 0) + 1; (r.convaincu || []).forEach(function (v) { conv[v] = (conv[v] || 0) + 1; }); });
+    var L = filtreQ(qFiltre), sel = QC.filter(function (c) { return qSel[c.email]; }).length;
+    var reponse = function (r) {
+      var q = function (t, v) { return v ? '<div style="margin-top:8px"><div class="k" style="margin:0">' + t + '</div><div style="white-space:pre-line">' + esc(v) + "</div></div>" : ""; };
+      return '<div class="av"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><b>' + (r.anonyme ? '<span style="color:var(--muted)">Anonyme</span>' : esc(r.nom || r.prenom || r.email)) + "</b>" +
+        '<span style="display:flex;gap:4px;flex-wrap:wrap">' + (r.test ? '<span class="tag t-non">test</span>' : "") + (r.nps != null ? '<span class="tag ' + (r.nps >= 9 ? "t-ok" : r.nps >= 7 ? "t-dispo" : "t-rouge") + '">Recommande : ' + r.nps + "/10</span>" : "") + '<span class="tag ' + (r.client ? "t-cmd" : "t-non") + '">' + (r.client ? "client" : "inscrit sans commande") + "</span></span></div>" +
+        '<div class="meta">' + jd(r.maj || r.date) + (r.maj ? " (modifiée)" : "") + (r.anonyme ? "" : " · " + esc(r.email || "")) + (r.recontact ? ' · <b style="color:var(--green)">accepte d’être recontacté</b>' : "") + "</div>" +
+        q("Connu par", [QS[r.source], r.sourceAutre].filter(Boolean).join(" : ")) + q(r.client ? "Ce qui l’a décidé" : "Ce qui lui a plu", (r.convaincu || []).map(function (v) { return QV[v] || v; }).concat(r.convaincuAutre || []).join(", ")) +
+        q(r.client ? "A failli renoncer à cause de" : "Retenu de commander par", r.frein) + q("À améliorer en premier", r.ameliorer) + q("Produits souhaités", r.produits) + q("Location avec option d’achat", QL[r.loa]) + q("Autre chose", r.libre) +
+        (r.cle ? '<div class="bt" style="margin-top:10px"><button class="btn l q-del" type="button" data-k="' + esc(r.cle) + '">Supprimer</button></div>' : "") + "</div>";
+    };
+    $("q-z").innerHTML =
+      '<div class="kp"><div><b>' + n + '</b><span>réponses</span></div><div><b>' + envoyes + '</b><span>personnes interrogées</span></div><div><b>' + (envoyes ? Math.round(repondus / envoyes * 100) + " %" : "–") + '</b><span>taux de réponse</span></div>' +
+      '<div title="Score de recommandation : % de notes 9-10 moins % de notes 0-6"><b>' + (nps == null ? "–" : (nps > 0 ? "+" : "") + nps) + '</b><span>score de recommandation</span></div><div><b>' + (loa == null ? "–" : loa + " %") + "</b><span>intéressés par la location</span></div></div>" +
+      '<div class="act" style="margin-top:0"><h3>Envoyer le questionnaire</h3><p style="color:var(--muted);font-size:13px;margin:0">Tous vos clients (commandes du site et saisies à la main) et les comptes inscrits. Chaque e-mail a un lien personnel et un lien « Ne plus recevoir ces e-mails » ; les désinscrits sont grisés. Pas deux fois en moins de 30 jours (sauf case cochée).</p>' +
+      '<div class="filters" id="q-f" style="margin-top:12px">' + QF.map(function (f) { return '<button data-f="' + f[0] + '" class="' + (qFiltre === f[0] ? "on" : "") + '">' + f[1] + " (" + filtreQ(f[0]).length + ")</button>"; }).join("") + "</div>" +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px"><span><a href="#" id="q-all">Tout cocher</a> · <a href="#" id="q-none">Tout décocher</a></span><b>' + sel + " sélectionné" + (sel > 1 ? "s" : "") + "</b></div>" +
+      '<div class="cll" style="background:#fff">' + (L.length ? L.map(function (c) {
+        var der = c.envois[c.envois.length - 1];
+        return '<label class="cl' + (c.desabo ? " off" : "") + '"><input type="checkbox" data-e="' + esc(c.email) + '"' + (qSel[c.email] ? " checked" : "") + (c.desabo ? " disabled" : "") + '><span><b>' + esc(c.nom || c.prenom || "—") + '</b><br><span class="m">' + esc(c.email) + (der ? " · envoyé le " + jd(der) : "") + "</span></span>" +
+          '<span class="tg">' + (c.commandes ? '<span class="tag t-cmd">' + c.commandes + " cmd · " + eur(c.total) + "</span>" : '<span class="tag t-non">compte sans commande</span>') +
+          (c.repondu ? '<span class="tag t-ok">a répondu</span>' : der ? '<span class="tag t-dispo">pas encore répondu</span>' : "") + (c.desabo ? '<span class="tag t-non">désinscrit</span>' : "") + "</span></label>";
+      }).join("") : '<div class="empty">Personne ici.</div>') + "</div>" +
+      '<label class="chk"><input type="checkbox" id="q-force"' + (qForce ? " checked" : "") + "> Renvoyer même à ceux qui l’ont reçu il y a moins de 30 jours</label>" +
+      '<div class="bt" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn l" id="q-test" type="button">M’envoyer un test</button><button class="btn g" id="q-go" type="button"' + (sel ? "" : " disabled") + ">Envoyer à " + sel + " personne" + (sel > 1 ? "s" : "") + "</button></div><p class=\"msg\" id=\"q-r\"></p></div>" +
+      '<div class="cols" style="margin-top:18px">' + barres("Comment ils vous ont connus", src, QS) + barres("Ce qui les a décidés", conv, QV) + "</div>" +
+      '<div style="margin-top:18px"><div class="k">Réponses</div>' + (QR.length ? QR.map(reponse).join("") : '<div class="empty">Aucune réponse pour l’instant. Envoyez-vous un test pour voir ce que reçoivent les clients.</div>') + "</div>";
+    Array.prototype.forEach.call($("q-f").children, function (b) { b.onclick = function () { qFiltre = b.dataset.f; dessineQ(); }; });
+    Array.prototype.forEach.call($("q-z").querySelectorAll(".cll input"), function (x) { x.onchange = function () { qSel[x.dataset.e] = x.checked; dessineQ(); }; });
+    $("q-all").onclick = function (e) { e.preventDefault(); L.forEach(function (c) { if (!c.desabo) qSel[c.email] = true; }); dessineQ(); };
+    $("q-none").onclick = function (e) { e.preventDefault(); qSel = {}; dessineQ(); };
+    $("q-force").onchange = function () { qForce = this.checked; };
+    $("q-test").onclick = function () { envoiQ(true); };
+    $("q-go").onclick = function () { envoiQ(false); };
+    Array.prototype.forEach.call($("q-z").querySelectorAll(".q-del"), function (b) { b.onclick = function () {
+      if (!confirm("Supprimer définitivement cette réponse ?")) return;
+      b.disabled = true;
+      api("/admin/questionnaire", { method: "POST", body: JSON.stringify({ supprimer: b.dataset.k }) }).then(function () { return api("/admin/questionnaire"); })
+        .then(function (j) { QC = j.contacts; QR = j.reponses; dessineQ(); }).catch(function (e) { b.disabled = false; alert(e.message); });
+    }; });
+  }
+  function envoiQ(test) {
+    var emails = QC.filter(function (c) { return qSel[c.email]; }).map(function (c) { return c.email; }), r = $("q-r");
+    if (!test && !confirm("Envoyer le questionnaire à " + emails.length + " personne" + (emails.length > 1 ? "s" : "") + " ?")) return;
+    $("q-go").disabled = $("q-test").disabled = true; r.className = "msg"; r.textContent = "Envoi en cours…";
+    api("/admin/questionnaire", { method: "POST", body: JSON.stringify({ emails: emails, forcer: qForce, test: test }) }).then(function (j) {
+      if (j.test) { r.className = "msg ok"; r.textContent = "Test envoyé à " + j.to + ". Sa réponse apparaîtra ici marquée « test »."; $("q-go").disabled = !emails.length; $("q-test").disabled = false; return; }
+      var t = "✓ " + j.envoyes + " e-mail" + (j.envoyes > 1 ? "s" : "") + " envoyé" + (j.envoyes > 1 ? "s" : "") + ".";
+      if (j.ecartes.length) t += " " + j.ecartes.length + " non envoyé" + (j.ecartes.length > 1 ? "s" : "") + " : " + j.ecartes.map(function (x) { return x.email + " (" + x.raison + ")"; }).join(", ") + ".";
+      return api("/admin/questionnaire").then(function (k) { QC = k.contacts; QR = k.reponses; qSel = {}; dessineQ(); $("q-r").className = "msg ok"; $("q-r").textContent = t; });
+    }).catch(function (e) { r.className = "msg err"; r.textContent = e.message; $("q-go").disabled = !emails.length; $("q-test").disabled = false; });
+  }
+  $("questionnaire").onclick = questionnaire;
+  document.addEventListener("click", function (ev) {
+    if (!ev.target || ev.target.id !== "q-csv") return;
+    var q = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
+    var lignes = [["Date", "Nom", "E-mail", "Client", "Connu par", "Précision", "Recommande (0-10)", "Ce qui a décidé / plu", "A failli renoncer / retenu par", "À améliorer", "Produits souhaités", "Location avec option d'achat", "Autre chose", "Recontact"]].concat(QR.filter(function (r) { return !r.test; }).map(function (r) {
+      return [(r.maj || r.date || "").slice(0, 10), r.anonyme ? "Anonyme" : r.nom || r.prenom, r.anonyme ? "" : r.email, r.client ? "oui" : "non", QS[r.source] || "", r.sourceAutre, r.nps == null ? "" : r.nps, (r.convaincu || []).map(function (v) { return QV[v] || v; }).concat(r.convaincuAutre || []).join(", "), r.frein, r.ameliorer, r.produits, QL[r.loa] || "", r.libre, r.recontact ? "oui" : ""];
+    }));
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + lignes.map(function (l) { return l.map(q).join(";"); }).join("\r\n")], { type: "text/csv;charset=utf-8" }));
+    a.download = "questionnaire-foyo-" + new Date().toISOString().slice(0, 10) + ".csv"; a.click();
   });
   if (tok) charge().catch(function () { deco(); });
 })();

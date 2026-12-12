@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="/verrou.js"></script>
+<script src="/compte.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Votre avis sur Foyo | Foyo</title>
+<meta name="description" content="Questionnaire Foyo : dites-nous ce qu’on peut améliorer.">
+<link rel="canonical" href="https://chezfoyo.fr/questionnaire/">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Foyo">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Votre avis sur Foyo | Foyo">
+<meta property="og:description" content="Questionnaire Foyo : dites-nous ce qu’on peut améliorer.">
+<meta property="og:url" content="https://chezfoyo.fr/questionnaire/">
+<meta property="og:image" content="https://chezfoyo.fr/img/og-foyo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101A2C">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Sora";src:url(/fonts/sora.woff2) format("woff2");font-weight:100 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Plus Jakarta Sans";src:url(/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<link rel="stylesheet" href="/pages.css">
+<style>
+.q{max-width:640px;margin:0 auto}
+.q-card{background:#fff;border:1px solid #DFE2E9;border-radius:20px;padding:24px 22px;margin-top:22px}
+.q-blk{padding:20px 0;border-bottom:1px solid #DFE2E9}.q-blk:first-child{padding-top:4px}.q-blk:last-of-type{border-bottom:0}
+.q-t{display:block;font-weight:800;font-size:17px;color:#101A2C;margin:0 0 4px;line-height:1.35}
+.q-s{display:block;font-size:14px;color:#5D6577;margin:0 0 12px}
+.q fieldset{border:0;margin:0;min-width:0}.q fieldset.q-blk{padding:20px 0;border-bottom:1px solid #DFE2E9}.q fieldset.q-blk:first-child{padding-top:4px}.q legend{padding:0;float:left;width:100%}.q legend+*{clear:both}
+.q-ch{display:flex;flex-wrap:wrap;gap:8px}
+.q-ch label{position:relative;display:inline-flex;align-items:center;cursor:pointer}
+.q-ch input{position:absolute;opacity:0;width:1px;height:1px}
+.q-ch span{display:inline-block;border:1.5px solid #DFE2E9;border-radius:999px;padding:9px 15px;font-weight:600;font-size:15px;color:#3C475C;background:#fff;transition:background .12s,border-color .12s}
+.q-ch input:checked+span{background:#101A2C;border-color:#101A2C;color:#fff}
+.q-ch input:focus-visible+span{outline:3px solid #183BCC;outline-offset:2px}
+.q-nps{display:grid;grid-template-columns:repeat(11,1fr);gap:5px}
+.q-nps span{display:flex;align-items:center;justify-content:center;height:44px;border:1.5px solid #DFE2E9;border-radius:10px;font-weight:800;color:#3C475C;cursor:pointer}
+.q-nps label{position:relative}.q-nps input{position:absolute;opacity:0;width:1px;height:1px}
+.q-nps input:checked+span{background:#183BCC;border-color:#183BCC;color:#fff}.q-nps input:focus-visible+span{outline:3px solid #183BCC;outline-offset:2px}
+.q-nl{display:flex;justify-content:space-between;font-size:13px;color:#5D6577;margin-top:6px}
+@media (max-width:480px){.q-nps{grid-template-columns:repeat(6,1fr)}.q-nps span{height:42px}}
+.q textarea,.q input[type=text]{width:100%;box-sizing:border-box;font:inherit;padding:12px 14px;border:1px solid #DFE2E9;border-radius:12px;color:#101A2C;background:#fff}
+.q textarea{min-height:96px;resize:vertical}.q input[type=text]{margin-top:10px}
+.q-cb{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px;color:#3C475C;cursor:pointer}.q-cb input{width:20px;height:20px;margin-top:2px;flex:none}
+.q-cb.off{opacity:.45}
+.q .btn{margin-top:18px;width:100%;justify-content:center;font-family:inherit;font-size:16px;cursor:pointer}.q .btn:disabled{opacity:.6}
+.q-msg{margin-top:12px;font-weight:700}.q-err{color:#D33A1C}.q-ok{color:#0F7A55}
+.q-note{background:#FBF6EF;border-radius:14px;padding:14px 16px;font-size:15px;color:#3C475C;margin-top:4px}
+.q-merci{text-align:center}.q-merci .big{font-size:44px}
+</style>
+<script src="/recherche.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/" aria-label="Foyo, accueil"><img src="/img/logo-foyo-h.webp" alt="Foyo" width="67" height="30"></a>
+<nav aria-label="Navigation principale"><a href="/pack-demenagement/">Packs</a><a href="/meubles/">Meubles</a><a href="/location-telephone/">Téléphones</a><a href="/location-television/">Télévisions</a><a href="/location-console/">Consoles</a><a href="/location-ordinateur-portable/">Ordinateurs</a><a href="/location-electromenager/">Électroménager</a><a class="btn btn-blue cta" href="/#packs">Composer mon pack</a></nav></div></header>
+<div class="soon"><div class="wrap">Achetez au prix affiché, en une fois ou <b>en 3 ou 4 fois avec Klarna ou Scalapay</b>. La location avec option d'achat arrive bientôt.</div></div>
+<main><section class="hero"><div class="wrap"><p class="kick" id="kick">Votre avis sur Foyo</p><h1 id="titre">Dites-nous tout, même ce qui fâche.</h1><p class="lead" id="lead">Chargement…</p></div></section>
+<section class="s w"><div class="wrap"><div class="q" id="q"></div>
+<p class="q" style="margin-top:22px">Un souci avec une commande ? Écrivez à <a href="mailto:contact@chezfoyo.fr">contact@chezfoyo.fr</a>, une vraie personne vous répond.</p></div></section></main>
+<script>(function(){
+var API="https://foyo-paiement.muddy-fog-dddb.workers.dev",p=new URLSearchParams(location.search),e=p.get("e"),t=p.get("t");
+var $=function(i){return document.getElementById(i)},esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(x){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]})};
+if(!e||!t){$("lead").textContent="Ouvrez le lien « Répondre au questionnaire » reçu par e-mail.";return}
+var SRC=[["google","Google"],["tiktok","TikTok"],["instagram","Instagram"],["facebook","Facebook"],["ami","Un proche m’en a parlé"],["parrainage","Un lien de parrainage"],["pub","Une publicité"],["autre","Autre"]];
+var CONV=[["prix","Les prix"],["livraison","La livraison rapide"],["plusieurs-fois","Le paiement en 3 ou 4 fois"],["choix","Le choix de produits"],["site","Un site simple et clair"],["avis","Les avis clients"],["service","Le service client"],["autre","Autre chose"]];
+var LOA=[["oui","Oui"],["peut-etre","Peut-être"],["non","Non"]];
+var chips=function(name,L,type){return'<div class="q-ch">'+L.map(function(o){return'<label><input type="'+type+'" name="'+name+'" value="'+o[0]+'"><span>'+o[1]+"</span></label>"}).join("")+"</div>"};
+var blk=function(t,s,c,leg){return leg?'<fieldset class="q-blk"><legend class="q-t">'+t+"</legend>"+(s?'<span class="q-s">'+s+"</span>":"")+c+"</fieldset>":'<div class="q-blk">'+t+c+"</div>"};
+var zone=function(id,titre,sous,ph,max){return'<div class="q-blk"><label class="q-t" for="'+id+'">'+titre+"</label>"+(sous?'<span class="q-s">'+sous+"</span>":"")+'<textarea id="'+id+'" maxlength="'+max+'" placeholder="'+ph+'"></textarea></div>'};
+fetch(API+"/questionnaire?e="+encodeURIComponent(e)+"&t="+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(d){
+if(d.error){$("lead").innerHTML='<span class="q-err">'+esc(d.error)+"</span>";return}
+var cl=d.client;
+if(d.prenom)$("titre").textContent=d.prenom+", dites-nous tout, même ce qui fâche.";
+$("lead").textContent="Foyo est une jeune boutique : ce sont vos réponses qui décident de ce qu’on améliore. Deux minutes, et tout est facultatif.";
+$("q").innerHTML='<p class="q-note">Il n’y a pas de bonne réponse. Une critique franche nous aide bien plus qu’un compliment poli : dites-nous ce que vous pensez vraiment.</p><form class="q-card" id="f" novalidate>'+
+blk("Comment avez-vous connu Foyo ?","",chips("source",SRC,"radio")+'<input type="text" id="sourceAutre" maxlength="150" placeholder="Précisez si vous voulez (quel compte, quelle pub, quel site…)">',1)+
+blk("Recommanderiez-vous Foyo à un proche ?","De 0 (pas du tout) à 10 (sans hésiter).",'<div class="q-nps">'+[0,1,2,3,4,5,6,7,8,9,10].map(function(n){return'<label><input type="radio" name="nps" value="'+n+'" aria-label="'+n+' sur 10"><span>'+n+"</span></label>"}).join("")+'</div><div class="q-nl"><span>Pas du tout</span><span>Sans hésiter</span></div>',1)+
+blk(cl?"Qu’est-ce qui vous a décidé à commander ?":"Qu’est-ce qui vous a plu chez Foyo ?","Plusieurs réponses possibles.",chips("convaincu",CONV,"checkbox")+'<input type="text" id="convaincuAutre" maxlength="150" placeholder="Autre chose ? Dites-le ici">',1)+
+zone("frein",cl?"Y a-t-il quelque chose qui a failli vous faire renoncer ?":"Qu’est-ce qui vous a retenu de commander ?",cl?"Un prix, un délai, une hésitation sur le site, un doute sur nous…":"Un prix, un produit qui manquait, un doute, pas le bon moment… Tout nous intéresse.","Soyez franc, c’est la question la plus utile pour nous.",1500)+
+zone("ameliorer","Si vous pouviez changer une seule chose chez Foyo, ce serait quoi ?","","Le site, les produits, la livraison, les prix, le service client…",1500)+
+zone("produits","Quels produits aimeriez-vous trouver chez nous ?","Un meuble, un appareil, une marque, une gamme de prix…","Ex. un bureau assis-debout, des chaises de jardin, une PS5 d’occasion…",1000)+
+blk("La location avec option d’achat vous intéresserait-elle ?","Payer chaque mois, et garder le produit à la fin si vous le souhaitez.",chips("loa",LOA,"radio"),1)+
+zone("libre","Autre chose à nous dire ?","","Une idée, un coup de cœur, un coup de gueule…",1500)+
+'<div class="q-blk"><label class="q-cb"><input type="checkbox" id="anonyme"> <span><b>Répondre de façon anonyme.</b> Votre nom n’apparaîtra pas à côté de vos réponses.</span></label><label class="q-cb" id="rcl"><input type="checkbox" id="recontact"> <span>J’accepte qu’on me recontacte pour en parler (jamais pour de la publicité).</span></label></div>'+
+'<button class="btn btn-blue" type="submit" id="ok">Envoyer mes réponses</button><p class="q-msg" id="msg" role="alert"></p></form>';
+var f=$("f"),D=d.deja;
+if(D){if(D.source&&f.querySelector('[name=source][value="'+D.source+'"]'))f.querySelector('[name=source][value="'+D.source+'"]').checked=true;
+if(D.nps!=null)f.querySelector('[name=nps][value="'+D.nps+'"]').checked=true;
+(D.convaincu||[]).forEach(function(v){var x=f.querySelector('[name=convaincu][value="'+v+'"]');if(x)x.checked=true});
+if(D.loa)f.querySelector('[name=loa][value="'+D.loa+'"]').checked=true;
+["sourceAutre","convaincuAutre","frein","ameliorer","produits","libre"].forEach(function(k){if(D[k])$(k).value=D[k]});
+$("anonyme").checked=!!D.anonyme;$("recontact").checked=!!D.recontact;
+$("lead").textContent="Vous avez déjà répondu, merci ! Vous pouvez modifier vos réponses ci-dessous."}
+var ano=function(){var a=$("anonyme").checked;$("recontact").disabled=a;if(a)$("recontact").checked=false;$("rcl").classList.toggle("off",a)};
+$("anonyme").onchange=ano;ano();
+var val=function(n){var x=f.querySelector('[name='+n+']:checked');return x?x.value:""};
+f.onsubmit=function(ev){ev.preventDefault();var m=$("msg");
+var b={e:e,t:t,source:val("source"),sourceAutre:$("sourceAutre").value,nps:val("nps"),convaincu:Array.prototype.map.call(f.querySelectorAll("[name=convaincu]:checked"),function(x){return x.value}),convaincuAutre:$("convaincuAutre").value,
+frein:$("frein").value,ameliorer:$("ameliorer").value,produits:$("produits").value,loa:val("loa"),libre:$("libre").value,anonyme:$("anonyme").checked,recontact:$("recontact").checked};
+if(!b.source&&b.nps===""&&!b.convaincu.length&&!b.loa&&![b.frein,b.ameliorer,b.produits,b.libre].join("").trim()){m.className="q-msg q-err";m.textContent="Répondez à au moins une question.";return}
+$("ok").disabled=true;m.className="q-msg";m.textContent="Envoi…";
+fetch(API+"/questionnaire",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(j){
+if(j.error)throw new Error(j.error);
+$("kick").textContent="Merci !";$("titre").textContent="Merci, vraiment.";$("lead").textContent="";
+$("q").innerHTML='<div class="q-card q-merci"><div class="big" aria-hidden="true">🙏</div><p style="font-size:17px;color:#101A2C;font-weight:700;margin:10px 0 4px">Vos réponses sont bien arrivées.</p><p style="color:#3C475C;margin:0 0 18px">On les lit une par une, et elles comptent pour la suite de Foyo. Si vous changez d’avis, ce lien reste valable pour modifier vos réponses.</p><a class="btn btn-blue" href="/">Retour sur chezfoyo.fr</a></div>';
+window.scrollTo(0,0);
+}).catch(function(x){$("ok").disabled=false;m.className="q-msg q-err";m.textContent=x.message||"Envoi impossible. Réessayez dans un instant."})}
+}).catch(function(){$("lead").innerHTML='<span class="q-err">Impossible de charger le questionnaire. Réessayez dans un instant.</span>'});
+})();</script>
+<footer class="ft"><div class="wrap">
+<div class="cols">
+<div><p class="fh">Location par catégorie</p><ul><li><a href="/location-telephone/">Location de smartphone</a></li><li><a href="/location-television/">Location de télévision 4K</a></li><li><a href="/location-console/">Location de console de jeux</a></li><li><a href="/location-ordinateur-portable/">Location d'ordinateur portable</a></li><li><a href="/location-electromenager/">Location d'électroménager</a></li></ul></div>
+<div><p class="fh">Électroménager</p><ul><li><a href="/location-refrigerateur/">Location de réfrigérateur</a></li><li><a href="/location-lave-linge/">Location de lave-linge et sèche-linge</a></li><li><a href="/location-lave-vaisselle/">Location de lave-vaisselle</a></li><li><a href="/location-four-plaque-micro-ondes/">Location de four, plaque de cuisson et micro-ondes</a></li></ul></div>
+<div><p class="fh">Foyo</p><ul><li><a href="/meubles/">Meubles livrés en 3 à 7 jours</a></li><li><a href="/vendre/">Vends ton produit</a></li><li><a href="/qui-sommes-nous/">Qui sommes-nous</a></li><li><a href="/pack-demenagement/">Packs déménagement</a></li><li><a href="/pack-demenagement-studio-t2/">Pack studio et T2</a></li><li><a href="/pack-demenagement-famille/">Pack famille et maison</a></li><li><a href="/pack-etudiant/">Pack rentrée étudiant</a></li><li><a href="/guides/">Guides emménagement</a></li><li><a href="/partenaires/">Partenaires</a></li><li><a href="/#fonctionnement">Comment ça marche</a></li><li><a href="/#questions">Questions fréquentes</a></li><li><a href="/#aide">Service client</a></li></ul></div>
+</div>
+<div class="pay-foot"><span class="pay-t">🔒 Paiement sécurisé</span><div class="pay-logos" aria-label="Moyens de paiement acceptés"><span class="pl"><img src="/img/paiement/visa.svg" alt="Visa" width="31" height="13" loading="lazy" decoding="async"></span><span class="pl"><img src="/img/paiement/mastercard.svg" alt="Mastercard" width="22" height="14" loading="lazy" decoding="async"></span><img class="pl-k" src="/img/paiement/applepay.svg" alt="Apple Pay" width="37" height="24" loading="lazy" decoding="async"><span class="pl"><img src="/img/paiement/googlepay.svg" alt="Google Pay" width="28" height="13" loading="lazy" decoding="async"></span><img class="pl-k" src="/img/paiement/klarna.svg" alt="Klarna" width="57" height="24" loading="lazy" decoding="async"><span class="pl"><img src="/img/paiement/scalapay.png" alt="Scalapay" width="62" height="12" loading="lazy" decoding="async"></span></div></div>
+<div class="legal"><p class="warn">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p>
+<p>Location avec option d'achat sous réserve d'acceptation de votre dossier par notre partenaire financier. Mensualités indiquées hors assurance facultative, calculées sur la base du prix de l'appareil neuf. Vous disposez d'un délai de rétractation de 14 jours.</p>
+<p>Contact : <a href="mailto:contact@chezfoyo.fr">contact@chezfoyo.fr</a></p>
+<p>Photos des produits : © leurs marques respectives. Photos non contractuelles. © Foyo.</p></div>
+</div></footer>
+</body>
+</html>
