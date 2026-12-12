@@ -93,7 +93,7 @@
     d.appendChild(x); document.body.insertBefore(d, document.body.firstChild);
   }
   /* Pop-up de l'offre spéciale du moment (voir /offre.js) */
-  function offre() { var s = document.createElement("script"); s.src = "/offre.js?v=7"; s.defer = true; document.head.appendChild(s); }
+  function offre() { var s = document.createElement("script"); s.src = "/offre.js?v=8"; s.defer = true; document.head.appendChild(s); }
   /* Panier partagé sur les pages statiques (voir /panier.js) */
   function panier() { if (document.getElementById("cartBtn") || /^\/(gestion|vendre\/admin)\//.test(location.pathname)) return; var s = document.createElement("script"); s.src = "/panier.js?v=1"; s.defer = true; document.head.appendChild(s); }
   function tout() { pose(); bandeauBienvenue(); parrain(); rappel(); offre(); panier(); }
