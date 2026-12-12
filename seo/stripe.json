@@ -829,6 +829,51 @@
    "product": "prod_VnD49MOZbUPYlh",
    "price": "price_1UlceeRmrarRZT7eb0ShiUK9",
    "amount": 11900
+  },
+  "tapis-marche-9": {
+   "product": "prod_VnFNI9Las5O8Tu",
+   "price": "price_1UleslRmrarRZT7eUBHSzB4m",
+   "amount": 14900
+  },
+  "tapis-marche-15": {
+   "product": "prod_VnFNO0489FL75K",
+   "price": "price_1UlesmRmrarRZT7edxdW34RX",
+   "amount": 19900
+  },
+  "tapis-course-15": {
+   "product": "prod_VnFNEeEElf3T4s",
+   "price": "price_1UlesnRmrarRZT7eeCXx96b0",
+   "amount": 44900
+  },
+  "velo-spinning": {
+   "product": "prod_VnFNmANRUQCCE4",
+   "price": "price_1UlesoRmrarRZT7estaSCG2c",
+   "amount": 14900
+  },
+  "velo-spinning-10kg": {
+   "product": "prod_VnFNaBhSVizeh2",
+   "price": "price_1UlespRmrarRZT7ePcy9n20t",
+   "amount": 17900
+  },
+  "banc-musculation": {
+   "product": "prod_VnFNLcE8qIAD9n",
+   "price": "price_1UlesqRmrarRZT7el0gD7D75",
+   "amount": 12900
+  },
+  "rameur-magnetique": {
+   "product": "prod_VnFNfgWY8wNlSS",
+   "price": "price_1UlesrRmrarRZT7eUiKbIqFO",
+   "amount": 42900
+  },
+  "halteres-30kg": {
+   "product": "prod_VnFNxGJ7d6Erof",
+   "price": "price_1UlessRmrarRZT7eYBSVRIVA",
+   "amount": 9900
+  },
+  "haltere-25kg": {
+   "product": "prod_VnFNh6BVuU9Con",
+   "price": "price_1UlestRmrarRZT7eIpq2klfn",
+   "amount": 15900
   }
  },
  "links": {
@@ -1701,6 +1746,51 @@
    "id": "plink_1UlcefRmrarRZT7e3TNPYodJ",
    "url": "https://buy.stripe.com/dRm6oJgHo6K0fnq3IBaVb13",
    "sig": "[2,\"price_1UlceeRmrarRZT7eb0ShiUK9\",\"sans-kit\"]"
+  },
+  "tapis-marche-9": {
+   "id": "plink_1UlesmRmrarRZT7eRFbzsYcZ",
+   "url": "https://buy.stripe.com/8x2bJ31MugkAb7acf7aVb14",
+   "sig": "[2,\"price_1UleslRmrarRZT7eUBHSzB4m\",\"sans-kit\"]"
+  },
+  "tapis-marche-15": {
+   "id": "plink_1UlesnRmrarRZT7enWeFH7AB",
+   "url": "https://buy.stripe.com/cNifZj76Oc4kdfienfaVb15",
+   "sig": "[2,\"price_1UlesmRmrarRZT7edxdW34RX\",\"sans-kit\"]"
+  },
+  "tapis-course-15": {
+   "id": "plink_1UlesoRmrarRZT7eYlqfdtGe",
+   "url": "https://buy.stripe.com/14A4gB1Mu1pG6QUcf7aVb16",
+   "sig": "[2,\"price_1UlesnRmrarRZT7eeCXx96b0\"]"
+  },
+  "velo-spinning": {
+   "id": "plink_1UlespRmrarRZT7eYmEkiM98",
+   "url": "https://buy.stripe.com/3cI5kF9eW1pG6QU1AtaVb17",
+   "sig": "[2,\"price_1UlesoRmrarRZT7estaSCG2c\"]"
+  },
+  "velo-spinning-10kg": {
+   "id": "plink_1UlesqRmrarRZT7eWIdTA7ir",
+   "url": "https://buy.stripe.com/4gMfZjezg2tK6QU5QJaVb18",
+   "sig": "[2,\"price_1UlespRmrarRZT7ePcy9n20t\"]"
+  },
+  "banc-musculation": {
+   "id": "plink_1UlesrRmrarRZT7evQH3VGeP",
+   "url": "https://buy.stripe.com/eVq8wR62K3xO8Z2bb3aVb19",
+   "sig": "[2,\"price_1UlesqRmrarRZT7el0gD7D75\"]"
+  },
+  "rameur-magnetique": {
+   "id": "plink_1UlessRmrarRZT7eWKrM7W1S",
+   "url": "https://buy.stripe.com/7sYeVf62K6K0a365QJaVb1a",
+   "sig": "[2,\"price_1UlesrRmrarRZT7eUiKbIqFO\"]"
+  },
+  "halteres-30kg": {
+   "id": "plink_1UlestRmrarRZT7ehXb1FjUI",
+   "url": "https://buy.stripe.com/4gM4gB1Muc4k4IMenfaVb1b",
+   "sig": "[2,\"price_1UlessRmrarRZT7eYBSVRIVA\",\"sans-kit\"]"
+  },
+  "haltere-25kg": {
+   "id": "plink_1UlesuRmrarRZT7e7wAS8EzN",
+   "url": "https://buy.stripe.com/9B66oJfDk9Wc6QUbb3aVb1c",
+   "sig": "[2,\"price_1UlestRmrarRZT7eIpq2klfn\",\"sans-kit\"]"
   }
  }
 }
