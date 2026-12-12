@@ -18,13 +18,16 @@
             GET  /admin/clients, POST /admin/promo {modele: offre | parrainage | parrainage-mission | libre | confidences | canape | entrepot | livreur | matelas, emails, sujet, titre, message, bouton, lien, test}
                  ->  comptes inscrits et e-mails promotionnels (seulement aux clients qui ont accepté les bons plans)
             GET|POST /desabo?e=…&t=…                   ->  lien « Ne plus recevoir ces e-mails » des e-mails promotionnels
+            GET  /questionnaire?e=…&t=…, POST /questionnaire {e, t, source, nps, convaincu, frein, ameliorer, produits, loa, libre, recontact, anonyme}
+                 ->  questionnaire « Donnez-nous votre avis » (page /questionnaire/, lien signé envoyé depuis la gestion)
+            GET  /admin/questionnaire, POST /admin/questionnaire {emails, forcer, test | supprimer}  ->  destinataires, réponses, envoi
    Parrainage (voir compte.js) : 15 € pour le filleul (offre de bienvenue), 15 € pour le parrain à la première commande payée du filleul,
             appliqués au paiement dès 150 € (coupon Stripe FOYO-PARRAIN-15, un crédit par commande).
    Commandes stockées dans un Durable Object « Registre » (binding REGISTRE, une seule instance, toujours à jour).
    E-mails (paiement/email.js) envoyés avec Resend : secrets RESEND_API_KEY et STRIPE_WEBHOOK_SECRET.
    Expéditeur commande@chezfoyo.fr (domaine chezfoyo.fr vérifié dans Resend), réponses vers contact@chezfoyo.fr. */
 import { DurableObject } from "cloudflare:workers";
-import { mailCommande, mailBoutique, fenetreLivraison, ETAPES, mailRelanceOffre, mailPromo, mailHumour, HUMOUR, mailInviteParrainage, mailParrainageMission } from "./email.js";
+import { mailCommande, mailBoutique, fenetreLivraison, ETAPES, mailRelanceOffre, mailPromo, mailHumour, HUMOUR, mailInviteParrainage, mailParrainageMission, mailQuestionnaire } from "./email.js";
 import { compte, session as sessionCompte, OFFRE, PARRAIN, creditsDispo, recompenseParrain, lienParrain } from "./compte.js";
 
 /* Registre des commandes : stockage cohérent (une écriture est lue tout de suite) */
@@ -72,8 +75,23 @@ export class Registre extends DurableObject {
     for (const [cle, v] of s) if (v && v.email === email) k.push(cle);
     for (const [cle, v] of await this.ctx.storage.list({ prefix: "r:" })) if (v && v.email === email) k.push(cle);
     await this.ctx.storage.delete(k); return true; }
-  async desabonne(email) { const u = await this.ctx.storage.get("u:" + email); if (!u) return false;
+  /* Sans compte (client qui a commandé sans s'inscrire, questionnaire) : on retient quand même le refus */
+  async desabonne(email) { const u = await this.ctx.storage.get("u:" + email); if (!u) { await this.ctx.storage.put("stop:" + email, { date: new Date().toISOString() }); return true; }
     u.news = false; u.desabo = new Date().toISOString(); await this.ctx.storage.put("u:" + email, u); return true; }
+  /* Questionnaire : tous ceux qu'on peut interroger (clients qui ont commandé + comptes vérifiés), avec envois et réponse */
+  async contactsQuestionnaire() {
+    const par = {}, fiche = (e) => par[e] || (par[e] = { email: e, prenom: "", nom: "", commandes: 0, total: 0, derniere: "", compte: false, inscrit: "", desabo: false, envois: [], repondu: "" });
+    for (const c of (await this.ctx.storage.list({ prefix: "cmd:" })).values()) { const e = String(c.email || "").trim().toLowerCase(); if (!e || c.session === "demo") continue;
+      const p = fiche(e); p.commandes++; p.total += c.total || 0; if (String(c.cree) > p.derniere) { p.derniere = c.cree || ""; p.prenom = c.prenom || p.prenom; p.nom = c.nom || p.nom; } }
+    for (const u of (await this.ctx.storage.list({ prefix: "u:" })).values()) { if (!u.verifie || !u.email) continue;
+      const p = fiche(u.email); p.compte = true; p.inscrit = u.cree || ""; if (u.prenom) p.prenom = u.prenom; if (u.desabo) p.desabo = true; }
+    for (const k of (await this.ctx.storage.list({ prefix: "stop:" })).keys()) { const p = par[k.slice(5)]; if (p) p.desabo = true; }
+    for (const [k, v] of await this.ctx.storage.list({ prefix: "qs:" })) { const p = par[k.slice(3)]; if (p) { p.envois = v.envois || []; p.repondu = v.repondu || ""; } }
+    return Object.values(par);
+  }
+  async marqueQuestionnaire(email, quoi) { const k = "qs:" + email, v = (await this.ctx.storage.get(k)) || { envois: [] };
+    if (quoi === "repondu") v.repondu = new Date().toISOString(); else v.envois = [...(v.envois || []), new Date().toISOString()].slice(-10);
+    await this.ctx.storage.put(k, v); }
   async liste() { const m = await this.ctx.storage.list({ prefix: "cmd:" });
     return [...m.values()].map((c) => ({ numero: c.numero, cree: c.cree, etape: c.etape, nom: c.nom, total: c.total, n: c.articles.length })); }
 }
@@ -165,6 +183,50 @@ async function desabo(req, env, url) {
     { status: ok ? 200 : 400, headers: { "Content-Type": "text/html; charset=utf-8" } });
   return ok ? page("C’est noté.", "Vous ne recevrez plus nos bons plans par e-mail. Les e-mails liés à vos commandes (confirmation, suivi) continuent d’arriver normalement.")
     : page("Lien invalide", "Ce lien de désinscription ne fonctionne pas. Écrivez-nous à contact@chezfoyo.fr, on vous retire de la liste tout de suite.");
+}
+
+/* ---------- Questionnaire « Donnez-nous votre avis » ---------- */
+/* Lien personnel signé (HMAC) : /questionnaire/?e=…&t=… ; t sert aussi de clé à la réponse (q:<t>), ce qui permet de la ranger sans nom si le client le demande */
+async function jetonQuestionnaire(env, email) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode("questionnaire:" + (env.DESABO_SECRET || env.ADMIN_TOKEN || "")), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(String(email).toLowerCase()))).slice(0, 32);
+}
+const lienQuestionnaire = async (env, email) => `${SITE}/questionnaire/?e=${encodeURIComponent(email)}&t=${await jetonQuestionnaire(env, email)}`;
+const Q = { sources: ["google", "tiktok", "instagram", "facebook", "ami", "parrainage", "pub", "autre"],
+  convaincu: ["prix", "livraison", "plusieurs-fois", "choix", "site", "avis", "service", "autre"], loa: ["oui", "peut-etre", "non"] };
+const QTEST = "test@chezfoyo.fr";
+async function questionnaire(req, env, url) {
+  const R = registre(env); if (!R) return json(req, { error: "Service indisponible." }, 500);
+  const b = req.method === "POST" ? await req.json().catch(() => ({})) : {};
+  const e = String((req.method === "POST" ? b.e : url.searchParams.get("e")) || "").trim().toLowerCase(), t = String((req.method === "POST" ? b.t : url.searchParams.get("t")) || "");
+  if (!e || !egal(t, await jetonQuestionnaire(env, e))) return json(req, { error: "Lien invalide. Utilisez le lien reçu par e-mail." }, 404);
+  const u = await R.lire("u:" + e), cmds = await R.commandesDe(e), client = cmds.length > 0 || e === QTEST;
+  const prenom = (u && u.prenom) || (cmds[0] && cmds[0].prenom) || (e === QTEST ? "Camille" : "");
+  const k = "q:" + t, deja = await R.lire(k);
+  if (req.method === "GET") return json(req, { prenom, client, deja: deja ? { ...deja, email: undefined, prenom: undefined, nom: undefined } : null });
+  const txt = (v, n) => String(v == null ? "" : v).replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim().slice(0, n);
+  const nps = b.nps === "" || b.nps == null ? null : Math.round(Number(b.nps));
+  const r = { source: Q.sources.includes(b.source) ? b.source : "", sourceAutre: txt(b.sourceAutre, 150), nps: nps >= 0 && nps <= 10 ? nps : null,
+    convaincu: [...new Set((Array.isArray(b.convaincu) ? b.convaincu : []).filter((x) => Q.convaincu.includes(x)))], convaincuAutre: txt(b.convaincuAutre, 150),
+    frein: txt(b.frein, 1500), ameliorer: txt(b.ameliorer, 1500), produits: txt(b.produits, 1000), loa: Q.loa.includes(b.loa) ? b.loa : "", libre: txt(b.libre, 1500),
+    recontact: !!b.recontact && !b.anonyme, anonyme: !!b.anonyme };
+  if (!r.source && r.nps == null && !r.convaincu.length && !r.frein && !r.ameliorer && !r.produits && !r.loa && !r.libre) return json(req, { error: "Répondez à au moins une question." }, 400);
+  const parts = String((cmds[0] && cmds[0].nom) || (u && [u.prenom, u.nom].filter(Boolean).join(" ")) || prenom).trim().split(/\s+/).filter(Boolean);
+  const qui = r.anonyme ? {} : { email: e, prenom, nom: parts.length ? parts[0] + (parts.length > 1 ? " " + parts[parts.length - 1][0].toUpperCase() + "." : "") : "", commandes: cmds.length };
+  const now = new Date().toISOString();
+  await R.ecrire(k, { ...r, ...qui, cle: t, client, test: e === QTEST || undefined, date: deja ? deja.date : now, maj: deja ? now : undefined });
+  if (e !== QTEST) await R.marqueQuestionnaire(e, "repondu");
+  if (env.RESEND_API_KEY && e !== QTEST) {
+    const h = (x) => String(x).replace(/[&<>"']/g, (y) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[y]));
+    const L = [["Connu par", [r.source, r.sourceAutre].filter(Boolean).join(" : ")], ["Recommanderait Foyo (0 à 10)", r.nps == null ? "" : String(r.nps)], ["Ce qui a plu", [...r.convaincu, r.convaincuAutre].filter(Boolean).join(", ")],
+      [client ? "A failli renoncer à cause de" : "Retenu de commander par", r.frein], ["À améliorer", r.ameliorer], ["Produits souhaités", r.produits], ["Location avec option d'achat", r.loa], ["Autre chose", r.libre]].filter((x) => x[1]);
+    const de = r.anonyme ? "un client (anonyme)" : (qui.nom || e);
+    await envoie(env, `foyo-q-${t}-${Date.now()}`, env.MAIL_ADMIN || BOUTIQUE, { subject: `Questionnaire : réponse de ${de}${deja ? " (modifiée)" : ""}`,
+      text: L.map((x) => `${x[0]} : ${x[1]}`).join("\n") + (r.recontact ? `\n\nAccepte d'être recontacté : ${e}` : "") + `\n\nToutes les réponses : ${SITE}/gestion/`,
+      html: L.map((x) => `<p><b>${h(x[0])}</b><br><span style="white-space:pre-line">${h(x[1])}</span></p>`).join("") + (r.recontact ? `<p>Accepte d'être recontacté : <a href="mailto:${h(e)}">${h(e)}</a></p>` : "") + `<p><a href="${SITE}/gestion/">Toutes les réponses dans la gestion</a></p>` })
+      .catch((x) => console.log("Questionnaire mail :", x.message));
+  }
+  return json(req, { ok: true });
 }
 
 /* ---------- Commandes : stockage, suivi client, gestion ---------- */
@@ -344,6 +406,38 @@ async function admin(req, env, url) {
     if (!(await R.consentement(String(b.email || "").trim().toLowerCase(), !!b.promos))) return json(req, { error: "Compte introuvable." }, 404);
     return json(req, { ok: true });
   }
+  /* Questionnaire : destinataires possibles et réponses (GET), envoi ou suppression d'une réponse (POST) */
+  if (req.method === "GET" && url.pathname === "/admin/questionnaire") {
+    const contacts = (await R.contactsQuestionnaire()).sort((a, b) => String(b.derniere || b.inscrit).localeCompare(String(a.derniere || a.inscrit)));
+    const reponses = (await R.listePrefixe("q:")).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    return json(req, { contacts, reponses, envoi: !!env.RESEND_API_KEY });
+  }
+  if (req.method === "POST" && url.pathname === "/admin/questionnaire") {
+    const b = await req.json().catch(() => ({}));
+    if (b.supprimer) { const t = String(b.supprimer); if (!/^[0-9a-f]{32}$/.test(t)) return json(req, { error: "Réponse introuvable." }, 404); await R.effacer("q:" + t); return json(req, { ok: true }); }
+    if (!env.RESEND_API_KEY) return json(req, { error: "Envoi d’e-mails non configuré (RESEND_API_KEY)." }, 500);
+    const origine = url.origin;
+    if (b.test) { /* aperçu envoyé à la boutique ; son lien enregistre une réponse marquée « test » */
+      const to = env.MAIL_ADMIN || BOUTIQUE, m = mailQuestionnaire("Camille", await lienQuestionnaire(env, QTEST), await lienDesabo(env, origine, QTEST), true);
+      await envoie(env, "foyo-q-test-" + Date.now(), to, { ...m, subject: "[TEST] " + m.subject }); return json(req, { ok: true, test: true, to });
+    }
+    const voulus = new Set((Array.isArray(b.emails) ? b.emails : []).map((e) => String(e).trim().toLowerCase()));
+    if (!voulus.size) return json(req, { error: "Sélectionnez au moins une personne." }, 400);
+    const lot = [], ecartes = [];
+    for (const c of await R.contactsQuestionnaire()) {
+      if (!voulus.has(c.email)) continue;
+      if (c.desabo) { ecartes.push({ email: c.email, raison: "désinscrit" }); continue; }
+      const dernier = c.envois[c.envois.length - 1];
+      if (dernier && Date.now() - new Date(dernier) < 30 * 86400000 && !b.forcer) { ecartes.push({ email: c.email, raison: "déjà reçu il y a moins de 30 jours" }); continue; }
+      const d = await lienDesabo(env, origine, c.email);
+      lot.push({ to: c.email, desabo: d, m: mailQuestionnaire(c.prenom, await lienQuestionnaire(env, c.email), d, c.commandes > 0) });
+    }
+    if (lot.length) {
+      await envoieLot(env, "foyo-q-" + Date.now().toString(36), lot);
+      for (const x of lot) await R.marqueQuestionnaire(x.to, "envoi");
+    }
+    return json(req, { ok: true, envoyes: lot.length, ecartes });
+  }
   if (req.method === "DELETE" && url.pathname === "/admin/commande") {
     await R.efface(url.searchParams.get("c") || ""); return json(req, { ok: true });
   }
@@ -496,6 +590,9 @@ export default {
     }
     if (url.pathname === "/avis" || url.pathname === "/avis/publics") {
       try { return await avis(req, env, url); } catch (e) { console.log("Avis :", e.message); return json(req, { error: "Petit souci technique de notre côté. Réessayez dans un instant." }, 500); }
+    }
+    if (url.pathname === "/questionnaire" && (req.method === "GET" || req.method === "POST")) {
+      try { return await questionnaire(req, env, url); } catch (e) { console.log("Questionnaire :", e.message); return json(req, { error: "Petit souci technique de notre côté. Réessayez dans un instant." }, 500); }
     }
     if (url.pathname.startsWith("/compte/")) {
       try { return await compte(req, env, url, { R: registre(env), json, envoie }); } catch (e) { console.log("Compte :", e.message); return json(req, { error: "Petit souci technique de notre côté. Réessayez dans un instant." }, 500); }

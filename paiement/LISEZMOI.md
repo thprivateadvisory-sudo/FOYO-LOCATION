@@ -104,3 +104,12 @@ Les produits épuisés sur le site mais vendables à la main sont dans `HORS_VEN
 - Gestion, bouton « Clients » : étiquettes « parrainé », « n filleuls · n clients », « n × 15 € parrainage » ; deux modèles d'e-mail qui envoient à chaque client son lien personnel : **« Parrainage avec humour : Votre mission secrète »** et **« Parrainage simple »** ; colonnes parrainage dans l'export CSV.
 - Stockage : `u.code`, index `p:<CODE>` → e-mail, `u.parrain` (e-mail du parrain), `u.filleuls`, `u.credits` (`utilise` = numéro de la commande où les 15 € ont servi), `u.parrainRecompense`.
 - Routes : `GET /compte/parrain?code=…` (prénom du parrain seulement), `parrain` dans `POST /compte/inscription`, `parrainage` dans `GET /compte/moi`.
+
+## Questionnaire « Donnez-nous votre avis » (/gestion/, bouton « Questionnaire »)
+
+- E-mail au ton sincère, sans promo ni humour : comment ils ont connu Foyo, ce qui les a décidés (ou retenus de commander s'ils n'ont qu'un compte), ce qui a failli les faire renoncer, ce qu'il faut améliorer, les produits souhaités, l'intérêt pour la location avec option d'achat, un mot libre. Toutes les questions sont facultatives ; le client peut répondre anonymement et accepter d'être recontacté.
+- Destinataires : tous les clients qui ont commandé (site ou saisie à la main, même sans compte) et les comptes vérifiés. Pas les désinscrits ; pas deux fois en moins de 30 jours (sauf case cochée). Bouton « M'envoyer un test » (réponse marquée « test », supprimable).
+- Page client : **/questionnaire/?e=…&t=…** (lien signé, valable pour modifier ses réponses). La boutique reçoit un e-mail à chaque réponse.
+- Gestion : nombre de réponses, taux de réponse, score de recommandation (% de 9-10 moins % de 0-6), intérêt pour la location, graphiques « Comment ils vous ont connus » et « Ce qui les a décidés », toutes les réponses, export CSV.
+- Le lien « Ne plus recevoir ces e-mails » marche aussi pour un client sans compte (clé `stop:<e-mail>`).
+- Routes : `GET|POST /questionnaire`, `GET /admin/questionnaire`, `POST /admin/questionnaire` (`emails`, `forcer`, `test` ou `supprimer`). Stockage : `q:<jeton>` (réponse), `qs:<e-mail>` (envois, date de réponse).

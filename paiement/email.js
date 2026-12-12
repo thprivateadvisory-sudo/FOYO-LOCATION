@@ -423,3 +423,31 @@ export function mailHumour(modele, prenom, offre, desabo) {
     text: `${h.titre.replace(/<br>/g, " ")}\n\n${lignes.map((l) => l.replace(/<br>/g, "\n")).join("\n\n")}\n\n${h.signature.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}\n\n${promoTxt}\n${lienSite(h.lien)}\n\nNe plus recevoir ces e-mails : ${desabo}`,
     html: simple({ pretexte: h.pretexte, kick: h.kick, titre: h.titre, sous: h.sous, contenu, bouton: h.bouton, lien: lienSite(h.lien), pied: piedPromo(desabo) }) };
 }
+
+/* ---------- Questionnaire « Donnez-nous votre avis » (envoyé depuis /gestion/, bouton « Questionnaire ») ----------
+   Ton sincère, sans humour ni promo : on demande un avis franc pour savoir quoi améliorer.
+   client = la personne a déjà commandé (sinon on lui demande ce qui l'a retenue). lien = page /questionnaire/ personnelle. */
+export function mailQuestionnaire(prenom, lien, desabo, client = true) {
+  const p = String(prenom || "").trim();
+  const questions = client
+    ? ["Comment vous avez entendu parler de Foyo", "Ce qui vous a décidé à commander, et ce qui a failli vous en empêcher", "Ce qu’on devrait améliorer en premier", "Les produits que vous aimeriez trouver chez nous"]
+    : ["Comment vous avez entendu parler de Foyo", "Ce qui vous a retenu de commander jusqu’ici", "Ce qu’on devrait améliorer en premier", "Les produits que vous aimeriez trouver chez nous"];
+  const lignes = [`${p ? "Bonjour " + p + "," : "Bonjour,"}`,
+    client ? "Vous avez commandé chez Foyo, et on aimerait savoir comment ça s’est vraiment passé pour vous. Pas la version polie : la vraie."
+      : "Vous avez créé un compte chez Foyo, et on aimerait comprendre ce que vous en pensez. Pas la version polie : la vraie.",
+    client ? "On a des tableaux de bord, des chiffres et des réunions qui finissent en retard. Mais rien ne vaut l’avis de quelqu’un qui a vraiment ouvert un de nos colis. Ce sont vos réponses qui décident de ce qu’on change en premier."
+      : "On a des tableaux de bord, des chiffres et des réunions qui finissent en retard. Mais rien ne vaut l’avis de quelqu’un qui a vraiment parcouru notre site. Ce sont vos réponses qui décident de ce qu’on change en premier.",
+    "Alors n’hésitez pas : une critique franche nous aide bien plus qu’un compliment. Si quelque chose vous a agacé, déçu ou fait hésiter, c’est exactement ce qu’on a besoin de savoir. Vous pouvez même répondre sans donner votre nom."];
+  const contenu = lignes.map((l) => `<div style="font:500 15px/24px ${BODY};color:${C.ink2};padding:0 0 14px">${esc(l)}</div>`).join("")
+    + bloc(C.paper, `<div style="font:800 12px/16px ${BODY};letter-spacing:1px;text-transform:uppercase;color:${C.muted}">Ce qu’on vous demande</div>`
+      + questions.map((q) => `<div style="font:600 14px/21px ${BODY};color:${C.ink};padding-top:8px">•&nbsp; ${esc(q)}</div>`).join("")
+      + `<div style="font:500 13px/19px ${BODY};color:${C.muted};padding-top:10px">Environ 2 minutes. Toutes les questions sont facultatives.</div>`)
+    + `<div style="font:500 15px/24px ${BODY};color:${C.ink2};padding:20px 0 4px">On lit chaque réponse, une par une. Merci d’avance pour le temps que vous nous accordez.</div>`
+    + signe("L’équipe Foyo");
+  return { subject: `${p ? p + ", v" : "V"}otre avis sincère sur Foyo (2 minutes)`,
+    text: `${lignes.join("\n\n")}\n\nCe qu'on vous demande :\n${questions.map((q) => "- " + q).join("\n")}\n(environ 2 minutes, tout est facultatif)\n\nRépondre : ${lien}\n\nOn lit chaque réponse, une par une. Merci d'avance.\nL'équipe Foyo\n\nNe plus recevoir ces e-mails : ${desabo}`,
+    html: simple({ pretexte: "Deux minutes pour nous dire ce qui va, et surtout ce qui ne va pas.", kick: "Votre avis sur Foyo",
+      titre: "Dites-nous tout,<br>même ce qui fâche.", sous: "Quelques questions, deux minutes, et vos réponses décident de ce qu’on améliore ensuite.",
+      contenu, bouton: "Répondre au questionnaire", lien,
+      pied: `Vous recevez cet e-mail car vous ${client ? "avez commandé" : "avez un compte"} sur chezfoyo.fr.<br><a href="${esc(desabo)}" style="color:${C.muted}">Ne plus recevoir ces e-mails</a>` }) };
+}
