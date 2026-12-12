@@ -1,10 +1,10 @@
 // Rend les vidéos TikTok Foyo (1080 × 1920, 30 i/s, sans son).
 // Usage, depuis ce dossier :
 //   node render-tiktok.js friteuse            -> ../tiktok/foyo-tiktok-friteuse.mp4
-//   node render-tiktok.js all                 -> les 5 vidéos
+//   node render-tiktok.js all                 -> toutes les vidéos
 //   node render-tiktok.js canape --still 1.5 4 9   -> captures PNG à ces secondes (contrôle)
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const {execFileSync}=require('child_process');
-const ALL=['friteuse','chambre','top5','canape','sport'];
+const ALL=['friteuse','chambre','top5','canape','sport','cafe','coiffeuse','pack'];
 (async()=>{
   const args=process.argv.slice(2);const si=args.indexOf('--still');
   const stills=si>=0?args.slice(si+1).map(Number):null;const names=(si>=0?args.slice(0,si):args);

@@ -19,11 +19,11 @@ Les produits de l'outro sont les fichiers `p_*.jpg` (photos officielles des marq
 
 # Vidéos TikTok promo (produits)
 
-Les 5 vidéos de `../tiktok/` (friteuse, chambre, top5, canape, sport) viennent de `tiktok.html`. Légendes et hashtags : `../tiktok/LEGENDES.md`.
+Les 8 vidéos de `../tiktok/` (friteuse, chambre, top5, canape, sport, cafe, coiffeuse, pack) viennent de `tiktok.html`. Légendes et hashtags : `../tiktok/LEGENDES.md`.
 Pour changer un texte ou un prix, éditez l'objet `V` de `tiktok.html`, puis depuis ce dossier :
 
 ```
 node render-tiktok.js canape          # une vidéo
-node render-tiktok.js all             # les 5
+node render-tiktok.js all             # les 8
 node render-tiktok.js canape --still 0 5 10   # captures de contrôle
 ```

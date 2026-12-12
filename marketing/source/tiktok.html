@@ -147,6 +147,64 @@ sport(){DUR=14.5;
   E({s:t+.4,e:t+2.2,cls:"h c m",css:"top:960px",html:"Et dispo même<br>quand il pleut ☔",a:"up"});
   t+=2.2;
   endCard(t,DUR,"Ta séance commence<br><span class='y'>dans 3 à 7 jours.</span>");
+},
+/* 6 — COIN CAFÉ */
+cafe(){DUR=14;
+  E({s:0,e:3.4,cls:"full",css:"inset:0",html:`<img src="${IMG('machine-multi-capsules-2')}">`,a:"cut",kb:2});
+  E({s:0,e:3.4,cls:"bg",css:"background:linear-gradient(180deg,rgba(16,26,44,.92) 0%,rgba(16,26,44,.5) 25%,rgba(16,26,44,0) 42%,rgba(16,26,44,0) 62%,rgba(16,26,44,.9) 90%)",a:"cut"});
+  E({s:0,e:3.4,cls:"h w",css:"top:230px",html:"Ton café de <span class='hl'>barista</span><br>à la maison ☕",a:"cut",x:"up"});
+  E({s:1.1,e:3.4,cls:"h m w",css:"top:1290px",html:"Capsules ou moulu :<br><span class='y'>une seule machine</span>",a:"up"});
+  const items=[["machine-multi-capsules-3","Machine 5 en 1","179 €"],["expresso-20-bars-1","Expresso 20 bars","169 €"],["moulin-cafe-1","Moulin à café","119 €"],["mousseur-lait-2","Mousseur à lait 5 en 1","59 €"]];
+  let t=3.4;
+  items.forEach((it,i)=>{const s=t,e=t+2.1;t=e;
+    bg(s,e,i%2?"#183BCC":"#2A1C14");
+    E({s,e,cls:"card"+(i==1||i==2?" contain":""),css:"left:70px;top:300px;width:940px;height:940px",html:`<img src="${IMG(it[0])}">`,a:i%2?"slideL":"zoomin",kb:1,d:.35});
+    E({s:s+.15,e,cls:"h m w",css:"top:1290px",html:it[1],a:"up"});
+    E({s:s+.35,e,css:"left:70px;top:1400px",html:`<span class="chip y" style="font:800 72px Sora">${it[2]}</span>`,a:"stamp"});
+  });
+  endCard(t,DUR,"Ton matin<br><span class='y'>vient de changer.</span>");
+},
+/* 7 — COIFFEUSE : 1, 2 ou 3 ? */
+coiffeuse(){DUR=13.5;
+  bg(0,13.5,"#F7E6EA");
+  E({s:0,e:2.6,cls:"full",css:"inset:0",html:`<img src="${IMG('coiffeuse-eclat-1')}">`,a:"cut",kb:2});
+  E({s:0,e:2.6,cls:"bg",css:"background:linear-gradient(180deg,rgba(16,26,44,.85) 0%,rgba(16,26,44,0) 35%,rgba(16,26,44,0) 65%,rgba(16,26,44,.85) 92%)",a:"cut"});
+  E({s:0,e:2.6,cls:"h w",css:"top:230px",html:"Ton coin <span class='hl'>glow up</span><br>en 1 commande ✨",a:"cut",x:"up"});
+  E({s:.9,e:2.6,cls:"h m w",css:"top:1330px",html:"1, 2 ou 3 ?<br><span class='y'>Tu choisis laquelle ?</span>",a:"up"});
+  const items=[["coiffeuse-7-tiroirs-2","Miroir à ampoules","219 €"],["coiffeuse-lumineuse-1","Miroir LED + vitrines","249 €"],["coiffeuse-eclat-2","LED 3 couleurs","299 €"]];
+  let t=2.6;
+  items.forEach((it,i)=>{const s=t,e=t+2.6;t=e;
+    bg(s,e,i==1?"#183BCC":"#F7E6EA");const dark=i==1;
+    E({s,e,cls:"card",css:"left:90px;top:330px;width:900px;height:900px",html:`<img src="${IMG(it[0])}">`,a:"zoomin",kb:1,d:.35});
+    E({s:s+.1,e,cls:"rank",css:"left:50px;top:230px;background:#E8452C",html:String(i+1),a:"stamp"});
+    E({s:s+.2,e,cls:"h m "+(dark?"w":""),css:"top:1270px",html:it[1],a:"up"});
+    E({s:s+.45,e,css:"left:70px;top:1390px",html:`<span class="chip ${dark?'y':'bl'}" style="font:800 72px Sora">${it[2]}</span>`,a:"pop"});
+  });
+  bg(t,t+1.5,"#E8452C");
+  E({s:t,e:t+1.5,cls:"h c xl w",css:"top:640px",html:"Dis-moi<br>en com’ 👇",a:"pop"});
+  t+=1.5;
+  endCard(t,DUR,"Livrée chez toi<br><span class='y'>en 3 à 7 jours.</span>");
+},
+/* 8 — PACK SALON : 817 € → 759 € */
+pack(){DUR=14;
+  bg(0,3,"#F3EEE7");
+  E({s:0,e:3,cls:"h c",css:"top:300px",html:"Le salon <span class='hlb'>complet</span><br>en 1 commande",a:"cut",x:"up"});
+  E({s:0,e:3,cls:"card contain",css:"left:70px;top:620px;width:940px;height:800px",html:`<img src="${IMG('pack-salon-cosy-1')}">`,a:"cut",kb:1});
+  E({s:.9,e:3,cls:"stk r",css:"left:700px;top:1250px",html:"<b>−58 €</b><span>vs à la carte</span>",a:"stamp",bob:1});
+  const items=[["canape-lin-pouf-1","Canapé 3 places + pouf","489 €"],["table-basse-studio-1","Table basse relevable","159 €"],["tv-bali-1","Meuble TV Bali","169 €"]];
+  bg(3,9,"#101A2C");
+  items.forEach((it,i)=>{const s=3+i*1.5;const y=230+i*420;
+    E({s,e:9,cls:"card contain",css:`left:70px;top:${y}px;width:380px;height:380px`,html:`<img src="${IMG(it[0])}">`,a:"slideL"});
+    E({s:s+.15,e:9,cls:"t w",css:`left:490px;top:${y+90}px;width:520px;font-size:48px`,html:it[1],a:"up"});
+    E({s:s+.3,e:9,css:`left:490px;top:${y+220}px`,html:`<span class="chip" style="font:800 60px Sora">${it[2]}</span>`,a:"pop"});
+  });
+  E({s:7.5,e:9,cls:"h c w",css:"top:1530px",html:"= <span style='opacity:.8'>817 €</span>",a:"up"});
+  E({s:8.1,e:9,cls:"strike",css:"left:500px;top:1590px;width:330px",a:"strike"});
+  bg(9,11.9,"#183BCC");
+  E({s:9,e:11.9,cls:"h c w",css:"top:260px",html:"En pack :",a:"up"});
+  E({s:9.2,e:11.9,cls:"price",css:"left:90px;right:90px;top:480px",html:`<div class="n">Pack Salon Cosy</div><div class="p">759 € <small style="text-decoration:line-through;color:#5D6577">817 €</small></div><div class="x">ou <b>4 × 189,75 €</b> sans frais</div><div class="k"><span>🚚 Livraison offerte</span><span>🎨 Tout est assorti</span></div>`,a:"pop"});
+  E({s:9.8,e:11.9,cls:"t cap w",css:"top:1180px;opacity:.85;font-size:36px",html:"Prix barré : les 3 meubles achetés séparément sur Foyo.<br>TV et déco non incluses.",a:"up"});
+  endCard(11.9,14,"Il ne manque<br><span class='y'>plus que toi.</span>");
 }};
 function build(name){EL=[];V[name]();const st=document.getElementById("st");st.innerHTML="";
   EL.forEach((o,i)=>{const d=document.createElement("div");d.className="e "+(o.cls||"");d.style.cssText=o.css||"";d.innerHTML=o.html||"";d.style.zIndex=i+1;st.appendChild(d);o.el=d;o.base=d.style.transform||""});

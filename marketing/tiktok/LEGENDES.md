@@ -1,4 +1,4 @@
-# Foyo · 5 vidéos TikTok promo
+# Foyo · 8 vidéos TikTok promo
 
 Format 1080 × 1920, 13 à 15,5 s, **sans son** : ajoute un son tendance directement dans TikTok (plus de vues qu'une musique importée).
 Le texte reste dans la zone visible (ni sous les boutons à droite, ni sous la légende en bas).
@@ -54,6 +54,23 @@ Ta résolution 2027 commence dans ton salon 💪 Tapis de marche 149 €, vélo 
 #homegym #sportalamaison #resolution2027 #fitness #tapisdemarche #musculation #motivation #bonplan #pourtoi
 
 À publier entre le 26 décembre et mi-janvier (pic des « bonnes résolutions »).
+
+---
+
+## 6 · `foyo-tiktok-cafe.mp4` : Ton café de barista à la maison
+**Légende**
+Ton café de barista, sans sortir de chez toi ☕ Machine 5 en 1 (capsules Nespresso, Dolce Gusto ou café moulu, chaud ou glacé) 179 €, expresso 20 bars 169 €, moulin 119 €, mousseur à lait 59 €. Livraison offerte. Lien en bio
+#cafe #coffeetime #barista #latte #icedcoffee #coincafe #cuisine #bonplan #pourtoi
+
+## 7 · `foyo-tiktok-coiffeuse.mp4` : Coin glow up, 1, 2 ou 3 ?
+**Légende**
+1, 2 ou 3 ? Dis-moi en com' laquelle tu prends ✨ Coiffeuses avec miroir lumineux à 219 €, 249 € et 299 €. Livrées chez toi en 3 à 7 jours, ou 4 fois sans frais. Lien en bio
+#coiffeuse #glowup #makeup #vanity #deco #chambre #beautycorner #bonplan #pourtoi
+
+## 8 · `foyo-tiktok-pack.mp4` : Le salon complet, 759 € au lieu de 817 €
+**Légende**
+Le salon complet en 1 commande 🛋️ Canapé 3 places + pouf, table basse relevable et meuble TV, tout assorti : 759 € au lieu de 817 € à la carte, ou 4 × 189,75 € sans frais (sous réserve d'acceptation). Livraison offerte. TV et déco non incluses. Lien en bio
+#salon #deco #premierappart #emmenagement #decosalon #homedecor #bonplan #canape #pourtoi
 
 ---
 
