@@ -50,22 +50,22 @@
   },
   {
    "id": "cadeau-mousseur",
-   "name": "Mini fouet mousseur à lait électrique, à piles",
+   "name": "Mousseur à lait électrique rechargeable USB-C, 3 vitesses",
    "court": "Mousseur à lait",
    "tag": "Un cappuccino comme au café, dans votre cuisine, en 15 secondes.",
-   "desc": "Un petit fouet électrique qui monte le lait en mousse en 15 secondes. Pour les cappuccinos, les chocolats chauds et le matcha. Fouet en acier inoxydable, bouton unique, se rince sous le robinet. Fonctionne avec 2 piles AA (non fournies).",
+   "desc": "Un fouet électrique sans fil qui monte le lait en mousse en 15 secondes. Pour les cappuccinos, les chocolats chauds, le matcha, et même pour battre un œuf. Fouet en acier inoxydable, 3 vitesses, se recharge en USB-C : pas de piles à racheter.",
    "specs": [
     [
      "Fouet",
      "Acier inoxydable"
     ],
     [
-     "Utilisation",
-     "Lait, chocolat chaud, matcha"
+     "Vitesses",
+     "3"
     ],
     [
-     "Alimentation",
-     "2 piles AA (non fournies)"
+     "Recharge",
+     "USB-C, sans piles"
     ]
    ],
    "img": "cadeau-mousseur"
