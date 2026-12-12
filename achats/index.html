@@ -138,6 +138,7 @@ body{--s1:#257de0;--s2:#f47230}
   .tt{min-width:0;max-width:220px;white-space:normal}
   table.mo td.t1{font-weight:800;font-size:15px}table.mo td[data-l="Bénéfice"]{grid-column:1/-1;background:var(--paper);border-radius:8px;padding:6px 10px;margin-top:2px}
 }
+.acb{background:#FFF4F1;border:2px solid var(--red);border-radius:14px;padding:14px;margin:0 0 14px}.acb>b{color:var(--red);font-size:16px}.acl2{padding:8px 0;border-bottom:1px solid #F3D6CF;font-size:14px}.acb .btn{margin-top:10px;background:var(--red)}
 </style>
 </head>
 <body>
@@ -188,6 +189,8 @@ body{--s1:#257de0;--s2:#f47230}
   $("refresh").onclick = function () { charge().catch(function (e) { alert(e.message); }); };
 
   /* ---------- Calculs ---------- */
+  var dS = function (d) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : esc(d); };
+  var chercheAli = function (nom) { return "https://fr.aliexpress.com/w/wholesale-" + encodeURIComponent(String(nom).replace(/\s*\(offre de bienvenue\)/i, "").replace(/[,·]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80).replace(/ /g, "-")) + ".html"; };
   var parNom = {}; function index() { parNom = {}; CATALL.forEach(function (p) { parNom[p.nom] = p; }); }
   var ficheDe = function (nom) { var p = parNom[nom]; return p ? FI[p.id] : null; };
   /* Coût d'achat d'une commande : le montant réel saisi, sinon l'estimation par les prix d'achat des fiches */
@@ -229,19 +232,19 @@ body{--s1:#257de0;--s2:#f47230}
   }
   function carte(p, ac) {
     var f = FI[p.id], k = esc(p.id), img = p.img ? (p.img.indexOf("http") === 0 ? p.img : "/" + p.img) : (ac && ac.cmds[0].a.img) || "";
-    var ligneF = p.orphelin ? '<span class="m">Article retiré du catalogue : commandez-le à la main.</span>' : !f ? '<span class="m">Pas encore de fournisseur.</span>' :
+    var ligneF = p.orphelin ? '<a class="btn" href="' + chercheAli(p.nom) + '" target="_blank" rel="noopener">Chercher sur AliExpress ↗</a><span class="m">Article retiré du catalogue.</span>' : !f || !f.lien ? '<a class="btn" href="' + chercheAli(p.nom) + '" target="_blank" rel="noopener">Chercher sur AliExpress ↗</a>' + (f && f.achat != null ? '<span class="m">Achat <b>' + eur(f.achat) + "</b></span>" : '<span class="m">Pas encore de lien fournisseur.</span>') :
       (f.lien ? '<a class="btn" href="' + esc(f.lien) + '" target="_blank" rel="noopener">Commander' + (f.fournisseur ? " chez " + esc(f.fournisseur) : "") + " ↗</a>" : "<b>" + esc(f.fournisseur || "Fournisseur") + "</b> <span class=\"m\">(pas de lien)</span>") +
       (f.achat != null ? '<span class="m">Achat <b>' + eur(f.achat) + "</b> · marge <b>" + eur(p.prix - f.achat) + "</b> (" + Math.round((p.prix - f.achat) / p.prix * 100) + " %)</span>" : '<span class="m">Prix d’achat non renseigné</span>') +
       (f.notes ? '<span class="m" style="flex-basis:100%">📝 ' + esc(f.notes) + "</span>" : "");
     var cmds = ac ? '<div class="acl">' + ac.cmds.map(function (x) {
       var c = x.c, autres = c.articles.filter(function (a) { return a !== x.a; }).map(function (a) { return a.qte + " × " + a.nom; });
-      return '<div class="ao" data-n="' + esc(c.numero) + '"><div><b>' + esc(c.numero) + "</b> · " + esc(c.nom) + " · " + esc((c.adresse || []).slice(-1)[0] || "") + '<br><span class="m">Quantité <b>' + x.a.qte + "</b>" + (x.a.coloris ? " · coloris <b>" + esc(x.a.coloris) + "</b>" : "") + " · commandé le " + esc(c.date) + (c.dateSouhaitee ? " · souhaité : " + esc(c.dateSouhaitee) : "") + "</span>" +
+      return '<div class="ao" data-n="' + esc(c.numero) + '"><div><b>' + esc(c.numero) + "</b> · " + esc(c.nom) + " · " + esc((c.adresse || []).slice(-1)[0] || "") + '<br><span class="m">Quantité <b>' + x.a.qte + "</b>" + (x.a.coloris ? " · coloris <b>" + esc(x.a.coloris) + "</b>" : "") + " · commandé le " + esc(c.date) + (c.dateSouhaitee ? " · souhaité : " + dS(c.dateSouhaitee) : "") + "</span>" +
         (autres.length ? '<br><span class="m">Dans la même commande : ' + esc(autres.join(", ")) + "</span>" : "") + "</div>" +
         '<div class="bt"><button class="btn l" type="button" data-copie>Copier l’adresse</button><button class="btn g" type="button" data-fait>C’est commandé</button></div><div class="fait"></div></div>';
     }).join("") + "</div>" : "";
     return '<div class="fr' + (ac ? " chaud" : "") + '" data-id="' + k + '"><div class="h">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '<img alt="">') +
       '<span class="n">' + esc(p.nom) + '<br><span class="m">Vente ' + eur(p.prix) + "</span></span>" + (ac ? '<span class="tag t-rouge big">À COMMANDER × ' + ac.qte + "</span>" : "") + "</div>" +
-      '<div class="fo">' + ligneF + (p.orphelin ? "" : ' <button class="btn l" type="button" data-mod>' + (f ? "Modifier" : "Ajouter le fournisseur") + "</button>") + '</div><div class="ed" hidden></div>' + cmds + "</div>";
+      '<div class="fo">' + ligneF + (p.orphelin ? "" : ' <button class="btn l" type="button" data-mod>' + (f && f.lien ? "Modifier" : "Ajouter le lien et le prix") + "</button>") + '</div><div class="ed" hidden></div>' + cmds + "</div>";
   }
   function branche(r) {
     var id = r.dataset.id, mod = r.querySelector("[data-mod]");
@@ -318,7 +321,7 @@ body{--s1:#257de0;--s2:#f47230}
     var tuile = function (val, nom, e, cls) { return '<div class="' + (cls || "") + '"><b>' + val + "</b><span>" + nom + "</span>" + e + "</div>"; };
     var nAC = Object.keys(AC).length, sansPrix = S.C.filter(function (c) { return !cout(c).complet; }).length;
     var PER = [["mois", "Ce mois"], ["mois-1", "Mois dernier"], ["annee", "Cette année"], ["12m", "12 derniers mois"], ["tout", "Depuis le début"]];
-    $("vue").innerHTML = '<div class="filters sc" id="pb">' + PER.map(function (x) { return '<button data-p="' + x[0] + '" class="' + (pb === x[0] ? "on" : "") + '">' + x[1] + "</button>"; }).join("") + "</div>" +
+    $("vue").innerHTML = bandeau() + '<div class="filters sc" id="pb">'  + PER.map(function (x) { return '<button data-p="' + x[0] + '" class="' + (pb === x[0] ? "on" : "") + '">' + x[1] + "</button>"; }).join("") + "</div>" +
       '<div class="kp big">' + tuile(eur(S.ventes), "Chiffre d’affaires", evo(S.ventes, P && P.ventes)) + tuile(S.connues || !S.n ? eur(S.benef) : "?", "Bénéfice net" + (S.nInc && S.connues ? " (" + (S.n - S.nInc) + " cmd sur " + S.n + ")" : ""), S.connues ? evo(S.benef, P && P.benef) : '<em class="m">prix d’achat manquants</em>', S.benef < 0 ? "neg" : "pos") +
       tuile(S.connues ? Math.round(S.taux * 100) + " %" : "?", "Taux de marge nette", S.connues ? evo(S.taux, P && P.taux, true) : "") + tuile(S.n, "Commandes", evo(S.n, P && P.n)) + tuile(eur(S.panier), "Panier moyen", evo(S.panier, P && P.panier)) +
       tuile(nAC, "À commander", nAC ? '<em class="dn" style="cursor:pointer" id="goac">Voir →</em>' : '<em class="m">rien en attente</em>') + "</div>" +
@@ -334,6 +337,15 @@ body{--s1:#257de0;--s2:#f47230}
     var E = { confirmee: ["À commander", "t-rouge"], preparee: ["Préparée", "t-dispo"], expediee: ["Expédiée", "t-cmd"], livree: ["Livrée", "t-ok"] };
     $("last").innerHTML = CMD.slice(0, 6).map(function (c) { var e = E[c.etape] || [c.etape, "t-non"], k = cout(c);
       return '<div class="lc"><div><b>' + esc(c.numero) + "</b> · " + esc(c.nom) + '<br><span class="m">' + esc(c.date) + " · " + esc(c.articles.map(function (a) { return a.qte + " × " + a.nom; }).join(", ")) + '</span></div><div style="text-align:right"><b>' + eur(c.total) + '</b><br><span class="tag ' + e[1] + '">' + e[0] + "</span>" + (payee(c) && k.complet ? '<br><span class="m">bénéf. ' + (k.reel ? "" : "≈ ") + eur(c.total - k.v) + "</span>" : payee(c) ? '<br><span class="m">prix d’achat ?</span>' : "") + "</div></div>"; }).join("") || '<div class="empty">Aucune commande pour l’instant.</div>';
+  }
+
+  /* Bandeau rouge : les commandes payées qu'il faut encore passer chez le fournisseur */
+  function bandeau() {
+    var L = CMD.filter(function (c) { return c.etape === "confirmee"; });
+    if (!L.length) return "";
+    return '<div class="acb"><b>🛒 ' + L.length + " commande" + (L.length > 1 ? "s" : "") + " à passer chez le fournisseur</b>" + L.map(function (c) {
+      return '<div class="acl2"><span><b>' + esc(c.numero) + "</b> · " + esc(c.nom) + '<br><span class="m">' + esc(c.articles.map(function (a) { return a.qte + " × " + a.nom; }).join(", ")) + (c.dateSouhaitee ? " · souhaité le " + dS(c.dateSouhaitee) : "") + "</span></span></div>"; }).join("") +
+      '<button class="btn" type="button" onclick="document.querySelector(\'#tabs [data-t=commander]\').click()">Commander maintenant →</button></div>';
   }
 
   /* Objectifs du mois en cours : progression, projection, ce qu'il faut par jour */

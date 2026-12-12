@@ -66,6 +66,9 @@ a{color:var(--blue)}
 .t-rouge{background:#FDE8E4;color:var(--red)}
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:17px;margin-top:10px}
 .fo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:13px}.fo .btn{padding:7px 13px;font-size:13px;text-decoration:none}.fo .m{color:var(--muted)}
+.act.acmd{background:#FFF4F1;border:2px solid var(--red)}.act.acmd h3{color:var(--red)}.act.acmd .it{border-color:#F3D6CF}
+pre.adr{white-space:pre-wrap;font:inherit;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;margin:6px 0 0}
+.t-confirmee{background:#FDE8E4!important;color:var(--red)!important}
 </style>
 </head>
 <body>
@@ -94,7 +97,7 @@ a{color:var(--blue)}
 <script>
 (function () {
   var API = "https://foyo-paiement.muddy-fog-dddb.workers.dev", K = "foyo-gestion";
-  var E = ["confirmee", "preparee", "expediee", "livree"], N = ["Confirmée", "Préparée", "Expédiée", "Livrée"];
+  var E = ["confirmee", "preparee", "expediee", "livree"], N = ["Confirmée", "Préparée", "Expédiée", "Livrée"], NL = ["À commander", "Commandée", "Expédiée", "Livrée"]; /* NL : affichage ; N : noms des e-mails */
   var TR = {
     "Colissimo": "https://www.laposte.fr/outils/suivre-vos-envois?code={n}",
     "Chronopost": "https://www.chronopost.fr/tracking-no-cms/suivi-page?listeNumerosLT={n}",
@@ -125,14 +128,14 @@ a{color:var(--blue)}
   $("logout").onclick = deco; $("refresh").onclick = function () { charge().then(function () { if (courant) ouvre(courant); }); };
 
   function liste() {
-    var F = [["a-faire", "À traiter"], ["confirmee", "Confirmées"], ["preparee", "Préparées"], ["expediee", "Expédiées"], ["livree", "Livrées"], ["toutes", "Toutes"]];
+    var F = [["a-faire", "À traiter"], ["confirmee", "À commander"], ["preparee", "Commandées"], ["expediee", "Expédiées"], ["livree", "Livrées"], ["toutes", "Toutes"]];
     var n = function (f) { return all.filter(function (c) { return f === "toutes" || (f === "a-faire" ? c.etape !== "livree" : c.etape === f); }).length; };
     $("filters").innerHTML = F.map(function (f) { return '<button data-f="' + f[0] + '" class="' + (filtre === f[0] ? "on" : "") + '">' + f[1] + " (" + n(f[0]) + ")</button>"; }).join("");
     Array.prototype.forEach.call($("filters").children, function (b) { b.onclick = function () { filtre = b.dataset.f; liste(); }; });
     var L = all.filter(function (c) { return filtre === "toutes" || (filtre === "a-faire" ? c.etape !== "livree" : c.etape === filtre); });
     $("list").innerHTML = L.length ? L.map(function (c) {
       var i = E.indexOf(c.etape);
-      return '<button class="row' + (courant === c.numero ? " sel" : "") + '" data-n="' + esc(c.numero) + '"><div class="l1"><span>' + esc(c.numero) + '</span><span>' + eur(c.total || 0) + '</span></div><div class="l2"><span>' + esc(c.nom || "") + " · " + (c.cree ? jd(c.cree) : "") + '</span><span class="tag t-' + c.etape + '">' + N[i] + "</span></div></button>";
+      return '<button class="row' + (courant === c.numero ? " sel" : "") + '" data-n="' + esc(c.numero) + '"><div class="l1"><span>' + esc(c.numero) + '</span><span>' + eur(c.total || 0) + '</span></div><div class="l2"><span>' + esc(c.nom || "") + " · " + (c.cree ? jd(c.cree) : "") + '</span><span class="tag t-' + c.etape + '">' + NL[i] + "</span></div></button>";
     }).join("") : '<div class="empty">Aucune commande ici.</div>';
     Array.prototype.forEach.call($("list").querySelectorAll(".row"), function (b) { b.onclick = function () { ouvre(b.dataset.n); }; });
   }
@@ -147,26 +150,32 @@ a{color:var(--blue)}
     {
       var i = E.indexOf(c.etape), dates = {};
       (c.historique || []).forEach(function (h) { dates[h.etape] = h.date; });
-      var steps = '<div class="steps">' + N.map(function (t, k) { return '<div class="st' + (k <= i ? " on" : "") + '"><div class="d">' + (k <= i ? "✓" : k + 1) + "</div>" + t + (dates[E[k]] ? '<div style="font-weight:500;color:var(--muted)">' + jd(dates[E[k]]) + "</div>" : "") + "</div>"; }).join("") + "</div>";
+      var steps = '<div class="steps">' + NL.map(function (t, k) { return '<div class="st' + (k <= i ? " on" : "") + '"><div class="d">' + (k <= i ? "✓" : k + 1) + "</div>" + t + (dates[E[k]] ? '<div style="font-weight:500;color:var(--muted)">' + jd(dates[E[k]]) + "</div>" : "") + "</div>"; }).join("") + "</div>";
       var its = c.articles.map(function (a) { return '<div class="it">' + (a.img ? '<img src="' + esc(a.img) + '" alt="">' : "") + "<div><b>" + esc(a.nom) + "</b><br><span style=\"color:var(--muted);font-size:13px\">x" + a.qte + (a.coloris ? " · " + esc(a.coloris) : "") + " · " + eur(a.prix * a.qte) + '</span><div class="fo" data-nom="' + esc(a.nom) + '"></div></div></div>'; }).join("");
       var s = c.suivi || {};
       var act = "";
       if (i < 3) {
         var next = E[i + 1];
-        act = '<div class="act"><h3>Étape suivante : ' + N[i + 1] + "</h3>" +
-          (next === "preparee" ? '<p style="margin:0;color:var(--ink2)">À cliquer quand vous avez passé la commande chez le fournisseur.</p>' : "") +
+        act = (next === "preparee" ? '<div class="act acmd"><h3>🛒 À commander chez le fournisseur</h3>' +
+            c.articles.map(function (a) { return '<div class="it"><div><b>' + esc(a.nom) + '</b><br><span style="color:var(--muted);font-size:13px">Quantité <b>' + a.qte + "</b>" + (a.coloris ? " · coloris <b>" + esc(a.coloris) + "</b>" : "") + '</span><div class="fo" data-nom="' + esc(a.nom) + '"></div></div></div>'; }).join("") +
+            '<div class="k" style="margin-top:12px">Adresse de livraison à donner au fournisseur</div><pre class="adr">' + esc([c.nom].concat(c.adresse || []).concat(c.tel ? [c.tel] : []).join("\n")) + '</pre><p style="margin:8px 0 0"><button class="btn l" id="cp-adr" type="button">Copier l’adresse</button></p>' +
+            (c.dateSouhaitee ? '<p style="margin:10px 0 0">Livraison souhaitée par le client : <b>' + dS(c.dateSouhaitee) + "</b></p>" : "") +
+            '<p style="margin:12px 0 0;color:var(--ink2)">Une fois la commande passée et payée chez le fournisseur, cliquez sur « C’est commandé ».</p>'
+          : '<div class="act"><h3>Étape suivante : ' + N[i + 1] + "</h3>") +
           (next === "expediee" ? '<label for="tr">Transporteur</label><select id="tr">' + Object.keys(TR).map(function (t) { return "<option" + (s.transporteur === t ? " selected" : "") + ">" + t + "</option>"; }).join("") + '</select><label for="num">Numéro de suivi</label><input id="num" value="' + esc(s.numero || "") + '" placeholder="Ex. 6A12345678901"><label for="lien">Lien de suivi (rempli tout seul, modifiable)</label><input id="lien" value="' + esc(s.lien || "") + '" placeholder="https://…">' : "") +
           (next === "livree" ? '<p style="margin:0;color:var(--ink2)">À cliquer quand le transporteur indique « livré ».</p>' : "") +
           '<label class="chk"><input type="checkbox" id="mail" checked> Envoyer l’e-mail « ' + N[i + 1] + " » au client</label>" +
-          '<p style="margin:14px 0 0"><button class="btn g" id="valide">Marquer comme ' + N[i + 1].toLowerCase() + "</button></p><p class=\"msg\" id=\"amsg\"></p></div>";
+          '<p style="margin:14px 0 0"><button class="btn g" id="valide">' + (next === "preparee" ? "C’est commandé" : "Marquer comme " + N[i + 1].toLowerCase()) + "</button></p><p class=\"msg\" id=\"amsg\"></p></div>";
       }
-      $("detail").innerHTML = '<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h2>' + esc(c.numero) + '</h2><span class="tag t-' + c.etape + '">' + N[i] + "</span></div>" +
+      $("detail").innerHTML = '<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h2>' + esc(c.numero) + '</h2><span class="tag t-' + c.etape + '">' + NL[i] + "</span></div>" +
         '<div style="color:var(--muted);font-size:14px">' + esc(c.date) + " · " + eur(c.total) + " · " + (c.paiement === "klarna" ? "Klarna" : c.paiement === "scalapay" ? "Scalapay" : c.paiement === "carte" ? "Carte" : c.paiement === "virement" ? "Virement" : c.paiement === "especes" ? "Espèces" : c.paiement === "a-regler" ? "À régler" : "Payé") + (c.manuelle ? " · saisie à la main" : "") + "</div>" + steps + act +
-        '<div class="cols"><div><div class="k">Client et livraison</div>' + [c.nom].concat(c.adresse || []).map(esc).join("<br>") + "<br>" + esc(c.tel || "") + '<br><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a>" + (c.dateSouhaitee ? "<br>Date souhaitée : <b>" + esc(c.dateSouhaitee) + "</b>" : "") + "</div>" +
+        '<div class="cols"><div><div class="k">Client et livraison</div>' + [c.nom].concat(c.adresse || []).map(esc).join("<br>") + "<br>" + esc(c.tel || "") + '<br><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a>" + (c.dateSouhaitee ? "<br>Date souhaitée : <b>" + dS(c.dateSouhaitee) + "</b>" : "") + "</div>" +
         '<div><div class="k">Suivi</div>' + (s.numero ? esc(s.transporteur) + " · <b>" + esc(s.numero) + "</b>" + (s.lien ? '<br><a href="' + esc(s.lien) + '" target="_blank" rel="noopener">Suivre le colis</a>' : "") + "<br>" : "Pas encore expédié<br>") + '<a href="' + esc(c.suiviUrl) + '" target="_blank" rel="noopener">Page de suivi du client</a></div></div>' +
         '<div style="margin-top:16px"><div class="k">Articles</div>' + its + "</div>" +
         '<div class="act"><h3>E-mail du client</h3><p style="margin:0;color:var(--ink2)">Corrigez l’adresse si besoin, puis renvoyez l’e-mail « ' + N[i] + ' ».</p><label for="r-mail">Adresse e-mail</label><input id="r-mail" type="email" value="' + esc(c.email || "") + '"><p style="margin:12px 0 0"><button class="btn l" id="r-ok" type="button">Renvoyer l’e-mail « ' + N[i] + ' »</button></p><p class="msg" id="r-msg"></p></div>';
       remplitFo($("detail"), c);
+      if ($("cp-adr")) $("cp-adr").onclick = function () { var b = this, t = $("detail").querySelector("pre.adr").textContent;
+        (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = "Adresse copiée ✓"; }, function () { b.textContent = "Sélectionnez l’adresse ci-dessus"; }); };
       $("r-ok").onclick = function () {
         var bt = this, em = $("r-mail").value.trim(), m = $("r-msg");
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { m.className = "msg err"; m.textContent = "Adresse e-mail invalide."; return; }
@@ -266,13 +275,15 @@ a{color:var(--blue)}
   function chargeFo() {
     return Promise.all([cat ? cat : api("/admin/catalogue").then(function (j) { return (cat = j.produits); }), FI ? FI : api("/admin/fournisseurs").then(function (j) { return (FI = j.fiches); })]);
   }
+  var dS = function (d) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : esc(d); };
+  var chercheAli = function (nom) { return "https://fr.aliexpress.com/w/wholesale-" + encodeURIComponent(String(nom).replace(/\s*\(offre de bienvenue\)/i, "").replace(/[,·]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80).replace(/ /g, "-")) + ".html"; };
   var parNom = function (nom) { return (cat || []).filter(function (p) { return p.nom === nom; })[0]; };
   var marge = function (vente, achat) { return achat == null ? "" : " · marge " + eur(vente - achat); };
   /* Sous chaque article d'une commande : bouton « Commander chez … » et prix d'achat */
   function lienFo(a) {
     var p = parNom(a.nom), f = p && FI[p.id];
-    if (!p) return '<span class="m">Produit retiré du catalogue : pas de fiche fournisseur.</span>';
-    if (!f) return '<span class="m">Pas encore de fournisseur.</span> <button class="btn l" type="button" data-fiche="' + esc(p.id) + '">Ajouter le fournisseur</button>';
+    if (!p) return '<a class="btn" href="' + chercheAli(a.nom) + '" target="_blank" rel="noopener">Chercher sur AliExpress ↗</a><span class="m">Article retiré du catalogue.</span>';
+    if (!f || !f.lien) return '<a class="btn" href="' + chercheAli(a.nom) + '" target="_blank" rel="noopener">Chercher sur AliExpress ↗</a>' + (f && f.achat != null ? '<span class="m">Achat ' + eur(f.achat) + marge(a.prix, f.achat) + "</span>" : '<span class="m">Pas encore de lien fournisseur.</span>') + ' <button class="btn l" type="button" data-fiche="' + esc(p.id) + '">Ajouter le lien</button>';
     return (f.lien ? '<a class="btn" href="' + esc(f.lien) + '" target="_blank" rel="noopener">Commander' + (f.fournisseur ? " chez " + esc(f.fournisseur) : "") + " ↗</a>" : '<b>' + esc(f.fournisseur) + "</b> (pas de lien)") +
       (f.achat != null ? '<span class="m">Achat ' + eur(f.achat) + marge(a.prix, f.achat) + "</span>" : "") +
       (f.notes ? '<span class="m" style="flex-basis:100%">' + esc(f.notes) + "</span>" : "") +
