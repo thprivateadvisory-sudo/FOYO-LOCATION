@@ -12,6 +12,7 @@
             GET  /admin/commandes, GET /admin/commande?c=…, POST /admin/etape {numero, etape, transporteur, suivi, lien},
                  GET /admin/catalogue, POST /admin/manuelle {prenom, nom, email, tel, adresse, articles:[{id, qte, prix}], paiement, envoyer}
                  GET /admin/avis, POST /admin/avis {numero, action: publier | masquer | supprimer}
+                 GET /admin/fournisseurs, POST /admin/fournisseurs {id, fournisseur, lien, achat, notes}  ->  où acheter chaque produit (privé)
                  (en-tête Authorization: Bearer ADMIN_TOKEN, page /gestion/)  ->  met à jour l'étape et prévient le client
             GET  /avis?c=FY-…&t=…, POST /avis {c, t, note, commentaire}  ->  avis du client (lien de l'e-mail « Livrée », page /avis/)
             GET  /avis/publics                         ->  avis publiés depuis la gestion (affichés sur le site)
@@ -282,6 +283,25 @@ async function admin(req, env, url) {
   /* Produits vendables, pour le formulaire de commande manuelle */
   if (req.method === "GET" && url.pathname === "/admin/catalogue") {
     return json(req, { produits: Object.entries({ ...PRIX, ...HORS_VENTE }).map(([id, p]) => ({ id, nom: p.name, prix: p.amount, img: p.img || "", epuise: !!p.epuise })).sort((a, b) => a.nom.localeCompare(b.nom, "fr")) });
+  }
+  /* Fournisseurs : où acheter chaque produit (fournisseur, lien, prix d'achat, notes). Privé : jamais dans le dépôt public. */
+  if (req.method === "GET" && url.pathname === "/admin/fournisseurs") {
+    return json(req, { fiches: (await R.lire("fournisseurs")) || {} });
+  }
+  if (req.method === "POST" && url.pathname === "/admin/fournisseurs") {
+    const b = await req.json().catch(() => ({}));
+    const id = String(b.id || "");
+    if (!PRIX[id] && !HORS_VENTE[id]) return json(req, { error: "Produit inconnu." }, 400);
+    const t = (x, n) => String(x == null ? "" : x).trim().slice(0, n);
+    const lien = t(b.lien, 1000);
+    if (lien && !/^https?:\/\//.test(lien)) return json(req, { error: "Le lien doit commencer par https://" }, 400);
+    const achat = b.achat === "" || b.achat == null ? null : Math.round(Number(b.achat));
+    if (achat !== null && !(achat >= 0 && achat <= 10000000)) return json(req, { error: "Prix d’achat invalide." }, 400);
+    const F = (await R.lire("fournisseurs")) || {};
+    const fiche = { fournisseur: t(b.fournisseur, 80), lien, achat, notes: t(b.notes, 1000), maj: new Date().toISOString() };
+    if (!fiche.fournisseur && !fiche.lien && fiche.achat === null && !fiche.notes) delete F[id]; else F[id] = fiche;
+    await R.ecrire("fournisseurs", F);
+    return json(req, { ok: true, fiches: F });
   }
   /* Commande saisie à la main (vente par téléphone, en direct…) : même e-mail de confirmation et même suivi qu'une commande du site */
   if (req.method === "POST" && url.pathname === "/admin/manuelle") {
