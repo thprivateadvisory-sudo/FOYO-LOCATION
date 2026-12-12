@@ -133,7 +133,7 @@
    ouvert ou fermé ; ensuite, plus rien pendant 7 jours. Il se cache sous le pop-up d'offre et pendant un paiement,
    et se place au-dessus du rappel « 15 € » et de la barre « Je le veux ». Pour l'arrêter : CADEAU = false. */
 (function () {
-  var CADEAU = true, K = "fy-cadeau", KV = "fy-cadeau-vu", p = location.pathname;
+  var CADEAU = false, K = "fy-cadeau", KV = "fy-cadeau-vu", p = location.pathname;
   if (!CADEAU || /^\/(gestion|vendre\/admin|compte|suivi)\//.test(p)) return;
   try { if (Date.now() - (+localStorage.getItem(K) || 0) < 7 * 864e5 || sessionStorage.getItem(K)) return; } catch (e) { return; }
   var css = document.createElement("style");
