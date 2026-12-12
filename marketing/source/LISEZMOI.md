@@ -16,3 +16,14 @@ ffmpeg -framerate 30 -i f_outro2/%04d.png -c:v libx264 -pix_fmt yuv420p -crf 17 
 `l0`–`l3.png` (lettres foncées), `lw0`–`lw3.png` (lettres blanches) et `roof.png` (toit bleu) sont les calques du logo.
 
 Les produits de l'outro sont les fichiers `p_*.jpg` (photos officielles des marques). La liste se modifie dans `build`, partie `outro2`.
+
+# Vidéos TikTok promo (produits)
+
+Les 5 vidéos de `../tiktok/` (friteuse, chambre, top5, canape, sport) viennent de `tiktok.html`. Légendes et hashtags : `../tiktok/LEGENDES.md`.
+Pour changer un texte ou un prix, éditez l'objet `V` de `tiktok.html`, puis depuis ce dossier :
+
+```
+node render-tiktok.js canape          # une vidéo
+node render-tiktok.js all             # les 5
+node render-tiktok.js canape --still 0 5 10   # captures de contrôle
+```

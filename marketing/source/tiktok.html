@@ -1,0 +1,172 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Sora;src:url(../../fonts/sora.woff2) format("woff2");font-weight:100 800}
+@font-face{font-family:Jak;src:url(../../fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Jak,"Noto Color Emoji",sans-serif;color:#101A2C}
+.e{position:absolute;opacity:0;will-change:transform}
+.bg{inset:0}
+.card{border-radius:48px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 50%}
+.card.contain img{object-fit:contain}
+.full img{width:100%;height:100%;object-fit:cover;display:block}
+.h{left:70px;right:140px;font:800 96px/1.02 Sora,"Noto Color Emoji";letter-spacing:-3.5px}
+.h.c{left:70px;right:70px;text-align:center}
+.h.xl{font-size:128px;letter-spacing:-5px}
+.h.m{font-size:74px;letter-spacing:-2.5px}
+.w{color:#fff}.y{color:#FFC93C}.r{color:#E8452C}.b{color:#183BCC}.lb{color:#8FA4FF}
+.hl{background:#FFC93C;color:#101A2C;padding:0 18px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hlb{background:#183BCC;color:#fff;padding:0 18px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.t{font:700 46px/1.25 Jak,"Noto Color Emoji";letter-spacing:-.5px}
+.chip{display:inline-flex;align-items:center;gap:14px;background:#fff;color:#101A2C;font:800 44px Jak,"Noto Color Emoji";padding:20px 32px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.25);white-space:nowrap}
+.chip.d{background:#101A2C;color:#fff}.chip.y{background:#FFC93C;color:#101A2C}.chip.bl{background:#183BCC;color:#fff}
+.stk{width:330px;height:330px;border-radius:50%;background:#FFC93C;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);color:#101A2C}
+.stk b{font:800 96px/1 Sora;letter-spacing:-3px}.stk span{font:800 34px/1.1 Jak;text-transform:uppercase;letter-spacing:1px}
+.stk.r{background:#E8452C;color:#fff}
+.price{background:#fff;border-radius:40px;padding:38px 46px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.price .n{font:800 70px/1.05 Sora;letter-spacing:-2px}
+.price .p{font:800 150px/1 Sora;letter-spacing:-6px;color:#E8452C;margin-top:6px}
+.price .p small{font-size:56px;letter-spacing:-1px;color:#101A2C}
+.price .x{font:700 42px/1.3 Jak;margin-top:12px;color:#3C475C}
+.price .x b{color:#101A2C}
+.price .k{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+.price .k span{background:#EEF1F8;border-radius:999px;padding:12px 22px;font:800 32px Jak,"Noto Color Emoji";white-space:nowrap}
+.tag{font:800 150px/1 Sora;letter-spacing:-6px;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.45)}
+.strike{height:16px;background:#E8452C;border-radius:8px;transform-origin:0 50%}
+.rank{width:150px;height:150px;border-radius:50%;background:#183BCC;color:#fff;font:800 92px/150px Sora;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.logo{background:#fff;border-radius:40px;padding:34px 56px}
+.logo img{height:150px;display:block}
+.bio{font:800 64px Sora,"Noto Color Emoji";letter-spacing:-2px;color:#FFC93C;text-align:center;left:0;right:0}
+.url{font:800 58px Sora;letter-spacing:-1.5px;color:#fff;text-align:center;left:0;right:0}
+.cap{left:0;right:0;text-align:center}
+</style></head><body><div id="st"></div>
+<script>
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3),eInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eBack=x=>{const c1=2.2,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const IMG=n=>`../../img/meubles/${n}.webp`;
+const LOGO="../../img/logo-foyo.png";
+let EL=[],DUR=0;
+/* element: {html, s:start, e:end, css, a:enter anim, x:exit anim, d:enter duration, kb:ken burns, pulse, bob, z} */
+function E(o){EL.push(o)}
+function bg(s,e,color){E({s,e,cls:"bg",css:`background:${color}`,a:"cut",x:"cut"})}
+function endCard(s,e,line1){
+  bg(s,e,"#101A2C");
+  E({s:s,e,css:"left:0;right:0;top:420px;display:flex;justify-content:center",html:`<div class="logo"><img src="${LOGO}"></div>`,a:"pop"});
+  E({s:s+.25,e,cls:"h c m w",css:"top:760px",html:line1,a:"up"});
+  E({s:s+.45,e,css:"left:0;right:0;top:1010px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;padding:0 60px",html:`<span class="chip y">🚚 Livraison offerte</span><span class="chip">💳 4× sans frais</span><span class="chip">↩️ 14 jours pour changer d’avis</span>`,a:"pop"});
+  E({s:s+.75,e,cls:"url",css:"top:1340px",html:"chezfoyo.fr",a:"up"});
+  E({s:s+.9,e,cls:"bio",css:"top:1440px",html:"Lien en bio 👇",a:"pop",pulse:1});
+}
+const V={
+/* 1 — FRITEUSE : 1 achetée = 1 offerte */
+friteuse(){DUR=13;
+  bg(0,4.2,"#FFC93C");
+  E({s:0,e:4.2,cls:"h c xl",css:"top:230px",html:"2 friteuses<br>pour <span class='hlb'>109 €</span>",a:"cut",x:"up"});
+  E({s:0,e:4.2,cls:"card contain",css:"left:90px;top:760px;width:900px;height:900px",html:`<img src="${IMG('friteuse-8l-duo-1')}">`,a:"cut",kb:1});
+  E({s:.9,e:4.2,cls:"stk r",css:"left:690px;top:640px",html:"<span>1 achetée</span><b>=1</b><span>offerte</span>",a:"stamp",bob:1});
+  bg(4.2,8.6,"#101A2C");
+  E({s:4.2,e:8.6,cls:"card",css:"left:70px;top:230px;width:940px;height:940px",html:`<img src="${IMG('friteuse-8l-duo-2')}">`,a:"slideL",kb:1});
+  E({s:4.5,e:8.6,css:"left:70px;top:1210px",html:`<span class="chip y">8 litres</span>`,a:"pop"});
+  E({s:4.7,e:8.6,css:"left:340px;top:1210px",html:`<span class="chip">12 programmes</span>`,a:"pop"});
+  E({s:4.9,e:8.6,css:"left:70px;top:1325px",html:`<span class="chip">👀 fenêtre de cuisson</span>`,a:"pop"});
+  E({s:6.1,e:8.6,cls:"h m w",css:"top:1450px",html:"Une pour toi 🍗<br><span class='y'>une sous le sapin 🎄</span>",a:"up"});
+  bg(8.6,10.9,"#183BCC");
+  E({s:8.6,e:10.9,cls:"h c w",css:"top:250px",html:"Les <span class='y'>deux</span>,<br>livrées chez toi :",a:"up"});
+  E({s:8.8,e:10.9,cls:"price",css:"left:90px;right:90px;top:620px",html:`<div class="n">Friteuses sans huile ×2</div><div class="p">109 €</div><div class="x">ou <b>4 × 27,25 €</b> sans frais</div><div class="k"><span>🚚 Livraison offerte</span><span>📦 3 à 7 jours</span></div>`,a:"pop"});
+  E({s:9.4,e:10.9,cls:"t cap w",css:"top:1320px;opacity:.85",html:"Offre limitée au stock disponible",a:"up"});
+  endCard(10.9,13,"Le cadeau de Noël<br><span class='y'>est réglé.</span>");
+},
+/* 2 — CHAMBRE LED */
+chambre(){DUR=13.5;
+  bg(0,13.5,"#0B0F1E");
+  E({s:0,e:3.6,cls:"full",css:"inset:0",html:`<img src="${IMG('lit-led-140-2')}" style="object-position:40% 50%">`,a:"cut",kb:2});
+  E({s:0,e:3.6,cls:"bg",css:"background:linear-gradient(180deg,rgba(11,15,30,.95) 0%,rgba(11,15,30,.6) 22%,rgba(11,15,30,0) 40%,rgba(11,15,30,0) 62%,rgba(11,15,30,.85) 100%)",a:"cut"});
+  E({s:0,e:3.6,cls:"h w",css:"top:230px",html:"POV : ta chambre<br>passe en <span class='hl'>mode LED</span> 🌈",a:"cut",x:"up"});
+  E({s:1.2,e:3.6,cls:"h m w",css:"top:1330px",html:"…pour <span class='y'>299 €</span>",a:"up"});
+  E({s:3.6,e:8.4,cls:"card",css:"left:70px;top:230px;width:940px;height:940px",html:`<img src="${IMG('lit-led-140-1')}">`,a:"slideL",kb:1});
+  E({s:3.9,e:8.4,cls:"h m w",css:"top:1220px",html:"Tout est <span class='y'>dedans</span> :",a:"up"});
+  E({s:4.4,e:8.4,css:"left:70px;top:1340px",html:`<span class="chip y">📦 Coffre géant</span>`,a:"pop"});
+  E({s:4.8,e:8.4,css:"left:470px;top:1340px",html:`<span class="chip">🌈 LED + télécommande</span>`,a:"pop"});
+  E({s:5.2,e:8.4,css:"left:70px;top:1455px",html:`<span class="chip">🔌 Ports USB et USB-C</span>`,a:"pop"});
+  E({s:8.4,e:11.3,cls:"card contain",css:"left:70px;top:230px;width:940px;height:780px",html:`<img src="${IMG('chevets-suspendus-1')}">`,a:"zoomin",kb:1});
+  E({s:8.6,e:11.3,cls:"h m w",css:"top:1060px",html:"+ les 2 chevets<br>suspendus <span class='y'>lumineux</span>",a:"up"});
+  E({s:9.1,e:11.3,cls:"price",css:"left:70px;right:70px;top:1290px;padding:30px 40px",html:`<div class="n" style="font-size:48px">Lit coffre LED 140 × 190</div><div class="p" style="font-size:110px">299 € <small>+ chevets 109 €</small></div>`,a:"pop"});
+  endCard(11.3,13.5,"Ta chambre,<br><span class='y'>livrée en 3 à 7 jours.</span>");
+},
+/* 3 — TOP 5 À MOINS DE 100 € */
+top5(){DUR=15.5;
+  const items=[["etagere-5-niveaux-1","Étagère métal 5 niveaux","79 €","porte 650 kg"],["plante-olivier-1","Olivier artificiel 1,83 m","89 €","zéro arrosage"],["pouf-nuage-1","Pouf coffre bouclette","89 €","rangement caché"],["commode-plume-1","Commode 5 tiroirs","99 €","100 cm de rangement"],["miroir-clarte-1","Miroir sur pied 155 cm","99 €","effet waouh garanti"]];
+  bg(0,2.4,"#FFC93C");
+  E({s:0,e:2.4,cls:"h c xl",css:"top:520px",html:"5 trucs<br>à moins de<br><span class='hlb'>100 €</span>",a:"cut",x:"up"});
+  E({s:.6,e:2.4,cls:"h c m",css:"top:1180px",html:"qui changent<br>un appart 🏠",a:"up"});
+  let t=2.4;
+  items.forEach((it,i)=>{const s=t,e=t+2.1;t=e;
+    bg(s,e,i%2?"#183BCC":"#F3EEE7");const dark=i%2;
+    E({s,e,cls:"card contain",css:"left:90px;top:330px;width:900px;height:900px",html:`<img src="${IMG(it[0])}">`,a:"zoomin",kb:1,d:.35});
+    E({s:s+.1,e,cls:"rank",css:"left:50px;top:230px",html:String(5-i),a:"stamp"});
+    E({s:s+.2,e,cls:"h m "+(dark?"w":""),css:"top:1270px",html:it[1],a:"up"});
+    E({s:s+.45,e,css:"left:70px;top:1380px;display:flex;gap:16px;align-items:center",html:`<span class="chip ${dark?'y':'bl'}" style="font:800 64px Sora">${it[2]}</span><span class="t ${dark?'w':''}">${it[3]}</span>`,a:"pop"});
+  });
+  endCard(t,DUR,"Et ils arrivent<br><span class='y'>chez toi, livrés.</span>");
+},
+/* 4 — CANAPÉ : 3 mois vs 3 à 7 jours */
+canape(){DUR=13.5;
+  bg(0,3.4,"#F3EEE7");
+  E({s:0,e:3.4,cls:"h",css:"top:380px",html:"Ton nouveau canapé<br>arrive dans…",a:"cut",x:"up"});
+  E({s:.5,e:3.4,cls:"tag",css:"left:70px;top:700px;color:#101A2C;text-shadow:none;font-size:132px",html:"12 semaines",a:"pop"});
+  E({s:1.3,e:3.4,cls:"strike",css:"left:55px;top:772px;width:900px",a:"strike"});
+  E({s:1.7,e:3.4,cls:"tag",css:"left:70px;top:920px;color:#183BCC;text-shadow:none;font-size:132px",html:"3 à 7 jours",a:"stamp"});
+  E({s:2.2,e:3.4,cls:"h m",css:"top:1110px",html:"chez <span class='hlb'>Foyo</span> ✌️",a:"up"});
+  E({s:3.4,e:7.6,cls:"full",css:"inset:0",html:`<img src="${IMG('canape-lin-pouf-2')}">`,a:"cut",kb:2});
+  E({s:3.4,e:7.6,cls:"bg",css:"background:linear-gradient(180deg,rgba(16,26,44,.75) 0%,rgba(16,26,44,0) 30%,rgba(16,26,44,0) 60%,rgba(16,26,44,.85) 100%)",a:"cut"});
+  E({s:3.5,e:7.6,cls:"h w",css:"top:230px",html:"Canapé 3 places<br>+ pouf coffre",a:"up"});
+  E({s:4.4,e:7.6,cls:"h m w",css:"top:1300px",html:"Le pouf se cale à gauche<br>ou à droite = <span class='y'>méridienne</span>",a:"up"});
+  bg(7.6,11.4,"#183BCC");
+  E({s:7.6,e:11.4,cls:"card contain",css:"left:90px;top:230px;width:900px;height:640px",html:`<img src="${IMG('canape-lin-pouf-1')}">`,a:"zoomin",kb:1});
+  E({s:7.9,e:11.4,cls:"price",css:"left:90px;right:90px;top:930px",html:`<div class="n">Canapé Lin + pouf</div><div class="p">489 €</div><div class="x">ou <b>4 × 122,25 €</b> sans frais</div><div class="k"><span>🚚 Livraison offerte</span><span>💳 Klarna · Scalapay</span></div>`,a:"pop"});
+  endCard(11.4,13.5,"Le canapé, c’est maintenant.<br><span class='y'>Pas dans 3 mois.</span>");
+},
+/* 5 — SALLE DE SPORT À LA MAISON */
+sport(){DUR=14.5;
+  const items=[["tapis-marche-9-1","Tapis de marche","149 €"],["velo-spinning-1","Vélo de spinning","149 €"],["banc-musculation-1","Banc de muscu 6 en 1","129 €"],["halteres-30kg-1","Haltères 30 kg","99 €"]];
+  bg(0,2.8,"#101A2C");
+  E({s:0,e:2.8,cls:"h c xl w",css:"top:520px",html:"Résolution<br><span class='y'>2027</span> 💪",a:"cut",x:"up"});
+  E({s:.7,e:2.8,cls:"h c m w",css:"top:1020px",html:"La salle de sport<br>vient <span class='hl'>chez toi</span>",a:"up"});
+  let t=2.8;
+  items.forEach((it,i)=>{const s=t,e=t+2.2;t=e;
+    bg(s,e,i%2?"#183BCC":"#101A2C");
+    E({s,e,cls:"card contain",css:"left:70px;top:300px;width:940px;height:940px",html:`<img src="${IMG(it[0])}">`,a:i%2?"slideL":"zoomin",kb:1,d:.35});
+    E({s:s+.15,e,cls:"h m w",css:"top:1290px",html:it[1],a:"up"});
+    E({s:s+.35,e,css:"left:70px;top:1400px",html:`<span class="chip y" style="font:800 72px Sora">${it[2]}</span>`,a:"stamp"});
+  });
+  bg(t,t+2.2,"#FFC93C");
+  E({s:t,e:t+2.2,cls:"h c",css:"top:560px",html:"Payé <span class='hlb'>une fois</span>.<br>Pas chaque mois.",a:"up"});
+  E({s:t+.4,e:t+2.2,cls:"h c m",css:"top:960px",html:"Et dispo même<br>quand il pleut ☔",a:"up"});
+  t+=2.2;
+  endCard(t,DUR,"Ta séance commence<br><span class='y'>dans 3 à 7 jours.</span>");
+}};
+function build(name){EL=[];V[name]();const st=document.getElementById("st");st.innerHTML="";
+  EL.forEach((o,i)=>{const d=document.createElement("div");d.className="e "+(o.cls||"");d.style.cssText=o.css||"";d.innerHTML=o.html||"";d.style.zIndex=i+1;st.appendChild(d);o.el=d;o.base=d.style.transform||""});
+  return Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))).then(()=>document.fonts.ready).then(()=>DUR);
+}
+function render(t){
+  EL.forEach(o=>{const el=o.el;if(t<o.s||t>=o.e){el.style.opacity=0;return}
+    const d=o.d||.4,p=prog(t,o.s,o.s+d),xo=o.x&&o.x!=="cut"?prog(t,o.e-.25,o.e):0;
+    let tx=0,ty=0,sc=1,rot=0,op=1;
+    switch(o.a){case"up":ty=(1-eOut(p))*70;op=clamp(p*2.5);break;
+      case"pop":sc=.5+.5*eBack(p);op=clamp(p*3);break;
+      case"stamp":sc=1+1.2*(1-eOut(p));rot=-8*(1-eOut(p))-4;op=clamp(p*3);break;
+      case"zoomin":sc=.82+.18*eBack(p);op=clamp(p*3);break;
+      case"slideL":tx=(1-eOut(p))*1100;break;
+      case"strike":el.style.transform=`scaleX(${eOut(p)}) rotate(-3deg)`;el.style.opacity=1;return;}
+    if(o.x==="up"){ty-=eInOut(xo)*120;op*=1-xo}
+    if(o.bob&&p>=1)rot+=Math.sin((t-o.s)*Math.PI*2/1.1)*4;
+    if(o.pulse&&p>=1)sc*=1+.05*Math.sin((t-o.s)*Math.PI*2/.8);
+    el.style.opacity=op;el.style.transform=`translate(${tx}px,${ty}px) rotate(${rot}deg) scale(${sc})`;
+    if(o.kb){const im=el.querySelector("img");const k=prog(t,o.s,o.e);im.style.transform=`scale(${1+(o.kb===2?.14:.08)*k}) translateY(${o.kb===2?-1.5*k:0}%)`}
+  });
+}
+</script></body></html>
