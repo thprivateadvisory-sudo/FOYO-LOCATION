@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Sora;src:url(/fonts/sora.woff2) format("woff2");font-weight:100 800}
+@font-face{font-family:Jak;src:url(/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;overflow:hidden;font-family:Jak,sans-serif;color:#101A2C;background:#FBF3E8}
+.ad{position:relative;width:1080px;height:1350px;display:flex;flex-direction:column}
+.ph{position:relative;height:800px;overflow:hidden;background:#F3EEE7}
+.ph img.main{width:100%;height:100%;object-fit:cover}
+.logo{position:absolute;top:36px;left:40px;background:#fff;border-radius:18px;padding:14px 22px;box-shadow:0 6px 20px rgba(16,26,44,.12)}
+.logo img{height:46px;display:block}
+.tag{position:absolute;top:44px;right:40px;background:#101A2C;color:#fff;font-weight:800;font-size:24px;padding:12px 22px;border-radius:999px;letter-spacing:.02em}
+.sticker{position:absolute;right:46px;bottom:46px;width:230px;height:230px;border-radius:50%;background:#FFC93C;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);box-shadow:0 14px 34px rgba(16,26,44,.22);text-align:center;z-index:3}
+.sticker b{font-family:Sora;font-size:64px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.sticker span{font-weight:800;font-size:22px;text-transform:uppercase;margin-top:6px;letter-spacing:.04em}
+.sticker s{font-size:24px;font-weight:700;opacity:.65}
+.tx{flex:1;padding:44px 60px 0;display:flex;flex-direction:column}
+.kick{font-weight:800;font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:#C2341B;margin-bottom:16px}
+h1{font-family:Sora;font-weight:800;font-size:66px;line-height:1.02;letter-spacing:-.035em;max-width:760px}
+h1 em{font-style:normal;color:#C2341B}
+.sub{font-size:29px;line-height:1.35;margin-top:20px;color:#3C475C;max-width:860px}
+.sub b{color:#101A2C}
+.pay{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:28px;font-weight:700}
+.pay img.k{height:44px}.pay .chip{height:44px;padding:0 14px;background:#fff;border:2px solid #DFE2E9;border-radius:10px;display:flex;align-items:center}.pay .chip img{height:20px}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:26px 60px;background:#101A2C;color:#fff;font-size:24px;font-weight:700}
+.foot span{display:flex;align-items:center;gap:10px}.foot i{font-style:normal;color:#FFC93C}
+.fine{font-size:19px;color:#5D6577;margin-top:14px}
+.dark{background:#101A2C;color:#fff}.dark .sub{color:#C9CFDB}.dark .sub b{color:#fff}.dark .kick{color:#FFC93C}.dark h1 em{color:#FFC93C}.dark .fine{color:#9AA3B5}.dark .foot{background:#183BCC}
+.offer{position:absolute;left:40px;bottom:40px;background:#FFC93C;border-radius:26px;padding:26px 32px;box-shadow:0 14px 34px rgba(16,26,44,.25)}
+.offer .o1{font-weight:800;font-size:22px;letter-spacing:.08em;text-transform:uppercase}
+.offer .o2{font-family:Sora;font-weight:800;font-size:82px;line-height:1;letter-spacing:-.03em;margin-top:4px}
+.offer .o3{font-weight:700;font-size:24px;margin-top:4px}
+.price{display:flex;align-items:baseline;gap:18px;margin-top:22px}
+.price b{font-family:Sora;font-weight:800;font-size:64px;letter-spacing:-.03em;color:#C2341B}
+.price s{font-size:32px;color:#5D6577;font-weight:600}
+.dark .price b{color:#FFC93C}.dark .price s{color:#9AA3B5}
+.save{background:#C2341B;color:#fff;font-weight:800;font-size:26px;padding:8px 16px;border-radius:999px;align-self:center}
+</style></head><body><div class="ad" id="ad"></div>
+<script>
+var F=`<div class="foot"><span><i>✓</i> Livraison offerte</span><span><i>✓</i> Paiement en 3 ou 4 fois</span><span><i>✓</i> 14 jours pour changer d’avis</span></div>`;
+var L=`<div class="logo"><img src="/img/logo-foyo-h.webp"></div>`;
+var V={
+6:`<div class="ph"><img class="main" src="/img/meubles/lit-galaxie-3.webp">${L}<div class="tag">💡 LED + prises intégrées</div><div class="sticker"><b>409&nbsp;€</b><span>livré</span></div></div>
+<div class="tx"><p class="kick">Lit coffre Galaxie 140 × 190</p><h1>Le lit qui range <em>tout ce qui traîne.</em></h1>
+<p class="sub">Coffre hydraulique géant, éclairage LED et prises dans la tête de lit. Sommier à lattes inclus. <b>Livraison offerte.</b></p>
+<p class="fine">Ou 4 × 102,25&nbsp;€ sans frais avec Klarna ou Scalapay, sous réserve d’acceptation. Matelas non inclus.</p></div>${F}`,
+7:`<div class="ph"><img class="main" src="/img/meubles/fauteuil-hygge-3.webp">${L}<div class="tag">❄️ Spécial soirées d’hiver</div><div class="sticker"><b>309&nbsp;€</b><span>livré</span></div></div>
+<div class="tx"><p class="kick">Fauteuil à bascule Hygge</p><h1>La meilleure place du salon. <em>Négociez-la maintenant.</em></h1>
+<p class="sub">Lin rembourré, repose-pieds rétractable, coussin lombaire et poches pour la télécommande. <b>Livraison offerte.</b></p>
+<div class="pay">ou 4 × 77,25&nbsp;€ sans frais avec <img class="k" src="/img/paiement/klarna.svg"> ou <span class="chip"><img src="/img/paiement/scalapay.png"></span></div></div>${F}`,
+8:`<div class="ph"><img class="main" src="/img/meubles/bureau-assis-debout-2.webp">${L}<div class="tag">⚡ Électrique · 73 à 118 cm</div><div class="sticker"><b>189&nbsp;€</b><span>livré</span></div></div>
+<div class="tx"><p class="kick">Bonne résolution 2027</p><h1>Votre dos vous dira merci. <em>Debout, assis, au choix.</em></h1>
+<p class="sub">Bureau assis-debout à moteur, mémoires de position et chargeur USB. Plateau 120 × 60 cm. <b>Livraison offerte.</b></p>
+<div class="price"><b>189&nbsp;€</b><span style="font-size:32px;font-weight:700">ou 4 × 47,25&nbsp;€ sans frais</span></div></div>${F}`,
+9:`<div class="ph"><img class="main" src="/img/meubles/ensemble-nordique-2.webp">${L}<div class="tag">Table + 4 chaises</div><div class="sticker" style="background:#C2341B;color:#fff"><b>269&nbsp;€</b><span>les 5 pièces</span></div></div>
+<div class="tx"><p class="kick">Ensemble Nordique</p><h1>Tout le monde à table. <em>Dès le premier soir.</em></h1>
+<p class="sub">Table en bois naturel 108 × 60 cm et 4 chaises à dossier croisé, structure métal blanc. <b>Livraison offerte.</b></p>
+<div class="price"><b>269&nbsp;€</b><span style="font-size:32px;font-weight:700">ou 4 × 67,25&nbsp;€ sans frais</span></div></div>${F}`};
+var n=new URLSearchParams(location.search).get("v");document.getElementById("ad").innerHTML=V[n];
+</script></body></html>
