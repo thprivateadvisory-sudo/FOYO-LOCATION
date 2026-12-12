@@ -1134,6 +1134,8 @@ const sumM=(ids,d)=>ids.reduce((s,id)=>s+monthly(BY[id].price,d),0);
 /* ---------- État ---------- */
 const S={date:null,type:"appartement",size:2,people:2,budget:130,prio:[],dur:24,pack:[],locked:false,fmt:"petit",tab:0,cart:[],cmp:[],col:{}};
 /* Meubles ajoutés au panier depuis /meubles/ : nom, prix et photo gardés dans foyo_panier_info (voir /panier.js) */
+/* Produit de l’offre de bienvenue à 0,50 € (page /offre-bienvenue/) : un seul, première commande, compte obligatoire (vérifié au paiement) */
+const isCadeau=id=>String(id).startsWith("cadeau-");
 let MINFO={};try{MINFO=JSON.parse(localStorage.getItem("foyo_panier_info")||"{}")||{}}catch(e){}
 const addMeuble=(id,m)=>{if(!id||!m||!(+m.price)||BY[id]&&BY[id].cat!=="meuble")return;MINFO[id]={name:String(m.name||id),price:+m.price,img:String(m.img||"")};BY[id]={id,cat:"meuble",brand:"",name:MINFO[id].name,price:MINFO[id].price,img:MINFO[id].img,spec:"Meuble livré en 3 à 7 jours ouvrés",dim:""}};
 Object.entries(MINFO).forEach(([id,m])=>addMeuble(id,m));
@@ -1346,7 +1348,7 @@ async function renderPaiement(ids){
   try{
     const stripeJs=loadStripe();
     await new Promise(r=>{let n=0;const t=()=>(window.FOYO_IDENTIFIER||n++>60)?r():setTimeout(t,50);t()});
-    if(window.FOYO_IDENTIFIER){await window.FOYO_IDENTIFIER({el:$("ckout"),total:sumP(ids),barre:document.querySelector(".pay-grid")});if(!location.hash.startsWith("#paiement"))return}
+    if(window.FOYO_IDENTIFIER){await window.FOYO_IDENTIFIER({el:$("ckout"),total:sumP(ids),barre:document.querySelector(".pay-grid"),cadeau:ids.some(isCadeau)});if(!location.hash.startsWith("#paiement"))return}
     const Stripe=await stripeJs;const stripe=Stripe(CONFIG.STRIPE_PK);
     if(CK){try{CK.destroy()}catch(e){}CK=null}
     const date=S.date?ymd(livr(S.date)):"";
@@ -1375,8 +1377,8 @@ function openCart(){
   if(!S.cart.length){panel(`<div class="ph"><h3>Panier</h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div><div class="pb"><p style="color:var(--ink-2)">Votre panier est vide. Pour l’instant, il ressemble un peu à votre futur logement.</p><a class="btn btn-blue btn-full" href="#catalogue" data-close style="margin-top:16px">Voir les appareils</a><a class="btn btn-line btn-full" href="/meubles/" style="margin-top:10px">Voir les meubles</a></div>`);return}
   const L=cartLines(),n=S.cart.length;
   panel(`<div class="ph"><h3>Panier <span class="fine num">(${n} article${n>1?"s":""})</span></h3><button class="x" type="button" data-close aria-label="Fermer">×</button></div><div class="pb">
-  ${L.map(([id,q])=>{const p=BY[id];const u=LOA?monthly(p.price,24):p.price;return `<div class="cline"><span class="pic">${pic(p)}</span><span><b style="display:block">${esc(p.name)}</b><span class="fine num">${S.col[id]?esc(S.col[id])+" · ":""}${eur(u*q)}${LOA?" /mois":""}${q>1?` <small>(${eur(u)} l’unité)</small>`:""}</span>
-    <span class="qty" role="group" aria-label="Quantité"><button type="button" data-dec="${id}" aria-label="Retirer un">−</button><b class="num" aria-live="polite">${q}</b><button type="button" data-inc="${id}" aria-label="Ajouter un"${n>=MAXQ?" disabled":""}>+</button></span></span><button class="rm" type="button" data-rmid="${id}">Retirer</button></div>`}).join("")}
+  ${L.map(([id,q])=>{const p=BY[id];const u=LOA?monthly(p.price,24):p.price;return `<div class="cline"><span class="pic">${pic(p)}</span><span><b style="display:block">${esc(p.name)}</b><span class="fine num">${isCadeau(id)?"🎁 Offre de bienvenue · ":""}${S.col[id]?esc(S.col[id])+" · ":""}${eur(u*q)}${LOA?" /mois":""}${q>1?` <small>(${eur(u)} l’unité)</small>`:""}</span>
+    <span class="qty" role="group" aria-label="Quantité"><button type="button" data-dec="${id}" aria-label="Retirer un">−</button><b class="num" aria-live="polite">${q}</b><button type="button" data-inc="${id}" aria-label="Ajouter un"${n>=MAXQ||isCadeau(id)?" disabled":""}>+</button></span></span><button class="rm" type="button" data-rmid="${id}">Retirer</button></div>`}).join("")}
   ${LOA?`<div class="sumbox"><div><span class="label">Total sur 24 mois</span><div class="big num">${eur(sumM(S.cart,24))}</div></div></div>
   <button class="btn btn-blue btn-full" type="button" data-checkout>Commander</button>`:`${dlNote(S.cart)?`<p class="fine dl-box">${dlNote(S.cart).trim()}</p>`:""}<div class="sumbox"><div><span class="label">Total, livraison comprise</span><div class="big num">${eur(sumP(S.cart))}</div></div></div>
   ${canPay(S.cart)?`<a class="btn btn-blue btn-full" href="${payHref(S.cart)}" data-close data-cartgo>Payer ${eur(sumP(S.cart))}</a><p class="fine" style="margin-top:10px;text-align:center">Carte, Apple Pay, Google Pay, Klarna ou Scalapay. Paiement sécurisé par Stripe.</p>`:`<button class="btn btn-blue btn-full" type="button" data-askpay>Recevoir mon lien de paiement</button><p class="fine" style="margin-top:10px">Pour une sélection sur mesure, nous vous envoyons par e-mail un lien de paiement sécurisé unique sous 24 heures ouvrées. ${KLARNA}.</p>`}`}

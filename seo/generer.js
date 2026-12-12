@@ -373,6 +373,7 @@ require("./pages-plus.js")({ PACKS_ETU, P, RES, PACKS, CONFIG, monthly, eur, esc
 
 /* --- Boutique meubles --- */
 require("./meubles.js")({ fs, path, ROOT, SITE, head, foot, crumbs, crumbsLd, write, urls, esc, eur, CONFIG, BUY, TVS: P.filter((p) => p.cat === "tv").map((p) => ({ id: p.id, name: full(p), inch: p.inch, price: p.price, url: prodUrl(p), img: imgOf(p) })) });
+require("./cadeaux.js")({ fs, path, head, foot, crumbs, write, esc, eur }); /* offre de bienvenue à 0,50 € : /offre-bienvenue/ */
 
 /* --- Page de confirmation après paiement (non indexée) --- */
 write("/merci/", head({ title: "Merci pour votre commande | Foyo", desc: "Votre paiement est confirmé.", url: "/merci/", ld: [] }).replace('content="index, follow, max-image-preview:large, max-snippet:-1"', 'content="noindex, nofollow"') +
