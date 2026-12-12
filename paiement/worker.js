@@ -12,6 +12,8 @@
             GET  /admin/commandes, GET /admin/commande?c=…, POST /admin/etape {numero, etape, transporteur, suivi, lien},
                  GET /admin/catalogue, POST /admin/manuelle {prenom, nom, email, tel, adresse, articles:[{id, qte, prix}], paiement, envoyer}
                  GET /admin/avis, POST /admin/avis {numero, action: publier | masquer | supprimer}
+                 GET /admin/fournisseurs, POST /admin/fournisseurs {id, fournisseur, lien, achat, notes | lot:[…]}  ->  où acheter chaque produit (privé)
+                 GET /admin/achats, POST /admin/achat {numero, achat, note}, POST /admin/depenses {date, type, categorie, libelle, montant | supprime}, POST /admin/objectifs {ca, benefice, commandes}  ->  page /achats/
                  (en-tête Authorization: Bearer ADMIN_TOKEN, page /gestion/)  ->  met à jour l'étape et prévient le client
             GET  /avis?c=FY-…&t=…, POST /avis {c, t, note, commentaire}  ->  avis du client (lien de l'e-mail « Livrée », page /avis/)
             GET  /avis/publics                         ->  avis publiés depuis la gestion (affichés sur le site)
@@ -281,7 +283,85 @@ async function admin(req, env, url) {
   }
   /* Produits vendables, pour le formulaire de commande manuelle */
   if (req.method === "GET" && url.pathname === "/admin/catalogue") {
-    return json(req, { produits: Object.entries({ ...PRIX, ...HORS_VENTE }).map(([id, p]) => ({ id, nom: p.name, prix: p.amount, img: p.img || "", epuise: !!p.epuise })).sort((a, b) => a.nom.localeCompare(b.nom, "fr")) });
+    return json(req, { produits: Object.entries({ ...PRIX, ...HORS_VENTE }).map(([id, p]) => ({ id, nom: p.name, prix: p.amount, img: p.img || "", epuise: !!p.epuise, cat: p.cadeau ? "Offre 0,50 €" : p.meuble ? "Meubles" : "High-tech et électroménager" })).sort((a, b) => a.nom.localeCompare(b.nom, "fr")) });
+  }
+  /* Fournisseurs : où acheter chaque produit (fournisseur, lien, prix d'achat, notes). Privé : jamais dans le dépôt public. */
+  if (req.method === "GET" && url.pathname === "/admin/fournisseurs") {
+    return json(req, { fiches: (await R.lire("fournisseurs")) || {} });
+  }
+  if (req.method === "POST" && url.pathname === "/admin/fournisseurs") {
+    const b = await req.json().catch(() => ({}));
+    const t = (x, n) => String(x == null ? "" : x).trim().slice(0, n);
+    const F = (await R.lire("fournisseurs")) || {};
+    /* Import en lot (tableau Excel rempli) : {lot: [{id, fournisseur, lien, achat, notes}]} */
+    if (Array.isArray(b.lot)) {
+      let n = 0; const erreurs = [];
+      for (const l of b.lot.slice(0, 1000)) {
+        const lid = String(l && l.id || ""); if (!PRIX[lid] && !HORS_VENTE[lid]) { erreurs.push("Produit inconnu : " + t(lid, 40)); continue; }
+        const ll = t(l.lien, 1000), la = l.achat === "" || l.achat == null ? null : Math.round(Number(l.achat));
+        if (ll && !/^https?:\/\//.test(ll)) { erreurs.push(lid + " : lien invalide"); continue; }
+        if (la !== null && !(la >= 0 && la <= 10000000)) { erreurs.push(lid + " : prix invalide"); continue; }
+        const f = { fournisseur: t(l.fournisseur, 80), lien: ll, achat: la, notes: t(l.notes, 1000), maj: new Date().toISOString() };
+        if (!f.fournisseur && !f.lien && f.achat === null && !f.notes) continue; /* ligne vide : on garde la fiche existante */
+        F[lid] = f; n++;
+      }
+      await R.ecrire("fournisseurs", F);
+      return json(req, { ok: true, n, erreurs: erreurs.slice(0, 20), fiches: F });
+    }
+    const id = String(b.id || "");
+    if (!PRIX[id] && !HORS_VENTE[id]) return json(req, { error: "Produit inconnu." }, 400);
+    const lien = t(b.lien, 1000);
+    if (lien && !/^https?:\/\//.test(lien)) return json(req, { error: "Le lien doit commencer par https://" }, 400);
+    const achat = b.achat === "" || b.achat == null ? null : Math.round(Number(b.achat));
+    if (achat !== null && !(achat >= 0 && achat <= 10000000)) return json(req, { error: "Prix d’achat invalide." }, 400);
+    const fiche = { fournisseur: t(b.fournisseur, 80), lien, achat, notes: t(b.notes, 1000), maj: new Date().toISOString() };
+    if (!fiche.fournisseur && !fiche.lien && fiche.achat === null && !fiche.notes) delete F[id]; else F[id] = fiche;
+    await R.ecrire("fournisseurs", F);
+    return json(req, { ok: true, fiches: F });
+  }
+  /* Page /achats/ : toutes les commandes en détail (articles, coût d'achat réel), fiches fournisseurs et dépenses / pertes */
+  if (req.method === "GET" && url.pathname === "/admin/achats") {
+    const cmd = (await R.listePrefixe("cmd:")).filter((c) => c.session !== "demo").map((c) => ({ numero: c.numero, cree: c.cree, date: c.date, etape: c.etape, nom: c.nom,
+      adresse: c.adresse || [], tel: c.tel || "", dateSouhaitee: c.dateSouhaitee || "", total: c.total || 0, paye: c.paye || "", manuelle: !!c.manuelle,
+      articles: (c.articles || []).map((a) => ({ nom: a.nom, qte: a.qte, prix: a.prix, coloris: a.coloris || "", img: a.img || "" })), achat: c.achat == null ? null : c.achat, achatNote: c.achatNote || "" }));
+    cmd.sort((a, b) => String(b.cree).localeCompare(String(a.cree)));
+    return json(req, { commandes: cmd, fiches: (await R.lire("fournisseurs")) || {}, depenses: (await R.lire("depenses")) || [], objectifs: (await R.lire("objectifs")) || {} });
+  }
+  /* Objectifs mensuels (chiffre d'affaires, bénéfice, commandes), en centimes */
+  if (req.method === "POST" && url.pathname === "/admin/objectifs") {
+    const b = await req.json().catch(() => ({})), o = {};
+    for (const k of ["ca", "benefice", "commandes"]) { const v = b[k] === "" || b[k] == null ? null : Math.round(Number(b[k])); if (v !== null && !(v >= 0 && v <= 1e10)) return json(req, { error: "Objectif invalide." }, 400); o[k] = v; }
+    o.maj = new Date().toISOString(); await R.ecrire("objectifs", o);
+    return json(req, { ok: true, objectifs: o });
+  }
+  /* Coût d'achat réel d'une commande (ce que vous avez payé au fournisseur, port compris) */
+  if (req.method === "POST" && url.pathname === "/admin/achat") {
+    const b = await req.json().catch(() => ({}));
+    const c = await R.lit(b.numero || "");
+    if (!c) return json(req, { error: "Commande introuvable." }, 404);
+    const achat = b.achat === "" || b.achat == null ? null : Math.round(Number(b.achat));
+    if (achat !== null && !(achat >= 0 && achat <= 10000000)) return json(req, { error: "Montant invalide." }, 400);
+    if (achat === null) delete c.achat; else c.achat = achat;
+    c.achatNote = String(b.note || "").trim().slice(0, 300);
+    await range(env, c);
+    return json(req, { ok: true, numero: c.numero, achat: c.achat == null ? null : c.achat, achatNote: c.achatNote });
+  }
+  /* Dépenses et pertes (pub, casse, remboursement, retour…) saisies à la main */
+  if (req.method === "POST" && url.pathname === "/admin/depenses") {
+    const b = await req.json().catch(() => ({}));
+    let D = (await R.lire("depenses")) || [];
+    if (b.supprime) D = D.filter((d) => d.id !== b.supprime);
+    else {
+      const t = (x, n) => String(x == null ? "" : x).trim().slice(0, n);
+      const montant = Math.round(Number(b.montant));
+      if (!(montant > 0 && montant <= 10000000)) return json(req, { error: "Montant invalide." }, 400);
+      const date = /^\d{4}-\d{2}-\d{2}$/.test(b.date || "") ? b.date : new Date().toISOString().slice(0, 10);
+      const libelle = t(b.libelle, 150); if (!libelle) return json(req, { error: "Indiquez à quoi correspond la dépense." }, 400);
+      D.push({ id: hex(crypto.getRandomValues(new Uint8Array(6))), date, type: b.type === "perte" ? "perte" : "depense", categorie: t(b.categorie, 40), libelle, montant, numero: t(b.numero, 30) });
+    }
+    D.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    await R.ecrire("depenses", D);
+    return json(req, { ok: true, depenses: D });
   }
   /* Commande saisie à la main (vente par téléphone, en direct…) : même e-mail de confirmation et même suivi qu'une commande du site */
   if (req.method === "POST" && url.pathname === "/admin/manuelle") {

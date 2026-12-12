@@ -65,6 +65,7 @@ a{color:var(--blue)}
 .qb{display:grid;grid-template-columns:minmax(0,150px) 1fr 28px;gap:8px;align-items:center;font-size:13px;margin-top:6px}.qb i{display:block;height:10px;background:var(--paper);border-radius:999px;overflow:hidden}.qb i b{display:block;height:100%;background:var(--blue);border-radius:999px}.qb em{font-style:normal;font-weight:800;text-align:right}
 .t-rouge{background:#FDE8E4;color:var(--red)}
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:17px;margin-top:10px}
+.fo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:13px}.fo .btn{padding:7px 13px;font-size:13px;text-decoration:none}.fo .m{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -81,7 +82,7 @@ a{color:var(--blue)}
   <div id="main" hidden>
     <div class="grid">
       <div>
-        <div class="nv"><b style="font-family:Sora">Commandes</b><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn l" id="clients" type="button">Clients</button><button class="btn l" id="avis" type="button">Avis</button><button class="btn l" id="questionnaire" type="button">Questionnaire</button><button class="btn" id="nouv" type="button">+ Nouvelle commande</button></span></div>
+        <div class="nv"><b style="font-family:Sora">Commandes</b><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><a class="btn" id="achats" href="/achats/" style="background:var(--red);text-decoration:none">Articles à commander et tableau</a><button class="btn l" id="clients" type="button">Clients</button><button class="btn l" id="avis" type="button">Avis</button><button class="btn l" id="questionnaire" type="button">Questionnaire</button><button class="btn" id="nouv" type="button">+ Nouvelle commande</button></span></div>
         <div class="filters" id="filters"></div>
         <div id="list"></div>
       </div>
@@ -147,7 +148,7 @@ a{color:var(--blue)}
       var i = E.indexOf(c.etape), dates = {};
       (c.historique || []).forEach(function (h) { dates[h.etape] = h.date; });
       var steps = '<div class="steps">' + N.map(function (t, k) { return '<div class="st' + (k <= i ? " on" : "") + '"><div class="d">' + (k <= i ? "✓" : k + 1) + "</div>" + t + (dates[E[k]] ? '<div style="font-weight:500;color:var(--muted)">' + jd(dates[E[k]]) + "</div>" : "") + "</div>"; }).join("") + "</div>";
-      var its = c.articles.map(function (a) { return '<div class="it">' + (a.img ? '<img src="' + esc(a.img) + '" alt="">' : "") + "<div><b>" + esc(a.nom) + "</b><br><span style=\"color:var(--muted);font-size:13px\">x" + a.qte + (a.coloris ? " · " + esc(a.coloris) : "") + " · " + eur(a.prix * a.qte) + "</span></div></div>"; }).join("");
+      var its = c.articles.map(function (a) { return '<div class="it">' + (a.img ? '<img src="' + esc(a.img) + '" alt="">' : "") + "<div><b>" + esc(a.nom) + "</b><br><span style=\"color:var(--muted);font-size:13px\">x" + a.qte + (a.coloris ? " · " + esc(a.coloris) : "") + " · " + eur(a.prix * a.qte) + '</span><div class="fo" data-nom="' + esc(a.nom) + '"></div></div></div>'; }).join("");
       var s = c.suivi || {};
       var act = "";
       if (i < 3) {
@@ -165,6 +166,7 @@ a{color:var(--blue)}
         '<div><div class="k">Suivi</div>' + (s.numero ? esc(s.transporteur) + " · <b>" + esc(s.numero) + "</b>" + (s.lien ? '<br><a href="' + esc(s.lien) + '" target="_blank" rel="noopener">Suivre le colis</a>' : "") + "<br>" : "Pas encore expédié<br>") + '<a href="' + esc(c.suiviUrl) + '" target="_blank" rel="noopener">Page de suivi du client</a></div></div>' +
         '<div style="margin-top:16px"><div class="k">Articles</div>' + its + "</div>" +
         '<div class="act"><h3>E-mail du client</h3><p style="margin:0;color:var(--ink2)">Corrigez l’adresse si besoin, puis renvoyez l’e-mail « ' + N[i] + ' ».</p><label for="r-mail">Adresse e-mail</label><input id="r-mail" type="email" value="' + esc(c.email || "") + '"><p style="margin:12px 0 0"><button class="btn l" id="r-ok" type="button">Renvoyer l’e-mail « ' + N[i] + ' »</button></p><p class="msg" id="r-msg"></p></div>';
+      remplitFo($("detail"), c);
       $("r-ok").onclick = function () {
         var bt = this, em = $("r-mail").value.trim(), m = $("r-msg");
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { m.className = "msg err"; m.textContent = "Adresse e-mail invalide."; return; }
@@ -258,6 +260,34 @@ a{color:var(--blue)}
     };
   }
   $("nouv").onclick = formulaire;
+
+  /* ---------- Fournisseurs (renseignés dans /achats/) : lien « Commander chez … » sous chaque article ---------- */
+  var FI = null;
+  function chargeFo() {
+    return Promise.all([cat ? cat : api("/admin/catalogue").then(function (j) { return (cat = j.produits); }), FI ? FI : api("/admin/fournisseurs").then(function (j) { return (FI = j.fiches); })]);
+  }
+  var parNom = function (nom) { return (cat || []).filter(function (p) { return p.nom === nom; })[0]; };
+  var marge = function (vente, achat) { return achat == null ? "" : " · marge " + eur(vente - achat); };
+  /* Sous chaque article d'une commande : bouton « Commander chez … » et prix d'achat */
+  function lienFo(a) {
+    var p = parNom(a.nom), f = p && FI[p.id];
+    if (!p) return '<span class="m">Produit retiré du catalogue : pas de fiche fournisseur.</span>';
+    if (!f) return '<span class="m">Pas encore de fournisseur.</span> <button class="btn l" type="button" data-fiche="' + esc(p.id) + '">Ajouter le fournisseur</button>';
+    return (f.lien ? '<a class="btn" href="' + esc(f.lien) + '" target="_blank" rel="noopener">Commander' + (f.fournisseur ? " chez " + esc(f.fournisseur) : "") + " ↗</a>" : '<b>' + esc(f.fournisseur) + "</b> (pas de lien)") +
+      (f.achat != null ? '<span class="m">Achat ' + eur(f.achat) + marge(a.prix, f.achat) + "</span>" : "") +
+      (f.notes ? '<span class="m" style="flex-basis:100%">' + esc(f.notes) + "</span>" : "") +
+      ' <button class="btn l" type="button" data-fiche="' + esc(p.id) + '">Modifier</button>';
+  }
+  function remplitFo(zone, c) {
+    chargeFo().then(function () {
+      Array.prototype.forEach.call(zone.querySelectorAll(".fo"), function (d) {
+        var a = c.articles.filter(function (x) { return x.nom === d.dataset.nom; })[0]; if (!a) return;
+        d.innerHTML = lienFo(a);
+        Array.prototype.forEach.call(d.querySelectorAll("[data-fiche]"), function (b) { b.onclick = function () { location.href = "/achats/"; }; });
+      });
+    }).catch(function (e) { Array.prototype.forEach.call(zone.querySelectorAll(".fo"), function (d) { d.innerHTML = '<span class="m err">' + esc(e.message) + "</span>"; }); });
+  }
+
 
   /* ---------- Avis clients ---------- */
   function avis() {
