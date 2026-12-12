@@ -78,7 +78,7 @@ fetch(API+"/questionnaire?e="+encodeURIComponent(e)+"&t="+encodeURIComponent(t))
 if(d.error){$("lead").innerHTML='<span class="q-err">'+esc(d.error)+"</span>";return}
 var cl=d.client;
 if(d.prenom)$("titre").textContent=d.prenom+", dites-nous tout, même ce qui fâche.";
-$("lead").textContent="Foyo est une jeune boutique : ce sont vos réponses qui décident de ce qu’on améliore. Deux minutes, et tout est facultatif.";
+$("lead").textContent="Ce sont vos réponses qui décident de ce qu’on améliore en premier. Deux minutes, et tout est facultatif.";
 $("q").innerHTML='<p class="q-note">Il n’y a pas de bonne réponse. Une critique franche nous aide bien plus qu’un compliment poli : dites-nous ce que vous pensez vraiment.</p><form class="q-card" id="f" novalidate>'+
 blk("Comment avez-vous connu Foyo ?","",chips("source",SRC,"radio")+'<input type="text" id="sourceAutre" maxlength="150" placeholder="Précisez si vous voulez (quel compte, quelle pub, quel site…)">',1)+
 blk("Recommanderiez-vous Foyo à un proche ?","De 0 (pas du tout) à 10 (sans hésiter).",'<div class="q-nps">'+[0,1,2,3,4,5,6,7,8,9,10].map(function(n){return'<label><input type="radio" name="nps" value="'+n+'" aria-label="'+n+' sur 10"><span>'+n+"</span></label>"}).join("")+'</div><div class="q-nl"><span>Pas du tout</span><span>Sans hésiter</span></div>',1)+

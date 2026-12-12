@@ -435,7 +435,8 @@ export function mailQuestionnaire(prenom, lien, desabo, client = true) {
   const lignes = [`${p ? "Bonjour " + p + "," : "Bonjour,"}`,
     client ? "Vous avez commandé chez Foyo, et on aimerait savoir comment ça s’est vraiment passé pour vous. Pas la version polie : la vraie."
       : "Vous avez créé un compte chez Foyo, et on aimerait comprendre ce que vous en pensez. Pas la version polie : la vraie.",
-    "Foyo est une jeune boutique. On n’a pas de service marketing ni d’études de marché : on a vous. Ce sont vos réponses qui décident de ce qu’on change en premier.",
+    client ? "On a des tableaux de bord, des chiffres et des réunions qui finissent en retard. Mais rien ne vaut l’avis de quelqu’un qui a vraiment ouvert un de nos colis. Ce sont vos réponses qui décident de ce qu’on change en premier."
+      : "On a des tableaux de bord, des chiffres et des réunions qui finissent en retard. Mais rien ne vaut l’avis de quelqu’un qui a vraiment parcouru notre site. Ce sont vos réponses qui décident de ce qu’on change en premier.",
     "Alors n’hésitez pas : une critique franche nous aide bien plus qu’un compliment. Si quelque chose vous a agacé, déçu ou fait hésiter, c’est exactement ce qu’on a besoin de savoir. Vous pouvez même répondre sans donner votre nom."];
   const contenu = lignes.map((l) => `<div style="font:500 15px/24px ${BODY};color:${C.ink2};padding:0 0 14px">${esc(l)}</div>`).join("")
     + bloc(C.paper, `<div style="font:800 12px/16px ${BODY};letter-spacing:1px;text-transform:uppercase;color:${C.muted}">Ce qu’on vous demande</div>`
