@@ -78,11 +78,26 @@ a{color:var(--blue)}
 .acl{margin-top:10px;border-top:1px dashed var(--rule)}.ao{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--rule);font-size:14px}.ao:last-child{border-bottom:0}
 .ao .bt{display:flex;gap:6px;flex-wrap:wrap}.ao .bt .btn{padding:8px 13px;font-size:13px}.ao .fait{grid-column:1/-1}@media (max-width:560px){.ao{grid-template-columns:1fr}}
 pre{white-space:pre-wrap;font:inherit;background:var(--paper);border-radius:10px;padding:10px 12px;margin:6px 0 0}
-#vue>.kp div{background:#fff;border:1px solid var(--rule)}.kp .pos b{color:var(--green)}.kp .neg b{color:var(--red)}
+.kp .pos b{color:var(--green)}.kp .neg b{color:var(--red)}
 .tw{overflow-x:auto;margin-top:10px}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);padding:8px 6px;border-bottom:2px solid var(--rule);white-space:nowrap}
 td{padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}td.pos{color:var(--green);font-weight:700}td.neg{color:var(--red);font-weight:700}tr.off{opacity:.5}td .pa{width:100px;padding:6px 8px}
 td .x{border:0;background:var(--paper);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:16px}
 .dg{display:grid;grid-template-columns:150px 120px 1fr 120px;gap:0 10px}@media (max-width:640px){.dg{grid-template-columns:1fr 1fr}}
+.kp.big{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.kp.big b{font-size:26px}.kp em{display:block;font-style:normal;font-size:12.5px;font-weight:800;margin-top:2px}.kp em.up{color:var(--green)}.kp em.dn{color:var(--red)}
+#vue>.kp div{background:#fff;border:1px solid var(--rule)}
+.g2{display:grid;grid-template-columns:3fr 2fr;gap:14px;margin-top:14px}.g2>.card{min-width:0}@media (max-width:860px){.g2{grid-template-columns:1fr}}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}.lg span{display:flex;align-items:center;gap:5px}.lg i,.tt i{display:inline-block;width:12px;height:12px;border-radius:3px}
+i.obj{background:none!important;border-top:2px dashed var(--muted);height:0!important;border-radius:0!important;width:14px!important}
+.graph{position:relative}.graph .gr{stroke:#EEF0F4}.graph .z{stroke:#B9BFCC}.graph .ax{font-size:11px;fill:var(--muted)}.graph .ob{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4}.graph .cx{stroke:var(--ink2);stroke-width:1}
+.tt{position:absolute;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:8px 10px;font-size:12.5px;box-shadow:0 6px 18px rgba(16,26,44,.12);pointer-events:none;min-width:200px;white-space:nowrap}.tt div{display:flex;align-items:center;gap:6px;margin-top:3px}
+.ob{margin-top:14px}.ob .l1{display:flex;justify-content:space-between;gap:8px;font-size:14px}.bar{position:relative;height:12px;background:var(--paper);border-radius:999px;margin:6px 0 4px;overflow:visible}.bar i{display:block;height:100%;border-radius:999px}.bar i.ok{background:var(--green)}.bar i.ko{background:#E8A33A}.bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.dg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 10px}@media (max-width:640px){.dg3{grid-template-columns:1fr}}
+.lc{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px}.lc:last-child{border-bottom:0}
+.alerte{background:#FFF3D1;color:#6B4600;border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 12px}
+b.pos{color:var(--green)}b.neg{color:var(--red)}
+table.pt input{padding:6px 8px;font-size:13px;min-width:90px}table.pt td{vertical-align:middle}table.pt tr.vide td:nth-child(3) input{border-color:#E8A33A;background:#FFFBF0}table.pt tr.gp td{background:var(--paper);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+table.pt td:nth-child(6) input{min-width:160px}table.pt td:nth-child(6){white-space:nowrap}table.pt td:nth-child(6) input{width:calc(100% - 20px)}
+body{--s1:#257de0;--s2:#f47230}
 </style>
 </head>
 <body>
@@ -97,7 +112,7 @@ td .x{border:0;background:var(--paper);border-radius:8px;width:30px;height:30px;
     <p class="msg err" id="lerr"></p>
   </div>
   <div id="main" hidden>
-    <div class="tabs" id="tabs"><button data-t="articles" class="on">Articles</button><button data-t="tableau">Tableau</button></div>
+    <div class="tabs" id="tabs"></div>
     <div id="vue"></div>
   </div>
 </div>
@@ -113,8 +128,8 @@ td .x{border:0;background:var(--paper);border-radius:8px;width:30px;height:30px;
   var norm = function (t) { return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
   var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
   var nomMois = function (m) { return MOIS[Number(m.slice(5, 7)) - 1] + " " + m.slice(0, 4); };
-  var tok = localStorage.getItem(K) || "", onglet = "articles", CAT = [], FI = {}, CMD = [], DEP = [];
-  var fa = "afaire", q = "", ouvert = {}, periode = "tout";
+  var tok = localStorage.getItem(K) || "", onglet = "bord", CAT = [], FI = {}, CMD = [], DEP = [], OBJ = {};
+  var q = "", periode = "tout", pb = "mois", fp = "tous", qp = "";
 
   function api(path, opt) {
     opt = opt || {}; opt.headers = Object.assign({ Authorization: "Bearer " + tok, "Content-Type": "application/json" }, opt.headers || {});
@@ -123,7 +138,7 @@ td .x{border:0;background:var(--paper);border-radius:8px;width:30px;height:30px;
   function deco() { localStorage.removeItem(K); tok = ""; $("main").hidden = true; $("login").hidden = false; $("logout").hidden = $("refresh").hidden = $("cmds").hidden = true; }
   function charge() {
     return Promise.all([api("/admin/catalogue"), api("/admin/achats")]).then(function (r) {
-      CAT = r[0].produits; FI = r[1].fiches; CMD = r[1].commandes; DEP = r[1].depenses;
+      CAT = r[0].produits.filter(function (p) { return !p.epuise; }); FI = r[1].fiches; CMD = r[1].commandes; DEP = r[1].depenses; OBJ = r[1].objectifs || {};
       $("login").hidden = true; $("main").hidden = false; $("logout").hidden = $("refresh").hidden = $("cmds").hidden = false; dessine();
     });
   }
@@ -131,7 +146,6 @@ td .x{border:0;background:var(--paper);border-radius:8px;width:30px;height:30px;
   $("pw").onkeydown = function (e) { if (e.key === "Enter") $("go").click(); };
   $("logout").onclick = deco; $("cmds").onclick = function () { location.href = "/gestion/"; };
   $("refresh").onclick = function () { charge().catch(function (e) { alert(e.message); }); };
-  Array.prototype.forEach.call($("tabs").children, function (b) { b.onclick = function () { onglet = b.dataset.t; dessine(); }; });
 
   /* ---------- Calculs ---------- */
   var parNom = {}; function index() { parNom = {}; CAT.forEach(function (p) { parNom[p.nom] = p; }); }
@@ -155,32 +169,22 @@ td .x{border:0;background:var(--paper);border-radius:8px;width:30px;height:30px;
 
   function dessine() {
     index();
-    var AC = aCommander(), n = Object.keys(AC).reduce(function (s, k) { return s + AC[k].qte; }, 0);
-    $("tabs").innerHTML = '<button data-t="articles" class="' + (onglet === "articles" ? "on" : "") + '">Articles' + (n ? ' <span class="tag t-rouge">' + n + " à commander</span>" : "") + '</button><button data-t="tableau" class="' + (onglet === "tableau" ? "on" : "") + '">Tableau : achats, pertes, bénéfice</button>';
+    var AC = aCommander(), n = Object.keys(AC).reduce(function (s, k) { return s + AC[k].qte; }, 0), sp = CAT.filter(function (p) { return !(FI[p.id] && FI[p.id].achat != null); }).length;
+    var T = [["bord", "Tableau de bord"], ["commander", "À commander" + (n ? ' <span class="tag t-rouge">' + n + "</span>" : "")], ["prix", "Articles et prix" + (sp ? ' <span class="tag t-dispo">' + sp + " sans prix d’achat</span>" : "")], ["compta", "Comptabilité"]];
+    $("tabs").innerHTML = T.map(function (t) { return '<button data-t="' + t[0] + '" class="' + (onglet === t[0] ? "on" : "") + '">' + t[1] + "</button>"; }).join("");
     Array.prototype.forEach.call($("tabs").children, function (b) { b.onclick = function () { onglet = b.dataset.t; dessine(); }; });
-    if (onglet === "articles") articles(AC); else tableau();
+    if (onglet === "bord") bord(AC); else if (onglet === "commander") articles(AC); else if (onglet === "prix") prix(AC); else tableau();
   }
 
   /* ---------- Onglet Articles ---------- */
   function articles(AC) {
-    var nAC = Object.keys(AC).length, sansF = CAT.filter(function (p) { return !FI[p.id]; }).length;
-    var nCmd = CMD.filter(function (c) { return c.etape === "confirmee"; }).length;
-    var F = [["afaire", "À commander (" + nAC + ")"], ["tous", "Tous (" + CAT.length + ")"], ["sans", "Sans fournisseur (" + sansF + ")"], ["avec", "Avec fournisseur (" + (CAT.length - sansF) + ")"]];
     var orphelins = Object.keys(AC).filter(function (k) { return k[0] === "?"; });
-    $("vue").innerHTML = '<div class="kp"><div><b>' + nAC + '</b><span>articles à commander</span></div><div><b>' + nCmd + '</b><span>commandes en attente</span></div><div><b>' + sansF + '</b><span>sans fournisseur</span></div></div>' +
-      '<div class="card"><input id="q" type="search" placeholder="Rechercher un article…" autocomplete="off" value="' + esc(q) + '"><div class="filters" id="fl" style="margin-top:10px">' +
-      F.map(function (f) { return '<button data-f="' + f[0] + '" class="' + (fa === f[0] ? "on" : "") + '">' + f[1] + "</button>"; }).join("") + '</div><div id="arts"></div></div>';
-    Array.prototype.forEach.call($("fl").children, function (b) { b.onclick = function () { fa = b.dataset.f; dessine(); }; });
-    $("q").oninput = function () { q = this.value; liste(AC, orphelins); };
-    liste(AC, orphelins);
-  }
-  function liste(AC, orphelins) {
-    var w = norm(q.trim()).split(/\s+/).filter(Boolean);
-    var L = CAT.filter(function (p) { return (fa === "tous" || (fa === "afaire" ? AC[p.id] : fa === "sans" ? !FI[p.id] : !!FI[p.id])) && w.every(function (x) { return norm(p.nom).indexOf(x) >= 0; }); });
-    L.sort(function (a, b) { return (AC[b.id] ? 1 : 0) - (AC[a.id] ? 1 : 0); });
-    var html = L.slice(0, 120).map(function (p) { return carte(p, AC[p.id]); }).join("");
-    if (fa === "afaire" || fa === "tous") html = orphelins.map(function (k) { return carte({ id: k, nom: k.slice(1), prix: AC[k].cmds[0].a.prix, img: "", orphelin: true }, AC[k]); }).join("") + html;
-    $("arts").innerHTML = html || '<div class="empty">' + (fa === "afaire" && !w.length ? "Rien à commander pour l’instant. 👍" : "Aucun article ne correspond.") + "</div>" + (L.length > 120 ? '<div class="empty">Affinez la recherche pour voir les autres.</div>' : "");
+    var nCmd = CMD.filter(function (c) { return c.etape === "confirmee"; }).length, sansF = Object.keys(AC).filter(function (k) { return !FI[k] || !FI[k].lien; }).length;
+    $("vue").innerHTML = '<div class="kp"><div><b>' + Object.keys(AC).length + '</b><span>articles à commander</span></div><div><b>' + nCmd + '</b><span>commandes en attente</span></div><div><b>' + sansF + '</b><span>sans lien fournisseur</span></div></div>' +
+      '<div class="card"><p class="m" style="margin:0 0 4px">Pour chaque article : « Commander chez … », donnez l’adresse du client (bouton « Copier l’adresse »), puis « C’est commandé ».</p><div id="arts"></div></div>';
+    var L = CAT.filter(function (p) { return AC[p.id]; });
+    $("arts").innerHTML = orphelins.map(function (k) { return carte({ id: k, nom: k.slice(1), prix: AC[k].cmds[0].a.prix, img: "", orphelin: true }, AC[k]); }).join("") + L.map(function (p) { return carte(p, AC[p.id]); }).join("") ||
+      '<div class="empty">Rien à commander pour l’instant. 👍</div>';
     Array.prototype.forEach.call($("arts").querySelectorAll(".fr"), branche);
   }
   function carte(p, ac) {
@@ -241,14 +245,231 @@ td .x{border:0;background:var(--paper);border-radius:8px;width:30px;height:30px;
     });
   }
 
-  /* ---------- Onglet Tableau ---------- */
+  /* ---------- Dates ---------- */
+  var p2 = function (n) { return (n < 10 ? "0" : "") + n; };
+  var jourDe = function (d) { d = new Date(d); return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); };
+  var ajoute = function (d, n) { d = new Date(d); d.setDate(d.getDate() + n); return d; };
+  var finMois = function (a, m) { return new Date(a, m + 1, 0).getDate(); };
+  /* Période choisie et période de comparaison (mêmes jours avant) : [début, fin] en "AAAA-MM-JJ" inclus */
+  function bornes(code) {
+    var t = new Date(), a = t.getFullYear(), m = t.getMonth(), j = t.getDate(), auj = jourDe(t);
+    if (code === "mois") return { de: a + "-" + p2(m + 1) + "-01", a: auj, prec: [jourDe(new Date(a, m - 1, 1)), jourDe(new Date(a, m - 1, Math.min(j, finMois(a, m - 1))))], nom: "ce mois-ci", vs: "même période le mois dernier", jours: true };
+    if (code === "mois-1") return { de: jourDe(new Date(a, m - 1, 1)), a: jourDe(new Date(a, m, 0)), prec: [jourDe(new Date(a, m - 2, 1)), jourDe(new Date(a, m - 1, 0))], nom: "le mois dernier", vs: "le mois d’avant", jours: true };
+    if (code === "annee") return { de: a + "-01-01", a: auj, prec: [(a - 1) + "-01-01", jourDe(new Date(a - 1, m, j))], nom: "cette année", vs: "même période l’an dernier" };
+    if (code === "12m") return { de: jourDe(new Date(a, m - 11, 1)), a: auj, prec: [jourDe(new Date(a, m - 23, 1)), jourDe(new Date(a - 1, m, j))], nom: "sur 12 mois", vs: "les 12 mois d’avant" };
+    var pr = CMD.map(function (c) { return jourDe(c.cree); }).sort()[0] || auj;
+    return { de: pr.slice(0, 8) + "01", a: auj, prec: null, nom: "depuis le début", vs: "" };
+  }
+  var entre = function (d, x, y) { return d >= x && d <= y; };
+  function chiffres(de, a) {
+    var C = CMD.filter(function (c) { return payee(c) && entre(jourDe(c.cree), de, a); }), D = DEP.filter(function (d) { return entre(d.date, de, a); });
+    var s = somme(C, D); s.panier = s.n ? Math.round(s.ventes / s.n) : 0; s.taux = s.ventes ? s.benef / s.ventes : 0; s.C = C; return s;
+  }
+
+  /* ---------- Onglet Tableau de bord ---------- */
+  function bord(AC) {
+    var B = bornes(pb), S = chiffres(B.de, B.a), P = B.prec ? chiffres(B.prec[0], B.prec[1]) : null;
+    var evo = function (v, w, pts) {
+      if (!P) return "";
+      if (pts) { var d = Math.round((v - w) * 100); return '<em class="' + (d >= 0 ? "up" : "dn") + '">' + (d >= 0 ? "▲ +" : "▼ ") + d + " pt</em>"; }
+      if (!w) return v ? '<em class="up">▲ nouveau</em>' : '<em class="m">=</em>';
+      var r = Math.round((v - w) / Math.abs(w) * 100); return '<em class="' + (r >= 0 ? "up" : "dn") + '">' + (r >= 0 ? "▲ +" : "▼ ") + r + " %</em>";
+    };
+    var tuile = function (val, nom, e, cls) { return '<div class="' + (cls || "") + '"><b>' + val + "</b><span>" + nom + "</span>" + e + "</div>"; };
+    var nAC = Object.keys(AC).length, sansPrix = S.C.filter(function (c) { return !cout(c).complet; }).length;
+    var PER = [["mois", "Ce mois"], ["mois-1", "Mois dernier"], ["annee", "Cette année"], ["12m", "12 derniers mois"], ["tout", "Depuis le début"]];
+    $("vue").innerHTML = '<div class="filters" id="pb">' + PER.map(function (x) { return '<button data-p="' + x[0] + '" class="' + (pb === x[0] ? "on" : "") + '">' + x[1] + "</button>"; }).join("") + "</div>" +
+      '<div class="kp big">' + tuile(eur(S.ventes), "Chiffre d’affaires", evo(S.ventes, P && P.ventes)) + tuile(eur(S.benef), "Bénéfice net", evo(S.benef, P && P.benef), S.benef < 0 ? "neg" : "pos") +
+      tuile(Math.round(S.taux * 100) + " %", "Taux de marge nette", evo(S.taux, P && P.taux, true)) + tuile(S.n, "Commandes", evo(S.n, P && P.n)) + tuile(eur(S.panier), "Panier moyen", evo(S.panier, P && P.panier)) +
+      tuile(nAC, "À commander", nAC ? '<em class="dn" style="cursor:pointer" id="goac">Voir →</em>' : '<em class="m">rien en attente</em>') + "</div>" +
+      (P ? '<p class="m" style="margin:-4px 0 12px">Comparé à ' + B.vs + ".</p>" : "") +
+      (sansPrix ? '<p class="alerte">⚠️ ' + sansPrix + " commande" + (sansPrix > 1 ? "s" : "") + " de la période contiennent des articles sans prix fournisseur : le bénéfice est surestimé. Remplissez l’onglet « Articles et prix ».</p>" : "") +
+      '<div class="g2"><div class="card"><div class="ch"><h3>' + (B.jours ? "Chiffre d’affaires et bénéfice cumulés" : "Chiffre d’affaires et bénéfice par mois") + '</h3><div class="lg"><span><i style="background:var(--s1)"></i>Chiffre d’affaires</span><span><i style="background:var(--s2)"></i>Bénéfice</span>' + (OBJ.ca ? '<span><i class="obj"></i>Objectif</span>' : "") + '</div></div><div id="graph" class="graph"></div></div>' +
+      '<div class="card" id="objs"></div></div>' +
+      '<div class="g2"><div class="card"><h3>Meilleurs articles ' + B.nom + '</h3><div class="tw" id="top"></div></div><div class="card"><h3>Dernières commandes</h3><div id="last"></div><p style="margin:10px 0 0"><a href="/gestion/">Toutes les commandes →</a></p></div></div>';
+    Array.prototype.forEach.call($("pb").children, function (b) { b.onclick = function () { pb = b.dataset.p; bord(AC); }; });
+    if ($("goac")) $("goac").onclick = function () { onglet = "commander"; dessine(); };
+    courbe(B); objectifs(); top(S.C);
+    var E = { confirmee: ["À commander", "t-rouge"], preparee: ["Préparée", "t-dispo"], expediee: ["Expédiée", "t-cmd"], livree: ["Livrée", "t-ok"] };
+    $("last").innerHTML = CMD.slice(0, 6).map(function (c) { var e = E[c.etape] || [c.etape, "t-non"], k = cout(c);
+      return '<div class="lc"><div><b>' + esc(c.numero) + "</b> · " + esc(c.nom) + '<br><span class="m">' + esc(c.date) + " · " + esc(c.articles.map(function (a) { return a.qte + " × " + a.nom; }).join(", ")) + '</span></div><div style="text-align:right"><b>' + eur(c.total) + '</b><br><span class="tag ' + e[1] + '">' + e[0] + "</span>" + (payee(c) && (k.v || k.reel) ? '<br><span class="m">bénéf. ' + (k.reel ? "" : "≈ ") + eur(c.total - k.v) + "</span>" : "") + "</div></div>"; }).join("") || '<div class="empty">Aucune commande pour l’instant.</div>';
+  }
+
+  /* Objectifs du mois en cours : progression, projection, ce qu'il faut par jour */
+  function objectifs() {
+    var t = new Date(), nj = finMois(t.getFullYear(), t.getMonth()), j = t.getDate(), reste = nj - j + 1;
+    var S = chiffres(jourDe(new Date(t.getFullYear(), t.getMonth(), 1)), jourDe(t));
+    var L = [["ca", "Chiffre d’affaires", S.ventes, true], ["benefice", "Bénéfice net", S.benef, true], ["commandes", "Commandes", S.n, false]];
+    var f = function (v, e) { return e ? eur(v) : String(v); };
+    var a = !OBJ.ca && !OBJ.benefice && !OBJ.commandes;
+    $("objs").innerHTML = '<div class="ch"><h3>Objectifs de ' + MOIS[t.getMonth()] + '</h3><button class="btn l" id="o-mod" type="button" style="padding:6px 12px;font-size:13px">' + (a ? "Fixer mes objectifs" : "Modifier") + "</button></div>" +
+      (a ? '<p class="m">Fixez un objectif de chiffre d’affaires, de bénéfice et de nombre de commandes par mois : vous verrez chaque jour si vous êtes en avance ou en retard, et combien il faut faire par jour pour l’atteindre.</p>' :
+      L.filter(function (x) { return OBJ[x[0]]; }).map(function (x) {
+        var o = OBJ[x[0]], v = x[2], pc = Math.max(0, Math.round(v / o * 100)), proj = x[3] ? Math.round(v / j * nj / 100) * 100 : Math.round(v / j * nj), attendu = o * j / nj, ok = v >= attendu;
+        var besoin = Math.max(0, o - v), parJour = x[3] ? eur(Math.ceil(besoin / reste / 100) * 100) : (Math.ceil(besoin / reste * 10) / 10).toString().replace(".", ",");
+        return '<div class="ob"><div class="l1"><b>' + x[1] + "</b><span><b>" + f(v, x[3]) + '</b> / ' + f(o, x[3]) + " · " + pc + ' %</span></div><div class="bar"><i style="width:' + Math.min(100, pc) + '%" class="' + (ok ? "ok" : "ko") + '"></i><u style="left:' + Math.round(j / nj * 100) + '%" title="Où vous devriez être aujourd’hui"></u></div>' +
+          '<div class="m">' + (v >= o ? "🎉 Objectif atteint !" : (ok ? "✅ En avance sur le rythme" : "⚠️ En retard sur le rythme") + " · à ce rythme : <b>" + f(proj, x[3]) + "</b> fin du mois · il faut <b>" + parJour + "</b> par jour pendant " + reste + " jour" + (reste > 1 ? "s" : "")) + "</div></div>";
+      }).join("")) + '<div id="o-ed" hidden></div>';
+    $("o-mod").onclick = function () {
+      var e = $("o-ed"); e.hidden = !e.hidden; if (e.hidden) return;
+      e.innerHTML = '<div class="act"><div class="dg3"><div><label>Chiffre d’affaires / mois €</label><input id="o-ca" inputmode="decimal" value="' + enEuros(OBJ.ca) + '" placeholder="Ex. 10000"></div><div><label>Bénéfice / mois €</label><input id="o-be" inputmode="decimal" value="' + enEuros(OBJ.benefice) + '" placeholder="Ex. 3000"></div><div><label>Commandes / mois</label><input id="o-cm" inputmode="numeric" value="' + (OBJ.commandes || "") + '" placeholder="Ex. 40"></div></div><p style="margin:12px 0 0"><button class="btn g" id="o-ok" type="button">Enregistrer</button></p><p class="msg" id="o-msg"></p></div>';
+      $("o-ok").onclick = function () {
+        var ca = cents($("o-ca").value), be = cents($("o-be").value), cm = $("o-cm").value.trim();
+        if (isNaN(ca) || isNaN(be) || (cm && !(Number(cm) >= 0))) { $("o-msg").className = "msg err"; $("o-msg").textContent = "Montant invalide."; return; }
+        api("/admin/objectifs", { method: "POST", body: JSON.stringify({ ca: ca, benefice: be, commandes: cm ? Math.round(Number(cm)) : "" }) }).then(function (j) { OBJ = j.objectifs; dessine(); })
+          .catch(function (er) { $("o-msg").className = "msg err"; $("o-msg").textContent = er.message; });
+      };
+    };
+  }
+
+  function top(C) {
+    var m = {};
+    C.forEach(function (c) { c.articles.forEach(function (a) { var x = m[a.nom] || (m[a.nom] = { nom: a.nom, q: 0, ca: 0, ach: 0, ok: true }), f = ficheDe(a.nom);
+      x.q += a.qte; x.ca += a.prix * a.qte; if (f && f.achat != null) x.ach += f.achat * a.qte; else x.ok = false; }); });
+    var L = Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return b.ca - a.ca; }).slice(0, 10);
+    $("top").innerHTML = L.length ? "<table><thead><tr><th>Article</th><th>Vendus</th><th>CA</th><th>Marge</th></tr></thead><tbody>" + L.map(function (x) {
+      return "<tr><td>" + esc(x.nom) + "</td><td>" + x.q + "</td><td>" + eur(x.ca) + "</td><td>" + (x.ok ? '<b class="' + (x.ca - x.ach < 0 ? "neg" : "pos") + '">' + eur(x.ca - x.ach) + "</b> " + '<span class="m">' + Math.round((x.ca - x.ach) / x.ca * 100) + " %</span>" : '<span class="m">prix d’achat ?</span>') + "</td></tr>"; }).join("") + "</tbody></table>" : '<div class="empty">Aucune vente sur la période.</div>';
+  }
+
+  /* Courbe : cumul jour par jour sur un mois (avec la ligne d'objectif), barres par mois sinon */
+  function courbe(B) {
+    var X = [], ca = [], be = [], obj = null;
+    if (B.jours) {
+      var d0 = new Date(B.de + "T12:00:00"), nj = finMois(d0.getFullYear(), d0.getMonth()), fin = B.a, c1 = 0, c2 = 0;
+      obj = OBJ.ca ? [] : null;
+      for (var k = 1; k <= nj; k++) { var dj = B.de.slice(0, 8) + p2(k); X.push(String(k));
+        if (obj) obj.push(Math.round(OBJ.ca * k / nj / 100) * 100);
+        if (dj > fin) { ca.push(null); be.push(null); continue; }
+        var s = chiffres(dj, dj); c1 += s.ventes; c2 += s.benef; ca.push(c1); be.push(c2); }
+    } else {
+      var a = Number(B.de.slice(0, 4)), m = Number(B.de.slice(5, 7)) - 1, fa = B.a.slice(0, 7);
+      while (true) { var mm = a + "-" + p2(m + 1); if (mm > fa) break; var s2 = chiffres(mm + "-01", mm + "-31");
+        X.push(["janv", "févr", "mars", "avr", "mai", "juin", "juil", "août", "sept", "oct", "nov", "déc"][m] + (X.length === 0 || m === 0 ? " " + String(a).slice(2) : "")); ca.push(s2.ventes); be.push(s2.benef); m++; if (m > 11) { m = 0; a++; } }
+      obj = OBJ.ca ? X.map(function () { return OBJ.ca; }) : null;
+    }
+    graphe($("graph"), X, [{ nom: "Chiffre d’affaires", c: "var(--s1)", v: ca }, { nom: "Bénéfice", c: "var(--s2)", v: be }], obj, B.jours ? "ligne" : "barres", B.jours ? function (i) { return i + 1 + " " + MOIS[new Date(B.de + "T12:00:00").getMonth()]; } : function (i) { return X[i]; });
+  }
+  function graphe(el, X, S, obj, mode, titre) {
+    var W = Math.max(320, el.clientWidth || 600), H = 260, g = { l: 64, r: 12, t: 12, b: 26 }, w = W - g.l - g.r, h = H - g.t - g.b, n = X.length;
+    var all = [0]; S.forEach(function (s) { s.v.forEach(function (v) { if (v != null) all.push(v); }); }); if (obj) obj.forEach(function (v) { all.push(v); });
+    var mx = Math.max.apply(null, all), mn = Math.min.apply(null, all);
+    var pas = function (r) { var e = Math.pow(10, Math.floor(Math.log10(r || 1))), f = r / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * e; };
+    var st = pas((mx - mn) / 4 || 10000); mx = Math.ceil(mx / st) * st || st; mn = Math.floor(mn / st) * st;
+    var y = function (v) { return g.t + h - (v - mn) / (mx - mn) * h; }, bw = w / n, x = function (i) { return g.l + bw * i + bw / 2; };
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="' + H + '" role="img" aria-label="Graphique du chiffre d’affaires et du bénéfice">';
+    for (var v = mn; v <= mx + 1; v += st) svg += '<line x1="' + g.l + '" x2="' + (W - g.r) + '" y1="' + y(v) + '" y2="' + y(v) + '" class="' + (v === 0 ? "z" : "gr") + '"/><text x="' + (g.l - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" class="ax">' + (Math.abs(v) >= 100000 ? (v / 100000).toLocaleString("fr-FR") + " k€" : (v / 100).toLocaleString("fr-FR") + " €") + "</text>";
+    var saut = Math.ceil(n / Math.floor(w / 34));
+    X.forEach(function (t, i) { if (i % saut === 0 || i === n - 1) svg += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="middle" class="ax">' + esc(t) + "</text>"; });
+    if (obj) svg += '<polyline class="ob" points="' + obj.map(function (v, i) { return (mode === "barres" ? (i === 0 ? g.l : x(i)) : x(i)) + "," + y(v); }).join(" ") + (mode === "barres" ? " " + (W - g.r) + "," + y(obj[n - 1]) : "") + '"/>';
+    if (mode === "barres") {
+      var bb = Math.min(28, (bw - 6) / S.length - 2);
+      S.forEach(function (s, k) { s.v.forEach(function (v, i) { if (v == null) return; var x0 = x(i) - (bb * S.length + 2 * (S.length - 1)) / 2 + k * (bb + 2), y0 = y(Math.max(0, v)), y1 = y(Math.min(0, v));
+        svg += '<path d="' + barre(x0, y0, bb, Math.max(1, y1 - y0), v >= 0) + '" fill="' + s.c + '"/>'; }); });
+    } else {
+      S.forEach(function (s) { var pts = s.v.map(function (v, i) { return v == null ? null : x(i) + "," + y(v); }).filter(Boolean);
+        svg += '<polyline fill="none" stroke="' + s.c + '" stroke-width="2" stroke-linejoin="round" points="' + pts.join(" ") + '"/>';
+        var li = s.v.reduce(function (r, v, i) { return v == null ? r : i; }, -1); if (li >= 0) svg += '<circle cx="' + x(li) + '" cy="' + y(s.v[li]) + '" r="4" fill="' + s.c + '" stroke="#fff" stroke-width="2"/>'; });
+    }
+    svg += '<line id="gx" class="cx" y1="' + g.t + '" y2="' + (g.t + h) + '" x1="-9" x2="-9"/><rect x="' + g.l + '" y="' + g.t + '" width="' + w + '" height="' + h + '" fill="transparent" id="gh"/></svg><div class="tt" id="tt" hidden></div>';
+    el.innerHTML = svg;
+    var tt = $("tt"), gx = $("gx");
+    var montre = function (ev) {
+      var r = el.querySelector("svg").getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width, i = Math.max(0, Math.min(n - 1, Math.floor((px - g.l) / bw)));
+      gx.setAttribute("x1", x(i)); gx.setAttribute("x2", x(i)); tt.hidden = false; tt.textContent = "";
+      var t0 = document.createElement("b"); t0.textContent = titre(i); tt.appendChild(t0);
+      S.concat(obj ? [{ nom: "Objectif", c: "", v: obj }] : []).forEach(function (s) { var d = document.createElement("div"), sw = document.createElement("i"); sw.style.background = s.c || "transparent"; if (!s.c) sw.className = "obj";
+        d.appendChild(sw); d.appendChild(document.createTextNode(s.nom + " : " + (s.v[i] == null ? "–" : eur(s.v[i])))); tt.appendChild(d); });
+      var lx = x(i) * r.width / W; tt.style.left = Math.min(r.width - 190, Math.max(0, lx + 12)) + "px"; tt.style.top = "10px";
+    };
+    var gh = $("gh"); gh.onpointermove = montre; gh.onpointerdown = montre; gh.onpointerleave = function () { tt.hidden = true; gx.setAttribute("x1", -9); gx.setAttribute("x2", -9); };
+  }
+  function barre(x, y, w, h, haut) { var r = Math.min(4, w / 2, h);
+    return haut ? "M" + x + "," + (y + h) + "V" + (y + r) + "Q" + x + "," + y + " " + (x + r) + "," + y + "H" + (x + w - r) + "Q" + (x + w) + "," + y + " " + (x + w) + "," + (y + r) + "V" + (y + h) + "Z"
+      : "M" + x + "," + y + "V" + (y + h - r) + "Q" + x + "," + (y + h) + " " + (x + r) + "," + (y + h) + "H" + (x + w - r) + "Q" + (x + w) + "," + (y + h) + " " + (x + w) + "," + (y + h - r) + "V" + y + "Z"; }
+
+  /* ---------- Onglet Articles et prix : les prix Foyo viennent du site (toujours à jour), le prix fournisseur se saisit ici ---------- */
+  function prix(AC) {
+    var vendus = {}; CMD.filter(payee).forEach(function (c) { c.articles.forEach(function (a) { vendus[a.nom] = (vendus[a.nom] || 0) + a.qte; }); });
+    var avec = CAT.filter(function (p) { return FI[p.id] && FI[p.id].achat != null; });
+    var mg = avec.reduce(function (s, p) { return s + (p.prix - FI[p.id].achat); }, 0), vt = avec.reduce(function (s, p) { return s + p.prix; }, 0);
+    var faible = avec.filter(function (p) { return (p.prix - FI[p.id].achat) / p.prix < 0.2; }).length;
+    var F = [["tous", "Tous (" + CAT.length + ")"], ["sans", "Sans prix d’achat (" + (CAT.length - avec.length) + ")"], ["faible", "Marge sous 20 % (" + faible + ")"], ["vendus", "Déjà vendus"]];
+    $("vue").innerHTML = '<div class="kp"><div><b>' + CAT.length + '</b><span>articles en vente</span></div><div><b>' + avec.length + " / " + CAT.length + '</b><span>avec prix d’achat</span></div><div><b>' + (vt ? Math.round(mg / vt * 100) + " %" : "–") + '</b><span>marge moyenne</span></div><div><b>' + faible + '</b><span>marge sous 20 %</span></div></div>' +
+      '<div class="card"><p class="m" style="margin:0 0 10px">Le <b>prix Foyo</b> est celui du site : il se met à jour tout seul. Saisissez le <b>prix fournisseur</b> (ce que vous payez, port compris) : la marge se calcule toute seule. Entrée ou clic ailleurs pour enregistrer. Pour tout remplir d’un coup : téléchargez le tableau, remplissez-le dans Excel, puis importez-le.</p>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="btn l" id="p-dl" type="button">Télécharger le tableau (Excel)</button><label class="btn l" style="margin:0">Importer le tableau rempli<input id="p-up" type="file" accept=".csv,text/csv" hidden></label></div><p class="msg" id="p-msg" style="margin:0 0 8px"></p>' +
+      '<input id="qp" type="search" placeholder="Rechercher un article…" value="' + esc(qp) + '"><div class="filters" id="fp" style="margin-top:10px">' + F.map(function (f) { return '<button data-f="' + f[0] + '" class="' + (fp === f[0] ? "on" : "") + '">' + f[1] + "</button>"; }).join("") + '</div><div class="tw" id="pt"></div></div>';
+    Array.prototype.forEach.call($("fp").children, function (b) { b.onclick = function () { fp = b.dataset.f; prix(AC); }; });
+    $("qp").oninput = function () { qp = this.value; lignes(); };
+    $("p-dl").onclick = function () { modele(); };
+    $("p-up").onchange = function () { var f = this.files[0]; if (f) { var r = new FileReader(); r.onload = function () { importe(String(r.result)); }; r.readAsText(f, "utf-8"); } };
+    function lignes() {
+      var w = norm(qp.trim()).split(/\s+/).filter(Boolean), cat = "";
+      var L = CAT.filter(function (p) { var f = FI[p.id], a = f && f.achat != null;
+        return (fp === "tous" || (fp === "sans" ? !a : fp === "faible" ? a && (p.prix - f.achat) / p.prix < 0.2 : vendus[p.nom])) && w.every(function (x) { return norm(p.nom).indexOf(x) >= 0; }); });
+      L.sort(function (a, b) { return a.cat === b.cat ? a.nom.localeCompare(b.nom, "fr") : a.cat.localeCompare(b.cat, "fr"); });
+      $("pt").innerHTML = L.length ? '<table class="pt"><thead><tr><th>Article</th><th>Prix Foyo</th><th>Prix fournisseur</th><th>Marge</th><th>Fournisseur</th><th>Lien</th><th>Vendus</th></tr></thead><tbody>' + L.map(function (p) {
+        var f = FI[p.id] || {}, a = f.achat != null, m = a ? p.prix - f.achat : 0, pc = a ? Math.round(m / p.prix * 100) : 0, h = "";
+        if (p.cat !== cat) { cat = p.cat; h = '<tr class="gp"><td colspan="7">' + esc(cat) + "</td></tr>"; }
+        return h + '<tr data-id="' + esc(p.id) + '"' + (a ? "" : ' class="vide"') + '><td><b>' + esc(p.nom) + "</b>" + (AC[p.id] ? ' <span class="tag t-rouge">à commander × ' + AC[p.id].qte + "</span>" : "") + "</td><td><b>" + eur(p.prix) + '</b></td><td><input data-f="achat" inputmode="decimal" value="' + enEuros(f.achat) + '" placeholder="à saisir"></td>' +
+          '<td class="' + (!a ? "" : m < 0 || pc < 20 ? "neg" : "pos") + '">' + (a ? eur(m) + '<br><span class="m">' + pc + " %</span>" : '<span class="m">–</span>') + '</td><td><input data-f="fournisseur" value="' + esc(f.fournisseur || "") + '" placeholder="AliExpress…"></td>' +
+          '<td><input data-f="lien" value="' + esc(f.lien || "") + '" placeholder="https://…">' + (f.lien ? ' <a href="' + esc(f.lien) + '" target="_blank" rel="noopener" title="Ouvrir">↗</a>' : "") + "</td><td>" + (vendus[p.nom] || "") + "</td></tr>";
+      }).join("") + "</tbody></table>" : '<div class="empty">Aucun article ne correspond.</div>';
+      Array.prototype.forEach.call($("pt").querySelectorAll("tr[data-id] input"), function (x) {
+        var tr = x.closest("tr"), id = tr.dataset.id, avant = x.value;
+        var sauve = function () {
+          if (x.value.trim() === avant.trim()) return;
+          var f = FI[id] || {}, v = function (k) { return tr.querySelector('[data-f="' + k + '"]').value.trim(); }, a = cents(v("achat"));
+          if (isNaN(a)) { x.style.borderColor = "var(--red)"; return; }
+          x.style.borderColor = ""; tr.style.opacity = ".6";
+          api("/admin/fournisseurs", { method: "POST", body: JSON.stringify({ id: id, fournisseur: v("fournisseur"), lien: v("lien"), achat: a == null ? "" : a, notes: f.notes || "" }) })
+            .then(function (j) { FI = j.fiches; avant = x.value; tr.style.opacity = ""; var y = window.scrollY; dessine(); window.scrollTo(0, y); })
+            .catch(function (e) { tr.style.opacity = ""; x.style.borderColor = "var(--red)"; $("p-msg").className = "msg err"; $("p-msg").textContent = e.message; });
+        };
+        x.onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); sauve(); } }; x.onblur = sauve;
+      });
+    }
+    lignes();
+  }
+  var COLS = ["Référence (ne pas modifier)", "Article", "Catégorie", "Prix Foyo (€)", "Prix fournisseur (€)", "Fournisseur", "Lien pour commander", "Notes"];
+  function csvCel(x) { return '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"'; }
+  function modele() {
+    var L = [COLS].concat(CAT.slice().sort(function (a, b) { return a.cat === b.cat ? a.nom.localeCompare(b.nom, "fr") : a.cat.localeCompare(b.cat, "fr"); }).map(function (p) { var f = FI[p.id] || {};
+      return [p.id, p.nom, p.cat, enEuros(p.prix), enEuros(f.achat), f.fournisseur, f.lien, f.notes]; }));
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + L.map(function (r) { return r.map(csvCel).join(";"); }).join("\r\n")], { type: "text/csv;charset=utf-8" }));
+    a.download = "foyo-articles-prix.csv"; a.click();
+  }
+  function lisCsv(t) {
+    t = t.replace(/^﻿/, ""); var sep = (t.split("\n")[0].match(/;/g) || []).length >= (t.split("\n")[0].match(/,/g) || []).length ? ";" : ",";
+    var R = [], r = [], c = "", q = false;
+    for (var i = 0; i < t.length; i++) { var ch = t[i];
+      if (q) { if (ch === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+      else if (ch === '"') q = true; else if (ch === sep) { r.push(c); c = ""; } else if (ch === "\n" || ch === "\r") { if (ch === "\r" && t[i + 1] === "\n") i++; r.push(c); R.push(r); r = []; c = ""; } else c += ch; }
+    if (c || r.length) { r.push(c); R.push(r); } return R.filter(function (x) { return x.some(function (y) { return y.trim(); }); });
+  }
+  function importe(t) {
+    var R = lisCsv(t), m = $("p-msg"), H = (R[0] || []).map(function (x) { return norm(x); });
+    var col = function (mot) { for (var i = 0; i < H.length; i++) if (H[i].indexOf(mot) >= 0) return i; return -1; };
+    var ci = col("reference"), ca = col("prix fournisseur"), cf = H.indexOf("fournisseur"), cl = col("lien"), cn = col("notes");
+    if (ci < 0) { m.className = "msg err"; m.textContent = "Fichier non reconnu : utilisez le tableau téléchargé avec « Télécharger le tableau ». Gardez la colonne « Référence »."; return; }
+    var lot = [], bad = [];
+    R.slice(1).forEach(function (r, k) { var id = (r[ci] || "").trim(); if (!id) return; var a = ca >= 0 ? cents(r[ca]) : null;
+      if (isNaN(a)) { bad.push("ligne " + (k + 2) + " : prix « " + r[ca] + " »"); a = null; }
+      lot.push({ id: id, achat: a == null ? "" : a, fournisseur: cf >= 0 ? r[cf] : "", lien: cl >= 0 ? (r[cl] || "").trim() : "", notes: cn >= 0 ? r[cn] : "" }); });
+    m.className = "msg"; m.textContent = "Import de " + lot.length + " lignes…";
+    api("/admin/fournisseurs", { method: "POST", body: JSON.stringify({ lot: lot }) }).then(function (j) {
+      FI = j.fiches; dessine(); var e = bad.concat(j.erreurs || []);
+      $("p-msg").className = e.length ? "msg err" : "msg ok"; $("p-msg").textContent = j.n + " articles mis à jour." + (e.length ? " À vérifier : " + e.join(" · ") : "");
+    }).catch(function (e) { m.className = "msg err"; m.textContent = e.message; });
+  }
+
+  /* ---------- Onglet Comptabilité ---------- */
   function tableau() {
     var mois = {}; CMD.forEach(function (c) { if (c.cree) mois[c.cree.slice(0, 7)] = 1; }); DEP.forEach(function (d) { mois[d.date.slice(0, 7)] = 1; });
     var M = Object.keys(mois).sort().reverse(), ans = {}; M.forEach(function (m) { ans[m.slice(0, 4)] = 1; });
     var dans = function (d) { return periode === "tout" || String(d || "").indexOf(periode) === 0; };
     var C = CMD.filter(function (c) { return payee(c) && dans(c.cree); }), D = DEP.filter(function (d) { return dans(d.date); });
     var t = somme(C, D), estime = C.filter(function (c) { return !cout(c).reel; }).length, incomplet = C.filter(function (c) { return !cout(c).complet; }).length;
-    $("vue").innerHTML = '<div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between"><h2>Tableau</h2><span style="display:flex;gap:8px;align-items:center"><select id="per" style="width:auto">' +
+    $("vue").innerHTML = '<div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between"><h2>Comptabilité</h2><span style="display:flex;gap:8px;align-items:center"><select id="per" style="width:auto">' +
       '<option value="tout">Depuis le début</option>' + Object.keys(ans).sort().reverse().map(function (a) { return '<option value="' + a + '"' + (periode === a ? " selected" : "") + ">Année " + a + "</option>"; }).join("") +
       M.map(function (m) { return '<option value="' + m + '"' + (periode === m ? " selected" : "") + ">" + nomMois(m) + "</option>"; }).join("") + '</select><button class="btn l" id="csv" type="button">Export Excel (CSV)</button></span></div>' +
       '<div class="kp"><div><b>' + eur(t.ventes) + '</b><span>Ventes (' + t.n + " cmd)</span></div><div><b>" + eur(t.achats) + '</b><span>Achats fournisseurs</span></div><div><b>' + eur(t.marge) + '</b><span>Marge sur achats</span></div><div><b>' + eur(t.depenses) + '</b><span>Dépenses</span></div><div><b>' + eur(t.pertes) + '</b><span>Pertes</span></div><div class="' + (t.benef < 0 ? "neg" : "pos") + '"><b>' + eur(t.benef) + "</b><span>Bénéfice" + (t.ventes ? " · " + Math.round(t.benef / t.ventes * 100) + " %" : "") + "</span></div></div>" +
