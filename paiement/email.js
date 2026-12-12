@@ -326,7 +326,7 @@ export function mailRelanceOffre(prenom, desabo) {
 /* Offre de bienvenue : un produit à 0,50 €, livraison offerte, pour les inscrits qui n'ont jamais commandé (page /offre-bienvenue/).
    La liste doit suivre seo/cadeaux.json (nom court, vignette 160 px dans img/cadeaux/mail/). */
 const CADEAUX = [["cadeau-guirlande", "Guirlande 20 LED, 2 m"], ["cadeau-crochets", "10 crochets adhésifs"], ["cadeau-mousseur", "Mousseur à lait"],
-  ["cadeau-patins", "48 patins en feutre"], ["cadeau-attaches", "10 attaches-câbles"]];
+  ["cadeau-patins", "Patins en feutre"], ["cadeau-attaches", "10 attaches-câbles"]];
 export function mailCadeau(prenom, desabo) {
   const lien = SITE + "/offre-bienvenue/";
   const vignette = ([id, nom]) => `<td width="33%" valign="top" align="center" style="padding:6px"><a href="${lien}" style="text-decoration:none;color:${C.ink}">

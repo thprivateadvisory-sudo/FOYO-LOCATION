@@ -130,6 +130,9 @@ for (const m of CJ.items) {
     const pr = api("POST", "products", { name: m.name + " (offre de bienvenue)", description: m.desc, images: [SITE + "/img/cadeaux/" + m.img + ".webp"], metadata: { ...META, foyo_id: m.id, rayon: "bienvenue" }, shippable: true });
     s = st.products[m.id] = { product: pr.id }; save(); console.log("produit créé :", m.name);
   }
+  /* Nom, description et photo tenus à jour dans Stripe (ils apparaissent sur la page de paiement et la facture) */
+  const sigP = JSON.stringify([m.name, m.desc, m.img]);
+  if (s.sig !== sigP) { api("POST", "products/" + s.product, { name: m.name + " (offre de bienvenue)", description: m.desc, images: [SITE + "/img/cadeaux/" + m.img + ".webp"] }); s.sig = sigP; save(); console.log("fiche Stripe à jour :", m.name); }
   const amount = Math.round(CJ.prix * 100);
   if (s.amount !== amount) {
     const price = api("POST", "prices", { product: s.product, currency: "eur", unit_amount: amount, metadata: { ...META, foyo_id: m.id } });
