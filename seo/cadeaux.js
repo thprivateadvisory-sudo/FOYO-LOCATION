@@ -47,6 +47,7 @@ module.exports = (ctx) => {
 <li><b>Compte Foyo obligatoire</b> : c’est lui qui nous permet de vérifier que c’est bien votre première commande. Il se crée en 20 secondes au moment du paiement.</li>
 <li><b>Livraison offerte</b> en France métropolitaine, avec suivi par e-mail. Le produit à ${prix} est expédié sous ${esc(D.delai)}.</li>
 <li><b>Vous pouvez ajouter d’autres articles</b> à la même commande, au prix habituel. Seul le produit de bienvenue est à ${prix}.</li>
+<li><b>Les 15 € de bienvenue ne s’appliquent pas au produit à ${prix}</b> : ils restent valables sur une commande d’au moins 150 € d’autres articles.</li>
 <li>Offre valable dans la limite des stocks disponibles. Une seule offre par foyer : les commandes multiples à la même adresse peuvent être annulées et remboursées.</li>
 <li>Vous gardez vos 14 jours pour changer d’avis, comme pour toute commande.</li></ul>
 <p style="margin-top:18px"><a href="/meubles/">Voir aussi le reste de la boutique →</a></p></div></section>

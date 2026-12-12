@@ -1348,7 +1348,7 @@ async function renderPaiement(ids){
   try{
     const stripeJs=loadStripe();
     await new Promise(r=>{let n=0;const t=()=>(window.FOYO_IDENTIFIER||n++>60)?r():setTimeout(t,50);t()});
-    if(window.FOYO_IDENTIFIER){await window.FOYO_IDENTIFIER({el:$("ckout"),total:sumP(ids),barre:document.querySelector(".pay-grid"),cadeau:ids.some(isCadeau)});if(!location.hash.startsWith("#paiement"))return}
+    if(window.FOYO_IDENTIFIER){await window.FOYO_IDENTIFIER({el:$("ckout"),total:sumP(ids.filter(id=>!isCadeau(id))),barre:document.querySelector(".pay-grid"),cadeau:ids.some(isCadeau)});if(!location.hash.startsWith("#paiement"))return}
     const Stripe=await stripeJs;const stripe=Stripe(CONFIG.STRIPE_PK);
     if(CK){try{CK.destroy()}catch(e){}CK=null}
     const date=S.date?ymd(livr(S.date)):"";

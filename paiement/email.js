@@ -339,7 +339,7 @@ export function mailCadeau(prenom, desabo) {
     <div style="font:800 30px/36px ${DISPLAY};color:${C.ink};padding-top:4px">Un produit à 0,50&nbsp;€</div>
     <div style="font:600 14px/21px ${BODY};color:${C.ink};padding-top:4px">Livraison offerte. Pas de code : choisissez votre produit, connectez-vous, payez 0,50&nbsp;€. C’est tout.</div></td></tr></table>`
     + `<div style="font:800 18px/24px ${DISPLAY};color:${C.ink};padding:24px 0 6px">Lequel vous fait envie&nbsp;?</div>` + grille
-    + `<div style="font:500 13px/20px ${BODY};color:${C.muted};padding-top:14px">Un seul produit à 0,50&nbsp;€ par client, pour sa toute première commande sur chezfoyo.fr, avec son compte Foyo. Vous pouvez ajouter d’autres articles à la même commande, au prix habituel. Dans la limite des stocks disponibles.</div>`;
+    + `<div style="font:500 13px/20px ${BODY};color:${C.muted};padding-top:14px">Un seul produit à 0,50&nbsp;€ par client, pour sa toute première commande sur chezfoyo.fr, avec son compte Foyo. Vous pouvez ajouter d’autres articles à la même commande, au prix habituel. Les 15&nbsp;€ de bienvenue ne s’appliquent pas au produit à 0,50&nbsp;€. Dans la limite des stocks disponibles.</div>`;
   const p = prenom ? esc(prenom) + ", v" : "V";
   return { subject: `${prenom ? prenom + ", v" : "V"}otre premier achat Foyo à 0,50 € (livraison offerte)`,
     text: `${prenom ? prenom + ", v" : "V"}otre premier achat Foyo à 0,50 €, livraison offerte.\nChoisissez un produit parmi 5 (guirlande LED, crochets adhésifs, mousseur à lait, patins en feutre, attaches-câbles), connectez-vous et payez 0,50 €.\nUn seul produit par client, pour la toute première commande.\nJe choisis : ${lien}\n\nNe plus recevoir ces e-mails : ${desabo}`,

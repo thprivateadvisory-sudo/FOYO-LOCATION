@@ -533,9 +533,11 @@ export default {
           if (cpt.u.cadeau || (await R.commandesDe(cpt.u.email)).some((c) => c.session !== "demo"))
             return json(req, { error: "Le produit à 0,50 € est réservé à la toute première commande, et vous avez déjà commandé chez Foyo. Retirez-le du panier pour continuer." }, 403);
         }
-        const offre = cpt && cpt.u.offre && !cpt.u.offre.utilisee && sousTotal >= OFFRE.seuil;
+        /* Les 15 € (bienvenue ou parrainage) ne portent pas sur le produit à 0,50 € : le seuil de 150 € se calcule sans lui */
+        const horsCadeau = [...qty].reduce((t, [id, q]) => t + (PRIX[id].cadeau ? 0 : (PRIX[id].amount || 0) * q), 0);
+        const offre = cpt && cpt.u.offre && !cpt.u.offre.utilisee && horsCadeau >= OFFRE.seuil;
         /* Sinon, 15 € gagnés en parrainant un ami (un seul crédit par commande : Stripe n'applique qu'une remise) */
-        const credit = !offre && cpt && creditsDispo(cpt.u).length > 0 && sousTotal >= PARRAIN.seuil;
+        const credit = !offre && cpt && creditsDispo(cpt.u).length > 0 && horsCadeau >= PARRAIN.seuil;
         const meta = { site: "chezfoyo.fr", ...(cpt ? { compte: cpt.u.email } : {}), ...(offre ? { offre: "bienvenue" } : credit ? { offre: "parrainage" } : {}), articles: [...qty].map(([id, q]) => q > 1 ? `${id}x${q}` : id).join(",").slice(0, 500), coloris: colors.join(" | ").slice(0, 500), date_souhaitee: date };
         const params = {
           ui_mode: "embedded_page", mode: "payment", locale: "fr", adaptive_pricing: { enabled: false },
