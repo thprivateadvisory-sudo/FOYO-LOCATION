@@ -1,4 +1,4 @@
-# Foyo · 4 annonces Facebook / Instagram
+# Foyo · annonces Facebook / Instagram
 
 Format des visuels : 1080 × 1350 (4:5), pour le fil Facebook et Instagram.
 Fichiers : `foyo-facebook-1.jpg` à `foyo-facebook-4.jpg` (modifiables dans `marketing/source/facebook.html`).
@@ -89,8 +89,56 @@ Offre limitée au stock disponible. Tapez « Foyo friteuse » sur Google ou rend
 
 ---
 
+## 6, 7, 8 · Offre de bienvenue : un produit à 0,50 €, livraison offerte
+
+Visuels : `foyo-facebook-6.jpg` (les produits), `foyo-facebook-7.jpg` (mousseur), `foyo-facebook-8.jpg` (guirlande).
+À lancer ensemble dans une campagne « Ventes », audience : France, 22-55 ans, **en excluant les clients actuels**
+(liste des e-mails clients importée dans Meta), puisque l'offre est réservée à la première commande.
+Lien commun : https://chezfoyo.fr/offre-bienvenue/?utm_source=facebook&utm_medium=paid&utm_campaign=premier-achat-050
+
+### 6 · Les produits : « Vous payez 50 centimes »
+
+**Texte principal**
+Oui, 0,50 €. Livraison comprise.
+C'est notre façon de vous faire découvrir Foyo : vous choisissez un petit produit pour la maison, on vous l'envoie, vous payez 50 centimes.
+Au choix : un mousseur à lait rechargeable, une guirlande LED de 2 m, des patins pour ne plus rayer le parquet, des crochets adhésifs ou des attaches-câbles.
+Un seul par personne, pour votre première commande. Le compte se crée au moment de payer, en 20 secondes.
+
+**Titre** : Votre premier achat Foyo à 0,50 €
+**Description** : Livraison offerte · 1 produit par client
+**Bouton** : Acheter
+
+### 7 · Le mousseur : « Le cappuccino du café. Chez vous. »
+
+**Texte principal**
+Le matin, une mousse de lait comme au café, en 15 secondes. ☕
+Ce mousseur se recharge en USB-C, pas de piles à racheter.
+Pour votre première commande chez Foyo, il est à 0,50 €, et on vous le livre gratuitement.
+Pas de code à taper : vous l'ajoutez au panier, vous créez votre compte, c'est réglé.
+
+**Titre** : Mousseur à lait : 0,50 € livré
+**Description** : Offre première commande · 1 par client
+**Bouton** : Acheter
+
+### 8 · La guirlande : « Une lumière douce pour l'hiver »
+
+**Texte principal**
+2 mètres de fil de cuivre, 20 petites LED blanc chaud, et votre salon change d'ambiance. ✨
+Dans un bocal, autour d'un miroir, sur le sapin : elle se tord comme vous voulez et marche sur piles, sans prise.
+Pour votre premier achat chez Foyo : 0,50 €, livraison offerte.
+(Et si la guirlande ne vous tente pas, il y a 4 autres produits au même prix.)
+
+**Titre** : Guirlande LED 2 m : 0,50 € livrée
+**Description** : Offre première commande · Piles non fournies
+**Bouton** : Acheter
+
+**Commentaire épinglé (les trois annonces)** : « C'est vraiment 0,50 € ? » Oui 🙂 Un seul produit par personne, pour la première commande sur chezfoyo.fr, avec un compte Foyo. La livraison est offerte, l'expédition prend 5 à 12 jours ouvrés.
+
+---
+
 ## À vérifier avant de lancer
 
 - Les prix des visuels sont ceux du site au 10 décembre 2026. Si un prix change, régénère le visuel.
 - Paiement en plusieurs fois : garder « sous réserve d'acceptation » (texte ou description).
 - Les liens contiennent un suivi `utm_…` : les ventes Facebook seront visibles dans tes statistiques.
+- Offre à 0,50 € : budget conseillé de départ 10 à 15 € par jour. Chaque client coûte environ 2 à 3 € de produit en plus de la pub : suivez combien repassent commande ensuite (gestion, Clients, filtre « Ont commandé »).
