@@ -98,10 +98,50 @@ b.pos{color:var(--green)}b.neg{color:var(--red)}
 table.pt input{padding:6px 8px;font-size:13px;min-width:90px}table.pt td{vertical-align:middle}table.pt tr.vide td:nth-child(3) input{border-color:#E8A33A;background:#FFFBF0}table.pt tr.gp td{background:var(--paper);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
 table.pt td:nth-child(6) input{min-width:160px}table.pt td:nth-child(6){white-space:nowrap}table.pt td:nth-child(6) input{width:calc(100% - 20px)}
 body{--s1:#257de0;--s2:#f47230}
+
+/* ---------- Téléphone ---------- */
+.top button .ic{display:none}
+.tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px}.tabs::-webkit-scrollbar,.filters.sc::-webkit-scrollbar{display:none}.tabs button{white-space:nowrap;flex:none}
+.filters.sc button{white-space:nowrap}
+.hb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hb select{width:auto}
+.bts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.alerte a{color:inherit;font-weight:800}
+@media (max-width:640px){
+  .wrap{padding:14px 12px}.card{padding:14px;border-radius:14px}
+  .top{padding:10px 12px}.top button{padding:7px 10px}.top button .lb{display:none}.top button .ic{display:inline}
+  .tabs{margin:0 -12px 12px;padding:0 12px;position:sticky;top:0;z-index:5;background:var(--paper);padding-top:8px;padding-bottom:8px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:visible}.tabs button{padding:9px 8px;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:5px;min-width:0}
+  .tabs .tag{font-size:11px;padding:1px 7px}.tabs .tag .lg2{display:none}
+  .filters.sc{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.filters.sc button{padding:7px 4px;font-size:12.5px;white-space:normal;line-height:1.2}
+  #cf{grid-template-columns:1fr 1fr}
+  .kp{grid-template-columns:1fr 1fr!important;gap:8px}.kp div{padding:10px}.kp.big b{font-size:20px}.kp b{font-size:18px;word-break:break-word}.kp span{font-size:11.5px}
+  .g2{gap:12px;margin-top:12px}
+  .hb{width:100%}.hb select{flex:1}.bts .btn{flex:1;justify-content:center;padding:10px 12px;font-size:13px}
+  .ch h3{font-size:15px}
+  .ob .l1{flex-direction:column;gap:2px}
+  .lc{flex-direction:column;gap:4px}.lc>div:last-child{text-align:left!important;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lc>div:last-child br{display:none}
+  .fr .h{flex-wrap:wrap}.ao .bt .btn{flex:1;justify-content:center}
+  .dg{grid-template-columns:1fr 1fr}
+  /* tableaux empilés en cartes */
+  .tw{overflow:visible}
+  table.rs,table.rs tbody{display:block;width:100%}table.rs thead{display:none}
+  table.rs tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--rule)}
+  table.rs td{display:block;padding:0;border:0;min-width:0}
+  table.rs td[data-l]::before{content:attr(data-l);display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+  table.rs td.t1,table.rs td.t2{grid-column:1/-1}
+  table.rs tr.gp{display:block;padding:0;border:0}table.rs tr.gp td{padding:6px 10px;border-radius:8px;margin-top:8px}
+  table.rs input{width:100%!important;min-width:0!important}
+  table.pt tr{grid-template-columns:1fr 1.15fr 1fr;align-items:start}table.pt td[data-l="Lien"]{order:1}table.pt td[data-l]::before{margin-bottom:3px}table.pt td[data-l="Marge"] br{display:none}table.pt td[data-l="Marge"]{white-space:nowrap}
+  table.pt td[data-l="Fournisseur"]{grid-column:1/3}
+  table.pt td[data-l="Lien"]{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px}table.pt td[data-l="Lien"]::before{grid-column:1/-1}table.pt td[data-l="Lien"] a{font-size:18px;text-decoration:none}
+  table.rs.dep tr{grid-template-columns:auto auto 1fr auto;align-items:center}table.rs.dep td.t2{grid-column:1/-1;order:5}table.rs.dep td[data-l]::before{display:none}
+  .tt{min-width:0;max-width:220px;white-space:normal}
+  table.mo td.t1{font-weight:800;font-size:15px}table.mo td[data-l="Bénéfice"]{grid-column:1/-1;background:var(--paper);border-radius:8px;padding:6px 10px;margin-top:2px}
+}
 </style>
 </head>
 <body>
-<div class="top"><img src="/img/logo-foyo.png" alt="Foyo"><b>Articles et achats</b><span class="sp"></span><button id="cmds" hidden>Commandes</button><button id="refresh" hidden>Actualiser</button><button id="logout" hidden>Se déconnecter</button></div>
+<div class="top"><img src="/img/logo-foyo.png" alt="Foyo"><b>Articles et achats</b><span class="sp"></span><button id="cmds" hidden aria-label="Commandes"><span class="ic">📦</span><span class="lb">Commandes</span></button><button id="refresh" hidden aria-label="Actualiser"><span class="ic">↻</span><span class="lb">Actualiser</span></button><button id="logout" hidden aria-label="Se déconnecter"><span class="ic">⏻</span><span class="lb">Se déconnecter</span></button></div>
 
 <div class="wrap">
   <div class="card login" id="login">
@@ -128,8 +168,8 @@ body{--s1:#257de0;--s2:#f47230}
   var norm = function (t) { return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
   var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
   var nomMois = function (m) { return MOIS[Number(m.slice(5, 7)) - 1] + " " + m.slice(0, 4); };
-  var tok = localStorage.getItem(K) || "", onglet = "bord", CAT = [], FI = {}, CMD = [], DEP = [], OBJ = {};
-  var q = "", periode = "tout", pb = "mois", fp = "tous", qp = "";
+  var tok = localStorage.getItem(K) || "", onglet = "bord", CAT = [], CATALL = [], FI = {}, CMD = [], DEP = [], OBJ = {};
+  var q = "", cf = "tous", voirTout = false, periode = "tout", pb = "mois", fp = "tous", qp = "";
 
   function api(path, opt) {
     opt = opt || {}; opt.headers = Object.assign({ Authorization: "Bearer " + tok, "Content-Type": "application/json" }, opt.headers || {});
@@ -138,7 +178,7 @@ body{--s1:#257de0;--s2:#f47230}
   function deco() { localStorage.removeItem(K); tok = ""; $("main").hidden = true; $("login").hidden = false; $("logout").hidden = $("refresh").hidden = $("cmds").hidden = true; }
   function charge() {
     return Promise.all([api("/admin/catalogue"), api("/admin/achats")]).then(function (r) {
-      CAT = r[0].produits.filter(function (p) { return !p.epuise; }); FI = r[1].fiches; CMD = r[1].commandes; DEP = r[1].depenses; OBJ = r[1].objectifs || {};
+      CATALL = r[0].produits; CAT = CATALL.filter(function (p) { return !p.epuise; }); FI = r[1].fiches; CMD = r[1].commandes; DEP = r[1].depenses; OBJ = r[1].objectifs || {};
       $("login").hidden = true; $("main").hidden = false; $("logout").hidden = $("refresh").hidden = $("cmds").hidden = false; dessine();
     });
   }
@@ -148,7 +188,7 @@ body{--s1:#257de0;--s2:#f47230}
   $("refresh").onclick = function () { charge().catch(function (e) { alert(e.message); }); };
 
   /* ---------- Calculs ---------- */
-  var parNom = {}; function index() { parNom = {}; CAT.forEach(function (p) { parNom[p.nom] = p; }); }
+  var parNom = {}; function index() { parNom = {}; CATALL.forEach(function (p) { parNom[p.nom] = p; }); }
   var ficheDe = function (nom) { var p = parNom[nom]; return p ? FI[p.id] : null; };
   /* Coût d'achat d'une commande : le montant réel saisi, sinon l'estimation par les prix d'achat des fiches */
   function cout(c) {
@@ -170,7 +210,7 @@ body{--s1:#257de0;--s2:#f47230}
   function dessine() {
     index();
     var AC = aCommander(), n = Object.keys(AC).reduce(function (s, k) { return s + AC[k].qte; }, 0), sp = CAT.filter(function (p) { return !(FI[p.id] && FI[p.id].achat != null); }).length;
-    var T = [["bord", "Tableau de bord"], ["commander", "À commander" + (n ? ' <span class="tag t-rouge">' + n + "</span>" : "")], ["prix", "Articles et prix" + (sp ? ' <span class="tag t-dispo">' + sp + " sans prix d’achat</span>" : "")], ["compta", "Comptabilité"]];
+    var T = [["bord", "Tableau de bord"], ["commander", "À commander" + (n ? ' <span class="tag t-rouge">' + n + "</span>" : "")], ["prix", "Articles et prix" + (sp ? ' <span class="tag t-dispo">' + sp + '<span class="lg2"> sans prix d’achat</span></span>' : "")], ["compta", "Comptabilité"]];
     $("tabs").innerHTML = T.map(function (t) { return '<button data-t="' + t[0] + '" class="' + (onglet === t[0] ? "on" : "") + '">' + t[1] + "</button>"; }).join("");
     Array.prototype.forEach.call($("tabs").children, function (b) { b.onclick = function () { onglet = b.dataset.t; dessine(); }; });
     if (onglet === "bord") bord(AC); else if (onglet === "commander") articles(AC); else if (onglet === "prix") prix(AC); else tableau();
@@ -263,7 +303,7 @@ body{--s1:#257de0;--s2:#f47230}
   var entre = function (d, x, y) { return d >= x && d <= y; };
   function chiffres(de, a) {
     var C = CMD.filter(function (c) { return payee(c) && entre(jourDe(c.cree), de, a); }), D = DEP.filter(function (d) { return entre(d.date, de, a); });
-    var s = somme(C, D); s.panier = s.n ? Math.round(s.ventes / s.n) : 0; s.taux = s.ventes ? s.benef / s.ventes : 0; s.C = C; return s;
+    var s = somme(C, D); s.panier = s.n ? Math.round(s.ventes / s.n) : 0; s.taux = s.connues ? s.benef / s.connues : 0; s.C = C; return s;
   }
 
   /* ---------- Onglet Tableau de bord ---------- */
@@ -278,21 +318,22 @@ body{--s1:#257de0;--s2:#f47230}
     var tuile = function (val, nom, e, cls) { return '<div class="' + (cls || "") + '"><b>' + val + "</b><span>" + nom + "</span>" + e + "</div>"; };
     var nAC = Object.keys(AC).length, sansPrix = S.C.filter(function (c) { return !cout(c).complet; }).length;
     var PER = [["mois", "Ce mois"], ["mois-1", "Mois dernier"], ["annee", "Cette année"], ["12m", "12 derniers mois"], ["tout", "Depuis le début"]];
-    $("vue").innerHTML = '<div class="filters" id="pb">' + PER.map(function (x) { return '<button data-p="' + x[0] + '" class="' + (pb === x[0] ? "on" : "") + '">' + x[1] + "</button>"; }).join("") + "</div>" +
-      '<div class="kp big">' + tuile(eur(S.ventes), "Chiffre d’affaires", evo(S.ventes, P && P.ventes)) + tuile(eur(S.benef), "Bénéfice net", evo(S.benef, P && P.benef), S.benef < 0 ? "neg" : "pos") +
-      tuile(Math.round(S.taux * 100) + " %", "Taux de marge nette", evo(S.taux, P && P.taux, true)) + tuile(S.n, "Commandes", evo(S.n, P && P.n)) + tuile(eur(S.panier), "Panier moyen", evo(S.panier, P && P.panier)) +
+    $("vue").innerHTML = '<div class="filters sc" id="pb">' + PER.map(function (x) { return '<button data-p="' + x[0] + '" class="' + (pb === x[0] ? "on" : "") + '">' + x[1] + "</button>"; }).join("") + "</div>" +
+      '<div class="kp big">' + tuile(eur(S.ventes), "Chiffre d’affaires", evo(S.ventes, P && P.ventes)) + tuile(S.connues || !S.n ? eur(S.benef) : "?", "Bénéfice net" + (S.nInc && S.connues ? " (" + (S.n - S.nInc) + " cmd sur " + S.n + ")" : ""), S.connues ? evo(S.benef, P && P.benef) : '<em class="m">prix d’achat manquants</em>', S.benef < 0 ? "neg" : "pos") +
+      tuile(S.connues ? Math.round(S.taux * 100) + " %" : "?", "Taux de marge nette", S.connues ? evo(S.taux, P && P.taux, true) : "") + tuile(S.n, "Commandes", evo(S.n, P && P.n)) + tuile(eur(S.panier), "Panier moyen", evo(S.panier, P && P.panier)) +
       tuile(nAC, "À commander", nAC ? '<em class="dn" style="cursor:pointer" id="goac">Voir →</em>' : '<em class="m">rien en attente</em>') + "</div>" +
       (P ? '<p class="m" style="margin:-4px 0 12px">Comparé à ' + B.vs + ".</p>" : "") +
-      (sansPrix ? '<p class="alerte">⚠️ ' + sansPrix + " commande" + (sansPrix > 1 ? "s" : "") + " de la période contiennent des articles sans prix fournisseur : le bénéfice est surestimé. Remplissez l’onglet « Articles et prix ».</p>" : "") +
+      (sansPrix ? '<p class="alerte">⚠️ ' + sansPrix + " commande" + (sansPrix > 1 ? "s" : "") + " (" + eur(S.ventesInc) + ") " + (sansPrix > 1 ? "contiennent" : "contient") + " un article sans prix d’achat : " + (sansPrix > 1 ? "elles ne sont pas comptées" : "elle n’est pas comptée") + " dans le bénéfice. Ajoutez le prix dans « Articles et prix » ou le montant payé dans « Comptabilité ». <a href=\"#\" id=\"voirinc\">Voir ces commandes</a></p>" : "") +
       '<div class="g2"><div class="card"><div class="ch"><h3>' + (B.jours ? "Chiffre d’affaires et bénéfice cumulés" : "Chiffre d’affaires et bénéfice par mois") + '</h3><div class="lg"><span><i style="background:var(--s1)"></i>Chiffre d’affaires</span><span><i style="background:var(--s2)"></i>Bénéfice</span>' + (OBJ.ca ? '<span><i class="obj"></i>Objectif</span>' : "") + '</div></div><div id="graph" class="graph"></div></div>' +
       '<div class="card" id="objs"></div></div>' +
       '<div class="g2"><div class="card"><h3>Meilleurs articles ' + B.nom + '</h3><div class="tw" id="top"></div></div><div class="card"><h3>Dernières commandes</h3><div id="last"></div><p style="margin:10px 0 0"><a href="/gestion/">Toutes les commandes →</a></p></div></div>';
     Array.prototype.forEach.call($("pb").children, function (b) { b.onclick = function () { pb = b.dataset.p; bord(AC); }; });
     if ($("goac")) $("goac").onclick = function () { onglet = "commander"; dessine(); };
+    if ($("voirinc")) $("voirinc").onclick = function (e) { e.preventDefault(); onglet = "compta"; cf = "sans"; periode = pb === "tout" || pb === "12m" ? "tout" : B.de.slice(0, pb === "annee" ? 4 : 7); dessine(); };
     courbe(B); objectifs(); top(S.C);
     var E = { confirmee: ["À commander", "t-rouge"], preparee: ["Préparée", "t-dispo"], expediee: ["Expédiée", "t-cmd"], livree: ["Livrée", "t-ok"] };
     $("last").innerHTML = CMD.slice(0, 6).map(function (c) { var e = E[c.etape] || [c.etape, "t-non"], k = cout(c);
-      return '<div class="lc"><div><b>' + esc(c.numero) + "</b> · " + esc(c.nom) + '<br><span class="m">' + esc(c.date) + " · " + esc(c.articles.map(function (a) { return a.qte + " × " + a.nom; }).join(", ")) + '</span></div><div style="text-align:right"><b>' + eur(c.total) + '</b><br><span class="tag ' + e[1] + '">' + e[0] + "</span>" + (payee(c) && (k.v || k.reel) ? '<br><span class="m">bénéf. ' + (k.reel ? "" : "≈ ") + eur(c.total - k.v) + "</span>" : "") + "</div></div>"; }).join("") || '<div class="empty">Aucune commande pour l’instant.</div>';
+      return '<div class="lc"><div><b>' + esc(c.numero) + "</b> · " + esc(c.nom) + '<br><span class="m">' + esc(c.date) + " · " + esc(c.articles.map(function (a) { return a.qte + " × " + a.nom; }).join(", ")) + '</span></div><div style="text-align:right"><b>' + eur(c.total) + '</b><br><span class="tag ' + e[1] + '">' + e[0] + "</span>" + (payee(c) && k.complet ? '<br><span class="m">bénéf. ' + (k.reel ? "" : "≈ ") + eur(c.total - k.v) + "</span>" : payee(c) ? '<br><span class="m">prix d’achat ?</span>' : "") + "</div></div>"; }).join("") || '<div class="empty">Aucune commande pour l’instant.</div>';
   }
 
   /* Objectifs du mois en cours : progression, projection, ce qu'il faut par jour */
@@ -396,8 +437,8 @@ body{--s1:#257de0;--s2:#f47230}
     var F = [["tous", "Tous (" + CAT.length + ")"], ["sans", "Sans prix d’achat (" + (CAT.length - avec.length) + ")"], ["faible", "Marge sous 20 % (" + faible + ")"], ["vendus", "Déjà vendus"]];
     $("vue").innerHTML = '<div class="kp"><div><b>' + CAT.length + '</b><span>articles en vente</span></div><div><b>' + avec.length + " / " + CAT.length + '</b><span>avec prix d’achat</span></div><div><b>' + (vt ? Math.round(mg / vt * 100) + " %" : "–") + '</b><span>marge moyenne</span></div><div><b>' + faible + '</b><span>marge sous 20 %</span></div></div>' +
       '<div class="card"><p class="m" style="margin:0 0 10px">Le <b>prix Foyo</b> est celui du site : il se met à jour tout seul. Saisissez le <b>prix fournisseur</b> (ce que vous payez, port compris) : la marge se calcule toute seule. Entrée ou clic ailleurs pour enregistrer. Pour tout remplir d’un coup : téléchargez le tableau, remplissez-le dans Excel, puis importez-le.</p>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="btn l" id="p-dl" type="button">Télécharger le tableau (Excel)</button><label class="btn l" style="margin:0">Importer le tableau rempli<input id="p-up" type="file" accept=".csv,text/csv" hidden></label></div><p class="msg" id="p-msg" style="margin:0 0 8px"></p>' +
-      '<input id="qp" type="search" placeholder="Rechercher un article…" value="' + esc(qp) + '"><div class="filters" id="fp" style="margin-top:10px">' + F.map(function (f) { return '<button data-f="' + f[0] + '" class="' + (fp === f[0] ? "on" : "") + '">' + f[1] + "</button>"; }).join("") + '</div><div class="tw" id="pt"></div></div>';
+      '<div class="bts"><button class="btn l" id="p-dl" type="button">Télécharger le tableau (Excel)</button><label class="btn l" style="margin:0">Importer le tableau rempli<input id="p-up" type="file" accept=".csv,text/csv" hidden></label></div><p class="msg" id="p-msg" style="margin:0 0 8px"></p>' +
+      '<input id="qp" type="search" placeholder="Rechercher un article…" value="' + esc(qp) + '"><div class="filters sc" id="fp" style="margin-top:10px">' + F.map(function (f) { return '<button data-f="' + f[0] + '" class="' + (fp === f[0] ? "on" : "") + '">' + f[1] + "</button>"; }).join("") + '</div><div class="tw" id="pt"></div></div>';
     Array.prototype.forEach.call($("fp").children, function (b) { b.onclick = function () { fp = b.dataset.f; prix(AC); }; });
     $("qp").oninput = function () { qp = this.value; lignes(); };
     $("p-dl").onclick = function () { modele(); };
@@ -407,12 +448,12 @@ body{--s1:#257de0;--s2:#f47230}
       var L = CAT.filter(function (p) { var f = FI[p.id], a = f && f.achat != null;
         return (fp === "tous" || (fp === "sans" ? !a : fp === "faible" ? a && (p.prix - f.achat) / p.prix < 0.2 : vendus[p.nom])) && w.every(function (x) { return norm(p.nom).indexOf(x) >= 0; }); });
       L.sort(function (a, b) { return a.cat === b.cat ? a.nom.localeCompare(b.nom, "fr") : a.cat.localeCompare(b.cat, "fr"); });
-      $("pt").innerHTML = L.length ? '<table class="pt"><thead><tr><th>Article</th><th>Prix Foyo</th><th>Prix fournisseur</th><th>Marge</th><th>Fournisseur</th><th>Lien</th><th>Vendus</th></tr></thead><tbody>' + L.map(function (p) {
+      $("pt").innerHTML = L.length ? '<table class="pt rs"><thead><tr><th>Article</th><th>Prix Foyo</th><th>Prix fournisseur</th><th>Marge</th><th>Fournisseur</th><th>Lien</th><th>Vendus</th></tr></thead><tbody>' + L.map(function (p) {
         var f = FI[p.id] || {}, a = f.achat != null, m = a ? p.prix - f.achat : 0, pc = a ? Math.round(m / p.prix * 100) : 0, h = "";
         if (p.cat !== cat) { cat = p.cat; h = '<tr class="gp"><td colspan="7">' + esc(cat) + "</td></tr>"; }
-        return h + '<tr data-id="' + esc(p.id) + '"' + (a ? "" : ' class="vide"') + '><td><b>' + esc(p.nom) + "</b>" + (AC[p.id] ? ' <span class="tag t-rouge">à commander × ' + AC[p.id].qte + "</span>" : "") + "</td><td><b>" + eur(p.prix) + '</b></td><td><input data-f="achat" inputmode="decimal" value="' + enEuros(f.achat) + '" placeholder="à saisir"></td>' +
-          '<td class="' + (!a ? "" : m < 0 || pc < 20 ? "neg" : "pos") + '">' + (a ? eur(m) + '<br><span class="m">' + pc + " %</span>" : '<span class="m">–</span>') + '</td><td><input data-f="fournisseur" value="' + esc(f.fournisseur || "") + '" placeholder="AliExpress…"></td>' +
-          '<td><input data-f="lien" value="' + esc(f.lien || "") + '" placeholder="https://…">' + (f.lien ? ' <a href="' + esc(f.lien) + '" target="_blank" rel="noopener" title="Ouvrir">↗</a>' : "") + "</td><td>" + (vendus[p.nom] || "") + "</td></tr>";
+        return h + '<tr data-id="' + esc(p.id) + '"' + (a ? "" : ' class="vide"') + '><td class="t1"><b>' + esc(p.nom) + "</b>" + (AC[p.id] ? ' <span class="tag t-rouge">à commander × ' + AC[p.id].qte + "</span>" : "") + '</td><td data-l="Prix Foyo"><b>' + eur(p.prix) + '</b></td><td data-l="Prix fournisseur"><input data-f="achat" inputmode="decimal" value="' + enEuros(f.achat) + '" placeholder="à saisir"></td>' +
+          '<td data-l="Marge" class="' + (!a ? "" : m < 0 || pc < 20 ? "neg" : "pos") + '">' + (a ? eur(m) + '<br><span class="m"> ' + pc + " %</span>" : '<span class="m">–</span>') + '</td><td data-l="Fournisseur"><input data-f="fournisseur" value="' + esc(f.fournisseur || "") + '" placeholder="AliExpress…"></td>' +
+          '<td data-l="Lien"><input data-f="lien" value="' + esc(f.lien || "") + '" placeholder="https://…">' + (f.lien ? ' <a href="' + esc(f.lien) + '" target="_blank" rel="noopener" title="Ouvrir">↗</a>' : "") + '</td><td data-l="Vendus">' + (vendus[p.nom] || 0) + "</td></tr>";
       }).join("") + "</tbody></table>" : '<div class="empty">Aucun article ne correspond.</div>';
       Array.prototype.forEach.call($("pt").querySelectorAll("tr[data-id] input"), function (x) {
         var tr = x.closest("tr"), id = tr.dataset.id, avant = x.value;
@@ -468,32 +509,37 @@ body{--s1:#257de0;--s2:#f47230}
     var M = Object.keys(mois).sort().reverse(), ans = {}; M.forEach(function (m) { ans[m.slice(0, 4)] = 1; });
     var dans = function (d) { return periode === "tout" || String(d || "").indexOf(periode) === 0; };
     var C = CMD.filter(function (c) { return payee(c) && dans(c.cree); }), D = DEP.filter(function (d) { return dans(d.date); });
-    var t = somme(C, D), estime = C.filter(function (c) { return !cout(c).reel; }).length, incomplet = C.filter(function (c) { return !cout(c).complet; }).length;
-    $("vue").innerHTML = '<div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between"><h2>Comptabilité</h2><span style="display:flex;gap:8px;align-items:center"><select id="per" style="width:auto">' +
+    var CO = CMD.filter(function (c) { return dans(c.cree); }), CL = CO.filter(function (c) { return cf === "tous" || !cout(c).complet; });
+    var t = somme(C, D), estime = C.filter(function (c) { var k = cout(c); return !k.reel && k.complet; }).length, incomplet = C.filter(function (c) { return !cout(c).complet; }).length;
+    $("vue").innerHTML = '<div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between"><h2>Comptabilité</h2><span class="hb"><select id="per">' +
       '<option value="tout">Depuis le début</option>' + Object.keys(ans).sort().reverse().map(function (a) { return '<option value="' + a + '"' + (periode === a ? " selected" : "") + ">Année " + a + "</option>"; }).join("") +
       M.map(function (m) { return '<option value="' + m + '"' + (periode === m ? " selected" : "") + ">" + nomMois(m) + "</option>"; }).join("") + '</select><button class="btn l" id="csv" type="button">Export Excel (CSV)</button></span></div>' +
-      '<div class="kp"><div><b>' + eur(t.ventes) + '</b><span>Ventes (' + t.n + " cmd)</span></div><div><b>" + eur(t.achats) + '</b><span>Achats fournisseurs</span></div><div><b>' + eur(t.marge) + '</b><span>Marge sur achats</span></div><div><b>' + eur(t.depenses) + '</b><span>Dépenses</span></div><div><b>' + eur(t.pertes) + '</b><span>Pertes</span></div><div class="' + (t.benef < 0 ? "neg" : "pos") + '"><b>' + eur(t.benef) + "</b><span>Bénéfice" + (t.ventes ? " · " + Math.round(t.benef / t.ventes * 100) + " %" : "") + "</span></div></div>" +
-      '<p class="m" style="margin:0">Montants TTC. Ventes = commandes payées (les commandes « à régler » ne comptent pas). Bénéfice = ventes − achats − dépenses − pertes.' +
+      '<div class="kp"><div><b>' + eur(t.ventes) + '</b><span>Ventes (' + t.n + " cmd)</span></div><div><b>" + eur(t.achats) + '</b><span>Achats fournisseurs</span></div><div><b>' + eur(t.marge) + '</b><span>Marge sur achats</span></div><div><b>' + eur(t.depenses) + '</b><span>Dépenses</span></div><div><b>' + eur(t.pertes) + '</b><span>Pertes</span></div><div class="' + (t.benef < 0 ? "neg" : "pos") + '"><b>' + (t.connues || !t.n ? eur(t.benef) : "?") + "</b><span>Bénéfice" + (t.connues ? " · " + Math.round(t.benef / t.connues * 100) + " %" : "") + "</span></div></div>" +
+      '<p class="m" style="margin:0">Montants TTC. Ventes = commandes payées (les commandes « à régler » ne comptent pas). Bénéfice = ventes − achats − dépenses − pertes, calculé sur les commandes dont le prix d’achat est connu.' +
       (estime ? " " + estime + " commande" + (estime > 1 ? "s ont" : " a") + " un achat <i>estimé</i> (≈) à partir des prix d’achat des fiches : saisissez le montant réel payé ci-dessous." : "") +
-      (incomplet ? ' <b style="color:var(--red)">' + incomplet + " commande" + (incomplet > 1 ? "s" : "") + " sans prix d’achat : le bénéfice est surestimé.</b>" : "") + "</p></div>" +
-      (periode === "tout" || periode.length === 4 ? '<div class="card" style="margin-top:14px"><h3>Par mois</h3><div class="tw"><table><thead><tr><th>Mois</th><th>Cmd</th><th>Ventes</th><th>Achats</th><th>Marge</th><th>Dépenses</th><th>Pertes</th><th>Bénéfice</th></tr></thead><tbody>' +
+      (incomplet ? ' <b style="color:var(--red)">' + incomplet + " commande" + (incomplet > 1 ? "s" : "") + " (" + eur(t.ventesInc) + ") sans prix d’achat, pas encore " + (incomplet > 1 ? "comptées" : "comptée") + " dans le bénéfice : saisissez le montant payé ci-dessous.</b>" : "") + "</p></div>" +
+      (periode === "tout" || periode.length === 4 ? '<div class="card" style="margin-top:14px"><h3>Par mois</h3><div class="tw"><table class="rs mo"><thead><tr><th>Mois</th><th>Cmd</th><th>Ventes</th><th>Achats</th><th>Marge</th><th>Dépenses</th><th>Pertes</th><th>Bénéfice</th></tr></thead><tbody>' +
         M.filter(function (m) { return dans(m); }).map(function (m) { var s = somme(CMD.filter(function (c) { return payee(c) && String(c.cree).indexOf(m) === 0; }), DEP.filter(function (d) { return d.date.indexOf(m) === 0; }));
-          return "<tr><td>" + nomMois(m) + "</td><td>" + s.n + "</td><td>" + eur(s.ventes) + "</td><td>" + eur(s.achats) + "</td><td>" + eur(s.marge) + "</td><td>" + eur(s.depenses) + "</td><td>" + eur(s.pertes) + '</td><td class="' + (s.benef < 0 ? "neg" : "pos") + '"><b>' + eur(s.benef) + "</b></td></tr>"; }).join("") +
+          return '<tr><td class="t1">' + nomMois(m) + '</td><td data-l="Commandes">' + s.n + '</td><td data-l="Ventes">' + eur(s.ventes) + '</td><td data-l="Achats">' + eur(s.achats) + '</td><td data-l="Marge">' + eur(s.marge) + '</td><td data-l="Dépenses">' + eur(s.depenses) + '</td><td data-l="Pertes">' + eur(s.pertes) + '</td><td data-l="Bénéfice" class="' + (s.benef < 0 ? "neg" : "pos") + '"><b>' + eur(s.benef) + "</b>" + (s.nInc ? ' <span class="m">(' + s.nInc + " sans prix)</span>" : "") + "</td></tr>"; }).join("") +
         "</tbody></table></div></div>" : "") +
-      '<div class="card" style="margin-top:14px"><h3>Commandes</h3><p class="m" style="margin:4px 0 0">Saisissez dans « Achat » ce que vous avez réellement payé au fournisseur (port compris), puis Entrée.</p><div class="tw"><table><thead><tr><th>Commande</th><th>Client</th><th>Articles</th><th>Vente</th><th>Achat</th><th>Bénéfice</th></tr></thead><tbody>' +
-      CMD.filter(function (c) { return dans(c.cree); }).map(function (c) { var k = cout(c), b = c.total - k.v;
-        return "<tr" + (payee(c) ? "" : ' class="off"') + "><td><b>" + esc(c.numero) + "</b><br><span class=\"m\">" + esc(c.date) + "</span></td><td>" + esc(c.nom) + "</td><td class=\"m\">" + esc(c.articles.map(function (a) { return a.qte + " × " + a.nom; }).join(", ")) + (payee(c) ? "" : "<br><b>à régler : non compté</b>") + "</td><td>" + eur(c.total) +
-          '</td><td><input class="pa" data-n="' + esc(c.numero) + '" inputmode="decimal" value="' + (k.reel ? enEuros(c.achat) : "") + '" placeholder="' + (k.v ? "≈ " + enEuros(k.v) : "à saisir") + '"></td><td class="' + (b < 0 ? "neg" : "pos") + '">' + (k.v || k.reel ? (k.reel ? "" : "≈ ") + eur(b) : "?") + "</td></tr>"; }).join("") +
-      "</tbody></table></div></div>" +
+      '<div class="card" style="margin-top:14px"><h3>Commandes</h3><p class="m" style="margin:4px 0 0">Saisissez dans « Achat » ce que vous avez réellement payé au fournisseur (port compris), puis Entrée.</p>' +
+      '<div class="filters sc" id="cf" style="margin-top:10px"><button data-f="tous" class="' + (cf === "tous" ? "on" : "") + '">Toutes (' + CO.length + ')</button><button data-f="sans" class="' + (cf === "sans" ? "on" : "") + '">Sans prix d’achat (' + CO.filter(function (c) { return !cout(c).complet; }).length + ")</button></div>" +
+      '<div class="tw"><table class="rs"><thead><tr><th>Commande</th><th>Client</th><th>Articles</th><th>Vente</th><th>Achat</th><th>Bénéfice</th></tr></thead><tbody>' +
+      CL.slice(0, voirTout ? 1e6 : 20).map(function (c) { var k = cout(c), b = c.total - k.v;
+        return "<tr" + (payee(c) ? "" : ' class="off"') + '><td class="t1"><b>' + esc(c.numero) + '</b> <span class="m">' + esc(c.date) + '</span></td><td class="t2">' + esc(c.nom) + '</td><td class="m t2">' + esc(c.articles.map(function (a) { return a.qte + " × " + a.nom; }).join(", ")) + (payee(c) ? "" : "<br><b>à régler : non compté</b>") + '</td><td data-l="Vente"><b>' + eur(c.total) +
+          '</b></td><td data-l="Achat payé"><input class="pa" data-n="' + esc(c.numero) + '" inputmode="decimal" value="' + (k.reel ? enEuros(c.achat) : "") + '" placeholder="' + (k.complet ? "≈ " + enEuros(k.v) : "à saisir") + '"></td><td data-l="Bénéfice" class="' + (!k.complet ? "" : b < 0 ? "neg" : "pos") + '">' + (k.complet ? (k.reel ? "" : "≈ ") + eur(b) : '<span class="m">?</span>') + "</td></tr>"; }).join("") +
+      "</tbody></table></div>" + (CL.length > 20 && !voirTout ? '<p style="margin:10px 0 0"><button class="btn l" id="voirtout" type="button">Voir les ' + (CL.length - 20) + " autres commandes</button></p>" : "") + (CL.length ? "" : '<div class="empty">Aucune commande ici.</div>') + "</div>" +
       '<div class="card" style="margin-top:14px"><h3>Dépenses et pertes</h3><p class="m" style="margin:4px 0 0">Tout ce qui n’est pas l’achat d’un article : publicité, frais Stripe ou Klarna, livraison payée en plus, produit cassé, remboursement, retour…</p>' +
       '<div class="dg"><div><label>Date</label><input id="d-date" type="date" value="' + new Date().toISOString().slice(0, 10) + '"></div><div><label>Type</label><select id="d-type"><option value="depense">Dépense</option><option value="perte">Perte</option></select></div>' +
       '<div><label>Catégorie</label><select id="d-cat"><option>Publicité</option><option>Frais de paiement</option><option>Livraison</option><option>Remboursement</option><option>Produit cassé / perdu</option><option>Retour</option><option>Abonnement / outil</option><option>Autre</option></select></div>' +
       '<div><label>Montant €</label><input id="d-mt" inputmode="decimal" placeholder="Ex. 25"></div></div><div class="r2"><div><label>Détail</label><input id="d-lib" placeholder="Ex. Pub Facebook semaine 50"></div><div><label>N° de commande (facultatif)</label><input id="d-num" placeholder="FY-…"></div></div>' +
       '<p style="margin:12px 0 0"><button class="btn g" id="d-ok" type="button">Ajouter</button></p><p class="msg" id="d-msg"></p>' +
-      '<div class="tw"><table><thead><tr><th>Date</th><th>Type</th><th>Détail</th><th>Montant</th><th></th></tr></thead><tbody>' +
-      (D.length ? D.map(function (d) { return "<tr><td>" + esc(d.date.split("-").reverse().join("/")) + '</td><td><span class="tag ' + (d.type === "perte" ? "t-rouge" : "t-dispo") + '">' + (d.type === "perte" ? "Perte" : "Dépense") + "</span></td><td>" + esc(d.categorie) + (d.libelle && d.libelle !== d.categorie ? " · " + esc(d.libelle) : "") + (d.numero ? ' <span class="m">(' + esc(d.numero) + ")</span>" : "") + "</td><td><b>" + eur(d.montant) + '</b></td><td><button class="x" type="button" data-sup="' + esc(d.id) + '" aria-label="Supprimer">×</button></td></tr>'; }).join("") : '<tr><td colspan="5" class="m">Aucune dépense sur cette période.</td></tr>') +
+      '<div class="tw"><table class="rs dep"><thead><tr><th>Date</th><th>Type</th><th>Détail</th><th>Montant</th><th></th></tr></thead><tbody>' +
+      (D.length ? D.map(function (d) { return '<tr><td class="t1">' + esc(d.date.split("-").reverse().join("/")) + '</td><td class="t1"><span class="tag ' + (d.type === "perte" ? "t-rouge" : "t-dispo") + '">' + (d.type === "perte" ? "Perte" : "Dépense") + '</span></td><td class="t2">' + esc(d.categorie) + (d.libelle && d.libelle !== d.categorie ? " · " + esc(d.libelle) : "") + (d.numero ? ' <span class="m">(' + esc(d.numero) + ")</span>" : "") + '</td><td data-l="Montant"><b>' + eur(d.montant) + '</b></td><td class="t1"><button class="x" type="button" data-sup="' + esc(d.id) + '" aria-label="Supprimer">×</button></td></tr>'; }).join("") : '<tr><td colspan="5" class="m">Aucune dépense sur cette période.</td></tr>') +
       "</tbody></table></div></div>";
-    $("per").onchange = function () { periode = this.value; tableau(); };
+    $("per").onchange = function () { periode = this.value; voirTout = false; tableau(); };
+    Array.prototype.forEach.call($("cf").children, function (x) { x.onclick = function () { cf = x.dataset.f; voirTout = false; tableau(); }; });
+    if ($("voirtout")) $("voirtout").onclick = function () { voirTout = true; tableau(); };
     $("csv").onclick = function () { exporte(C, D); };
     Array.prototype.forEach.call($("vue").querySelectorAll(".pa"), function (x) {
       var sauve = function () { var c = CMD.filter(function (y) { return y.numero === x.dataset.n; })[0], a = cents(x.value);
@@ -514,10 +560,11 @@ body{--s1:#257de0;--s2:#f47230}
     }; });
   }
   function somme(C, D) {
-    var s = { n: C.length, ventes: 0, achats: 0, depenses: 0, pertes: 0 };
-    C.forEach(function (c) { s.ventes += c.total; s.achats += cout(c).v; });
+    /* Bénéfice calculé seulement sur les commandes dont on connaît le coût d'achat : les autres ne sont pas comptées comme gratuites */
+    var s = { n: C.length, ventes: 0, achats: 0, depenses: 0, pertes: 0, connues: 0, nInc: 0, ventesInc: 0 };
+    C.forEach(function (c) { var k = cout(c); s.ventes += c.total; if (k.complet) { s.achats += k.v; s.connues += c.total; } else { s.nInc++; s.ventesInc += c.total; } });
     D.forEach(function (d) { s[d.type === "perte" ? "pertes" : "depenses"] += d.montant; });
-    s.marge = s.ventes - s.achats; s.benef = s.marge - s.depenses - s.pertes; return s;
+    s.marge = s.connues - s.achats; s.benef = s.marge - s.depenses - s.pertes; return s;
   }
   function exporte(C, D) {
     var e = function (c) { return (c / 100).toFixed(2).replace(".", ","); }, t = somme(C, D);
