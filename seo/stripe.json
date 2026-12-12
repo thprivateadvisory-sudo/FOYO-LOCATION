@@ -874,6 +874,36 @@
    "product": "prod_VnFNh6BVuU9Con",
    "price": "price_1UlestRmrarRZT7eIpq2klfn",
    "amount": 15900
+  },
+  "cadeau-guirlande": {
+   "product": "prod_VnRbUGggSBcOns",
+   "price": "price_1UlqhwRmrarRZT7evqEWm7g9",
+   "amount": 50,
+   "sig": "[\"Guirlande lumineuse 20 LED fil de cuivre, 2 m, à piles\",\"Un fil de cuivre souple de 2 mètres avec 20 micro-LED blanc chaud. Il se tord comme on veut : autour d'un miroir, dans un bocal, sur une étagère ou au sapin. Petit boîtier à piles, sans prise ni fil à brancher. Fonctionne avec des piles AA (non fournies).\",\"cadeau-guirlande\"]"
+  },
+  "cadeau-crochets": {
+   "product": "prod_VnRbZOeuUXa9ax",
+   "price": "price_1UlqhxRmrarRZT7eLRDAbiia",
+   "amount": 50,
+   "sig": "[\"Lot de 10 crochets adhésifs transparents, sans perçage\",\"Dix crochets transparents qui se collent en une seconde sur le carrelage, le bois, le verre ou une porte. Ils se voient à peine et tiennent clés, torchons, serviettes et sacs légers. Parfait en location : pas un seul trou dans le mur.\",\"cadeau-crochets\"]"
+  },
+  "cadeau-mousseur": {
+   "product": "prod_VnRb2mJCWXGGjU",
+   "price": "price_1UlqhxRmrarRZT7eue8uuPOX",
+   "amount": 50,
+   "sig": "[\"Mousseur à lait électrique rechargeable USB-C, 3 vitesses\",\"Un fouet électrique sans fil qui monte le lait en mousse en 15 secondes. Pour les cappuccinos, les chocolats chauds, le matcha, et même pour battre un œuf. Fouet en acier inoxydable, 3 vitesses, se recharge en USB-C : pas de piles à racheter.\",\"cadeau-mousseur\"]"
+  },
+  "cadeau-patins": {
+   "product": "prod_VnRb6HlcZza9I5",
+   "price": "price_1UlqhyRmrarRZT7eqriqm67x",
+   "amount": 50,
+   "sig": "[\"Lot de patins en feutre adhésifs pour pieds de meubles, ronds et carrés\",\"Des patins en feutre épais à coller sous les pieds des chaises, des tables et des meubles. Ronds et carrés, en plusieurs tailles pour tout couvrir. Ils protègent le parquet, le carrelage et le stratifié, et les chaises glissent sans bruit.\",\"cadeau-patins\"]"
+  },
+  "cadeau-attaches": {
+   "product": "prod_VnRbNUZhf1DCJI",
+   "price": "price_1UlqhzRmrarRZT7eeILKCuc2",
+   "amount": 50,
+   "sig": "[\"Lot de 10 attaches-câbles réutilisables à scratch\",\"Dix attaches à scratch de couleurs différentes pour ranger les câbles derrière la télé, le bureau ou la console. Elles s'ouvrent et se referment à l'infini, et les couleurs aident à retrouver le bon câble.\",\"cadeau-attaches\"]"
   }
  },
  "links": {

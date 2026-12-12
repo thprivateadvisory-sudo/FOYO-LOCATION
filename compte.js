@@ -131,12 +131,14 @@
   }
 
   window.FOYO_IDENTIFIER = function (o) {
-    o = o || {}; var el = o.el, total = Number(o.total) || 0, u = moi();
+    o = o || {}; var el = o.el, total = Number(o.total) || 0, u = moi(), cadeau = !!o.cadeau;
     return new Promise(function (fini) {
       var invite = false; try { invite = sessionStorage.getItem(G) === "1"; } catch (e) {}
-      if ((u && u.jeton) || invite || !el) { bandeau(el, u && u.jeton ? u : null, o.barre); return fini(u); }
+      /* Produit de bienvenue à 0,50 € dans le panier : compte obligatoire (le paiement vérifie que c'est la première commande) */
+      if ((u && u.jeton) || (invite && !cadeau) || !el) { bandeau(el, u && u.jeton ? u : null, o.barre); return fini(u); }
       var etat = { onglet: "ins", email: "" };
       function promo() {
+        if (cadeau) return '<div class="fi-promo">🎁 <b>Votre produit à 0,50 €</b> est réservé à votre toute première commande : créez votre compte (20 secondes) ou connectez-vous pour en profiter.</div>';
         var pp = window.FOYO_PARRAIN && window.FOYO_PARRAIN();
         if (pp) return total >= 150
           ? '<div class="fi-promo">🎁 <b>' + h(pp.prenom) + " vous offre 15 €</b> : créez votre compte et payez <b>" + eur(total - 15) + "</b> au lieu de <s>" + eur(total) + "</s>.</div>"
@@ -168,7 +170,7 @@
         var ins = etat.onglet === "ins";
         el.innerHTML = '<div class="fi">' + etapes(0) +
           "<h2>" + (ins ? "On fait connaissance ?" : "Content de vous revoir") + '</h2><p class="fi-sub">' + (ins ? "Un compte pour suivre votre commande et la retrouver à tout moment. 20 secondes, montre en main." : "Connectez-vous : votre e-mail sera déjà rempli au paiement.") + "</p>" +
-          (ins ? promo() : "") +
+          (ins || cadeau ? promo() : "") +
           '<div class="fi-tabs" role="tablist"><button type="button" data-o="ins" class="' + (ins ? "on" : "") + '">Nouveau client</button><button type="button" data-o="cnx" class="' + (ins ? "" : "on") + '">Déjà client</button></div>' +
           (ins
             ? '<form id="fi-ins" novalidate><label>Prénom<input type="text" name="prenom" autocomplete="given-name" required placeholder="Camille"></label>' +
@@ -180,10 +182,10 @@
               '<label>Mot de passe<input type="password" name="mdp" autocomplete="current-password" required>' + oeil() + "</label>" +
               '<button type="button" class="fi-lk" id="fi-oubli">Mot de passe oublié ?</button>' +
               '<p class="fi-msg" role="alert"></p><button class="fi-go" type="submit">Me connecter et continuer</button></form>') +
-          '<div class="fi-guest"><button type="button" id="fi-inv">Continuer sans compte</button><small>Vous pourrez créer votre compte après : votre commande s’y rangera toute seule.</small></div>' +
+          (cadeau ? '<p class="fi-fine" style="margin-top:14px">Le compte est obligatoire pour l’offre de bienvenue à 0,50 €. Sans compte, retirez-la du panier pour commander le reste.</p>' : '<div class="fi-guest"><button type="button" id="fi-inv">Continuer sans compte</button><small>Vous pourrez créer votre compte après : votre commande s’y rangera toute seule.</small></div>') +
           '<div class="fi-trust"><span>🔒 Paiement sécurisé Stripe</span><span>💳 1 fois ou 3-4 fois avec Klarna ou Scalapay</span><span>↩️ 14 jours pour changer d’avis</span></div></div>';
         el.querySelectorAll("[data-o]").forEach(function (b) { b.onclick = function () { var e = el.querySelector("input[type=email]"); if (e) etat.email = e.value.trim(); etat.onglet = b.dataset.o; choix(); }; });
-        el.querySelector("#fi-inv").onclick = function () { try { sessionStorage.setItem(G, "1"); } catch (e) {} el.innerHTML = '<p class="fi-fine" style="padding:30px 0">Chargement du paiement sécurisé…</p>'; bandeau(el, null, o.barre); fini(null); };
+        if (el.querySelector("#fi-inv")) el.querySelector("#fi-inv").onclick = function () { try { sessionStorage.setItem(G, "1"); } catch (e) {} el.innerHTML = '<p class="fi-fine" style="padding:30px 0">Chargement du paiement sécurisé…</p>'; bandeau(el, null, o.barre); fini(null); };
         brancheOeil();
         if (ins) form("fi-ins", function (d) {
           if (!d.prenom) throw new Error("Comment doit-on vous appeler ? Indiquez votre prénom.");

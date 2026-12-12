@@ -105,6 +105,19 @@ Les produits épuisés sur le site mais vendables à la main sont dans `HORS_VEN
 - Stockage : `u.code`, index `p:<CODE>` → e-mail, `u.parrain` (e-mail du parrain), `u.filleuls`, `u.credits` (`utilise` = numéro de la commande où les 15 € ont servi), `u.parrainRecompense`.
 - Routes : `GET /compte/parrain?code=…` (prénom du parrain seulement), `parrain` dans `POST /compte/inscription`, `parrainage` dans `GET /compte/moi`.
 
+## Offre de bienvenue : un produit à 0,50 €, livraison offerte (/offre-bienvenue/)
+
+- 5 produits (guirlande LED, crochets adhésifs, mousseur à lait, patins en feutre, attaches-câbles) dans `seo/cadeaux.json`, page générée par `seo/cadeaux.js`.
+  Pour arrêter l'offre : `"actif": false` dans `seo/cadeaux.json`, puis `node seo/generer.js` (la page affiche « offre terminée »).
+- Stripe : un produit et un prix à 0,50 € par cadeau (`node seo/stripe.js`), **sans lien de paiement** : impossible à acheter hors du site.
+- Règles vérifiées par le worker au paiement : un seul produit à 0,50 € (quantité 1), compte vérifié obligatoire, aucune commande passée
+  avec ce compte (ni offre déjà utilisée, `u.cadeau`). Sous 5 € : carte uniquement. Le texte du paiement indique l'expédition en 5 à 12 jours ouvrés (`CADEAU_DELAI`).
+- Une commande qui ne contient que le produit à 0,50 € ne déclenche pas les 15 € du parrain (c'est la commande suivante qui compte).
+- Le client garde ses 15 € de bienvenue pour une prochaine commande dès 150 €.
+- E-mail : dans /gestion/, « Clients », modèle « Premier achat à 0,50 € ». Il ne part qu'aux comptes qui n'ont jamais commandé et qui ont accepté les bons plans.
+- Les photos des produits sont des illustrations (`img/cadeaux/`) : remplacez-les par celles du fournisseur en gardant les mêmes noms de fichiers
+  (1200 px, `sm/` 600 px, `xs/` 320 px, `mail/` JPEG 160 px).
+
 ## Questionnaire « Donnez-nous votre avis » (/gestion/, bouton « Questionnaire »)
 
 - E-mail au ton sincère, sans promo ni humour : comment ils ont connu Foyo, ce qui les a décidés (ou retenus de commander s'ils n'ont qu'un compte), ce qui a failli les faire renoncer, ce qu'il faut améliorer, les produits souhaités, l'intérêt pour la location avec option d'achat, un mot libre. Toutes les questions sont facultatives ; le client peut répondre anonymement et accepter d'être recontacté.

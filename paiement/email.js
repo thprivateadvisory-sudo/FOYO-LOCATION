@@ -323,6 +323,31 @@ export function mailRelanceOffre(prenom, desabo) {
       sous: "Vos 15&nbsp;€ de bienvenue n’ont pas encore servi. Ce serait dommage de les laisser filer.", contenu, bouton: "J’en profite", lien: SITE + "/meubles/", pied: piedPromo(desabo) }) };
 }
 
+/* Offre de bienvenue : un produit à 0,50 €, livraison offerte, pour les inscrits qui n'ont jamais commandé (page /offre-bienvenue/).
+   La liste doit suivre seo/cadeaux.json (nom court, vignette 160 px dans img/cadeaux/mail/). */
+const CADEAUX = [["cadeau-guirlande", "Guirlande 20 LED, 2 m"], ["cadeau-crochets", "10 crochets adhésifs"], ["cadeau-mousseur", "Mousseur à lait"],
+  ["cadeau-patins", "Patins en feutre"], ["cadeau-attaches", "10 attaches-câbles"]];
+export function mailCadeau(prenom, desabo) {
+  const lien = SITE + "/offre-bienvenue/";
+  const vignette = ([id, nom]) => `<td width="33%" valign="top" align="center" style="padding:6px"><a href="${lien}" style="text-decoration:none;color:${C.ink}">
+    <img src="${SITE}/img/cadeaux/mail/${id}.jpg" width="120" height="120" alt="${esc(nom)}" style="display:block;width:120px;height:120px;border-radius:12px;border:0">
+    <div style="font:700 13px/17px ${BODY};color:${C.ink};padding-top:8px">${esc(nom)}</div><div style="font:800 15px/20px ${DISPLAY};color:${C.blue};padding-top:2px">0,50&nbsp;€</div></a></td>`;
+  const grille = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${CADEAUX.slice(0, 3).map(vignette).join("")}</tr></table>
+  <table role="presentation" width="67%" align="center" cellpadding="0" cellspacing="0" border="0"><tr>${CADEAUX.slice(3).map((x) => vignette(x).replace('width="33%"', 'width="50%"')).join("")}</tr></table>`;
+  const contenu = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.yellow};border-radius:16px"><tr><td style="padding:22px 22px">
+    <div style="font:800 12px/16px ${BODY};letter-spacing:1px;text-transform:uppercase;color:${C.ink}">Réservé à votre première commande</div>
+    <div style="font:800 30px/36px ${DISPLAY};color:${C.ink};padding-top:4px">Un produit à 0,50&nbsp;€</div>
+    <div style="font:600 14px/21px ${BODY};color:${C.ink};padding-top:4px">Livraison offerte. Pas de code : choisissez votre produit, connectez-vous, payez 0,50&nbsp;€. C’est tout.</div></td></tr></table>`
+    + `<div style="font:800 18px/24px ${DISPLAY};color:${C.ink};padding:24px 0 6px">Lequel vous fait envie&nbsp;?</div>` + grille
+    + `<div style="font:500 13px/20px ${BODY};color:${C.muted};padding-top:14px">Un seul produit à 0,50&nbsp;€ par client, pour sa toute première commande sur chezfoyo.fr, avec son compte Foyo. Vous pouvez ajouter d’autres articles à la même commande, au prix habituel. Les 15&nbsp;€ de bienvenue ne s’appliquent pas au produit à 0,50&nbsp;€. Dans la limite des stocks disponibles.</div>`;
+  const p = prenom ? esc(prenom) + ", v" : "V";
+  return { subject: `${prenom ? prenom + ", v" : "V"}otre premier achat Foyo à 0,50 € (livraison offerte)`,
+    text: `${prenom ? prenom + ", v" : "V"}otre premier achat Foyo à 0,50 €, livraison offerte.\nChoisissez un produit parmi 5 (guirlande LED, crochets adhésifs, mousseur à lait, patins en feutre, attaches-câbles), connectez-vous et payez 0,50 €.\nUn seul produit par client, pour la toute première commande.\nJe choisis : ${lien}\n\nNe plus recevoir ces e-mails : ${desabo}`,
+    html: simple({ pretexte: "Choisissez un produit, on vous le livre pour 0,50 €. Livraison offerte, sans code.", kick: "Cadeau de bienvenue",
+      titre: `${p}otre premier achat Foyo à 0,50&nbsp;€`, sous: "On préfère que vous nous découvriez avec un vrai produit dans les mains. Alors on vous en offre presque un.",
+      contenu, bouton: "Je choisis mon produit", lien, pied: piedPromo(desabo) }) };
+}
+
 /* Message libre écrit dans la gestion */
 export function mailPromo({ prenom, sujet, titre, message, bouton, lien }, desabo) {
   const perso = (t) => String(t || "").replace(/\{prenom\}/g, prenom || "").replace(/^[\s,]+/, "").replace(/\s+,/g, ",");

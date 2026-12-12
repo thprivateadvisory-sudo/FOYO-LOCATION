@@ -1,0 +1,118 @@
+{
+ "_": "Offre de bienvenue : un produit à 0,50 €, livraison offerte, pour la toute première commande d'un client (compte Foyo obligatoire). Page /offre-bienvenue/ (seo/cadeaux.js). Prix Stripe à 0,50 € sans lien de paiement (seo/stripe.js) ; le service de paiement vérifie que le client n'a jamais commandé (paiement/worker.js). Pas de prix barré : ces produits n'ont jamais été vendus à un autre prix.",
+ "actif": true,
+ "prix": 0.5,
+ "delai": "5 à 12 jours ouvrés",
+ "items": [
+  {
+   "id": "cadeau-guirlande",
+   "name": "Guirlande lumineuse 20 LED fil de cuivre, 2 m, à piles",
+   "court": "Guirlande 20 LED, 2 m",
+   "tag": "La lumière douce qui change un salon en 10 secondes.",
+   "desc": "Un fil de cuivre souple de 2 mètres avec 20 micro-LED blanc chaud. Il se tord comme on veut : autour d'un miroir, dans un bocal, sur une étagère ou au sapin. Petit boîtier à piles, sans prise ni fil à brancher. Fonctionne avec des piles AA (non fournies).",
+   "specs": [
+    [
+     "Longueur",
+     "2 m"
+    ],
+    [
+     "LED",
+     "20, blanc chaud"
+    ],
+    [
+     "Alimentation",
+     "Boîtier à piles AA (non fournies)"
+    ]
+   ],
+   "img": "cadeau-guirlande"
+  },
+  {
+   "id": "cadeau-crochets",
+   "name": "Lot de 10 crochets adhésifs transparents, sans perçage",
+   "court": "10 crochets adhésifs",
+   "tag": "Clés, torchons, sacs : tout trouve sa place, sans perceuse.",
+   "desc": "Dix crochets transparents qui se collent en une seconde sur le carrelage, le bois, le verre ou une porte. Ils se voient à peine et tiennent clés, torchons, serviettes et sacs légers. Parfait en location : pas un seul trou dans le mur.",
+   "specs": [
+    [
+     "Dans le lot",
+     "10 crochets"
+    ],
+    [
+     "Matière",
+     "Plastique transparent, adhésif fort"
+    ],
+    [
+     "Pose",
+     "Sans perçage, surfaces lisses"
+    ]
+   ],
+   "img": "cadeau-crochets"
+  },
+  {
+   "id": "cadeau-mousseur",
+   "name": "Mousseur à lait électrique rechargeable USB-C, 3 vitesses",
+   "court": "Mousseur à lait",
+   "tag": "Un cappuccino comme au café, dans votre cuisine, en 15 secondes.",
+   "desc": "Un fouet électrique sans fil qui monte le lait en mousse en 15 secondes. Pour les cappuccinos, les chocolats chauds, le matcha, et même pour battre un œuf. Fouet en acier inoxydable, 3 vitesses, se recharge en USB-C : pas de piles à racheter.",
+   "specs": [
+    [
+     "Fouet",
+     "Acier inoxydable"
+    ],
+    [
+     "Vitesses",
+     "3"
+    ],
+    [
+     "Recharge",
+     "USB-C, sans piles"
+    ]
+   ],
+   "img": "cadeau-mousseur"
+  },
+  {
+   "id": "cadeau-patins",
+   "name": "Lot de patins en feutre adhésifs pour pieds de meubles, ronds et carrés",
+   "court": "Patins en feutre",
+   "tag": "Fini les rayures sur le parquet et le bruit des chaises.",
+   "desc": "Des patins en feutre épais à coller sous les pieds des chaises, des tables et des meubles. Ronds et carrés, en plusieurs tailles pour tout couvrir. Ils protègent le parquet, le carrelage et le stratifié, et les chaises glissent sans bruit.",
+   "specs": [
+    [
+     "Formes",
+     "Ronds et carrés, plusieurs tailles"
+    ],
+    [
+     "Matière",
+     "Feutre épais adhésif"
+    ],
+    [
+     "Sols",
+     "Parquet, carrelage, stratifié"
+    ]
+   ],
+   "img": "cadeau-patins"
+  },
+  {
+   "id": "cadeau-attaches",
+   "name": "Lot de 10 attaches-câbles réutilisables à scratch",
+   "court": "10 attaches-câbles",
+   "tag": "Derrière la télé, enfin plus de nœuds.",
+   "desc": "Dix attaches à scratch de couleurs différentes pour ranger les câbles derrière la télé, le bureau ou la console. Elles s'ouvrent et se referment à l'infini, et les couleurs aident à retrouver le bon câble.",
+   "specs": [
+    [
+     "Dans le lot",
+     "10 attaches, couleurs assorties"
+    ],
+    [
+     "Fermeture",
+     "Scratch, réutilisable"
+    ],
+    [
+     "Pour",
+     "Télé, bureau, console, chargeurs"
+    ]
+   ],
+   "img": "cadeau-attaches"
+  }
+ ]
+}
