@@ -26,7 +26,8 @@
   "cuisine": "Cuisine",
   "tapis": "Tapis",
   "deco": "Décoration",
-  "literie": "Matelas et literie"
+  "literie": "Matelas et literie",
+  "sport": "Sport"
  },
  "items": [
   {
@@ -4182,6 +4183,294 @@
     "moulin-cafe-2.webp",
     "moulin-cafe-3.webp",
     "moulin-cafe-4.webp"
+   ]
+  },
+  {
+   "id": "tapis-marche-9",
+   "cat": "sport",
+   "name": "Tapis de marche inclinable 9 %, écran LED, contrôle par appli",
+   "tag": "Marcher 10 000 pas sans sortir sous la pluie.",
+   "desc": "Tapis de marche compact pour la maison ou sous le bureau. Inclinaison de 9 % pour brûler plus en marchant, vitesse de 1 à 8 km/h, moteur 2,5 CV silencieux. Écran LED à 3 fenêtres et contrôle depuis une application sur le téléphone.",
+   "specs": [
+    [
+     "Vitesse",
+     "1 à 8 km/h"
+    ],
+    [
+     "Inclinaison",
+     "9 %"
+    ],
+    [
+     "Moteur",
+     "2,5 CV, silencieux"
+    ],
+    [
+     "Poids max.",
+     "120 kg"
+    ],
+    [
+     "Commande",
+     "Écran LED + application"
+    ]
+   ],
+   "price": 149,
+   "badge": "Inclinable 9 %",
+   "kit": false,
+   "img": [
+    "tapis-marche-9-1.webp"
+   ]
+  },
+  {
+   "id": "tapis-marche-15",
+   "cat": "sport",
+   "name": "Tapis de marche pliable inclinable 15 %, 10 km/h",
+   "tag": "Il se plie. Vos excuses, non.",
+   "desc": "Tapis de marche pliable, inclinable jusqu’à 15 %, qui monte jusqu’à 10 km/h. Écran LED et contrôle par application. Accepte jusqu’à 150 kg et se range facilement une fois plié.",
+   "specs": [
+    [
+     "Vitesse",
+     "Jusqu’à 10 km/h"
+    ],
+    [
+     "Inclinaison",
+     "Jusqu’à 15 %"
+    ],
+    [
+     "Poids max.",
+     "150 kg"
+    ],
+    [
+     "Pliable",
+     "Oui"
+    ],
+    [
+     "Commande",
+     "Écran LED + application"
+    ]
+   ],
+   "price": 199,
+   "badge": "Pliable",
+   "kit": false,
+   "img": [
+    "tapis-marche-15-1.webp"
+   ]
+  },
+  {
+   "id": "tapis-course-15",
+   "cat": "sport",
+   "name": "Tapis de course 3,0 CV à inclinaison automatique 15 %, 14 km/h",
+   "tag": "Le vrai tapis de course. Celui qui fait courir.",
+   "desc": "Tapis de course Formill FT54 avec moteur 3,0 CV, vitesse de 1 à 14 km/h et inclinaison automatique jusqu’à 15 %. Haut-parleur Bluetooth intégré et compatible avec l’application Fitshow pour suivre vos séances.",
+   "specs": [
+    [
+     "Moteur",
+     "3,0 CV"
+    ],
+    [
+     "Vitesse",
+     "1 à 14 km/h"
+    ],
+    [
+     "Inclinaison",
+     "Automatique, jusqu’à 15 %"
+    ],
+    [
+     "Audio",
+     "Haut-parleur Bluetooth"
+    ],
+    [
+     "Application",
+     "Fitshow"
+    ]
+   ],
+   "price": 449,
+   "badge": "Inclinaison auto",
+   "img": [
+    "tapis-course-15-1.webp"
+   ]
+  },
+  {
+   "id": "velo-spinning",
+   "cat": "sport",
+   "name": "Vélo d’appartement de spinning ultra-silencieux, connecté",
+   "tag": "Le Tour de France, version salon.",
+   "desc": "Vélo de spinning pour la maison, ultra-silencieux, avec résistance réglable. Écran LCD et connexion à une application. Charge maximale de 120 kg.",
+   "specs": [
+    [
+     "Résistance",
+     "Réglable"
+    ],
+    [
+     "Écran",
+     "LCD"
+    ],
+    [
+     "Connexion",
+     "Application"
+    ],
+    [
+     "Poids max.",
+     "120 kg"
+    ],
+    [
+     "Niveau sonore",
+     "Ultra-silencieux"
+    ]
+   ],
+   "price": 149,
+   "badge": "Silencieux",
+   "img": [
+    "velo-spinning-1.webp"
+   ]
+  },
+  {
+   "id": "velo-spinning-10kg",
+   "cat": "sport",
+   "name": "Vélo de spinning magnétique, volant d’inertie 10 kg",
+   "tag": "Résistance magnétique : ça pédale fort, ça ne fait pas de bruit.",
+   "desc": "Vélo de spinning Formill QK101 à résistance magnétique réglable, avec volant d’inertie de 10 kg pour un pédalage fluide. Transmission par courroie silencieuse et écran LCD.",
+   "specs": [
+    [
+     "Résistance",
+     "Magnétique, réglable"
+    ],
+    [
+     "Volant d’inertie",
+     "10 kg"
+    ],
+    [
+     "Transmission",
+     "Courroie silencieuse"
+    ],
+    [
+     "Écran",
+     "LCD"
+    ]
+   ],
+   "price": 179,
+   "badge": "Volant 10 kg",
+   "img": [
+    "velo-spinning-10kg-1.webp"
+   ]
+  },
+  {
+   "id": "banc-musculation",
+   "cat": "sport",
+   "name": "Banc de musculation pliable 6 en 1",
+   "tag": "La salle de sport, sans l’abonnement.",
+   "desc": "Banc de musculation pliable et multifonction 6 en 1, pour travailler tout le corps à la maison : développé couché, abdos, jambes. Il se replie pour se ranger après la séance.",
+   "specs": [
+    [
+     "Fonctions",
+     "6 en 1"
+    ],
+    [
+     "Pliable",
+     "Oui"
+    ],
+    [
+     "Usage",
+     "Maison ou salle de sport"
+    ]
+   ],
+   "price": 129,
+   "badge": "6 en 1",
+   "img": [
+    "banc-musculation-1.webp"
+   ]
+  },
+  {
+   "id": "rameur-magnetique",
+   "cat": "sport",
+   "name": "Rameur magnétique pliable, 16 niveaux, Bluetooth",
+   "tag": "Tous les muscles travaillent. Même ceux dont vous ignoriez l’existence.",
+   "desc": "Rameur à résistance magnétique silencieuse, réglable sur 16 niveaux. Pliable pour la maison, avec poulie lisse, moniteur LCD et compatibilité avec une application Bluetooth. Capacité de 158 kg.",
+   "specs": [
+    [
+     "Résistance",
+     "Magnétique, 16 niveaux"
+    ],
+    [
+     "Poids max.",
+     "158 kg"
+    ],
+    [
+     "Pliable",
+     "Oui"
+    ],
+    [
+     "Écran",
+     "LCD"
+    ],
+    [
+     "Connexion",
+     "Application Bluetooth"
+    ]
+   ],
+   "price": 429,
+   "badge": "16 niveaux",
+   "img": [
+    "rameur-magnetique-1.webp"
+   ]
+  },
+  {
+   "id": "halteres-30kg",
+   "cat": "sport",
+   "name": "Set d’haltères réglables 2 en 1, 30 kg, barre incluse",
+   "tag": "Deux haltères ou une barre. Vos bras choisissent.",
+   "desc": "Set d’haltères réglables SPORTNOW de 30 kg, qui se transforme en barre de musculation grâce à la barre de liaison incluse. Poignées antidérapantes, disques à ajuster selon l’exercice.",
+   "specs": [
+    [
+     "Poids total",
+     "30 kg"
+    ],
+    [
+     "Format",
+     "2 haltères ou 1 barre"
+    ],
+    [
+     "Poignées",
+     "Antidérapantes"
+    ]
+   ],
+   "price": 99,
+   "badge": "2 en 1",
+   "kit": false,
+   "img": [
+    "halteres-30kg-1.webp",
+    "halteres-30kg-2.webp"
+   ]
+  },
+  {
+   "id": "haltere-25kg",
+   "cat": "sport",
+   "name": "Haltère réglable 5 à 25 kg avec base de rangement",
+   "tag": "Cinq haltères en un. Votre salon vous remercie.",
+   "desc": "Haltère réglable SPORTNOW de 5 à 25 kg : choisissez parmi 5 niveaux de poids directement sur sa base de rangement. Poignée antidérapante. Vendu à l’unité.",
+   "specs": [
+    [
+     "Poids",
+     "5 à 25 kg, 5 niveaux"
+    ],
+    [
+     "Rangement",
+     "Base incluse"
+    ],
+    [
+     "Poignée",
+     "Antidérapante"
+    ],
+    [
+     "Vendu",
+     "À l’unité"
+    ]
+   ],
+   "price": 159,
+   "badge": "5 à 25 kg",
+   "kit": false,
+   "img": [
+    "haltere-25kg-1.webp",
+    "haltere-25kg-2.webp"
    ]
   }
  ],
