@@ -13,6 +13,7 @@
                  GET /admin/catalogue, POST /admin/manuelle {prenom, nom, email, tel, adresse, articles:[{id, qte, prix}], paiement, envoyer}
                  GET /admin/avis, POST /admin/avis {numero, action: publier | masquer | supprimer}
                  GET /admin/fournisseurs, POST /admin/fournisseurs {id, fournisseur, lien, achat, notes}  ->  où acheter chaque produit (privé)
+                 GET /admin/achats, POST /admin/achat {numero, achat, note}, POST /admin/depenses {date, type, categorie, libelle, montant | supprime}  ->  page /achats/
                  (en-tête Authorization: Bearer ADMIN_TOKEN, page /gestion/)  ->  met à jour l'étape et prévient le client
             GET  /avis?c=FY-…&t=…, POST /avis {c, t, note, commentaire}  ->  avis du client (lien de l'e-mail « Livrée », page /avis/)
             GET  /avis/publics                         ->  avis publiés depuis la gestion (affichés sur le site)
@@ -302,6 +303,43 @@ async function admin(req, env, url) {
     if (!fiche.fournisseur && !fiche.lien && fiche.achat === null && !fiche.notes) delete F[id]; else F[id] = fiche;
     await R.ecrire("fournisseurs", F);
     return json(req, { ok: true, fiches: F });
+  }
+  /* Page /achats/ : toutes les commandes en détail (articles, coût d'achat réel), fiches fournisseurs et dépenses / pertes */
+  if (req.method === "GET" && url.pathname === "/admin/achats") {
+    const cmd = (await R.listePrefixe("cmd:")).filter((c) => c.session !== "demo").map((c) => ({ numero: c.numero, cree: c.cree, date: c.date, etape: c.etape, nom: c.nom,
+      adresse: c.adresse || [], tel: c.tel || "", dateSouhaitee: c.dateSouhaitee || "", total: c.total || 0, paye: c.paye || "", manuelle: !!c.manuelle,
+      articles: (c.articles || []).map((a) => ({ nom: a.nom, qte: a.qte, prix: a.prix, coloris: a.coloris || "", img: a.img || "" })), achat: c.achat == null ? null : c.achat, achatNote: c.achatNote || "" }));
+    cmd.sort((a, b) => String(b.cree).localeCompare(String(a.cree)));
+    return json(req, { commandes: cmd, fiches: (await R.lire("fournisseurs")) || {}, depenses: (await R.lire("depenses")) || [] });
+  }
+  /* Coût d'achat réel d'une commande (ce que vous avez payé au fournisseur, port compris) */
+  if (req.method === "POST" && url.pathname === "/admin/achat") {
+    const b = await req.json().catch(() => ({}));
+    const c = await R.lit(b.numero || "");
+    if (!c) return json(req, { error: "Commande introuvable." }, 404);
+    const achat = b.achat === "" || b.achat == null ? null : Math.round(Number(b.achat));
+    if (achat !== null && !(achat >= 0 && achat <= 10000000)) return json(req, { error: "Montant invalide." }, 400);
+    if (achat === null) delete c.achat; else c.achat = achat;
+    c.achatNote = String(b.note || "").trim().slice(0, 300);
+    await range(env, c);
+    return json(req, { ok: true, numero: c.numero, achat: c.achat == null ? null : c.achat, achatNote: c.achatNote });
+  }
+  /* Dépenses et pertes (pub, casse, remboursement, retour…) saisies à la main */
+  if (req.method === "POST" && url.pathname === "/admin/depenses") {
+    const b = await req.json().catch(() => ({}));
+    let D = (await R.lire("depenses")) || [];
+    if (b.supprime) D = D.filter((d) => d.id !== b.supprime);
+    else {
+      const t = (x, n) => String(x == null ? "" : x).trim().slice(0, n);
+      const montant = Math.round(Number(b.montant));
+      if (!(montant > 0 && montant <= 10000000)) return json(req, { error: "Montant invalide." }, 400);
+      const date = /^\d{4}-\d{2}-\d{2}$/.test(b.date || "") ? b.date : new Date().toISOString().slice(0, 10);
+      const libelle = t(b.libelle, 150); if (!libelle) return json(req, { error: "Indiquez à quoi correspond la dépense." }, 400);
+      D.push({ id: hex(crypto.getRandomValues(new Uint8Array(6))), date, type: b.type === "perte" ? "perte" : "depense", categorie: t(b.categorie, 40), libelle, montant, numero: t(b.numero, 30) });
+    }
+    D.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    await R.ecrire("depenses", D);
+    return json(req, { ok: true, depenses: D });
   }
   /* Commande saisie à la main (vente par téléphone, en direct…) : même e-mail de confirmation et même suivi qu'une commande du site */
   if (req.method === "POST" && url.pathname === "/admin/manuelle") {

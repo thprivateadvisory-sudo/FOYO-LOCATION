@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Articles et achats | Foyo</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Sora";src:url(/fonts/sora.woff2) format("woff2");font-weight:100 800}
+@font-face{font-family:"Plus Jakarta Sans";src:url(/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800}
+:root{--ink:#101A2C;--ink2:#3C475C;--muted:#5D6577;--rule:#DFE2E9;--paper:#F3F4F7;--blue:#183BCC;--red:#D33A1C;--yellow:#FFC93C;--green:#0F7A55;--gw:#E3F3EC;--bw:#E9EDFB}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:500 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Sora",sans-serif;margin:0}
+.top{background:var(--ink);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.top img{height:26px;filter:brightness(0) invert(1)}.top b{font-family:Sora;font-size:15px;opacity:.85}.top .sp{flex:1}
+.top button{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:13px}
+.top button{white-space:nowrap}@media (max-width:560px){.top{padding:12px 14px;gap:8px}.top b{display:none}.top button{padding:6px 11px}}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:20px}
+.login{max-width:380px;margin:60px auto}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink)}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:11px 18px;font:700 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;background:var(--blue);color:#fff}
+.btn.g{background:var(--green)}.btn.l{background:#fff;color:var(--ink);border:1px solid var(--rule)}.btn:disabled{opacity:.45;cursor:default}
+.grid{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:6px 12px;font:600 13px inherit;cursor:pointer;color:var(--ink2)}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font:inherit;color:inherit}
+.row.sel{border-color:var(--blue);box-shadow:0 0 0 3px var(--bw)}
+.row .l1{display:flex;justify-content:space-between;gap:8px;font-weight:800}.row .l2{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:3px}
+.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800}
+.t-confirmee{background:#FFF3D1;color:#8A5A00}.t-preparee{background:var(--bw);color:var(--blue)}.t-expediee{background:#EDE6FF;color:#5B2FC8}.t-livree{background:var(--gw);color:var(--green)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:16px 0}
+.st{text-align:center;font-size:12px;color:var(--muted)}.st .d{width:30px;height:30px;border-radius:50%;border:2px solid var(--rule);margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-weight:800;background:#fff}
+.st.on{color:var(--ink);font-weight:700}.st.on .d{background:var(--green);border-color:var(--green);color:#fff}
+.it{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}.it img{width:52px;height:52px;border-radius:8px;object-fit:cover;background:#FBF6EF}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}@media (max-width:560px){.cols{grid-template-columns:1fr}}
+.k{font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.act{background:var(--paper);border-radius:14px;padding:16px;margin-top:16px}
+.act h3{font-size:16px;margin-bottom:6px}.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}.chk input{width:auto}
+.msg{margin-top:12px;font-weight:700}.ok{color:var(--green)}.err{color:var(--red)}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+a{color:var(--blue)}
+.nv{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media (max-width:560px){.r2{grid-template-columns:1fr}}
+.ln{display:grid;grid-template-columns:1fr 64px 96px 34px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.ln input{padding:7px 8px}.ln .x{border:0;background:var(--paper);border-radius:8px;height:34px;cursor:pointer;font-size:16px}
+.pl{max-height:300px;overflow-y:auto;border:1px solid var(--rule);border-radius:12px;margin-top:6px;background:#fff;-webkit-overflow-scrolling:touch}
+.pi{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);background:#fff;padding:8px 10px;font:inherit;color:inherit;cursor:pointer}
+.pi:last-child{border-bottom:0}.pi:active,.pi:hover{background:var(--bw)}.pi img{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#FBF6EF;flex:none}
+.pi .n{flex:1;font-size:14px;font-weight:600;line-height:1.3}.pi .p{font-weight:800;font-size:14px;white-space:nowrap}.pi .plus{width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.ep{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#FDE8E4;color:var(--red);font-size:11px;font-weight:800;vertical-align:middle}
+.av{border:1px solid var(--rule);border-radius:14px;padding:14px;margin-top:10px}.av .s{color:#FFB400;font-size:20px;letter-spacing:2px}.av .c{white-space:pre-line;margin:6px 0 10px}
+.av .meta{color:var(--muted);font-size:13px}.av .bt{display:flex;gap:8px;flex-wrap:wrap}.av .bt .btn{padding:8px 14px;font-size:13px}
+.t-attente{background:#FFF3D1;color:#8A5A00}.t-publie{background:var(--gw);color:var(--green)}.t-masque{background:var(--paper);color:var(--muted)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:14px 0}@media (max-width:560px){.kp{grid-template-columns:1fr 1fr}}
+.kp div{background:var(--paper);border-radius:12px;padding:10px 12px}.kp b{display:block;font:800 22px Sora,sans-serif}.kp span{font-size:12px;color:var(--muted);font-weight:700}
+.cl{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--rule);font-size:14px}.cl input{width:18px;height:18px}
+.cl .m{color:var(--muted);font-size:12.5px}.cl .tg{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.cl.off{opacity:.55}
+.t-dispo{background:#FFF3D1;color:#8A5A00}.t-ok{background:var(--gw);color:var(--green)}.t-non{background:var(--paper);color:var(--muted)}.t-cmd{background:var(--bw);color:var(--blue)}
+.cll{max-height:420px;overflow-y:auto;border:1px solid var(--rule);border-radius:12px;padding:0 10px;margin-top:8px}
+.qb{display:grid;grid-template-columns:minmax(0,150px) 1fr 28px;gap:8px;align-items:center;font-size:13px;margin-top:6px}.qb i{display:block;height:10px;background:var(--paper);border-radius:999px;overflow:hidden}.qb i b{display:block;height:100%;background:var(--blue);border-radius:999px}.qb em{font-style:normal;font-weight:800;text-align:right}
+.t-rouge{background:#FDE8E4;color:var(--red)}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:17px;margin-top:10px}
+.fo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:13px}.fo .btn{padding:7px 13px;font-size:13px;text-decoration:none}.fo .m{color:var(--muted)}
+.fr{border:1px solid var(--rule);border-radius:14px;padding:12px;margin-top:10px}.fr.vide{border-style:dashed}.fr .h{display:flex;gap:10px;align-items:center}.fr .h img{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#FBF6EF;flex:none}
+.fr .h .n{flex:1;font-weight:700;font-size:14px;line-height:1.3}.fr label{margin-top:8px;font-size:12px}.fr input,.fr textarea{padding:8px 10px}.fr .r3{display:grid;grid-template-columns:1fr 2fr 110px;gap:0 8px}@media (max-width:560px){.fr .r3{grid-template-columns:1fr}}
+.ac{border:1px solid var(--rule);border-radius:14px;padding:14px;margin-top:12px}.ac pre{white-space:pre-wrap;font:inherit;background:var(--paper);border-radius:10px;padding:10px 12px;margin:6px 0 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:9px 16px;font:700 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;color:var(--ink2)}.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.m{color:var(--muted);font-size:13px}
+.fo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:13px}.fo .btn{padding:7px 13px;font-size:13px;text-decoration:none}
+.fr{border:1px solid var(--rule);border-radius:14px;padding:12px;margin-top:10px;background:#fff}.fr.chaud{border:2px solid var(--red);background:#FFFBFA}.fr .h{display:flex;gap:10px;align-items:center}.fr .h img{width:52px;height:52px;border-radius:8px;object-fit:cover;background:#FBF6EF;flex:none}
+.fr .h .n{flex:1;font-weight:700;font-size:14px;line-height:1.35}.tag.big{font-size:13px;padding:5px 11px;white-space:nowrap}.fr label{margin-top:8px;font-size:12px}.fr input{padding:8px 10px}
+.r3{display:grid;grid-template-columns:1fr 2fr 110px;gap:0 8px}@media (max-width:560px){.r3{grid-template-columns:1fr}}
+.acl{margin-top:10px;border-top:1px dashed var(--rule)}.ao{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--rule);font-size:14px}.ao:last-child{border-bottom:0}
+.ao .bt{display:flex;gap:6px;flex-wrap:wrap}.ao .bt .btn{padding:8px 13px;font-size:13px}.ao .fait{grid-column:1/-1}@media (max-width:560px){.ao{grid-template-columns:1fr}}
+pre{white-space:pre-wrap;font:inherit;background:var(--paper);border-radius:10px;padding:10px 12px;margin:6px 0 0}
+#vue>.kp div{background:#fff;border:1px solid var(--rule)}.kp .pos b{color:var(--green)}.kp .neg b{color:var(--red)}
+.tw{overflow-x:auto;margin-top:10px}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);padding:8px 6px;border-bottom:2px solid var(--rule);white-space:nowrap}
+td{padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}td.pos{color:var(--green);font-weight:700}td.neg{color:var(--red);font-weight:700}tr.off{opacity:.5}td .pa{width:100px;padding:6px 8px}
+td .x{border:0;background:var(--paper);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:16px}
+.dg{display:grid;grid-template-columns:150px 120px 1fr 120px;gap:0 10px}@media (max-width:640px){.dg{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="top"><img src="/img/logo-foyo.png" alt="Foyo"><b>Articles et achats</b><span class="sp"></span><button id="cmds" hidden>Commandes</button><button id="refresh" hidden>Actualiser</button><button id="logout" hidden>Se déconnecter</button></div>
+
+<div class="wrap">
+  <div class="card login" id="login">
+    <h2>Connexion</h2>
+    <p style="color:var(--muted);margin:6px 0 4px">Entrez le mot de passe de gestion Foyo.</p>
+    <label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password">
+    <p style="margin-top:14px"><button class="btn" id="go">Se connecter</button></p>
+    <p class="msg err" id="lerr"></p>
+  </div>
+  <div id="main" hidden>
+    <div class="tabs" id="tabs"><button data-t="articles" class="on">Articles</button><button data-t="tableau">Tableau</button></div>
+    <div id="vue"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var API = "https://foyo-paiement.muddy-fog-dddb.workers.dev", K = "foyo-gestion";
+  var $ = function (i) { return document.getElementById(i); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (x) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[x]; }); };
+  var eur = function (c) { return (c / 100).toLocaleString("fr-FR", { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }) + " €"; };
+  var cents = function (v) { v = String(v || "").replace(/\s|€/g, "").replace(",", "."); return v === "" ? null : Number(v) >= 0 ? Math.round(Number(v) * 100) : NaN; };
+  var enEuros = function (c) { return c == null ? "" : String(c / 100).replace(".", ","); };
+  var norm = function (t) { return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
+  var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  var nomMois = function (m) { return MOIS[Number(m.slice(5, 7)) - 1] + " " + m.slice(0, 4); };
+  var tok = localStorage.getItem(K) || "", onglet = "articles", CAT = [], FI = {}, CMD = [], DEP = [];
+  var fa = "afaire", q = "", ouvert = {}, periode = "tout";
+
+  function api(path, opt) {
+    opt = opt || {}; opt.headers = Object.assign({ Authorization: "Bearer " + tok, "Content-Type": "application/json" }, opt.headers || {});
+    return fetch(API + path, opt).then(function (r) { return r.json().then(function (j) { if (r.status === 401) { deco(); throw new Error(j.error); } if (j.error) throw new Error(j.error); return j; }); });
+  }
+  function deco() { localStorage.removeItem(K); tok = ""; $("main").hidden = true; $("login").hidden = false; $("logout").hidden = $("refresh").hidden = $("cmds").hidden = true; }
+  function charge() {
+    return Promise.all([api("/admin/catalogue"), api("/admin/achats")]).then(function (r) {
+      CAT = r[0].produits; FI = r[1].fiches; CMD = r[1].commandes; DEP = r[1].depenses;
+      $("login").hidden = true; $("main").hidden = false; $("logout").hidden = $("refresh").hidden = $("cmds").hidden = false; dessine();
+    });
+  }
+  $("go").onclick = function () { tok = $("pw").value.trim(); $("lerr").textContent = ""; charge().then(function () { localStorage.setItem(K, tok); }).catch(function (e) { $("lerr").textContent = e.message || "Connexion impossible."; }); };
+  $("pw").onkeydown = function (e) { if (e.key === "Enter") $("go").click(); };
+  $("logout").onclick = deco; $("cmds").onclick = function () { location.href = "/gestion/"; };
+  $("refresh").onclick = function () { charge().catch(function (e) { alert(e.message); }); };
+  Array.prototype.forEach.call($("tabs").children, function (b) { b.onclick = function () { onglet = b.dataset.t; dessine(); }; });
+
+  /* ---------- Calculs ---------- */
+  var parNom = {}; function index() { parNom = {}; CAT.forEach(function (p) { parNom[p.nom] = p; }); }
+  var ficheDe = function (nom) { var p = parNom[nom]; return p ? FI[p.id] : null; };
+  /* Coût d'achat d'une commande : le montant réel saisi, sinon l'estimation par les prix d'achat des fiches */
+  function cout(c) {
+    if (c.achat != null) return { v: c.achat, reel: true, complet: true };
+    var v = 0, complet = true;
+    c.articles.forEach(function (a) { var f = ficheDe(a.nom); if (f && f.achat != null) v += f.achat * a.qte; else complet = false; });
+    return { v: v, reel: false, complet: complet };
+  }
+  var payee = function (c) { return c.paye !== "unpaid"; };
+  function aCommander() {
+    var m = {};
+    CMD.filter(function (c) { return c.etape === "confirmee"; }).forEach(function (c) {
+      c.articles.forEach(function (a) { var p = parNom[a.nom], k = p ? p.id : "?" + a.nom;
+        (m[k] = m[k] || { qte: 0, cmds: [] }).qte += a.qte; m[k].cmds.push({ c: c, a: a }); });
+    });
+    return m;
+  }
+
+  function dessine() {
+    index();
+    var AC = aCommander(), n = Object.keys(AC).reduce(function (s, k) { return s + AC[k].qte; }, 0);
+    $("tabs").innerHTML = '<button data-t="articles" class="' + (onglet === "articles" ? "on" : "") + '">Articles' + (n ? ' <span class="tag t-rouge">' + n + " à commander</span>" : "") + '</button><button data-t="tableau" class="' + (onglet === "tableau" ? "on" : "") + '">Tableau : achats, pertes, bénéfice</button>';
+    Array.prototype.forEach.call($("tabs").children, function (b) { b.onclick = function () { onglet = b.dataset.t; dessine(); }; });
+    if (onglet === "articles") articles(AC); else tableau();
+  }
+
+  /* ---------- Onglet Articles ---------- */
+  function articles(AC) {
+    var nAC = Object.keys(AC).length, sansF = CAT.filter(function (p) { return !FI[p.id]; }).length;
+    var nCmd = CMD.filter(function (c) { return c.etape === "confirmee"; }).length;
+    var F = [["afaire", "À commander (" + nAC + ")"], ["tous", "Tous (" + CAT.length + ")"], ["sans", "Sans fournisseur (" + sansF + ")"], ["avec", "Avec fournisseur (" + (CAT.length - sansF) + ")"]];
+    var orphelins = Object.keys(AC).filter(function (k) { return k[0] === "?"; });
+    $("vue").innerHTML = '<div class="kp"><div><b>' + nAC + '</b><span>articles à commander</span></div><div><b>' + nCmd + '</b><span>commandes en attente</span></div><div><b>' + sansF + '</b><span>sans fournisseur</span></div></div>' +
+      '<div class="card"><input id="q" type="search" placeholder="Rechercher un article…" autocomplete="off" value="' + esc(q) + '"><div class="filters" id="fl" style="margin-top:10px">' +
+      F.map(function (f) { return '<button data-f="' + f[0] + '" class="' + (fa === f[0] ? "on" : "") + '">' + f[1] + "</button>"; }).join("") + '</div><div id="arts"></div></div>';
+    Array.prototype.forEach.call($("fl").children, function (b) { b.onclick = function () { fa = b.dataset.f; dessine(); }; });
+    $("q").oninput = function () { q = this.value; liste(AC, orphelins); };
+    liste(AC, orphelins);
+  }
+  function liste(AC, orphelins) {
+    var w = norm(q.trim()).split(/\s+/).filter(Boolean);
+    var L = CAT.filter(function (p) { return (fa === "tous" || (fa === "afaire" ? AC[p.id] : fa === "sans" ? !FI[p.id] : !!FI[p.id])) && w.every(function (x) { return norm(p.nom).indexOf(x) >= 0; }); });
+    L.sort(function (a, b) { return (AC[b.id] ? 1 : 0) - (AC[a.id] ? 1 : 0); });
+    var html = L.slice(0, 120).map(function (p) { return carte(p, AC[p.id]); }).join("");
+    if (fa === "afaire" || fa === "tous") html = orphelins.map(function (k) { return carte({ id: k, nom: k.slice(1), prix: AC[k].cmds[0].a.prix, img: "", orphelin: true }, AC[k]); }).join("") + html;
+    $("arts").innerHTML = html || '<div class="empty">' + (fa === "afaire" && !w.length ? "Rien à commander pour l’instant. 👍" : "Aucun article ne correspond.") + "</div>" + (L.length > 120 ? '<div class="empty">Affinez la recherche pour voir les autres.</div>' : "");
+    Array.prototype.forEach.call($("arts").querySelectorAll(".fr"), branche);
+  }
+  function carte(p, ac) {
+    var f = FI[p.id], k = esc(p.id), img = p.img ? (p.img.indexOf("http") === 0 ? p.img : "/" + p.img) : (ac && ac.cmds[0].a.img) || "";
+    var ligneF = p.orphelin ? '<span class="m">Article retiré du catalogue : commandez-le à la main.</span>' : !f ? '<span class="m">Pas encore de fournisseur.</span>' :
+      (f.lien ? '<a class="btn" href="' + esc(f.lien) + '" target="_blank" rel="noopener">Commander' + (f.fournisseur ? " chez " + esc(f.fournisseur) : "") + " ↗</a>" : "<b>" + esc(f.fournisseur || "Fournisseur") + "</b> <span class=\"m\">(pas de lien)</span>") +
+      (f.achat != null ? '<span class="m">Achat <b>' + eur(f.achat) + "</b> · marge <b>" + eur(p.prix - f.achat) + "</b> (" + Math.round((p.prix - f.achat) / p.prix * 100) + " %)</span>" : '<span class="m">Prix d’achat non renseigné</span>') +
+      (f.notes ? '<span class="m" style="flex-basis:100%">📝 ' + esc(f.notes) + "</span>" : "");
+    var cmds = ac ? '<div class="acl">' + ac.cmds.map(function (x) {
+      var c = x.c, autres = c.articles.filter(function (a) { return a !== x.a; }).map(function (a) { return a.qte + " × " + a.nom; });
+      return '<div class="ao" data-n="' + esc(c.numero) + '"><div><b>' + esc(c.numero) + "</b> · " + esc(c.nom) + " · " + esc((c.adresse || []).slice(-1)[0] || "") + '<br><span class="m">Quantité <b>' + x.a.qte + "</b>" + (x.a.coloris ? " · coloris <b>" + esc(x.a.coloris) + "</b>" : "") + " · commandé le " + esc(c.date) + (c.dateSouhaitee ? " · souhaité : " + esc(c.dateSouhaitee) : "") + "</span>" +
+        (autres.length ? '<br><span class="m">Dans la même commande : ' + esc(autres.join(", ")) + "</span>" : "") + "</div>" +
+        '<div class="bt"><button class="btn l" type="button" data-copie>Copier l’adresse</button><button class="btn g" type="button" data-fait>C’est commandé</button></div><div class="fait"></div></div>';
+    }).join("") + "</div>" : "";
+    return '<div class="fr' + (ac ? " chaud" : "") + '" data-id="' + k + '"><div class="h">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '<img alt="">') +
+      '<span class="n">' + esc(p.nom) + '<br><span class="m">Vente ' + eur(p.prix) + "</span></span>" + (ac ? '<span class="tag t-rouge big">À COMMANDER × ' + ac.qte + "</span>" : "") + "</div>" +
+      '<div class="fo">' + ligneF + (p.orphelin ? "" : ' <button class="btn l" type="button" data-mod>' + (f ? "Modifier" : "Ajouter le fournisseur") + "</button>") + '</div><div class="ed" hidden></div>' + cmds + "</div>";
+  }
+  function branche(r) {
+    var id = r.dataset.id, mod = r.querySelector("[data-mod]");
+    if (mod) mod.onclick = function () {
+      var ed = r.querySelector(".ed"), f = FI[id] || {};
+      if (!ed.hidden) { ed.hidden = true; return; }
+      ed.hidden = false;
+      ed.innerHTML = '<div class="r3"><div><label>Fournisseur</label><input data-f="fournisseur" value="' + esc(f.fournisseur || "") + '" placeholder="Ex. AliExpress, Amazon"></div><div><label>Lien pour commander</label><input data-f="lien" type="url" value="' + esc(f.lien || "") + '" placeholder="https://…"></div><div><label>Prix d’achat €</label><input data-f="achat" inputmode="decimal" value="' + enEuros(f.achat) + '"></div></div>' +
+        '<label>Notes</label><input data-f="notes" value="' + esc(f.notes || "") + '" placeholder="Coloris à choisir, code promo, délai, contact…"><p style="margin:10px 0 0"><button class="btn g" type="button" data-ok>Enregistrer</button></p><p class="msg"></p>';
+      ed.querySelector("[data-ok]").onclick = function () {
+        var b = this, m = ed.querySelector(".msg"), v = function (k) { return ed.querySelector('[data-f="' + k + '"]').value.trim(); }, a = cents(v("achat"));
+        if (isNaN(a)) { m.className = "msg err"; m.textContent = "Prix d’achat invalide."; return; }
+        b.disabled = true; m.className = "msg"; m.textContent = "Enregistrement…";
+        api("/admin/fournisseurs", { method: "POST", body: JSON.stringify({ id: id, fournisseur: v("fournisseur"), lien: v("lien"), achat: a == null ? "" : a, notes: v("notes") }) })
+          .then(function (j) { FI = j.fiches; dessine(); }).catch(function (e) { b.disabled = false; m.className = "msg err"; m.textContent = e.message; });
+      };
+    };
+    Array.prototype.forEach.call(r.querySelectorAll(".ao"), function (o) {
+      var c = CMD.filter(function (x) { return x.numero === o.dataset.n; })[0], zone = o.querySelector(".fait");
+      o.querySelector("[data-copie]").onclick = function () {
+        var t = [c.nom].concat(c.adresse || []).concat(c.tel ? [c.tel] : []).join("\n");
+        (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { zone.innerHTML = '<p class="msg ok">Adresse copiée :</p><pre>' + esc(t) + "</pre>"; },
+          function () { zone.innerHTML = '<p class="msg">Sélectionnez l’adresse :</p><pre>' + esc(t) + "</pre>"; });
+      };
+      o.querySelector("[data-fait]").onclick = function () {
+        var est = cout(c);
+        zone.innerHTML = '<div class="act" style="margin-top:8px"><label for="pa-' + esc(c.numero) + '" style="margin-top:0">Combien avez-vous payé au fournisseur pour toute la commande ' + esc(c.numero) + ' (port compris) ?</label>' +
+          '<input id="pa-' + esc(c.numero) + '" inputmode="decimal" placeholder="Ex. 152,90" value="' + (est.v && est.complet ? enEuros(est.v) : "") + '">' +
+          '<p class="m" style="margin:4px 0 0">Facultatif, mais c’est ce qui fait le tableau du bénéfice. Vous pourrez le corriger dans l’onglet Tableau.</p>' +
+          '<label class="chk"><input type="checkbox" checked data-mail> Envoyer l’e-mail « Préparée » au client</label><p style="margin:10px 0 0"><button class="btn g" type="button" data-conf>Valider : commande passée</button></p><p class="msg"></p></div>';
+        zone.querySelector("[data-conf]").onclick = function () {
+          var b = this, m = zone.querySelector(".msg"), a = cents(zone.querySelector("input[inputmode]").value);
+          if (isNaN(a)) { m.className = "msg err"; m.textContent = "Montant invalide."; return; }
+          b.disabled = true; m.className = "msg"; m.textContent = "Envoi…";
+          (a == null ? Promise.resolve() : api("/admin/achat", { method: "POST", body: JSON.stringify({ numero: c.numero, achat: a }) }).then(function () { c.achat = a; }))
+            .then(function () { return api("/admin/etape", { method: "POST", body: JSON.stringify({ numero: c.numero, etape: "preparee", envoyer: zone.querySelector("[data-mail]").checked }) }); })
+            .then(function (j) { c.etape = j.commande.etape; dessine(); })
+            .catch(function (e) { b.disabled = false; m.className = "msg err"; m.textContent = e.message; });
+        };
+      };
+    });
+  }
+
+  /* ---------- Onglet Tableau ---------- */
+  function tableau() {
+    var mois = {}; CMD.forEach(function (c) { if (c.cree) mois[c.cree.slice(0, 7)] = 1; }); DEP.forEach(function (d) { mois[d.date.slice(0, 7)] = 1; });
+    var M = Object.keys(mois).sort().reverse(), ans = {}; M.forEach(function (m) { ans[m.slice(0, 4)] = 1; });
+    var dans = function (d) { return periode === "tout" || String(d || "").indexOf(periode) === 0; };
+    var C = CMD.filter(function (c) { return payee(c) && dans(c.cree); }), D = DEP.filter(function (d) { return dans(d.date); });
+    var t = somme(C, D), estime = C.filter(function (c) { return !cout(c).reel; }).length, incomplet = C.filter(function (c) { return !cout(c).complet; }).length;
+    $("vue").innerHTML = '<div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between"><h2>Tableau</h2><span style="display:flex;gap:8px;align-items:center"><select id="per" style="width:auto">' +
+      '<option value="tout">Depuis le début</option>' + Object.keys(ans).sort().reverse().map(function (a) { return '<option value="' + a + '"' + (periode === a ? " selected" : "") + ">Année " + a + "</option>"; }).join("") +
+      M.map(function (m) { return '<option value="' + m + '"' + (periode === m ? " selected" : "") + ">" + nomMois(m) + "</option>"; }).join("") + '</select><button class="btn l" id="csv" type="button">Export Excel (CSV)</button></span></div>' +
+      '<div class="kp"><div><b>' + eur(t.ventes) + '</b><span>Ventes (' + t.n + " cmd)</span></div><div><b>" + eur(t.achats) + '</b><span>Achats fournisseurs</span></div><div><b>' + eur(t.marge) + '</b><span>Marge sur achats</span></div><div><b>' + eur(t.depenses) + '</b><span>Dépenses</span></div><div><b>' + eur(t.pertes) + '</b><span>Pertes</span></div><div class="' + (t.benef < 0 ? "neg" : "pos") + '"><b>' + eur(t.benef) + "</b><span>Bénéfice" + (t.ventes ? " · " + Math.round(t.benef / t.ventes * 100) + " %" : "") + "</span></div></div>" +
+      '<p class="m" style="margin:0">Montants TTC. Ventes = commandes payées (les commandes « à régler » ne comptent pas). Bénéfice = ventes − achats − dépenses − pertes.' +
+      (estime ? " " + estime + " commande" + (estime > 1 ? "s ont" : " a") + " un achat <i>estimé</i> (≈) à partir des prix d’achat des fiches : saisissez le montant réel payé ci-dessous." : "") +
+      (incomplet ? ' <b style="color:var(--red)">' + incomplet + " commande" + (incomplet > 1 ? "s" : "") + " sans prix d’achat : le bénéfice est surestimé.</b>" : "") + "</p></div>" +
+      (periode === "tout" || periode.length === 4 ? '<div class="card" style="margin-top:14px"><h3>Par mois</h3><div class="tw"><table><thead><tr><th>Mois</th><th>Cmd</th><th>Ventes</th><th>Achats</th><th>Marge</th><th>Dépenses</th><th>Pertes</th><th>Bénéfice</th></tr></thead><tbody>' +
+        M.filter(function (m) { return dans(m); }).map(function (m) { var s = somme(CMD.filter(function (c) { return payee(c) && String(c.cree).indexOf(m) === 0; }), DEP.filter(function (d) { return d.date.indexOf(m) === 0; }));
+          return "<tr><td>" + nomMois(m) + "</td><td>" + s.n + "</td><td>" + eur(s.ventes) + "</td><td>" + eur(s.achats) + "</td><td>" + eur(s.marge) + "</td><td>" + eur(s.depenses) + "</td><td>" + eur(s.pertes) + '</td><td class="' + (s.benef < 0 ? "neg" : "pos") + '"><b>' + eur(s.benef) + "</b></td></tr>"; }).join("") +
+        "</tbody></table></div></div>" : "") +
+      '<div class="card" style="margin-top:14px"><h3>Commandes</h3><p class="m" style="margin:4px 0 0">Saisissez dans « Achat » ce que vous avez réellement payé au fournisseur (port compris), puis Entrée.</p><div class="tw"><table><thead><tr><th>Commande</th><th>Client</th><th>Articles</th><th>Vente</th><th>Achat</th><th>Bénéfice</th></tr></thead><tbody>' +
+      CMD.filter(function (c) { return dans(c.cree); }).map(function (c) { var k = cout(c), b = c.total - k.v;
+        return "<tr" + (payee(c) ? "" : ' class="off"') + "><td><b>" + esc(c.numero) + "</b><br><span class=\"m\">" + esc(c.date) + "</span></td><td>" + esc(c.nom) + "</td><td class=\"m\">" + esc(c.articles.map(function (a) { return a.qte + " × " + a.nom; }).join(", ")) + (payee(c) ? "" : "<br><b>à régler : non compté</b>") + "</td><td>" + eur(c.total) +
+          '</td><td><input class="pa" data-n="' + esc(c.numero) + '" inputmode="decimal" value="' + (k.reel ? enEuros(c.achat) : "") + '" placeholder="' + (k.v ? "≈ " + enEuros(k.v) : "à saisir") + '"></td><td class="' + (b < 0 ? "neg" : "pos") + '">' + (k.v || k.reel ? (k.reel ? "" : "≈ ") + eur(b) : "?") + "</td></tr>"; }).join("") +
+      "</tbody></table></div></div>" +
+      '<div class="card" style="margin-top:14px"><h3>Dépenses et pertes</h3><p class="m" style="margin:4px 0 0">Tout ce qui n’est pas l’achat d’un article : publicité, frais Stripe ou Klarna, livraison payée en plus, produit cassé, remboursement, retour…</p>' +
+      '<div class="dg"><div><label>Date</label><input id="d-date" type="date" value="' + new Date().toISOString().slice(0, 10) + '"></div><div><label>Type</label><select id="d-type"><option value="depense">Dépense</option><option value="perte">Perte</option></select></div>' +
+      '<div><label>Catégorie</label><select id="d-cat"><option>Publicité</option><option>Frais de paiement</option><option>Livraison</option><option>Remboursement</option><option>Produit cassé / perdu</option><option>Retour</option><option>Abonnement / outil</option><option>Autre</option></select></div>' +
+      '<div><label>Montant €</label><input id="d-mt" inputmode="decimal" placeholder="Ex. 25"></div></div><div class="r2"><div><label>Détail</label><input id="d-lib" placeholder="Ex. Pub Facebook semaine 50"></div><div><label>N° de commande (facultatif)</label><input id="d-num" placeholder="FY-…"></div></div>' +
+      '<p style="margin:12px 0 0"><button class="btn g" id="d-ok" type="button">Ajouter</button></p><p class="msg" id="d-msg"></p>' +
+      '<div class="tw"><table><thead><tr><th>Date</th><th>Type</th><th>Détail</th><th>Montant</th><th></th></tr></thead><tbody>' +
+      (D.length ? D.map(function (d) { return "<tr><td>" + esc(d.date.split("-").reverse().join("/")) + '</td><td><span class="tag ' + (d.type === "perte" ? "t-rouge" : "t-dispo") + '">' + (d.type === "perte" ? "Perte" : "Dépense") + "</span></td><td>" + esc(d.categorie) + (d.libelle && d.libelle !== d.categorie ? " · " + esc(d.libelle) : "") + (d.numero ? ' <span class="m">(' + esc(d.numero) + ")</span>" : "") + "</td><td><b>" + eur(d.montant) + '</b></td><td><button class="x" type="button" data-sup="' + esc(d.id) + '" aria-label="Supprimer">×</button></td></tr>'; }).join("") : '<tr><td colspan="5" class="m">Aucune dépense sur cette période.</td></tr>') +
+      "</tbody></table></div></div>";
+    $("per").onchange = function () { periode = this.value; tableau(); };
+    $("csv").onclick = function () { exporte(C, D); };
+    Array.prototype.forEach.call($("vue").querySelectorAll(".pa"), function (x) {
+      var sauve = function () { var c = CMD.filter(function (y) { return y.numero === x.dataset.n; })[0], a = cents(x.value);
+        if (isNaN(a)) { x.style.borderColor = "var(--red)"; return; } if (a === (c.achat == null ? null : c.achat)) return;
+        x.disabled = true; api("/admin/achat", { method: "POST", body: JSON.stringify({ numero: c.numero, achat: a == null ? "" : a }) }).then(function (j) { c.achat = j.achat; tableau(); }).catch(function (e) { x.disabled = false; alert(e.message); }); };
+      x.onkeydown = function (e) { if (e.key === "Enter") sauve(); }; x.onblur = sauve;
+    });
+    $("d-ok").onclick = function () {
+      var b = this, m = $("d-msg"), mt = cents($("d-mt").value);
+      if (!mt || isNaN(mt)) { m.className = "msg err"; m.textContent = "Indiquez le montant."; return; }
+      b.disabled = true; m.className = "msg"; m.textContent = "Ajout…";
+      api("/admin/depenses", { method: "POST", body: JSON.stringify({ date: $("d-date").value, type: $("d-type").value, categorie: $("d-cat").value, libelle: $("d-lib").value.trim() || $("d-cat").value, montant: mt, numero: $("d-num").value.trim() }) })
+        .then(function (j) { DEP = j.depenses; tableau(); }).catch(function (e) { b.disabled = false; m.className = "msg err"; m.textContent = e.message; });
+    };
+    Array.prototype.forEach.call($("vue").querySelectorAll("[data-sup]"), function (x) { x.onclick = function () {
+      if (!confirm("Supprimer cette ligne ?")) return;
+      api("/admin/depenses", { method: "POST", body: JSON.stringify({ supprime: x.dataset.sup }) }).then(function (j) { DEP = j.depenses; tableau(); }).catch(function (e) { alert(e.message); });
+    }; });
+  }
+  function somme(C, D) {
+    var s = { n: C.length, ventes: 0, achats: 0, depenses: 0, pertes: 0 };
+    C.forEach(function (c) { s.ventes += c.total; s.achats += cout(c).v; });
+    D.forEach(function (d) { s[d.type === "perte" ? "pertes" : "depenses"] += d.montant; });
+    s.marge = s.ventes - s.achats; s.benef = s.marge - s.depenses - s.pertes; return s;
+  }
+  function exporte(C, D) {
+    var e = function (c) { return (c / 100).toFixed(2).replace(".", ","); }, t = somme(C, D);
+    var L = [["Commande", "Date", "Client", "Articles", "Vente (€)", "Achat (€)", "Achat réel ou estimé", "Bénéfice (€)"]].concat(C.map(function (c) { var k = cout(c);
+      return [c.numero, (c.cree || "").slice(0, 10), c.nom, c.articles.map(function (a) { return a.qte + " x " + a.nom; }).join(" ; "), e(c.total), e(k.v), k.reel ? "réel" : k.complet ? "estimé" : "incomplet", e(c.total - k.v)]; }))
+      .concat([[], ["Date", "Type", "Catégorie", "Détail", "Montant (€)", "Commande"]]).concat(D.map(function (d) { return [d.date, d.type === "perte" ? "Perte" : "Dépense", d.categorie, d.libelle, e(d.montant), d.numero]; }))
+      .concat([[], ["Total ventes", e(t.ventes)], ["Total achats", e(t.achats)], ["Total dépenses", e(t.depenses)], ["Total pertes", e(t.pertes)], ["Bénéfice", e(t.benef)]]);
+    var csv = "﻿" + L.map(function (r) { return r.map(function (x) { return '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"'; }).join(";"); }).join("\r\n");
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = "foyo-tableau-" + periode + ".csv"; a.click();
+  }
+
+  if (tok) charge().catch(function () {});
+})();
+</script>
+</body>
+</html>
