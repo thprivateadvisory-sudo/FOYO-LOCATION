@@ -142,3 +142,53 @@ Pour votre premier achat chez Foyo : 0,50 €, livraison offerte.
 - Paiement en plusieurs fois : garder « sous réserve d'acceptation » (texte ou description).
 - Les liens contiennent un suivi `utm_…` : les ventes Facebook seront visibles dans tes statistiques.
 - Offre à 0,50 € : budget conseillé de départ 10 à 15 € par jour. Chaque client coûte environ 2 à 3 € de produit en plus de la pub : suivez combien repassent commande ensuite (gestion, Clients, filtre « Ont commandé »).
+
+---
+
+## 9, 10, 11 · Dimanche 13 décembre : « Livré avant Noël »
+
+Visuels : `foyo-facebook-9.jpg` (sapin), `foyo-facebook-10.jpg` (machine à café), `foyo-facebook-11.jpg` (tapis de marche).
+Prévus pour être publiés le **dimanche 13 décembre** : commandé ce jour-là, livré en 3 à 7 jours ouvrés, donc au plus tard le mardi 22.
+⚠️ « Livré avant Noël » n'est plus garanti pour une commande passée après le lundi 14 : retirer la mention ensuite.
+
+### 9 · Le sapin : « Sans le traîner du marché »
+
+**Texte principal**
+Cette année, le sapin arrive tout seul. 🎄
+Sapin artificiel de 2,20 m, 1 346 branches, pied en métal : 229 €, livraison offerte.
+Commandé aujourd'hui, il est chez vous avant le 25. Pas d'aiguilles sur le parquet en janvier, et il ressert l'année prochaine.
+✓ Ou 4 × 57,25 € sans frais avec Klarna ou Scalapay (sous réserve d'acceptation)
+✓ 14 jours pour changer d'avis
+Décorations non incluses.
+
+**Titre** : Sapin 2,20 m livré avant Noël : 229 €
+**Description** : Livraison offerte · 4 × 57,25 € sans frais
+**Bouton** : Acheter
+**Lien** : https://chezfoyo.fr/meubles/sapin-220/?utm_source=facebook&utm_medium=paid&utm_campaign=noel-sapin
+
+### 10 · La machine à café : « Toutes les capsules. Une seule machine. »
+
+**Texte principal**
+Le cadeau qu'on utilise vraiment, tous les matins. ☕🎁
+Nespresso, Dolce Gusto, café moulu, dosettes ESE : cette machine 5 en 1 prend tout. 20 bars, café chaud ou glacé.
+179 €, livraison offerte, ou 4 × 44,75 € sans frais avec Klarna ou Scalapay (sous réserve d'acceptation).
+Commandée aujourd'hui, livrée avant Noël.
+
+**Titre** : Machine à café 5 en 1 : 179 € livrée
+**Description** : Livrée avant Noël · 4 × 44,75 € sans frais
+**Bouton** : Acheter
+**Lien** : https://chezfoyo.fr/meubles/machine-multi-capsules/?utm_source=facebook&utm_medium=paid&utm_campaign=noel-cafe
+
+### 11 · Le tapis de marche : « Les bonnes résolutions. Avant le 1er janvier. »
+
+**Texte principal**
+Et si, pour une fois, la résolution commençait avant le 1er janvier ? 🏃
+Nouveau chez Foyo : le rayon Sport. Ce tapis de marche monte jusqu'à 10 km/h et s'incline jusqu'à 15 %.
+On marche devant sa série, puis on le plie et on le range.
+199 €, livraison offerte, ou 4 × 49,75 € sans frais avec Klarna ou Scalapay (sous réserve d'acceptation).
+(Aussi au rayon : vélos, rameur, banc, haltères.)
+
+**Titre** : Tapis de marche 15 % : 199 € livré
+**Description** : Livraison offerte · 4 × 49,75 € sans frais
+**Bouton** : Acheter
+**Lien** : https://chezfoyo.fr/meubles/tapis-marche-15/?utm_source=facebook&utm_medium=paid&utm_campaign=sport-resolutions
