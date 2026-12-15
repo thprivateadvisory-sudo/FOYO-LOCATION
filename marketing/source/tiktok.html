@@ -1,0 +1,167 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Sora;src:url(../../fonts/sora.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Jakarta;src:url(../../fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:100 900}
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#F4EFE7}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Jakarta,sans-serif}
+.it{position:absolute;will-change:transform,opacity}
+.full{left:0;top:0;width:1080px;height:1920px}
+.t{left:0;width:1080px;text-align:center;padding:0 110px}
+.h{font:800 96px/1.04 Sora;letter-spacing:-4px;color:#101A2C}
+.h.b{color:#183BCC}.h.w{color:#fff}.h.lb{color:#B9C6FF}
+.mk{overflow:hidden;padding-bottom:14px}.mk>span{display:inline-block}
+.m{font:700 52px/1.25 Jakarta;color:#3C475C;letter-spacing:-.5px}.m.w{color:#fff}
+.s{font:600 30px/1.35 Jakarta;color:#6B7486}.s.w{color:#B9C6FF}
+.card{background:#fff;border-radius:44px;overflow:hidden;box-shadow:0 30px 70px rgba(16,26,44,.16)}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card.ct img{object-fit:contain}
+.stk{width:330px;height:330px;border-radius:50%;background:#183BCC;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 92px/1 Sora;letter-spacing:-4px;box-shadow:0 24px 50px rgba(24,59,204,.45)}
+.stk small{font:700 30px Jakarta;letter-spacing:0;margin-bottom:6px}
+.stk.r{background:#E5484D;box-shadow:0 24px 50px rgba(229,72,77,.4)}
+.pills{left:0;width:1080px;display:flex;justify-content:center;flex-wrap:wrap;gap:16px;padding:0 120px}
+.pill{display:inline-flex;align-items:center;gap:14px;padding:18px 28px;border-radius:999px;background:#fff;color:#101A2C;font:700 38px Jakarta;white-space:nowrap;box-shadow:0 12px 30px rgba(16,26,44,.12)}
+.pill i{width:16px;height:16px;border-radius:50%;background:#22A06B;display:inline-block}
+.pill.bl{background:#183BCC;color:#fff}
+.chk{display:flex;align-items:center;gap:26px;font:700 54px Jakarta;color:#fff;letter-spacing:-.5px}
+.chk b{width:62px;height:62px;flex:none;border-radius:50%;background:#22A06B;display:flex;align-items:center;justify-content:center}
+.chk b svg{width:36px;height:36px}
+.lab{position:absolute;left:18px;bottom:18px;right:18px;display:flex;justify-content:space-between;align-items:center}
+.lab span{background:rgba(255,255,255,.94);padding:10px 16px;border-radius:999px;font:700 26px Jakarta;color:#101A2C}
+.lab em{font-style:normal;background:#183BCC;color:#fff;padding:10px 16px;border-radius:999px;font:800 28px Sora;letter-spacing:-1px}
+.row{left:110px;width:860px;height:220px;display:flex;align-items:center;gap:30px;background:#fff;border-radius:36px;padding:16px;box-shadow:0 18px 40px rgba(16,26,44,.1)}
+.row .im{width:230px;height:188px;border-radius:26px;overflow:hidden;flex:none;background:#F4EFE7}.row .im img{width:100%;height:100%;object-fit:cover}
+.row .nm{flex:1;font:800 40px/1.12 Sora;letter-spacing:-1.5px;color:#101A2C}.row .nm small{display:block;font:600 28px Jakarta;letter-spacing:0;color:#6B7486;margin-top:8px}
+.row .pr{font:800 56px Sora;letter-spacing:-2px;color:#183BCC;padding-right:18px}
+.strike{height:12px;border-radius:6px;background:#E5484D;transform-origin:0 50%}
+.big{font:800 300px/1 Sora;letter-spacing:-14px;color:#fff}
+#wipe{position:absolute;left:0;width:1080px;height:1920px;background:#183BCC;z-index:50}
+.L{position:absolute}
+</style></head><body><div id="st"><div id="wipe"></div></div>
+<script>
+const LAY={"letters":[[532,145,738,557],[723,252,1048,568],[1024,254,1358,647],[1314,249,1640,568]],"roof":[738,144,1038,279]};
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),prog=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3),eInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eBack=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const eBounce=x=>{const n=7.5625,d=2.75;if(x<1/d)return n*x*x;if(x<2/d)return n*(x-=1.5/d)*x+.75;if(x<2.5/d)return n*(x-=2.25/d)*x+.9375;return n*(x-=2.625/d)*x+.984375};
+const st=document.getElementById("st"),wipe=document.getElementById("wipe");
+const IMG="../../img/",CHK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const ARW='<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="#183BCC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-8px;margin-left:10px"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
+let ITEMS=[],CUTS=[],DUR=0;
+// it(html, class, css, tin, tout, anim, extra)
+function it(html,cls,css,tin,tout,anim="up",x={}){const e=document.createElement("div");e.className="it "+cls;e.style.cssText=css;e.innerHTML=html;st.insertBefore(e,wipe);
+  const o={e,tin,tout,anim,d:x.d||.5,...x};ITEMS.push(o);return o}
+const H=(txt,top,tin,tout,cls="",size)=>it(`<span>${txt}</span>`,"t h mk "+cls,`top:${top}px;${size?`font-size:${size}px;letter-spacing:${-size/24}px`:""}`,tin,tout,"mask");
+const M=(txt,top,tin,tout,cls="")=>it(txt,"t m "+cls,`top:${top}px`,tin,tout,"up");
+const S=(txt,top,tin,tout,cls="")=>it(txt,"t s "+cls,`top:${top}px`,tin,tout,"up");
+const BG=(col,tin,tout)=>it("","full",`background:${col}`,tin,tout,"none");
+const CARD=(src,l,t,w,h,tin,tout,anim="pop",x={})=>it(`<img src="${IMG+src}">${x.lab||""}`,"card"+(x.ct?" ct":""),`left:${l}px;top:${t}px;width:${w}px;height:${h}px;${x.css||""}`,tin,tout,anim,x);
+const PILLS=(arr,top,tin,tout,cls="")=>it(arr.map(p=>`<span class="pill ${cls}"><i></i>${p}</span>`).join(""),"pills",`top:${top}px`,tin,tout,"none",{stagger:.28});
+const STK=(html,l,t,tin,tout,cls="",rot=-12)=>it(html,"stk "+cls,`left:${l}px;top:${t}px`,tin,tout,"stamp",{rot});
+function STRIKE(target,tin,tout,pad=20){const o=it("","strike","",tin,tout,"none");o.fn=(t)=>{const r=target.e.querySelector("span").getBoundingClientRect();
+  o.e.style.cssText=`left:${r.left-pad}px;top:${r.top+r.height*.5}px;width:${r.width+2*pad}px;transform:rotate(-6deg) scaleX(${eOut(prog(t,tin,tin+.35))})`};return o}
+function COUNT(o,from,to,a,b,fmt=v=>v+" €"){o.fn=t=>{o.e.querySelector("span").textContent=fmt(Math.round(from+(to-from)*eOut(prog(t,a,b))))};return o}
+function END(t0,l1,l2){BG("#fff",t0,99);
+  const lg=[];LAY.letters.forEach((b,i)=>{const im=new Image();im.src="l"+i+".png";im.className="L";st.insertBefore(im,wipe);lg.push(im)});
+  const r=new Image();r.src="roof.png";r.className="L";st.insertBefore(r,wipe);
+  const X0=LAY.letters[0][0],Y0=LAY.roof[1],X1=LAY.letters[3][2],Y1=LAY.letters[2][3],s=.62,W=(X1-X0)*s,Hh=(Y1-Y0)*s,ox=540-W/2,oy=640-Hh/2;
+  const P=b=>[ox+(b[0]-X0)*s,oy+(b[1]-Y0)*s,(b[2]-b[0])*s,(b[3]-b[1])*s];
+  const set=(el,[x,y,w,h],ty,op,sy=1)=>{el.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:${op};transform:translateY(${ty}px) scaleY(${sy});transform-origin:50% 100%;z-index:5`};
+  ITEMS.push({tin:0,tout:99,anim:"none",e:document.createElement("i"),fn:t=>{
+    LAY.letters.forEach((b,i)=>{const p=prog(t,t0+.25+i*.07,t0+.65+i*.07);set(lg[i],P(b),(1-eBack(p))*140,t>=t0+.25?clamp(p*3):0)});
+    const pr=prog(t,t0+.7,t0+1.15),sq=pr>.55&&pr<.75?1-.18*Math.sin(Math.PI*(pr-.55)/.2):1;set(r,P(LAY.roof),-480*(1-eBounce(pr)),pr>0?1:0,sq)}});
+  M(l1,860,t0+1.1,99).e.style.color="#101A2C";
+  M(l2,930,t0+1.25,99).e.style.color="#183BCC";
+  const bio=it(`Lien en bio${ARW}`,"t",`top:1120px;font:800 58px Sora;letter-spacing:-2px;color:#183BCC`,t0+1.6,99,"pop");
+  bio.fn=t=>{const sv=bio.e.querySelector("svg");sv.style.transform=`translateY(${t>t0+2?Math.sin((t-t0-2)*Math.PI*2/.8)*7:0}px)`};
+  CUTS.push(t0);DUR=t0+3}
+function build(mode){B[mode]();return Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))).then(()=>document.fonts.ready).then(()=>DUR)}
+const B={
+v1(){ // Offre de bienvenue à 0,50 €
+  H("Ce mousseur à lait",250,.05,3.2,"",86);H("m'a coûté",345,.22,3.2,"",86);
+  CARD("cadeaux/cadeau-mousseur.webp",190,520,700,700,0,3.2,"pop",{kb:1});
+  STK("<small>seulement</small>0,50 €",620,1000,.95,3.2);
+  M("livraison comprise.",1300,1.7,3.2);
+  CUTS.push(3.2);
+  H("Et il n'est pas seul.",260,3.35,7.6,"",84);
+  [["guirlande","Guirlande LED"],["patins","Patins"],["crochets","Crochets"],["attaches","Attaches"]].forEach(([f,n],i)=>
+    CARD(`cadeaux/cadeau-${f}.webp`,140+(i%2)*420,420+Math.floor(i/2)*420,380,390,3.6+i*.32,7.6,"pop",{lab:`<div class="lab"><span>${n}</span><em>0,50 €</em></div>`}));
+  M("Même prix.<br>Même livraison offerte.",1290,5.3,7.6);
+  CUTS.push(7.6);BG("#183BCC",7.6,10.4);
+  H("Le principe",330,7.75,10.4,"w",92);
+  ["1 petit produit au choix","Pour votre 1<sup>re</sup> commande","0,50 €, livraison offerte"].forEach((s,i)=>
+    it(`<b>${CHK}</b><span>${s}</span>`,"chk",`left:150px;top:${540+i*130}px`,8.05+i*.3,10.4,"left"));
+  S("1 par personne · compte Foyo créé au paiement",1010,9.2,10.4,"w");
+  END(10.4,"Offre de bienvenue","sur chezfoyo.fr")},
+v2(){ // Friteuse 1 achetée = 1 offerte
+  H("Achetez une friteuse.",250,.05,2.8,"",84);H("La 2<sup>e</sup> est offerte.",345,1.15,2.8,"b",84);
+  CARD("meubles/friteuse-8l-duo-3.webp",110,560,520,640,.1,2.8,"left",{ct:1});
+  CARD("meubles/friteuse-8l-duo-3.webp",450,600,520,640,1.3,2.8,"right",{ct:1,rot:4});
+  STK("<small>la 2<sup>e</sup></small>offerte",640,470,1.75,2.8,"r",10).e.style.fontSize="70px";
+  CUTS.push(2.8);
+  H("8 litres.",250,2.95,6.6,"",110);M("De quoi nourrir toute la tablée.",385,3.25,6.6);
+  CARD("meubles/friteuse-8l-duo-2.webp",140,500,800,640,2.95,6.6,"pop",{kb:1});
+  PILLS(["12 programmes","1 700 W","Écran tactile","Fenêtre de cuisson"],1200,4.2,6.6);
+  CUTS.push(6.6);BG("#183BCC",6.6,11.2);
+  H("Les deux pour",300,6.75,11.2,"w",84);
+  COUNT(it("<span>0 €</span>","t big","top:430px",6.95,11.2,"pop"),0,109,7.0,7.8);
+  M("ou 4 × 27,25 € sans frais*",770,7.9,11.2,"w");
+  PILLS(["Livraison offerte"],880,8.2,11.2);
+  H("Une pour vous,",1060,9.0,11.2,"lb",72);H("une sous le sapin.",1145,9.25,11.2,"w",72);
+  S("*Klarna ou Scalapay, sous réserve d'acceptation<br>Offre limitée au stock disponible",1300,8.0,11.2,"w");
+  END(11.2,"Friteuse 8 L : 1 achetée = 1 offerte","sur chezfoyo.fr")},
+v3(){ // Canapé : 3 à 7 jours
+  H("Commander un canapé",470,.05,3.0,"",76);H("et attendre",565,.3,3.0,"",76);
+  const mo=H("3 mois ?",690,.7,3.0,"",210);STRIKE(mo,1.75,3.0);
+  M("Non merci.",1010,2.15,3.0);
+  CUTS.push(3.0);
+  H("Chez Foyo,",250,3.15,6.2,"",96);H("3 à 7 jours.",355,3.35,6.2,"b",120);
+  CARD("meubles/canape-lin-pouf-1.webp",90,560,900,700,3.55,6.2,"right",{d:.6});
+  PILLS(["Livré chez vous","Livraison offerte"],1320,4.5,6.2);
+  CUTS.push(6.2);
+  CARD("meubles/canape-lin-pouf-2.webp",-420,0,1920,1920,6.2,9.6,"none",{kb:1,css:"border-radius:0;box-shadow:none"});
+  it("","full","background:linear-gradient(#101A2Cdd,#101A2C00 38%)",6.2,9.6,"none");
+  H("3 places + pouf coffre",250,6.4,9.6,"w",80);
+  [["Pouf à gauche ou à droite",150,1060],["Se transforme en méridienne",260,1180],["Tissu aspect lin, pieds bois",120,1300]].forEach(([s,l,t],i)=>
+    it(`<span class="pill"><i></i>${s}</span>`,"",`left:${l}px;top:${t}px`,7.0+i*.45,9.6,"pop"));
+  CUTS.push(9.6);
+  COUNT(it("<span>0 €</span>","t big",`top:430px;color:#101A2C`,9.75,11.4,"pop"),0,489,9.8,10.5);
+  PILLS(["Livraison offerte","14 jours pour changer d'avis"],770,10.3,11.4);
+  M("ou 4 × 122,25 € sans frais*",990,10.6,11.4);
+  S("*Klarna ou Scalapay, sous réserve d'acceptation",1090,10.6,11.4);
+  END(11.4,"Canapé Lin 3 places + pouf","sur chezfoyo.fr")},
+v4(){ // Pack Salon Cosy
+  BG("#183BCC",0,2.6);
+  H("Meubler un salon",620,.05,2.6,"w",100);H("complet,",730,.3,2.6,"w",100);H("ça coûte combien ?",840,.6,2.6,"lb",92);
+  CUTS.push(2.6);
+  H("À la carte :",230,2.75,7.8,"",88);
+  [["canape-lin-pouf-1","Canapé Lin + pouf","3 places, 210 cm","489 €"],["table-basse-studio-1","Table basse Studio","plateau relevable","159 €"],["tv-bali-1","Meuble TV Bali","135 cm","169 €"]].forEach(([f,n,d,p],i)=>
+    it(`<div class="im"><img src="${IMG}meubles/${f}.webp"></div><div class="nm">${n}<small>${d}</small></div><div class="pr">${p}</div>`,"row",`top:${380+i*250}px`,3.0+i*1.1,7.8,"left"));
+  const tot=it("Total : <span>0 €</span>","t h",`top:1150px;font-size:84px`,3.3,7.8,"up");
+  tot.fn=t=>{const v=t<4.1?489:t<5.2?648:817;const pv=t<4.1?0:t<5.2?489:648;tot.e.querySelector("span").textContent=Math.round(pv+(v-pv)*eOut(prog(t,t<4.1?3.3:t<5.2?4.1:5.2,(t<4.1?3.3:t<5.2?4.1:5.2)+.5)))+" €"};
+  M("Pas mal. Mais il y a mieux.",1290,6.3,7.8);
+  CUTS.push(7.8);
+  H("Pack Salon Cosy",230,7.95,11.6,"b",92);
+  CARD("meubles/pack-salon-cosy-1.webp",110,380,860,580,8.1,11.6,"pop",{kb:1});
+  const old=it("<span>817 €</span>","t",`top:1000px;font:800 80px Sora;letter-spacing:-3px;color:#8A93A5`,8.5,11.6,"up");STRIKE(old,8.9,11.6,12);
+  it("<span>759 €</span>","t",`top:1090px;font:800 190px/1 Sora;letter-spacing:-9px;color:#101A2C`,9.1,11.6,"pop");
+  STK("−58 €",760,900,9.5,11.6,"r",12).e.style.cssText+=";width:230px;height:230px;font-size:66px";
+  M("ou 4 × 189,75 € sans frais*",1310,9.9,11.6);
+  S("Livraison offerte · TV et déco non incluses<br>*Klarna ou Scalapay, sous réserve d'acceptation",1400,10.2,11.6);
+  END(11.6,"Le salon complet, livré en 3 à 7 jours","sur chezfoyo.fr")}
+};
+function render(t){
+  ITEMS.forEach(o=>{const on=t>=o.tin&&t<o.tout,e=o.e;if(!e.isConnected&&!o.fn)return;
+    if(!on){if(e.isConnected)e.style.visibility="hidden";return}e.style.visibility="visible";
+    const p=prog(t,o.tin,o.tin+o.d),q=eOut(p),rot=o.rot?` rotate(${o.rot}deg)`:"";
+    if(o.anim==="up"){e.style.opacity=q;e.style.transform=`translateY(${(1-q)*50}px)`}
+    else if(o.anim==="mask"){e.firstChild.style.transform=`translateY(${(1-q)*115}%)`}
+    else if(o.anim==="pop"){e.style.opacity=clamp(p*3);e.style.transform=`scale(${.6+.4*eBack(p)})${rot}`}
+    else if(o.anim==="left"||o.anim==="right"){const s=o.anim==="left"?-1:1;e.style.opacity=clamp(p*2);e.style.transform=`translateX(${s*(1-q)*1100}px)${rot}`}
+    else if(o.anim==="stamp"){const k=prog(t,o.tin,o.tin+.35);e.style.opacity=clamp(k*4);e.style.transform=`scale(${2.4-1.4*eOut(k)+(k>=1?.04*Math.sin(Math.PI*clamp((t-o.tin-.35)/.25)):0)}) rotate(${o.rot}deg)`}
+    if(o.kb){const im=e.querySelector("img");im.style.transform=`scale(${1+.1*prog(t,o.tin,o.tout)})`}
+    if(o.stagger)[...e.children].forEach((c,i)=>{const k=prog(t,o.tin+i*o.stagger,o.tin+i*o.stagger+.4);c.style.opacity=clamp(k*3);c.style.transform=`scale(${.6+.4*eBack(k)})`});
+    if(o.fn)o.fn(t)});
+  // volet bleu à chaque changement de scène : plein écran pile au moment de la coupe
+  let y=1920;CUTS.forEach(c=>{const w=prog(t,c-.22,c+.22);if(w>0&&w<1)y=1920-3840*eInOut(w)});wipe.style.top=y+"px";
+}
+</script></body></html>
