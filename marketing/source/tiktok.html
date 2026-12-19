@@ -1,0 +1,193 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Sora";src:url(../../fonts/sora.woff2) format("woff2");font-weight:100 800}
+@font-face{font-family:"Plus Jakarta Sans";src:url(../../fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800}
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Plus Jakarta Sans",sans-serif}
+.sc{position:absolute;inset:0;display:none;overflow:hidden}
+.a{position:absolute}
+.c{left:0;right:0;text-align:center}
+.big{font:800 112px/1.02 "Sora";letter-spacing:-4px}
+.mid{font:800 84px/1.06 "Sora";letter-spacing:-2.5px}
+.sm{font:700 50px/1.25 "Plus Jakarta Sans";letter-spacing:-.5px}
+.xs{font:600 34px/1.3 "Plus Jakarta Sans"}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:10px}.w>span{display:inline-block}
+.card{background:#fff;border-radius:44px;box-shadow:0 24px 60px rgba(16,26,44,.14);overflow:hidden}
+.card img{width:100%;height:100%;object-fit:contain;display:block}
+.chk{position:absolute;width:96px;height:96px;border-radius:50%;background:#22A06B;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(34,160,107,.45)}
+.chk svg{width:56px;height:56px}
+.pill{display:flex;align-items:center;gap:24px;padding:34px 44px;border-radius:999px;background:#fff;color:#101A2C;font:800 54px "Sora";letter-spacing:-1.5px;box-shadow:0 20px 50px rgba(0,0,0,.25);white-space:nowrap}
+.pill i{width:26px;height:26px;border-radius:50%;background:#22A06B;flex:none}
+.tag{display:inline-block;padding:16px 30px;border-radius:999px;font:800 40px "Sora";letter-spacing:-1px}
+.stk{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#D33A1C;color:#fff;font:800 64px "Sora";letter-spacing:-2px;box-shadow:0 18px 40px rgba(211,58,28,.4)}
+.l{position:absolute}
+#wipe{position:absolute;left:0;width:1080px;height:1920px;background:#183BCC;z-index:50}
+.snow{position:absolute;border-radius:50%;background:#fff}
+</style></head><body><div id="st"></div>
+<script>
+const LAY={"letters":[[532,145,738,557],[723,252,1048,568],[1024,254,1358,647],[1314,249,1640,568]],"roof":[738,144,1038,279]};
+const X0=LAY.letters[0][0],Y0=LAY.roof[1],X1=LAY.letters[3][2],Y1=LAY.letters[2][3];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), prog=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3), eInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eBack=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const eBounce=x=>{const n=7.5625,d=2.75;if(x<1/d)return n*x*x;if(x<2/d)return n*(x-=1.5/d)*x+.75;if(x<2.5/d)return n*(x-=2.25/d)*x+.9375;return n*(x-=2.625/d)*x+.984375};
+const $=id=>document.getElementById(id);
+const IMG="../../img/";
+const CHECK=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+const DOWN=`<svg viewBox="0 0 24 24" fill="none" stroke="#183BCC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:46px;height:46px;vertical-align:-8px;margin-left:10px"><path d="M12 5v14M6 13l6 6 6-6"/></svg>`;
+// words: "Texte" -> spans animables mot à mot ; *mot* = couleur d'accent
+const words=(s,acc)=>s.split("\n").map(l=>l.split(" ").map(w=>{const b=w.startsWith("*");w=w.replace(/\*/g,"");return `<span class="w"><span${b?` style="color:${acc}"`:""}>${w}</span></span>`}).join(" ")).join("<br>");
+function revealWords(el,t,t0,step=.11,d=.38){[...el.querySelectorAll(".w>span")].forEach((e,i)=>{const p=eOut(prog(t,t0+i*step,t0+i*step+d));e.style.transform=`translateY(${(1-p)*115}%)`})}
+function pop(el,t,t0,d=.4,{dy=40,from=.6,back=true}={}){const p=prog(t,t0,t0+d);const s=from+(1-from)*(back?eBack(p):eOut(p));el.style.opacity=clamp(p*2.5);el.style.transform=`translateY(${(1-eOut(p))*dy}px) scale(${s})`}
+function fade(el,t,t0,d=.4,dy=30){const p=eOut(prog(t,t0,t0+d));el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`}
+let V,SC=[],END=0,TOTAL=0;
+
+/* ---------- fin commune : logo, chezfoyo.fr, lien en bio ---------- */
+function endHTML(sub){return `<div class="sc" id="end" style="background:#fff">
+  ${LAY.letters.map((b,i)=>`<img class="l" id="L${i}" src="l${i}.png">`).join("")}<img class="l" id="R" src="roof.png">
+  <div class="a c" id="eline" style="top:1080px;height:10px;border-radius:5px;background:#183BCC"></div>
+  <div class="a c mid" id="eurl" style="top:1130px;color:#101A2C">chezfoyo.fr</div>
+  <div class="a c xs" id="esub" style="top:1250px;color:#3C475C;padding:0 90px;font-size:40px">${sub}</div>
+  <div class="a c" id="ebio" style="top:1420px;font:800 54px Sora;letter-spacing:-1.5px;color:#183BCC">Lien en bio${DOWN}</div></div>`}
+function place(s,cx,cy){const W=(X1-X0)*s,H=(Y1-Y0)*s,ox=cx-W/2,oy=cy-H/2;return b=>[ox+(b[0]-X0)*s,oy+(b[1]-Y0)*s,(b[2]-b[0])*s,(b[3]-b[1])*s]}
+function setL(el,[x,y,w,h],ty,op,sc=1){Object.assign(el.style,{left:x+"px",top:y+"px",width:w+"px",height:h+"px",opacity:op,transformOrigin:"50% 100%",transform:`translateY(${ty}px) scale(${sc})`})}
+function renderEnd(t){const T=t-END;const P=place(0.66,540,800);
+  LAY.letters.forEach((b,i)=>{const p=prog(T,.25+i*.07,.65+i*.07);setL($("L"+i),P(b),(1-eBack(p))*140,clamp(p*3))});
+  const pr=prog(T,.7,1.15);setL($("R"),P(LAY.roof),-480*(1-eBounce(pr)),pr>0?1:0);
+  const lt=eOut(prog(T,1.1,1.45));Object.assign($("eline").style,{left:(540-260*lt)+"px",right:"auto",width:520*lt+"px",opacity:lt>0?1:0});
+  pop($("eurl"),T,1.2,.45,{from:.8});fade($("esub"),T,1.45);
+  fade($("ebio"),T,1.75);const sv=$("ebio").querySelector("svg");sv.style.transform=`translateY(${T>2.1?Math.sin((T-2.1)*Math.PI*2/.8)*7:0}px)`}
+
+/* ---------- volet bleu entre deux scènes ---------- */
+function wipe(t){const W=$("wipe");let top=1920;for(const s of SC.slice(1)){const p=prog(t,s.a-.24,s.a+.24);if(p>0&&p<1){top=1920*(1-2*eInOut(p))}}W.style.top=top+"px"}
+function snow(n,seed){let h="";let r=seed;const rnd=()=>(r=(r*9301+49297)%233280)/233280;for(let i=0;i<n;i++){const s=6+rnd()*14;h+=`<div class="snow" data-x="${rnd()*1080}" data-v="${80+rnd()*160}" data-p="${rnd()*1920}" data-a="${rnd()*6}" style="width:${s}px;height:${s}px;opacity:${.35+rnd()*.5}"></div>`}return h}
+function moveSnow(sc,t){sc.querySelectorAll(".snow").forEach(e=>{const y=(+e.dataset.p+t*e.dataset.v)%2000-40;const x=+e.dataset.x+Math.sin(t*1.3+ +e.dataset.a)*30;e.style.transform=`translate(${x}px,${y}px)`})}
+
+const VIDEOS={
+/* =============== 1 · Livré la veille =============== */
+veille:{end:11.2,total:14.6,sub:"Électroménager, TV et meubles,<br>livrés chez vous.",
+ html:()=>`
+ <div class="sc" id="s1" style="background:#101A2C">
+   <div class="a c big" id="h1" style="top:600px;color:#fff">${words("Vous emménagez\ndemain.")}</div>
+   <div class="a c big" id="h2" style="top:900px;color:#8FA4FF">${words("Le frigo\nest déjà là.")}</div></div>
+ <div class="sc" id="s2" style="background:#F4F1EC">
+   <div class="a c mid" id="t2" style="top:200px;color:#101A2C">${words("Livré *la *veille\nde votre arrivée.","#183BCC")}</div>
+   ${[["fr2.jpg","Réfrigérateur"],["ll1.jpg","Lave-linge"],["tv43.jpg","Télévision"],["lv1.jpg","Lave-vaisselle"]].map(([im,n],i)=>`
+   <div class="a" id="k${i}" style="left:${i%2?556:84}px;top:${470+Math.floor(i/2)*560}px;width:440px;height:520px">
+     <div class="card" style="position:absolute;inset:0;padding:30px 30px 100px"><img src="${IMG+im}"></div>
+     <div class="a c" style="bottom:34px;font:800 40px Sora;letter-spacing:-1px;color:#101A2C">${n}</div>
+     <div class="chk" id="c${i}" style="right:-14px;top:-14px">${CHECK}</div></div>`).join("")}
+   <div class="a c sm" id="b2" style="top:1600px;color:#3C475C">Il ne reste qu'à poser les cartons.</div></div>
+ <div class="sc" id="s3" style="background:#183BCC">
+   <div class="a c mid" id="t3" style="top:330px;color:#fff">Et en plus :</div>
+   ${["Livraison offerte","Payez en 3 ou 4 fois","14 jours pour changer d'avis"].map((p,i)=>`<div class="a" id="p${i}" style="left:0;right:0;top:${560+i*230}px;display:flex;justify-content:center"><div class="pill"><i></i>${p}</div></div>`).join("")}
+   <div class="a c xs" id="f3" style="top:1300px;color:#C9D3FF;font-size:32px">Avec Klarna ou Scalapay, sous réserve d'acceptation.</div></div>`,
+ scenes:[["s1",0],["s2",2.7],["s3",8.4]],
+ render(t){
+   revealWords($("h1"),t,.15,.13);revealWords($("h2"),t,1.15,.13);
+   const z=1+.04*prog(t,0,2.7);$("s1").style.transform=`scale(${z})`;
+   revealWords($("t2"),t,2.85,.09);
+   for(let i=0;i<4;i++){pop($("k"+i),t,3.35+i*.55,.45,{dy:80,from:.7});pop($("c"+i),t,3.7+i*.55,.35,{dy:0,from:0})}
+   fade($("b2"),t,6.2);
+   pop($("t3"),t,8.55,.4,{from:.8});for(let i=0;i<3;i++)pop($("p"+i),t,8.85+i*.35,.45,{dy:60,from:.5});fade($("f3"),t,10);
+ }},
+/* =============== 2 · Premier achat à 0,50 € =============== */
+cinquante:{end:11.8,total:15.2,sub:"Offre de bienvenue, rubrique<br>« Offre de bienvenue » sur le site.",
+ html:()=>`
+ <div class="sc" id="s1" style="background:#183BCC">
+   <div class="a c mid" id="h1" style="top:430px;color:#fff">${words("Votre premier achat\nchez Foyo ?")}</div>
+   <div class="a c" id="px" style="top:720px;font:800 300px/1 Sora;letter-spacing:-14px;color:#fff">0,50&nbsp;€</div>
+   <div class="a c sm" id="h3" style="top:1110px;color:#C9D3FF;font-size:58px">Livraison comprise.</div></div>
+ <div class="sc" id="s2" style="background:#F4F1EC">
+   <div class="a c mid" id="t2" style="top:210px;color:#101A2C">${words("Vous choisissez,\non vous l'envoie.")}</div>
+   ${[["mousseur","Mousseur à lait USB-C"],["guirlande","Guirlande LED 2 m"],["patins","Patins pour meubles"],["crochets","10 crochets adhésifs"],["attaches","10 attaches-câbles"]].map(([im,n],i)=>`
+   <div class="a" id="g${i}" style="left:130px;top:470px;width:820px;height:1000px">
+     <div class="card" style="position:absolute;left:0;top:0;width:820px;height:820px"><img src="${IMG}cadeaux/cadeau-${im}.webp" style="object-fit:cover"></div>
+     <div class="a c" style="top:860px;font:800 54px Sora;letter-spacing:-1.5px;color:#101A2C">${n}</div>
+     <div class="stk" id="st${i}" style="right:-50px;top:-40px;width:250px;height:250px">0,50&nbsp;€</div></div>`).join("")}</div>
+ <div class="sc" id="s3" style="background:#101A2C">
+   <div class="a c mid" id="t3" style="top:330px;color:#fff">C'est simple :</div>
+   ${["Choisissez un produit","Créez votre compte (20 s)","Payez 0,50 €. C'est tout."].map((p,i)=>`<div class="a" id="p${i}" style="left:110px;right:60px;top:${570+i*210}px;display:flex;align-items:center;gap:34px">
+     <div style="flex:none;width:120px;height:120px;border-radius:50%;background:#183BCC;color:#fff;font:800 64px Sora;display:flex;align-items:center;justify-content:center">${i+1}</div>
+     <div style="font:800 56px/1.1 Sora;letter-spacing:-1.5px;color:#fff">${p}</div></div>`).join("")}
+   <div class="a c xs" id="f3" style="top:1260px;color:#9AA6BF">Un produit par client, pour la première commande.</div></div>`,
+ scenes:[["s1",0],["s2",3.0],["s3",8.8]],
+ render(t){
+   revealWords($("h1"),t,.15,.12);
+   const p=prog(t,.95,1.3);const sh=t>1.3&&t<1.6?Math.sin((t-1.3)*80)*14*(1-prog(t,1.3,1.6)):0;
+   $("px").style.opacity=p>0?1:0;$("px").style.transform=`translateX(${sh}px) scale(${2.6-1.6*eOut(p)}) rotate(${-4*(1-p)}deg)`;
+   const pu=t>1.8?1+.03*Math.sin((t-1.8)*Math.PI*2/.7):1;if(p>=1)$("px").style.transform+=` scale(${pu})`;
+   fade($("h3"),t,1.75);
+   revealWords($("t2"),t,3.15,.1);
+   for(let i=0;i<5;i++){const a=3.5+i*1.05,el=$("g"+i);const pin=eOut(prog(t,a,a+.35)),pout=eInOut(prog(t,a+.85,a+1.15));
+     const last=i===4;const x=(1-pin)*1100-(last?0:pout*1100);el.style.opacity=t>=a&&(last||pout<1)?1:0;el.style.transform=`translateX(${x}px) rotate(${(1-pin)*6}deg)`;
+     pop($("st"+i),t,a+.3,.35,{dy:0,from:0});$("st"+i).style.transform+=` rotate(12deg)`}
+   pop($("t3"),t,8.95,.4,{from:.8});for(let i=0;i<3;i++)pop($("p"+i),t,9.25+i*.4,.45,{dy:60,from:.7,back:false});fade($("f3"),t,10.6);
+ }},
+/* =============== 3 · Le canapé, maintenant =============== */
+canape:{end:11.4,total:14.8,sub:"Livraison offerte · 14 jours<br>pour changer d'avis.",
+ html:()=>`
+ <div class="sc" id="s1" style="background:#F3EEE7">
+   <div class="a c big" id="h1" style="top:520px;color:#101A2C">${words("Un canapé ?\nDans 3 mois ?")}</div>
+   <div class="a" id="no" style="left:0;right:0;top:960px;display:flex;justify-content:center"><div style="background:#D33A1C;color:#fff;font:800 150px/1 Sora;letter-spacing:-5px;padding:30px 70px;border-radius:36px">Non.</div></div></div>
+ <div class="sc" id="s2" style="background:#F3EEE7">
+   <div class="a c mid" id="t2" style="top:200px;color:#101A2C">${words("Chez vous en\n*3 *à *7 *jours.","#183BCC")}</div>
+   <div class="a" id="sofa" style="left:40px;top:430px;width:1000px;height:760px"><img src="${IMG}meubles/canape-lin-pouf-1.webp" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply"></div>
+   <div class="a c sm" id="nm" style="top:1190px;color:#3C475C">Canapé Lin 3 places + pouf coffre</div>
+   <div class="a c" id="pr" style="top:1275px;font:800 170px/1 Sora;letter-spacing:-7px;color:#101A2C">489&nbsp;€</div>
+   <div class="a" id="k4" style="left:0;right:0;top:1290px;display:flex;flex-direction:column;align-items:center;gap:22px">
+     <div class="tag" style="background:#183BCC;color:#fff;font-size:74px;padding:24px 50px;letter-spacing:-2.5px">ou 4 × 122,25 €</div>
+     <div style="display:flex;align-items:center;gap:26px;font:700 38px 'Plus Jakarta Sans';color:#101A2C">sans frais avec
+       <img src="${IMG}paiement/klarna.svg" style="height:52px"><img src="${IMG}paiement/scalapay.png" style="height:52px"></div>
+     <div class="xs" style="color:#5D6577;font-size:28px">Sous réserve d'acceptation.</div></div></div>
+ <div class="sc" id="s3" style="background:#183BCC">
+   <div class="a c mid" id="t3" style="top:240px;color:#fff">${words("Ou le salon\ncomplet ?")}</div>
+   <div class="a card" id="pk" style="left:90px;top:530px;width:900px;height:640px;background:#F3EEE7"><img src="${IMG}meubles/pack-salon-cosy-1.webp" style="object-fit:cover;mix-blend-mode:multiply"></div>
+   <div class="a c" id="pp" style="top:1210px;font:800 170px/1 Sora;letter-spacing:-7px;color:#fff">759&nbsp;€</div>
+   <div class="a c sm" id="ps" style="top:1400px;color:#C9D3FF">au lieu de <s>817 €</s> à l'unité</div>
+   <div class="a c xs" id="pd" style="top:1480px;color:#C9D3FF;font-size:30px">Canapé + table basse + meuble TV. Téléviseur et déco non inclus.</div></div>`,
+ scenes:[["s1",0],["s2",2.7],["s3",8.2]],
+ render(t){
+   revealWords($("h1"),t,.15,.14);const n=prog(t,1.35,1.7);$("no").style.opacity=n>0?1:0;$("no").style.transform=`scale(${3-2*eOut(n)}) rotate(${-8+4*eOut(n)}deg)`;
+   revealWords($("t2"),t,2.85,.1);
+   const s=eOut(prog(t,3.2,3.75));$("sofa").style.opacity=s;$("sofa").style.transform=`translateX(${(1-s)*-500}px) scale(${1+.03*prog(t,3.2,8.2)})`;
+   fade($("nm"),t,3.7);pop($("pr"),t,4.0,.45,{from:.6});
+   const sw=prog(t,5.6,5.95);if(sw>0){$("pr").style.opacity=1-sw;$("pr").style.transform=`translateY(${-60*eOut(sw)}px) scale(${1-.3*sw})`}
+   pop($("k4"),t,5.85,.5,{dy:80,from:.7});
+   revealWords($("t3"),t,8.35,.12);pop($("pk"),t,8.9,.5,{dy:100,from:.85});pop($("pp"),t,9.4,.45,{from:.5});fade($("ps"),t,9.8);fade($("pd"),t,10.2);
+ }},
+/* =============== 4 · Friteuse : 1 achetée = 1 offerte =============== */
+friteuse:{end:11.2,total:14.6,sub:"Le cadeau de Noël, réglé.<br>Offre limitée au stock disponible.",
+ html:()=>`
+ <div class="sc" id="s1" style="background:#B42318">${snow(60,7)}
+   <div class="a c big" id="h1" style="top:560px;color:#fff;font-size:136px">${words("1 achetée\n= 1 offerte.")}</div>
+   <div class="a c sm" id="h2" style="top:960px;color:#FFD9D0;font-size:62px">Oui, vraiment.</div></div>
+ <div class="sc" id="s2" style="background:#F3EEE7">
+   <div class="a c mid" id="t2" style="top:200px;color:#101A2C">${words("2 friteuses sans huile\nde 8 litres.")}</div>
+   <div class="a" id="fr" style="left:90px;top:440px;width:900px;height:900px"><img src="${IMG}meubles/friteuse-8l-duo-1.webp" style="width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply"></div>
+   <div class="stk" id="pz" style="left:700px;top:430px;width:330px;height:330px;flex-direction:column;font-size:96px;line-height:1">109&nbsp;€<span style="font:700 40px 'Plus Jakarta Sans';letter-spacing:0;margin-top:8px">les deux</span></div>
+   <div class="a" id="u1" style="left:60px;top:1350px"><div class="tag" style="background:#101A2C;color:#fff">Une pour votre cuisine</div></div>
+   <div class="a" id="u2" style="right:60px;top:1450px"><div class="tag" style="background:#D33A1C;color:#fff">Une sous le sapin</div></div>
+   <div class="a" id="sp" style="left:0;right:0;top:1580px;display:flex;justify-content:center;gap:18px">${["8 L","12 programmes","1 700 W"].map(x=>`<span class="tag" style="background:#fff;color:#101A2C;font-size:36px;box-shadow:0 8px 20px rgba(0,0,0,.08)">${x}</span>`).join("")}</div></div>
+ <div class="sc" id="s3" style="background:#101A2C">${snow(50,3)}
+   ${["Livraison offerte","ou 4 × 27,25 € sans frais","14 jours pour changer d'avis"].map((p,i)=>`<div class="a" id="p${i}" style="left:0;right:0;top:${520+i*230}px;display:flex;justify-content:center"><div class="pill"><i></i>${p}</div></div>`).join("")}
+   <div class="a c xs" id="f3" style="top:1230px;color:#9AA6BF;font-size:32px">Paiement en 4 fois avec Klarna ou Scalapay,<br>sous réserve d'acceptation.</div></div>`,
+ scenes:[["s1",0],["s2",2.6],["s3",8.4]],
+ render(t){
+   moveSnow($("s1"),t);moveSnow($("s3"),t);
+   revealWords($("h1"),t,.15,.13);fade($("h2"),t,1.4);
+   const z=1+.05*prog(t,0,2.6);$("h1").style.transform=`scale(${z})`;
+   revealWords($("t2"),t,2.75,.1);
+   const f=prog(t,3.2,3.7);$("fr").style.opacity=clamp(f*2);$("fr").style.transform=`translateY(${(1-eOut(f))*200}px) scale(${.9+.1*eOut(f)+.03*prog(t,3.7,8.4)})`;
+   pop($("pz"),t,4.1,.45,{dy:0,from:0});if(t>4.6)$("pz").style.transform+=` rotate(${-8+3*Math.sin((t-4.6)*4)}deg)`;else $("pz").style.transform+=" rotate(-8deg)";
+   pop($("u1"),t,5.2,.4,{dy:40,from:.6});pop($("u2"),t,5.8,.4,{dy:40,from:.6});
+   fade($("sp"),t,6.6);
+   for(let i=0;i<3;i++)pop($("p"+i),t,8.6+i*.38,.45,{dy:60,from:.5});fade($("f3"),t,9.9);
+ }}
+};
+function build(name){V=VIDEOS[name];END=V.end;TOTAL=V.total;
+  $("st").innerHTML=V.html()+endHTML(V.sub)+`<div id="wipe"></div>`;
+  SC=V.scenes.map(([id,a])=>({el:$(id),a})).concat([{el:$("end"),a:END}]);SC.forEach((s,i)=>s.b=i+1<SC.length?SC[i+1].a:1e9);
+  return Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))).then(()=>document.fonts.ready)}
+function render(t){SC.forEach(s=>s.el.style.display=t>=s.a&&t<s.b?"block":"none");V.render(t);renderEnd(t);wipe(t)}
+</script></body></html>
