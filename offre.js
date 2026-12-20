@@ -44,7 +44,30 @@
     }
   };
   if (window.FOYO_NOUVEAU && window.FOYO_NOUVEAU()) O = OB;
+  /* 50 € offerts sur le Lit coffre Douceur et le Pack Studio, jusqu'à une date réelle (la même que "fin" dans seo/meubles.json) :
+     prioritaire sur les deux autres offres tant qu'elle dure, avec compte à rebours. Après la date, retour automatique aux offres ci-dessus. */
+  var O50 = {
+    fin: "2026-12-31T23:59:59+01:00",
+    url: "/meubles/lit-douceur/",
+    img: "/img/meubles/sm/lit-douceur-1.webp",
+    badge: "50 € offerts",
+    titre: "50\u202f€ offerts sur le lit coffre Douceur.",
+    texte: "Tête de lit bouclée, coffre géant hydraulique, livré en 3 à 7 jours. Même offre sur le Pack Studio Tout-en-un\u202f: 949\u202f€ au lieu de 999\u202f€.",
+    prix: "549 €", sous: "au lieu de <s>599 €</s> · ou 4 × 137,25 € sans frais",
+    cta: "J’en profite",
+    r: {
+      badge: "Toujours 50 € offerts",
+      kick: "Attendez… 😴",
+      titre: "50\u202f€, c’est un matelas de moins à payer… presque.",
+      texte: "Vous avez dit non, mais votre dos a levé la main. Le lit Douceur est à 549\u202f€ au lieu de 599\u202f€, et le compte à rebours, lui, ne dort pas.",
+      cta: "Bon, d’accord, je regarde",
+      non: "Non, je dors sur le canapé",
+      fin: "Promis, on ne vous embête plus."
+    }
+  };
+  if (Date.now() < Date.parse(O50.fin)) O = O50;
   var KS = "fy-offre-vu", KL = "fy-offre-non", p = location.pathname;
+  if (O === O50 && p.indexOf("/meubles/pack-studio/") === 0) return;
   if (!ACTIF || p.indexOf(O.url) === 0 || /^\/(gestion|vendre\/admin|compte|suivi)\//.test(p) || /paiement/.test(location.hash)) return;
   /* sessionStorage KS : "1" déjà montré · "relance:<heure>" refusé une fois · "fini" */
   var st = "", attente = 4000, relance = false;
@@ -70,7 +93,8 @@
     "#fy-offre .fo-p{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:12px 0 16px}#fy-offre .fo-p b{font-size:34px;font-weight:800;color:#C2341B;letter-spacing:-.02em}#fy-offre .fo-p span{font-size:14px;font-weight:700}" +
     "#fy-offre .fo-go{display:block;text-align:center;background:#C2341B;color:#fff;font-weight:800;font-size:17px;padding:15px;border-radius:999px;text-decoration:none}" +
     "#fy-offre .fo-go:hover{background:#A82A14}#fy-offre .fo-no{display:block;margin:10px auto 0;background:none;border:0;color:#5D6577;font-size:14px;text-decoration:underline;cursor:pointer;font-family:inherit}" +
-    "#fy-offre .fo-fin{text-align:center;font-size:12px;color:#8A90A0;margin:4px 0 0}" +
+    "#fy-offre .fo-cd{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;background:#101A2C;color:#fff;border-radius:12px;padding:8px 10px;margin:0 0 12px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}#fy-offre .fo-cd b{color:#FFC93C;font-size:16px}" +
+    "#fy-offre .fo-p s{opacity:.6}#fy-offre .fo-fin{text-align:center;font-size:12px;color:#8A90A0;margin:4px 0 0}" +
     "#fy-offre.rl .fo-st{background:#C2341B;color:#fff}#fy-offre.rl.on .fo-ph img{animation:foWob 1.2s ease-in-out .35s 2}" +
     "@keyframes foWob{0%,100%{transform:none}25%{transform:rotate(-3deg) scale(1.03)}75%{transform:rotate(3deg) scale(1.03)}}" +
     "@media (prefers-reduced-motion:reduce){#fy-offre,#fy-offre .fo-b{transition:none}#fy-offre.rl.on .fo-ph img{animation:none}}" +
@@ -98,16 +122,19 @@
     d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-labelledby", "fo-h");
     d.innerHTML = '<div class="fo-b"><div class="fo-ph"><img src="' + O.img + '" alt="" width="600" height="600"><span class="fo-st">🎁 ' + (R ? R.badge : O.badge) + '</span>' +
       '<button type="button" class="fo-x" aria-label="Fermer">×</button></div><div class="fo-t"><p class="fo-k">' + (R ? R.kick : "Offre spéciale") + '</p>' +
-      '<h2 id="fo-h">' + (R ? R.titre : O.titre) + '</h2><p class="fo-d">' + (R ? R.texte : O.texte) + '</p><p class="fo-p"><b>' + O.prix + '</b><span>' + O.sous + '</span></p>' +
+      '<h2 id="fo-h">' + (R ? R.titre : O.titre) + '</h2><p class="fo-d">' + (R ? R.texte : O.texte) + '</p><p class="fo-p"><b>' + O.prix + '</b><span>' + O.sous + '</span></p>' + (O.fin ? '<p class="fo-cd">⏳ Fin de l’offre dans <b data-cd></b></p>' : '') +
       '<a class="fo-go" href="' + O.url + '">' + (R ? R.cta : O.cta) + '</a><button type="button" class="fo-no">' + (R ? R.non : "Non merci") + '</button>' +
       (R ? '<p class="fo-fin">' + R.fin + '</p>' : '') + '</div></div>';
+    var cd = d.querySelector("[data-cd]"), tic = null;
+    if (cd) { var maj = function () { var r = Math.max(0, Math.floor((Date.parse(O.fin) - Date.now()) / 1000)), z = function (n) { return (n < 10 ? "0" : "") + n; };
+      cd.textContent = (r >= 86400 ? Math.floor(r / 86400) + " j " : "") + z(Math.floor(r % 86400 / 3600)) + ":" + z(Math.floor(r % 3600 / 60)) + ":" + z(r % 60); }; maj(); tic = setInterval(maj, 1000); }
     var prec = document.activeElement;
     function ferme(refus) {
       if (refus) {
         try { localStorage.setItem(KL, String(Date.now())); } catch (e) {}
         if (!R) { note("relance:" + Date.now()); relance = true; essais = 0; setTimeout(tente, 7000); }
       }
-      d.classList.remove("on"); document.removeEventListener("keydown", esc);
+      d.classList.remove("on"); document.removeEventListener("keydown", esc); if (tic) clearInterval(tic);
       setTimeout(function () { d.remove(); document.dispatchEvent(new Event("fy-offre-ferme")); }, 300);
       if (prec && prec.focus) try { prec.focus({ preventScroll: true }); } catch (e) {}
     }

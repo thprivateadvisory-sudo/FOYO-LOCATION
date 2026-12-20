@@ -232,8 +232,8 @@
   },
   "lit-douceur": {
    "product": "prod_Vkb6c2iP1lZXip",
-   "price": "price_1Uj5uZRmrarRZT7e4HlBE9mk",
-   "amount": 59900
+   "price": "price_1UorL2RmrarRZT7eb2j4JX7K",
+   "amount": 54900
   },
   "lit-galaxie": {
    "product": "prod_Vkb6jeMYtyoxPJ",
@@ -362,8 +362,8 @@
   },
   "pack-studio": {
    "product": "prod_VkbWxSVObNMgt5",
-   "price": "price_1Uj6J4RmrarRZT7ebcqR6fLA",
-   "amount": 99900
+   "price": "price_1UorLHRmrarRZT7ewrlykYfW",
+   "amount": 94900
   },
   "pack-repas-scandi": {
    "product": "prod_VkbWfrthvQmGiU",
@@ -1178,9 +1178,9 @@
    "sig": "[2,\"price_1Uj5uXRmrarRZT7e5S8T2G53\"]"
   },
   "lit-douceur": {
-   "id": "plink_1Uj5uZRmrarRZT7e9nYkmhf6",
-   "url": "https://buy.stripe.com/cNi5kF4YG1pGdfi1AtaVa1P",
-   "sig": "[2,\"price_1Uj5uZRmrarRZT7e4HlBE9mk\"]"
+   "id": "plink_1UorLHRmrarRZT7eCqOoN0L2",
+   "url": "https://buy.stripe.com/7sYfZj2Qy6K01wAcf7aVb1d",
+   "sig": "[2,\"price_1UorL2RmrarRZT7eb2j4JX7K\"]"
   },
   "lit-galaxie": {
    "id": "plink_1Uj5ubRmrarRZT7e03F9zKhp",
@@ -1308,9 +1308,9 @@
    "sig": "[2,\"price_1Uj6J3RmrarRZT7eLQAaOBiY\"]"
   },
   "pack-studio": {
-   "id": "plink_1Uj6J5RmrarRZT7ejtYXqr7H",
-   "url": "https://buy.stripe.com/fZu6oJezg8S83EI5QJaVa2f",
-   "sig": "[2,\"price_1Uj6J4RmrarRZT7ebcqR6fLA\"]"
+   "id": "plink_1UorLIRmrarRZT7e8I5OuR0m",
+   "url": "https://buy.stripe.com/00w6oJcr8c4k8Z21AtaVb1e",
+   "sig": "[2,\"price_1UorLHRmrarRZT7ewrlykYfW\"]"
   },
   "pack-repas-scandi": {
    "id": "plink_1Uj6J6RmrarRZT7elZrdVoqe",

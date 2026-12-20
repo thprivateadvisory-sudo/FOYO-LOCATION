@@ -35,6 +35,12 @@ h1 em{font-style:normal;color:#C2341B}
 .price s{font-size:32px;color:#5D6577;font-weight:600}
 .dark .price b{color:#FFC93C}.dark .price s{color:#9AA3B5}
 .save{background:#C2341B;color:#fff;font-weight:800;font-size:26px;padding:8px 16px;border-radius:999px;align-self:center}
+.urg{position:absolute;left:0;right:0;bottom:0;background:#C2341B;color:#fff;font-weight:800;font-size:26px;letter-spacing:.03em;text-transform:uppercase;text-align:center;padding:14px 20px;z-index:2}
+.urg b{color:#FFC93C}
+.clock{display:flex;gap:10px;margin-top:22px;align-items:center}.clock span{font-size:24px;font-weight:800;color:#3C475C;margin-right:4px}
+.clock b{font-family:Sora;font-weight:800;font-size:40px;background:#101A2C;color:#FFC93C;border-radius:12px;padding:8px 14px;line-height:1}
+.clock i{font-style:normal;font-size:20px;font-weight:700;color:#5D6577}
+.grid4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;background:#101A2C}.grid4>img{width:100%;height:100%;object-fit:cover}
 </style></head><body><div class="ad" id="ad"></div>
 <script>
 var V={
@@ -82,6 +88,24 @@ var V={
 <div class="ad-x tx dark" style="background:#101A2C;margin:0"><p class="kick">Offre de bienvenue</p><h1 style="color:#fff">Une lumière douce pour l’hiver. <em>Pour 50 centimes.</em></h1>
 <p class="sub">20 LED sur un fil de cuivre qui se glisse partout : bocal, miroir, sapin. <b>0,50&nbsp;€ livrée</b> pour votre premier achat.</p>
 <p class="fine">1 produit à 0,50 € par client, 1re commande, avec un compte Foyo. Piles non fournies.</p></div>
-<div class="foot" style="background:#183BCC;margin-top:0"><span><i>✓</i> Livraison offerte</span><span><i>✓</i> Sans code promo</span><span><i>✓</i> 4 autres produits au choix</span></div>`};
+<div class="foot" style="background:#183BCC;margin-top:0"><span><i>✓</i> Livraison offerte</span><span><i>✓</i> Sans code promo</span><span><i>✓</i> 4 autres produits au choix</span></div>`,
+/* Offre 50 € offerts jusqu'au 31 décembre (Lit coffre Douceur, Pack Studio) */
+9:`<div class="ph" style="height:790px"><img class="main" src="/img/meubles/lit-douceur-2.webp" style="object-position:60% 50%"><div class="logo"><img src="/img/logo-foyo-h.webp"></div><div class="tag">⏳ Jusqu’au 31 décembre</div><div class="sticker" style="bottom:90px"><b>−50&nbsp;€</b><span>offerts</span></div><div class="urg">Offre limitée · se termine le <b>31 décembre à minuit</b></div></div>
+<div class="tx" style="padding-top:36px"><p class="kick">Lit coffre Douceur 140 × 190</p><h1>Le lit dont vous rêviez. <em>50&nbsp;€ de moins.</em></h1>
+<div class="price"><b>549&nbsp;€</b><s>599&nbsp;€</s><span style="font-size:28px;font-weight:700">ou 4 × 137,25&nbsp;€</span></div>
+<p class="sub" style="margin-top:14px">Tissu bouclé, tête de lit arrondie, <b>coffre géant hydraulique</b>. Matelas non inclus.</p></div>
+<div class="foot"><span><i>✓</i> Livraison offerte</span><span><i>✓</i> Livré en 3 à 7 jours</span><span><i>✓</i> 14 jours pour changer d’avis</span></div>`,
+10:`<div class="ph grid4" style="height:790px"><img src="/img/meubles/canape-angle-oslo-2.webp"><img src="/img/meubles/ensemble-bar-duo-2.webp"><img src="/img/meubles/bureau-arc-2.webp"><img src="/img/meubles/penderie-atelier-2.webp">
+<div class="logo"><img src="/img/logo-foyo-h.webp"></div><div class="tag" style="top:auto;bottom:90px;right:auto;left:40px">Le menu · 4 meubles</div><div class="sticker" style="right:40px;top:40px;bottom:auto;width:240px;height:240px"><b>−50&nbsp;€</b><span>offerts</span></div><div class="urg">Jusqu’au <b>31 décembre à minuit</b> seulement</div></div>
+<div class="tx" style="padding-top:36px"><p class="kick">Pack Studio Tout-en-un</p><h1>Tout votre studio. <em>Une seule commande.</em></h1>
+<div class="price"><b>949&nbsp;€</b><s>999&nbsp;€</s><span style="font-size:26px;font-weight:700">ou 4 × 237,25&nbsp;€</span></div>
+<p class="sub" style="margin-top:14px">Canapé d’angle convertible, ensemble de bar, bureau et penderie. <b>137&nbsp;€ de moins</b> qu’à l’unité.</p></div>
+<div class="foot"><span><i>✓</i> Livraison offerte</span><span><i>✓</i> Paiement en 3 ou 4 fois</span><span><i>✓</i> 14 jours pour changer d’avis</span></div>`,
+11:`<div class="ph" style="height:800px;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#101A2C"><img src="/img/meubles/lit-douceur-3.webp" style="width:100%;height:100%;object-fit:cover"><img src="/img/meubles/canape-angle-oslo-2.webp" style="width:100%;height:100%;object-fit:cover">
+<div class="logo"><img src="/img/logo-foyo-h.webp"></div><div class="sticker" style="left:415px;right:auto;bottom:50px;width:250px;height:250px;background:#C2341B;color:#fff"><span style="margin:0">Derniers</span><b style="font-size:76px">jours</b></div></div>
+<div class="tx dark" style="background:#101A2C;padding-top:40px"><p class="kick">⏳ Fin le 31 décembre à minuit</p><h1 style="color:#fff">50&nbsp;€ offerts. <em>Après, c’est fini.</em></h1>
+<div style="display:flex;gap:40px;margin-top:24px;font-size:28px;font-weight:700;color:#C9CFDB"><div>Lit coffre Douceur<br><b style="font-family:Sora;font-size:52px;color:#FFC93C">549&nbsp;€</b> <s style="color:#9AA3B5">599&nbsp;€</s></div><div>Pack Studio<br><b style="font-family:Sora;font-size:52px;color:#FFC93C">949&nbsp;€</b> <s style="color:#9AA3B5">999&nbsp;€</s></div></div>
+<p class="fine" style="margin-top:22px">Livraison offerte · Paiement en 3 ou 4 fois avec Klarna ou Scalapay · Offre valable jusqu’au 31/12/2026 à 23&nbsp;h&nbsp;59.</p></div>
+<div class="foot" style="background:#C2341B;margin-top:0"><span><i>✓</i> Livré en 3 à 7 jours</span><span><i>✓</i> Sans code promo</span><span><i>✓</i> 14 jours pour changer d’avis</span></div>`};
 var n=new URLSearchParams(location.search).get("v");document.getElementById("ad").innerHTML=V[n];
 </script></body></html>

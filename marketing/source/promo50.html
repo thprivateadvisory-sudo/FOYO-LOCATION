@@ -1,0 +1,106 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<!-- Vidéos TikTok « 50 € offerts » (1080 × 1920, 30 i/s). ?v=lit ou ?v=pack. Rendu : node render50.js lit (voir LISEZMOI.md) -->
+<style>
+@font-face{font-family:Sora;src:url(/fonts/sora.woff2) format("woff2");font-weight:100 800}
+@font-face{font-family:Jak;src:url(/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#101A2C}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Jak,sans-serif;color:#101A2C}
+.sc{position:absolute;inset:0;overflow:hidden;opacity:0}
+.c{position:absolute;left:0;right:0;text-align:center}
+/* A : accroche */
+#A{background:#101A2C;color:#fff}
+#a1{top:470px;font:800 52px Jak;letter-spacing:.06em;text-transform:uppercase;color:#FFC93C}
+#a2{top:600px;font:800 400px/1 Sora;letter-spacing:-18px;color:#FFC93C}
+#a3{top:1010px;font:800 150px/1 Sora;letter-spacing:-5px}
+#a4{top:1240px;font:700 56px/1.25 Jak;color:#C9CFDB;padding:0 90px}
+/* B : produit en situation */
+#B{background:#000}
+#B .ph{position:absolute;inset:0;opacity:0}#B .ph img{width:100%;height:100%;object-fit:cover}
+#B .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,26,44,.55) 0,rgba(16,26,44,0) 22%,rgba(16,26,44,0) 55%,rgba(16,26,44,.8) 100%)}
+.logo{position:absolute;top:90px;left:60px;background:#fff;border-radius:24px;padding:18px 28px;box-shadow:0 10px 30px rgba(0,0,0,.25)}.logo img{height:62px;display:block}
+#bt{position:absolute;top:96px;right:60px;background:#C2341B;color:#fff;font:800 40px Jak;padding:18px 28px;border-radius:999px}
+#bn{position:absolute;left:70px;right:70px;bottom:760px;font:800 92px/1.02 Sora;letter-spacing:-3px;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+#chips{position:absolute;left:70px;right:70px;bottom:360px;display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+#chips.one{display:grid;justify-items:start}#chips.one .chip{grid-area:1/1}
+.chip{background:#FFC93C;color:#101A2C;font:800 50px Jak;padding:20px 32px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+/* C : le prix */
+#C{background:#FBF3E8}
+#cimg{position:absolute;left:60px;right:60px;top:170px;height:820px;display:flex;align-items:center;justify-content:center}#cimg img{max-width:100%;max-height:100%;object-fit:contain}
+#cn{top:1030px;font:800 56px Jak;color:#3C475C}
+#old{top:1120px;font:800 170px/1 Sora;letter-spacing:-6px;color:#5D6577}
+#strike{position:absolute;height:22px;background:#C2341B;border-radius:11px;top:1195px;left:250px}
+#new{top:1330px;font:800 300px/1 Sora;letter-spacing:-12px;color:#C2341B}
+#cs{position:absolute;right:60px;top:120px;width:330px;height:330px;border-radius:50%;background:#FFC93C;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(16,26,44,.25)}
+#cs b{font:800 104px/1 Sora;letter-spacing:-4px}#cs span{font:800 36px Jak;text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
+#c4{top:1680px;font:700 46px Jak;color:#3C475C}
+/* D : l'échéance */
+#D{background:#C2341B;color:#fff}
+#d1{top:420px;font:800 60px/1.2 Jak;padding:0 80px}
+#d1 b{color:#FFC93C}
+#clock{top:720px;font:800 230px/1 Sora;letter-spacing:-6px;font-variant-numeric:tabular-nums}
+#d3{top:1100px;font:800 120px/1.02 Sora;letter-spacing:-4px}
+#d3 em{font-style:normal;color:#FFC93C}
+/* E : fin */
+#E{background:#fff}
+#elogo{position:absolute;left:50%;top:560px;transform:translateX(-50%)}#elogo img{height:190px;display:block}
+#e1{top:880px;font:800 96px/1.05 Sora;letter-spacing:-3px;color:#101A2C}
+#e1 em{font-style:normal;color:#C2341B}
+#e2{top:1150px;font:700 48px/1.4 Jak;color:#3C475C}
+#e3{top:1420px;font:800 80px Sora;color:#183BCC;letter-spacing:-2px}
+#e3 svg{width:70px;height:70px;vertical-align:-14px;margin-left:14px}
+</style></head><body>
+<div id="st">
+ <div class="sc" id="A"><p class="c" id="a1">⏳ Jusqu’au 31 décembre</p><p class="c" id="a2">50&nbsp;€</p><p class="c" id="a3">offerts.</p><p class="c" id="a4"></p></div>
+ <div class="sc" id="B"><div id="phs"></div><div class="shade"></div><div class="logo"><img src="/img/logo-foyo-h.webp" alt=""></div><div id="bt">−50 €</div><p id="bn"></p><div id="chips"></div></div>
+ <div class="sc" id="C"><div id="cimg"></div><div id="cs"><b>−50&nbsp;€</b><span>offerts</span></div><p class="c" id="cn"></p><p class="c" id="old"></p><div id="strike"></div><p class="c" id="new"></p><p class="c" id="c4">Livraison offerte · ou 4 fois sans frais</p></div>
+ <div class="sc" id="D"><p class="c" id="d1">L’offre se termine le<br><b>31 décembre à minuit.</b></p><p class="c" id="clock">23:59:57</p><p class="c" id="d3">Après,<br><em>c’est fini.</em></p></div>
+ <div class="sc" id="E"><div id="elogo"><img src="/img/logo-foyo-h.webp" alt=""></div><p class="c" id="e1">50&nbsp;€ offerts.<br><em>Jusqu’au 31/12.</em></p><p class="c" id="e2">Livraison offerte en 3 à 7 jours<br>Paiement en 3 ou 4 fois</p><p class="c" id="e3">Lien en bio<svg viewBox="0 0 24 24" fill="none" stroke="#183BCC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></p></div>
+</div>
+<script>
+const V={
+  lit:{a4:"sur le lit coffre Douceur",nom:"Le lit coffre<br>Douceur",photos:["lit-douceur-2.webp","lit-douceur-3.webp"],chips:["Tissu bouclé","Coffre géant hydraulique","Tête de lit arrondie"],produit:"lit-douceur-1.webp",cn:"Lit coffre Douceur 140 × 190",old:"599 €",nw:"549 €"},
+  pack:{a4:"sur le Pack Studio : 4 meubles, 1 commande",nom:"Tout votre studio.<br>Une commande.",photos:["canape-angle-oslo-2.webp","ensemble-bar-duo-2.webp","bureau-arc-2.webp","penderie-atelier-2.webp"],chips:["Canapé d’angle convertible","Ensemble de bar","Bureau","Penderie"],produit:"pack-studio-1.webp",cn:"Pack Studio Tout-en-un",old:"999 €",nw:"949 €"}};
+const K=V[new URLSearchParams(location.search).get("v")||"lit"];
+const $=id=>document.getElementById(id);
+$("a4").textContent=K.a4;$("bn").innerHTML=K.nom;$("cn").textContent=K.cn;$("old").textContent=K.old;$("new").textContent=K.nw;
+$("phs").innerHTML=K.photos.map(p=>`<div class="ph"><img src="/img/meubles/${p}" alt=""></div>`).join("");
+$("chips").innerHTML=K.chips.map(c=>`<span class="chip">${c}</span>`).join("");
+if(K.photos.length>2)$("chips").className="one";
+$("cimg").innerHTML=`<img src="/img/meubles/${K.produit}" alt="">`;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),prog=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3),eBack=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const S={A:[0,2.3],B:[2.3,6.8],C:[6.8,10.2],D:[10.2,12.6],E:[12.6,15]};
+const DUR=15;
+function show(id,t){const [a,b]=S[id],on=t>=a&&t<b,el=$(id);el.style.opacity=on?1:0;
+  /* entrée : glisse depuis le bas (0,25 s) */
+  const p=eOut(prog(t,a,a+.25));el.style.transform=a===0?"none":`translateY(${(1-p)*160}px)`;return on?t-a:-1}
+const pop=(el,t,a,d=.35,y=60)=>{const p=prog(t,a,a+d);el.style.opacity=clamp(p*3);el.style.transform=`translateY(${(1-eOut(p))*y}px) scale(${.6+.4*eBack(p)})`};
+function render(t){
+  let u;
+  if((u=show("A",t))>=0){pop($("a1"),u,.05);pop($("a2"),u,.25,.45,0);pop($("a3"),u,.6);pop($("a4"),u,.95);
+    const s=u>1.2?1+.03*Math.sin((u-1.2)*Math.PI*2/.6):1;$("a2").style.transform+=` scale(${s})`;}
+  if((u=show("B",t))>=0){const ph=[...document.querySelectorAll("#B .ph")],n=ph.length,d=4.5/n,k=Math.min(n-1,Math.floor(u/d));
+    ph.forEach((e,i)=>{e.style.opacity=i===k?1:0;const z=(u-i*d)/d;e.querySelector("img").style.transform=`scale(${1.04+.1*clamp(z)}) translateX(${(i%2?-1:1)*20*clamp(z)}px)`});
+    pop($("bn"),u,.15);pop($("bt"),u,.3,.35,0);
+    const ch=[...$("chips").children];
+    if(n>2){/* pack : une étiquette par photo */ch.forEach((c,i)=>{c.style.opacity=i===k?1:0;const p=prog(u,i*d+.05,i*d+.35);c.style.transform=`translateX(${(1-eOut(p))*-120}px)`})}
+    else ch.forEach((c,i)=>pop(c,u,.6+i*.5,.35,40));}
+  if((u=show("C",t))>=0){const im=$("cimg");const p=eOut(prog(u,0,.4));im.style.transform=`scale(${.85+.15*p})`;
+    pop($("cn"),u,.15,.3,30);pop($("old"),u,.3,.3,30);
+    const o=$("old"),r=o.getBoundingClientRect?null:null;const sw=eOut(prog(u,.85,1.15)),w=520;$("strike").style.cssText=`width:${w*sw}px;left:${540-w/2}px;opacity:${sw>0?1:0}`;
+    o.style.color=sw>.99?"#8A90A0":"#5D6577";
+    const q=prog(u,1.25,1.65);$("new").style.opacity=q>0?1:0;$("new").style.transform=`scale(${q>0?2.2-1.2*eBack(q):2.2})`;
+    const sp=prog(u,1.7,2.1);$("cs").style.opacity=sp>0?1:0;$("cs").style.transform=`rotate(${-8-(1-eBack(sp))*40}deg) scale(${.4+.6*eBack(sp)})`;
+    pop($("c4"),u,2.2,.3,30);}
+  if((u=show("D",t))>=0){pop($("d1"),u,.05);
+    const sec=Math.min(3,Math.floor(u/.42));const cl=$("clock");cl.textContent=sec<3?`23:59:${57+sec}`:"00:00:00";
+    pop(cl,u,.15,.3,0);if(sec===3){const f=prog(u,1.26,1.5);cl.style.color=f>0&&f<1&&Math.floor(f*6)%2?"#FFC93C":"#fff";}
+    const a=prog(u,1.45,1.8);const d3=$("d3");d3.style.opacity=a>0?1:0;d3.style.transform=`scale(${.5+.5*eBack(a)})`;}
+  if((u=show("E",t))>=0){pop($("elogo"),u,.05,.4,0);$("elogo").style.transform="translateX(-50%) "+$("elogo").style.transform;
+    pop($("e1"),u,.35);pop($("e2"),u,.6);pop($("e3"),u,.85);
+    const sv=$("e3").querySelector("svg");sv.style.transform=`translateY(${u>1.2?Math.sin((u-1.2)*Math.PI*2/.7)*10:0}px)`;}
+}
+window.ready=Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))).then(()=>document.fonts.ready);
+window.DUR=DUR;
+</script></body></html>

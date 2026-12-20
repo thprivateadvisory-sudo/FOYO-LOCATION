@@ -39,8 +39,8 @@ for (const p of P) {
   const amount = Math.round(p.price * 100);
   if (s.amount !== amount) {
     const price = api("POST", "prices", { product: s.product, currency: "eur", unit_amount: amount, metadata: { ...META, foyo_id: p.id } });
-    if (s.price) api("POST", "prices/" + s.price, { active: false });
     api("POST", "products/" + s.product, { default_price: price.id });
+    if (s.price) api("POST", "prices/" + s.price, { active: false });
     Object.assign(s, { price: price.id, amount }); save();
     console.log("prix :", full(p), p.price, "€");
   }
@@ -96,8 +96,8 @@ for (const m of MEUBLES) {
   const amount = Math.round(m.price * 100);
   if (s.amount !== amount) {
     const price = api("POST", "prices", { product: s.product, currency: "eur", unit_amount: amount, metadata: { ...META, foyo_id: m.id } });
-    if (s.price) api("POST", "prices/" + s.price, { active: false });
     api("POST", "products/" + s.product, { default_price: price.id });
+    if (s.price) api("POST", "prices/" + s.price, { active: false });
     Object.assign(s, { price: price.id, amount }); save(); console.log("prix :", m.name, m.price, "€");
   }
   const sig = JSON.stringify([VERSION, s.price, ...(m.kit === false ? ["sans-kit"] : [])]);
@@ -136,8 +136,8 @@ for (const m of CJ.items) {
   const amount = Math.round(CJ.prix * 100);
   if (s.amount !== amount) {
     const price = api("POST", "prices", { product: s.product, currency: "eur", unit_amount: amount, metadata: { ...META, foyo_id: m.id } });
-    if (s.price) api("POST", "prices/" + s.price, { active: false });
     api("POST", "products/" + s.product, { default_price: price.id });
+    if (s.price) api("POST", "prices/" + s.price, { active: false });
     Object.assign(s, { price: price.id, amount }); save(); console.log("prix :", m.name, CJ.prix, "€");
   }
 }
