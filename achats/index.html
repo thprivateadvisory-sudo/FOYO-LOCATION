@@ -377,12 +377,18 @@ body{--s1:#257de0;--s2:#f47230}
 
   function top(C) {
     var m = {};
-    C.forEach(function (c) { c.articles.forEach(function (a) { var x = m[a.nom] || (m[a.nom] = { nom: a.nom, q: 0, ca: 0, ach: 0, ok: true }), f = ficheDe(a.nom);
-      x.q += a.qte; x.ca += a.prix * a.qte; if (f && f.achat != null) x.ach += f.achat * a.qte; else x.ok = false; }); });
+    /* Vente et achat réels de la commande (corrigés à la main si besoin), répartis entre ses articles au prorata du prix catalogue */
+    C.forEach(function (c) { var base = c.articles.reduce(function (n, a) { return n + a.prix * a.qte; }, 0) || 1;
+      c.articles.forEach(function (a) { var x = m[a.nom] || (m[a.nom] = { nom: a.nom, q: 0, ca: 0, ach: 0, ok: true }), f = ficheDe(a.nom), part = c.articles.length > 1 ? a.prix * a.qte / base : 1;
+        x.q += a.qte; x.ca += Math.round(c.total * part);
+        if (c.achat != null) x.ach += Math.round(c.achat * part); else if (f && f.achat != null) x.ach += f.achat * a.qte; else x.ok = false; }); });
     var L = Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return b.ca - a.ca; }).slice(0, 10);
     $("top").innerHTML = L.length ? "<table><thead><tr><th>Article</th><th>Vendus</th><th>CA</th><th>Marge</th></tr></thead><tbody>" + L.map(function (x) {
-      return "<tr><td>" + esc(x.nom) + "</td><td>" + x.q + "</td><td>" + eur(x.ca) + "</td><td>" + (x.ok ? '<b class="' + (x.ca - x.ach < 0 ? "neg" : "pos") + '">' + eur(x.ca - x.ach) + "</b> " + '<span class="m">' + Math.round((x.ca - x.ach) / x.ca * 100) + " %</span>" : '<span class="m">prix d’achat ?</span>') + "</td></tr>"; }).join("") + "</tbody></table>" : '<div class="empty">Aucune vente sur la période.</div>';
+      return "<tr><td>" + esc(x.nom) + "</td><td>" + x.q + "</td><td>" + eur(x.ca) + "</td><td>" + (x.ok ? '<b class="' + (x.ca - x.ach < 0 ? "neg" : "pos") + '">' + eur(x.ca - x.ach) + "</b> " + '<span class="m">' + Math.round((x.ca - x.ach) / x.ca * 100) + " %</span>" : '<a href="#" class="m va-compta">saisir l’achat →</a>') + "</td></tr>"; }).join("") + "</tbody></table>" : '<div class="empty">Aucune vente sur la période.</div>';
   }
+
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest(".va-compta"); if (!a) return; e.preventDefault();
+    var t = Array.prototype.filter.call(document.querySelectorAll("button, a"), function (b) { return b.textContent.trim() === "Comptabilité"; })[0]; if (t) t.click(); });
 
   /* Courbe : cumul jour par jour sur un mois (avec la ligne d'objectif), barres par mois sinon */
   function courbe(B) {
