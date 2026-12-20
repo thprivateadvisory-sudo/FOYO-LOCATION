@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Sora;src:url(../../fonts/sora.woff2)}
+@font-face{font-family:PJ;src:url(../../fonts/plus-jakarta-sans.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:PJ;color:#fff;position:relative;
+background:radial-gradient(900px 700px at 50% 42%,#1d3a8a55,transparent 70%),linear-gradient(180deg,#101A2C 0%,#0c1424 60%,#162a6e 100%)}
+.b{position:absolute;inset:0}
+.dot{position:absolute;border-radius:50%;background:#fff}
+.wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 90px}
+img{width:640px}
+.bar{width:120px;height:8px;border-radius:4px;background:#FFC93C;margin:70px 0 60px}
+h1{font-family:Sora;font-weight:800;font-size:76px;line-height:1.12;letter-spacing:-1px}
+h1 span{color:#FFC93C}
+p{margin-top:40px;font-size:38px;color:#c9d1e3;line-height:1.4}
+.tags{position:absolute;bottom:230px;left:0;right:0;display:flex;justify-content:center;gap:22px}
+.tag{border:2px solid #ffffff33;border-radius:60px;padding:18px 32px;font-size:30px;font-weight:700;background:#ffffff0d}
+.url{position:absolute;bottom:140px;width:100%;text-align:center;font-family:Sora;font-weight:700;font-size:40px;color:#FFC93C}
+</style></head><body><div class="b" id="s"></div>
+<div class="wrap"><img src="logo-blanc.png"><div class="bar"></div>
+<h1>Tu portes les cartons.<br><span>On livre le reste.</span></h1>
+<p>Électroménager neuf, TV, meubles</p></div>
+<div class="tags"><div class="tag">Livraison offerte</div><div class="tag">Paiement en 3 ou 4 fois</div></div>
+<div class="url">chezfoyo.fr</div>
+<script>let r=7,R=()=>(r=(r*9301+49297)%233280)/233280,s=document.getElementById('s');
+for(let i=0;i<70;i++){const d=document.createElement('div'),z=1+R()*4;d.className='dot';Object.assign(d.style,{left:R()*1080+'px',top:R()*1920+'px',width:z+'px',height:z+'px',opacity:.15+R()*.5});s.appendChild(d)}</script>
+</body></html>
