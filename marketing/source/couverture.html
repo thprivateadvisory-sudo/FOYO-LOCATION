@@ -2,30 +2,32 @@
 @font-face{font-family:Sora;src:url(../../fonts/sora.woff2)}
 @font-face{font-family:PJ;src:url(../../fonts/plus-jakarta-sans.woff2)}
 *{margin:0;box-sizing:border-box}
-body{width:2400px;height:920px;overflow:hidden;position:relative;font-family:PJ;color:#fff;
-background:radial-gradient(1100px 500px at 50% 30%,#1c3170,transparent 70%),linear-gradient(180deg,#101A2C 0%,#13224a 55%,#1a2c63 100%)}
-.wm{position:absolute;opacity:.07}
-.wm1{width:1500px;right:-430px;top:250px}
-.roof{position:absolute;left:-60px;top:330px;width:900px;opacity:.12}
-.c{position:absolute;left:0;right:0;top:70px;text-align:center}
-.ey{font-family:Sora;font-weight:600;font-size:26px;letter-spacing:9px;color:#FFC93C}
-h1{font-family:Sora;font-weight:800;font-size:84px;letter-spacing:-2px;margin-top:26px}
-h1 span{color:#FFC93C}
-.sub{font-size:34px;color:#c9d1e3;margin-top:22px}
-.sep{display:flex;align-items:center;justify-content:center;gap:16px;margin:30px 0 26px}
-.sep i{width:110px;height:2px;background:#ffffff40}.sep b{width:10px;height:10px;background:#FFC93C;transform:rotate(45deg)}
-.ct{display:flex;justify-content:center;gap:70px;font-size:32px;font-weight:600}
-.ct span{display:flex;align-items:center;gap:14px}
-svg.i{width:30px;height:30px;stroke:#c9d1e3;fill:none;stroke-width:2}
-svg.route{position:absolute;left:0;bottom:0}
-</style></head><body>
-<img class="roof" src="roof.png"><img class="wm wm1" src="logo-blanc.png">
-<svg class="route" width="2400" height="920"><path d="M0 760 C 500 690, 800 850, 1250 780 S 2000 680, 2400 740" stroke="#FFC93C" stroke-opacity=".45" stroke-width="3" stroke-dasharray="14 14" fill="none"/>
-<path d="M0 810 C 600 760, 900 880, 1400 820 S 2100 760, 2400 800" stroke="#ffffff" stroke-opacity=".12" stroke-width="2" fill="none"/></svg>
-<div class="c"><div class="ey">FOYO · ÉLECTROMÉNAGER NEUF · TV · MEUBLES</div>
-<h1>Tu portes les cartons. <span>On livre le reste.</span></h1>
-<div class="sub">Livraison offerte · Paiement en 3 ou 4 fois</div>
-<div class="sep"><i></i><b></b><i></i></div>
-<div class="ct"><span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>chezfoyo.fr</span>
-<span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>contact@chezfoyo.fr</span></div></div>
+body{width:2400px;height:920px;overflow:hidden;position:relative;font-family:Sora;color:#fff;
+background:radial-gradient(900px 520px at 50% 25%,#2f55f0,transparent 70%),#183BCC}
+.grid{position:absolute;inset:0;background-image:radial-gradient(#ffffff22 2px,transparent 2px);background-size:48px 48px}
+.top{position:absolute;left:0;right:0;top:95px;display:flex;flex-direction:column;align-items:center}
+.top img{width:430px}
+.pill{margin-top:34px;background:#FFC93C;color:#101A2C;font-weight:800;font-size:46px;padding:16px 40px;border-radius:999px;transform:rotate(-1.5deg);box-shadow:0 10px 0 #101A2C33}
+.pill span{color:#183BCC}
+svg.scene{position:absolute;left:0;bottom:0}
+</style></head><body><div class="grid"></div>
+<svg class="scene" width="2400" height="920" viewBox="0 0 2400 920">
+ <defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101A2C" stop-opacity=".35"/><stop offset="1" stop-color="#101A2C" stop-opacity=".6"/></linearGradient></defs>
+ <rect x="0" y="790" width="2400" height="130" fill="url(#fl)"/>
+ <line x1="0" y1="790" x2="2400" y2="790" stroke="#FFC93C" stroke-width="6"/>
+ <!-- cartons gauche -->
+ <g transform="translate(70,560)"><rect width="230" height="230" rx="10" fill="#C98B4B"/><rect x="0" y="0" width="230" height="40" fill="#B67A3D"/><rect x="100" y="0" width="30" height="230" fill="#E6C08F" opacity=".7"/></g>
+ <g transform="translate(110,390) rotate(-6)"><rect width="170" height="170" rx="10" fill="#D79A58"/><rect x="72" y="0" width="26" height="170" fill="#E6C08F" opacity=".7"/></g>
+ <!-- frigo -->
+ <g transform="translate(400,380)"><rect width="230" height="410" rx="22" fill="#F4F6FA"/><rect y="140" width="230" height="8" fill="#C9D0DE"/><rect x="190" y="40" width="12" height="70" rx="6" fill="#9AA4B8"/><rect x="190" y="180" width="12" height="110" rx="6" fill="#9AA4B8"/></g>
+ <!-- lave-linge -->
+ <g transform="translate(680,540)"><rect width="250" height="250" rx="20" fill="#F4F6FA"/><rect width="250" height="50" rx="20" fill="#E3E7F0"/><circle cx="40" cy="25" r="9" fill="#FFC93C"/><circle cx="125" cy="150" r="74" fill="#C9D0DE"/><circle cx="125" cy="150" r="54" fill="#5A79F0"/><path d="M80 160 q45 -30 90 0 v20 q-45 30 -90 0z" fill="#8FA6F7"/></g>
+ <!-- TV meuble droite -->
+ <g transform="translate(1440,470)"><rect x="-10" y="250" width="420" height="70" rx="12" fill="#101A2C"/><rect x="20" y="0" width="360" height="215" rx="14" fill="#101A2C"/><rect x="34" y="14" width="332" height="187" rx="6" fill="#2A3B6E"/><path d="M34 160 L140 90 L230 150 L290 110 L366 160 V201 H34Z" fill="#FFC93C" opacity=".85"/><rect x="185" y="215" width="30" height="35" fill="#101A2C"/></g>
+ <!-- canapé -->
+ <g transform="translate(1900,560)"><rect x="0" y="60" width="440" height="140" rx="40" fill="#FFC93C"/><rect x="40" y="0" width="360" height="120" rx="34" fill="#F2B82A"/><rect x="0" y="70" width="70" height="140" rx="30" fill="#E9AA1A"/><rect x="370" y="70" width="70" height="140" rx="30" fill="#E9AA1A"/><rect x="40" y="205" width="16" height="25" fill="#101A2C"/><rect x="384" y="205" width="16" height="25" fill="#101A2C"/></g>
+ <!-- lampe -->
+ <g transform="translate(1110,430)"><path d="M30 0 h80 l30 90 h-140z" fill="#F4F6FA"/><rect x="66" y="90" width="8" height="270" fill="#101A2C"/><ellipse cx="70" cy="365" rx="55" ry="10" fill="#101A2C"/></g>
+</svg>
+<div class="top"><img src="logo-blanc-toit-jaune.png"><div class="pill">Tu portes les cartons. <span>On livre le reste.</span></div></div>
 </body></html>
