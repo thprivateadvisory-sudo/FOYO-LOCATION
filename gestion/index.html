@@ -114,6 +114,8 @@ pre.adr{white-space:pre-wrap;font:inherit;background:#fff;border:1px solid var(-
   var eur = function (c) { return (c / 100).toLocaleString("fr-FR", { minimumFractionDigits: c % 100 ? 2 : 0 }) + " €"; };
   var jd = function (d) { return new Date(d).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" }); };
   var tok = localStorage.getItem(K) || "", all = [], filtre = "a-faire", courant = null;
+  var cents = function (v) { v = String(v == null ? "" : v).replace(/\s|€/g, "").replace(",", "."); return v === "" ? null : Number(v) >= 0 ? Math.round(Number(v) * 100) : NaN; };
+  var enEuros = function (c) { return c == null ? "" : String(c / 100).replace(".", ","); };
 
   function api(path, opt) {
     opt = opt || {}; opt.headers = Object.assign({ Authorization: "Bearer " + tok, "Content-Type": "application/json" }, opt.headers || {});
@@ -172,8 +174,45 @@ pre.adr{white-space:pre-wrap;font:inherit;background:#fff;border:1px solid var(-
         '<div class="cols"><div><div class="k">Client et livraison</div>' + [c.nom].concat(c.adresse || []).map(esc).join("<br>") + "<br>" + esc(c.tel || "") + '<br><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a>" + (c.dateSouhaitee ? "<br>Date souhaitée : <b>" + dS(c.dateSouhaitee) + "</b>" : "") + "</div>" +
         '<div><div class="k">Suivi</div>' + (s.numero ? esc(s.transporteur) + " · <b>" + esc(s.numero) + "</b>" + (s.lien ? '<br><a href="' + esc(s.lien) + '" target="_blank" rel="noopener">Suivre le colis</a>' : "") + "<br>" : "Pas encore expédié<br>") + '<a href="' + esc(c.suiviUrl) + '" target="_blank" rel="noopener">Page de suivi du client</a></div></div>' +
         '<div style="margin-top:16px"><div class="k">Articles</div>' + its + "</div>" +
-        '<div class="act"><h3>E-mail du client</h3><p style="margin:0;color:var(--ink2)">Corrigez l’adresse si besoin, puis renvoyez l’e-mail « ' + N[i] + ' ».</p><label for="r-mail">Adresse e-mail</label><input id="r-mail" type="email" value="' + esc(c.email || "") + '"><p style="margin:12px 0 0"><button class="btn l" id="r-ok" type="button">Renvoyer l’e-mail « ' + N[i] + ' »</button></p><p class="msg" id="r-msg"></p></div>';
+        '<div class="act"><h3>E-mail du client</h3><p style="margin:0;color:var(--ink2)">Corrigez l’adresse si besoin, puis renvoyez l’e-mail « ' + N[i] + ' ».</p><label for="r-mail">Adresse e-mail</label><input id="r-mail" type="email" value="' + esc(c.email || "") + '"><p style="margin:12px 0 0"><button class="btn l" id="r-ok" type="button">Renvoyer l’e-mail « ' + N[i] + ' »</button></p><p class="msg" id="r-msg"></p></div>' +
+        '<div class="act"><h3>Prix et marge</h3><p style="margin:0;color:var(--ink2)">Corrigez le prix réellement payé par le client et ce que l’article vous a coûté (port compris). Les marges de « Achats et marges » se mettent à jour.</p>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label for="pv">Prix de vente €</label><input id="pv" inputmode="decimal" value="' + enEuros(c.total) + '"></div><div><label for="pa">Coût d’achat €</label><input id="pa" inputmode="decimal" value="' + enEuros(c.achat) + '" placeholder="à saisir"></div></div>' +
+        (c.totalInitial != null ? '<p style="margin:8px 0 0;color:var(--muted);font-size:13px">Prix d’origine : ' + eur(c.totalInitial) + "</p>" : "") +
+        '<p id="mg" style="margin:10px 0 0;font-weight:700"></p><p style="margin:12px 0 0"><button class="btn g" id="pv-ok" type="button">Enregistrer</button></p><p class="msg" id="pv-msg"></p></div>' +
+        '<div class="act" style="border-color:#F3C7BD"><h3>Supprimer</h3><p style="margin:0;color:var(--ink2)">Pour une commande de test ou une erreur : elle disparaît des commandes, des ventes et des marges.</p>' +
+        '<p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn l" id="del-c" type="button" style="color:var(--red)">Supprimer cette commande</button>' +
+        (c.email ? '<button class="btn l" id="del-e" type="button" style="color:var(--red)">Supprimer toutes les commandes de ce client</button>' : "") + '</p><p class="msg" id="del-msg"></p></div>';
       remplitFo($("detail"), c);
+      var marge = function () { var v = cents($("pv").value), a = cents($("pa").value), m = $("mg");
+        if (v == null || isNaN(v) || a == null || isNaN(a)) { m.textContent = ""; return; }
+        m.style.color = v - a < 0 ? "var(--red)" : "var(--green, #1E7A46)"; m.textContent = (v - a < 0 ? "Perte : " : "Marge : ") + eur(Math.abs(v - a)); };
+      $("pv").oninput = $("pa").oninput = marge; marge();
+      $("pv-ok").onclick = function () {
+        var b = this, m = $("pv-msg"), v = cents($("pv").value), a = cents($("pa").value);
+        if (v == null || isNaN(v)) { m.className = "msg err"; m.textContent = "Indiquez le prix de vente."; return; }
+        if (isNaN(a)) { m.className = "msg err"; m.textContent = "Coût d’achat invalide."; return; }
+        b.disabled = true; m.className = "msg"; m.textContent = "Enregistrement…";
+        var p1 = v === c.total ? Promise.resolve({ total: c.total, totalInitial: c.totalInitial }) : api("/admin/prix", { method: "POST", body: JSON.stringify({ numero: c.numero, total: v }) });
+        p1.then(function (j) { c.total = j.total; c.totalInitial = j.totalInitial;
+          return a === (c.achat == null ? null : c.achat) ? null : api("/admin/achat", { method: "POST", body: JSON.stringify({ numero: c.numero, achat: a == null ? "" : a, note: c.achatNote || "" }) }).then(function (k) { c.achat = k.achat; }); })
+          .then(function () { all.forEach(function (x) { if (x.numero === c.numero) x.total = c.total; }); liste(); affiche(c);
+            var mm = $("pv-msg"); mm.className = "msg ok"; mm.textContent = "Enregistré."; })
+          .catch(function (e) { b.disabled = false; m.className = "msg err"; m.textContent = e.message; });
+      };
+      var retire = function (nums) { all = all.filter(function (x) { return nums.indexOf(x.numero) < 0; }); courant = null; liste();
+        $("detail").innerHTML = '<div class="empty">' + (nums.length > 1 ? nums.length + " commandes supprimées." : "Commande supprimée.") + "</div>"; };
+      $("del-c").onclick = function () {
+        if (!confirm("Supprimer définitivement la commande " + c.numero + " (" + eur(c.total) + ") ?\n\nElle disparaît des commandes, des ventes et des marges.")) return;
+        this.disabled = true;
+        api("/admin/commande?c=" + encodeURIComponent(c.numero), { method: "DELETE" }).then(function () { retire([c.numero]); })
+          .catch(function (e) { $("del-msg").className = "msg err"; $("del-msg").textContent = e.message; });
+      };
+      if ($("del-e")) $("del-e").onclick = function () {
+        if (!confirm("Supprimer TOUTES les commandes de " + c.email + " ?\n\nÀ faire seulement pour un client de test. Son compte client est aussi supprimé s’il existe encore.")) return;
+        this.disabled = true;
+        api("/admin/client", { method: "POST", body: JSON.stringify({ email: c.email, supprimer: true, commandes: true }) }).then(function (j) { retire(j.commandes || [c.numero]); })
+          .catch(function (e) { $("del-msg").className = "msg err"; $("del-msg").textContent = e.message; });
+      };
       if ($("cp-adr")) $("cp-adr").onclick = function () { var b = this, t = $("detail").querySelector("pre.adr").textContent;
         (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = "Adresse copiée ✓"; }, function () { b.textContent = "Sélectionnez l’adresse ci-dessus"; }); };
       $("r-ok").onclick = function () {
@@ -387,9 +426,12 @@ pre.adr{white-space:pre-wrap;font:inherit;background:#fff;border:1px solid var(-
     }; });
     Array.prototype.forEach.call($("cl-z").querySelectorAll(".cl-del"), function (x) { x.onclick = function (e) {
       e.preventDefault(); e.stopPropagation();
-      if (!confirm("Supprimer définitivement le compte " + x.dataset.e + " ?\n\nLa personne ne pourra plus se connecter et perd ses 15 € de bienvenue. Ses commandes restent dans « Commandes ».")) return;
+      if (!confirm("Supprimer définitivement le compte " + x.dataset.e + " ?\n\nLa personne ne pourra plus se connecter et perd ses 15 € de bienvenue.")) return;
+      var aussi = confirm("Supprimer aussi ses commandes ?\n\nOK : oui, c’était un test (elles disparaissent des commandes, des ventes et des marges).\nAnnuler : non, garder ses commandes (vraie vente).");
       x.disabled = true;
-      api("/admin/client", { method: "POST", body: JSON.stringify({ email: x.dataset.e, supprimer: true }) }).then(function () { return api("/admin/clients"); })
+      api("/admin/client", { method: "POST", body: JSON.stringify({ email: x.dataset.e, supprimer: true, commandes: aussi }) }).then(function (j) {
+        if (j.commandes && j.commandes.length) { all = all.filter(function (y) { return j.commandes.indexOf(y.numero) < 0; }); if (j.commandes.indexOf(courant) >= 0) courant = null; liste(); }
+        return api("/admin/clients"); })
         .then(function (k) { CL = k.clients; delete cSel[x.dataset.e]; dessineClients(); }).catch(function (er) { x.disabled = false; alert(er.message); });
     }; });
     $("cl-all").onclick = function (e) { e.preventDefault(); L.forEach(function (c) { if (joignable(c)) cSel[c.email] = true; }); dessineClients(); };
