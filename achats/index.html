@@ -80,7 +80,7 @@ a{color:var(--blue)}
 pre{white-space:pre-wrap;font:inherit;background:var(--paper);border-radius:10px;padding:10px 12px;margin:6px 0 0}
 .kp .pos b{color:var(--green)}.kp .neg b{color:var(--red)}
 .tw{overflow-x:auto;margin-top:10px}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);padding:8px 6px;border-bottom:2px solid var(--rule);white-space:nowrap}
-td{padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}td.pos{color:var(--green);font-weight:700}td.neg{color:var(--red);font-weight:700}tr.off{opacity:.5}td .pa{width:100px;padding:6px 8px}
+td{padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}td.pos{color:var(--green);font-weight:700}td.neg{color:var(--red);font-weight:700}tr.off{opacity:.5}td .pa,td .pv{width:100px;padding:6px 8px}
 td .x{border:0;background:var(--paper);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:16px}
 .dg{display:grid;grid-template-columns:150px 120px 1fr 120px;gap:0 10px}@media (max-width:640px){.dg{grid-template-columns:1fr 1fr}}
 .kp.big{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.kp.big b{font-size:26px}.kp em{display:block;font-style:normal;font-size:12.5px;font-weight:800;margin-top:2px}.kp em.up{color:var(--green)}.kp em.dn{color:var(--red)}
@@ -534,12 +534,12 @@ body{--s1:#257de0;--s2:#f47230}
         M.filter(function (m) { return dans(m); }).map(function (m) { var s = somme(CMD.filter(function (c) { return payee(c) && String(c.cree).indexOf(m) === 0; }), DEP.filter(function (d) { return d.date.indexOf(m) === 0; }));
           return '<tr><td class="t1">' + nomMois(m) + '</td><td data-l="Commandes">' + s.n + '</td><td data-l="Ventes">' + eur(s.ventes) + '</td><td data-l="Achats">' + eur(s.achats) + '</td><td data-l="Marge">' + eur(s.marge) + '</td><td data-l="Dépenses">' + eur(s.depenses) + '</td><td data-l="Pertes">' + eur(s.pertes) + '</td><td data-l="Bénéfice" class="' + (s.benef < 0 ? "neg" : "pos") + '"><b>' + eur(s.benef) + "</b>" + (s.nInc ? ' <span class="m">(' + s.nInc + " sans prix)</span>" : "") + "</td></tr>"; }).join("") +
         "</tbody></table></div></div>" : "") +
-      '<div class="card" style="margin-top:14px"><h3>Commandes</h3><p class="m" style="margin:4px 0 0">Saisissez dans « Achat » ce que vous avez réellement payé au fournisseur (port compris), puis Entrée.</p>' +
+      '<div class="card" style="margin-top:14px"><h3>Commandes</h3><p class="m" style="margin:4px 0 0">Saisissez dans « Achat » ce que vous avez réellement payé au fournisseur (port compris), puis Entrée. « Vente » se corrige aussi (remise, prix négocié).</p>' +
       '<div class="filters sc" id="cf" style="margin-top:10px"><button data-f="tous" class="' + (cf === "tous" ? "on" : "") + '">Toutes (' + CO.length + ')</button><button data-f="sans" class="' + (cf === "sans" ? "on" : "") + '">Sans prix d’achat (' + CO.filter(function (c) { return !cout(c).complet; }).length + ")</button></div>" +
       '<div class="tw"><table class="rs"><thead><tr><th>Commande</th><th>Client</th><th>Articles</th><th>Vente</th><th>Achat</th><th>Bénéfice</th></tr></thead><tbody>' +
       CL.slice(0, voirTout ? 1e6 : 20).map(function (c) { var k = cout(c), b = c.total - k.v;
-        return "<tr" + (payee(c) ? "" : ' class="off"') + '><td class="t1"><b>' + esc(c.numero) + '</b> <span class="m">' + esc(c.date) + '</span></td><td class="t2">' + esc(c.nom) + '</td><td class="m t2">' + esc(c.articles.map(function (a) { return a.qte + " × " + a.nom; }).join(", ")) + (payee(c) ? "" : "<br><b>à régler : non compté</b>") + '</td><td data-l="Vente"><b>' + eur(c.total) +
-          '</b></td><td data-l="Achat payé"><input class="pa" data-n="' + esc(c.numero) + '" inputmode="decimal" value="' + (k.reel ? enEuros(c.achat) : "") + '" placeholder="' + (k.complet ? "≈ " + enEuros(k.v) : "à saisir") + '"></td><td data-l="Bénéfice" class="' + (!k.complet ? "" : b < 0 ? "neg" : "pos") + '">' + (k.complet ? (k.reel ? "" : "≈ ") + eur(b) : '<span class="m">?</span>') + "</td></tr>"; }).join("") +
+        return "<tr" + (payee(c) ? "" : ' class="off"') + '><td class="t1"><b>' + esc(c.numero) + '</b> <span class="m">' + esc(c.date) + '</span></td><td class="t2">' + esc(c.nom) + '</td><td class="m t2">' + esc(c.articles.map(function (a) { return a.qte + " × " + a.nom; }).join(", ")) + (payee(c) ? "" : "<br><b>à régler : non compté</b>") + '</td><td data-l="Vente"><input class="pv" data-n="' + esc(c.numero) + '" inputmode="decimal" value="' + enEuros(c.total) + '" aria-label="Prix de vente">' +
+          (c.totalInitial != null ? '<br><span class="m" style="font-size:12px">au lieu de ' + eur(c.totalInitial) + "</span>" : "") + '</td><td data-l="Achat payé"><input class="pa" data-n="' + esc(c.numero) + '" inputmode="decimal" value="' + (k.reel ? enEuros(c.achat) : "") + '" placeholder="' + (k.complet ? "≈ " + enEuros(k.v) : "à saisir") + '"></td><td data-l="Bénéfice" class="' + (!k.complet ? "" : b < 0 ? "neg" : "pos") + '">' + (k.complet ? (k.reel ? "" : "≈ ") + eur(b) : '<span class="m">?</span>') + "</td></tr>"; }).join("") +
       "</tbody></table></div>" + (CL.length > 20 && !voirTout ? '<p style="margin:10px 0 0"><button class="btn l" id="voirtout" type="button">Voir les ' + (CL.length - 20) + " autres commandes</button></p>" : "") + (CL.length ? "" : '<div class="empty">Aucune commande ici.</div>') + "</div>" +
       '<div class="card" style="margin-top:14px"><h3>Dépenses et pertes</h3><p class="m" style="margin:4px 0 0">Tout ce qui n’est pas l’achat d’un article : publicité, frais Stripe ou Klarna, livraison payée en plus, produit cassé, remboursement, retour…</p>' +
       '<div class="dg"><div><label>Date</label><input id="d-date" type="date" value="' + new Date().toISOString().slice(0, 10) + '"></div><div><label>Type</label><select id="d-type"><option value="depense">Dépense</option><option value="perte">Perte</option></select></div>' +
@@ -557,6 +557,13 @@ body{--s1:#257de0;--s2:#f47230}
       var sauve = function () { var c = CMD.filter(function (y) { return y.numero === x.dataset.n; })[0], a = cents(x.value);
         if (isNaN(a)) { x.style.borderColor = "var(--red)"; return; } if (a === (c.achat == null ? null : c.achat)) return;
         x.disabled = true; api("/admin/achat", { method: "POST", body: JSON.stringify({ numero: c.numero, achat: a == null ? "" : a }) }).then(function (j) { c.achat = j.achat; tableau(); }).catch(function (e) { x.disabled = false; alert(e.message); }); };
+      x.onkeydown = function (e) { if (e.key === "Enter") sauve(); }; x.onblur = sauve;
+    });
+    Array.prototype.forEach.call($("vue").querySelectorAll(".pv"), function (x) {
+      var sauve = function () { var c = CMD.filter(function (y) { return y.numero === x.dataset.n; })[0], v = cents(x.value);
+        if (v == null || isNaN(v)) { x.style.borderColor = "var(--red)"; return; } if (v === c.total) return;
+        if (!confirm("Prix de vente de " + c.numero + " : " + eur(c.total) + " → " + eur(v) + " ?")) { x.value = enEuros(c.total); return; }
+        x.disabled = true; api("/admin/prix", { method: "POST", body: JSON.stringify({ numero: c.numero, total: v }) }).then(function (j) { c.total = j.total; c.totalInitial = j.totalInitial; tableau(); }).catch(function (e) { x.disabled = false; alert(e.message); }); };
       x.onkeydown = function (e) { if (e.key === "Enter") sauve(); }; x.onblur = sauve;
     });
     $("d-ok").onclick = function () {

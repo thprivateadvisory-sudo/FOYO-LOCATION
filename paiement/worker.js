@@ -13,7 +13,7 @@
                  GET /admin/catalogue, POST /admin/manuelle {prenom, nom, email, tel, adresse, articles:[{id, qte, prix}], paiement, envoyer}
                  GET /admin/avis, POST /admin/avis {numero, action: publier | masquer | supprimer}
                  GET /admin/fournisseurs, POST /admin/fournisseurs {id, fournisseur, lien, achat, notes | lot:[…]}  ->  où acheter chaque produit (privé)
-                 GET /admin/achats, POST /admin/achat {numero, achat, note}, POST /admin/depenses {date, type, categorie, libelle, montant | supprime}, POST /admin/objectifs {ca, benefice, commandes}  ->  page /achats/
+                 GET /admin/achats, POST /admin/achat {numero, achat, note}, POST /admin/prix {numero, total, note}, POST /admin/depenses {date, type, categorie, libelle, montant | supprime}, POST /admin/objectifs {ca, benefice, commandes}  ->  page /achats/
                  (en-tête Authorization: Bearer ADMIN_TOKEN, page /gestion/)  ->  met à jour l'étape et prévient le client
             GET  /avis?c=FY-…&t=…, POST /avis {c, t, note, commentaire}  ->  avis du client (lien de l'e-mail « Livrée », page /avis/)
             GET  /avis/publics                         ->  avis publiés depuis la gestion (affichés sur le site)
@@ -37,6 +37,10 @@ export class Registre extends DurableObject {
   async lit(numero) { return (await this.ctx.storage.get("cmd:" + numero)) || null; }
   async ecrit(c) { await this.ctx.storage.put("cmd:" + c.numero, c); }
   async efface(numero) { await this.ctx.storage.delete("cmd:" + numero); }
+  /* Efface toutes les commandes d'une adresse e-mail (client de test supprimé) ; renvoie leurs numéros */
+  async effaceCommandesDe(email) { const e = String(email).toLowerCase(), k = [], n = [];
+    for (const [cle, c] of await this.ctx.storage.list({ prefix: "cmd:" })) if (e && String((c && c.email) || "").toLowerCase() === e) { k.push(cle); n.push(c.numero); }
+    if (k.length) await this.ctx.storage.delete(k); return n; }
   async lire(k) { return (await this.ctx.storage.get(k)) || null; }
   async ecrire(k, v) { await this.ctx.storage.put(k, v); }
   async effacer(k) { await this.ctx.storage.delete(k); }
@@ -323,7 +327,8 @@ async function admin(req, env, url) {
   if (req.method === "GET" && url.pathname === "/admin/achats") {
     const cmd = (await R.listePrefixe("cmd:")).filter((c) => c.session !== "demo").map((c) => ({ numero: c.numero, cree: c.cree, date: c.date, etape: c.etape, nom: c.nom,
       adresse: c.adresse || [], tel: c.tel || "", dateSouhaitee: c.dateSouhaitee || "", total: c.total || 0, paye: c.paye || "", manuelle: !!c.manuelle,
-      articles: (c.articles || []).map((a) => ({ nom: a.nom, qte: a.qte, prix: a.prix, coloris: a.coloris || "", img: a.img || "" })), achat: c.achat == null ? null : c.achat, achatNote: c.achatNote || "" }));
+      articles: (c.articles || []).map((a) => ({ nom: a.nom, qte: a.qte, prix: a.prix, coloris: a.coloris || "", img: a.img || "" })), achat: c.achat == null ? null : c.achat, achatNote: c.achatNote || "",
+      totalInitial: c.totalInitial == null ? null : c.totalInitial, prixNote: c.prixNote || "" }));
     cmd.sort((a, b) => String(b.cree).localeCompare(String(a.cree)));
     return json(req, { commandes: cmd, fiches: (await R.lire("fournisseurs")) || {}, depenses: (await R.lire("depenses")) || [], objectifs: (await R.lire("objectifs")) || {} });
   }
@@ -345,6 +350,19 @@ async function admin(req, env, url) {
     c.achatNote = String(b.note || "").trim().slice(0, 300);
     await range(env, c);
     return json(req, { ok: true, numero: c.numero, achat: c.achat == null ? null : c.achat, achatNote: c.achatNote });
+  }
+  /* Prix de vente réel d'une commande (remise, geste commercial, erreur de saisie) : le prix d'origine est gardé dans totalInitial */
+  if (req.method === "POST" && url.pathname === "/admin/prix") {
+    const b = await req.json().catch(() => ({}));
+    const c = await R.lit(b.numero || "");
+    if (!c) return json(req, { error: "Commande introuvable." }, 404);
+    const total = Math.round(Number(b.total));
+    if (b.total === "" || b.total == null || !(total >= 0 && total <= 10000000)) return json(req, { error: "Montant invalide." }, 400);
+    if (c.totalInitial == null) c.totalInitial = c.total || 0;
+    c.total = total; if (c.total === c.totalInitial) delete c.totalInitial;
+    c.prixNote = String(b.note || "").trim().slice(0, 300); if (!c.prixNote) delete c.prixNote;
+    await range(env, c);
+    return json(req, { ok: true, numero: c.numero, total: c.total, totalInitial: c.totalInitial == null ? null : c.totalInitial, prixNote: c.prixNote || "" });
   }
   /* Dépenses et pertes (pub, casse, remboursement, retour…) saisies à la main */
   if (req.method === "POST" && url.pathname === "/admin/depenses") {
@@ -485,7 +503,10 @@ async function admin(req, env, url) {
   /* Le client a dit oui (ou non) aux bons plans par un autre moyen : on l'enregistre depuis la gestion */
   if (req.method === "POST" && url.pathname === "/admin/client") {
     const b = await req.json().catch(() => ({}));
-    if (b.supprimer) return (await R.supprimeCompte(String(b.email || "").trim().toLowerCase())) ? json(req, { ok: true, supprime: true }) : json(req, { error: "Compte introuvable." }, 404);
+    if (b.supprimer) { const e = String(b.email || "").trim().toLowerCase(), compte = await R.supprimeCompte(e);
+      /* commandes: true = c'était un test : ses commandes partent aussi (liste des commandes, ventes et marges) */
+      const effacees = b.commandes && /^[^\s@]+@[^\s@]+$/.test(e) ? await R.effaceCommandesDe(e) : [];
+      return compte || effacees.length ? json(req, { ok: true, supprime: compte, commandes: effacees }) : json(req, { error: "Compte introuvable." }, 404); }
     if (!(await R.consentement(String(b.email || "").trim().toLowerCase(), !!b.promos))) return json(req, { error: "Compte introuvable." }, 404);
     return json(req, { ok: true });
   }
