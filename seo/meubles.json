@@ -498,8 +498,10 @@
      "Non inclus"
     ]
    ],
-   "price": 599,
-   "badge": "Coup de cœur",
+   "price": 549,
+   "avant": 599,
+   "fin": "2026-12-31T23:59:59+01:00",
+   "badge": "50 € offerts",
    "img": [
     "lit-douceur-1.webp",
     "lit-douceur-2.webp",
@@ -4566,9 +4568,11 @@
     "bureau-arc",
     "penderie-atelier"
    ],
-   "price": 999,
+   "price": 949,
+   "avant": 999,
+   "fin": "2026-12-31T23:59:59+01:00",
    "was": 1086,
-   "badge": "Premier appart",
+   "badge": "50 € offerts",
    "img": [
     "pack-studio-1.webp",
     "canape-angle-oslo-1.webp",
