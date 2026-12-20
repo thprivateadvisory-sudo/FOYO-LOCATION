@@ -1,0 +1,171 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Sora;src:url(../../fonts/sora.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Plus Jakarta Sans";src:url(../../fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 900}
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Plus Jakarta Sans",sans-serif}
+.sc{position:absolute;inset:0;opacity:0}
+.a{position:absolute;left:0;right:0;text-align:center;will-change:transform,opacity}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 4px 10px}.w>span{display:inline-block}
+.hd{font:800 112px/1.02 Sora;letter-spacing:-4px}
+.md{font:800 78px/1.08 Sora;letter-spacing:-2.5px}
+.sm{font:700 46px/1.3 "Plus Jakarta Sans";letter-spacing:-.5px}
+.xs{font:600 32px/1.3 "Plus Jakarta Sans"}
+.img{position:absolute;overflow:hidden;border-radius:44px;box-shadow:0 30px 70px rgba(16,26,44,.22);background:#F3F1EC}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.price{display:flex;justify-content:center}
+.price span{display:inline-block;background:#FFD23F;color:#101A2C;font:800 120px/1 Sora;letter-spacing:-4px;padding:26px 50px 30px;border-radius:36px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.pill{display:flex;justify-content:center}
+.pill span{display:inline-flex;align-items:center;gap:14px;background:#183BCC;color:#fff;font:800 44px Sora;letter-spacing:-1px;padding:22px 40px;border-radius:999px}
+.checks{left:110px;right:60px;text-align:left}
+.checks div{display:flex;align-items:center;gap:26px;font:700 52px/1.2 "Plus Jakarta Sans";letter-spacing:-1px;margin-bottom:38px}
+.checks i{flex:none;width:68px;height:68px;border-radius:50%;background:#22A06B;display:flex;align-items:center;justify-content:center}
+.checks i svg{width:40px;height:40px}
+.strike{position:absolute;height:14px;background:#E5484D;border-radius:7px}
+.l{position:absolute;transform-origin:50% 100%}
+#wipe{position:absolute;left:0;width:1080px;height:1920px;background:#183BCC;top:1920px;z-index:9}
+.flake{position:absolute;border-radius:50%;background:#fff}
+</style></head><body><div id="st"></div>
+<script>
+const LAY={"letters":[[532,145,738,557],[723,252,1048,568],[1024,254,1358,647],[1314,249,1640,568]],"roof":[738,144,1038,279]};
+const X0=LAY.letters[0][0],Y0=LAY.roof[1],X1=LAY.letters[3][2],Y1=LAY.letters[2][3];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),prog=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3),eInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eBack=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const eBounce=x=>{const n=7.5625,d=2.75;if(x<1/d)return n*x*x;if(x<2/d)return n*(x-=1.5/d)*x+.75;if(x<2.5/d)return n*(x-=2.25/d)*x+.9375;return n*(x-=2.625/d)*x+.984375};
+const IMG="../../img/";
+const CHECK=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+const ARROW=`<svg viewBox="0 0 24 24" width="46" height="46" style="vertical-align:-8px;margin-left:10px" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>`;
+const words=(s,acc={})=>s.split("\n").map(line=>line.split(" ").map(w=>`<span class="w"><span style="${acc[w]||""}">${w}</span></span>`).join(" ")).join("<br>");
+
+/* ---------- Les 4 vidéos ----------
+ Chaque scène : [début, fin, fond, éléments]. Élément : {k:type, at:apparition (s, relatif à la scène), top, ...}
+ Types : w (titre mot à mot), t (texte), i (photo), p (étiquette prix), pill, c (liste cochée), car (carrousel), logo, strike, snow */
+const END=(bg="#101A2C")=>[0,3.2,bg,[
+  {k:"logo",at:.15,cy:760,white:bg!=="#FFFFFF"},
+  {k:"t",at:1.0,top:1020,cls:"md",html:"chezfoyo.fr",color:"#fff"},
+  {k:"t",at:1.25,top:1135,cls:"sm",html:"Livraison offerte · Paiement en 3 ou 4 fois",color:"#B8C3FF"},
+  {k:"t",at:1.6,top:1300,cls:"md",html:"Lien en bio"+ARROW,color:"#FFD23F",bob:1}]];
+const V={
+ rapidite:[
+  [0,2.4,"#FFFFFF",[{k:"w",at:.05,top:560,cls:"hd",text:"Un canapé\nqui arrive\ndans 3 mois ?",color:"#101A2C",acc:{"3":"color:#E5484D","mois":"color:#E5484D","?":"color:#E5484D"},step:.13},
+    {k:"strike",at:1.55,words:["3","mois"]}]],
+  [2.4,4.6,"#183BCC",[{k:"t",at:.1,top:500,cls:"md",html:"Chez Foyo,",color:"#B8C3FF"},
+    {k:"w",at:.3,top:640,cls:"hd",text:"3 à 7\njours.",color:"#fff",step:.12,big:1},
+    {k:"t",at:1.0,top:1110,cls:"sm",html:"livré chez vous",color:"#fff"}]],
+  [4.6,9.0,"#F6F4EF",[{k:"i",at:0,src:"meubles/canape-lin-pouf-2.webp",top:180,left:60,w:960,h:960,kb:1},
+    {k:"t",at:.5,top:1185,cls:"sm",html:"Canapé Lin 3 places<br>+ pouf coffre",color:"#101A2C"},
+    {k:"p",at:1.0,top:930,html:"489 €",rot:-4},
+    {k:"pill",at:1.6,top:1370,html:"Livraison offerte"}]],
+  [9.0,12.0,"#FFFFFF",[{k:"t",at:0,top:430,cls:"md",html:"Et en plus :",color:"#101A2C"},
+    {k:"c",at:.25,top:650,step:.35,items:["Livré en 3 à 7 jours ouvrés","Paiement en 3 ou 4 fois<br>avec Klarna ou Scalapay","14 jours pour<br>changer d'avis"]}]],
+  [12.0,15.2,...END().slice(2)]
+ ],
+ paiement:[
+  [0,2.4,"#FFFFFF",[{k:"w",at:.05,top:580,cls:"hd",text:"Un vrai lit,\nsans vider\nvotre compte.",color:"#101A2C",acc:{"vider":"color:#183BCC"},step:.12}]],
+  [2.4,6.0,"#183BCC",[{k:"t",at:.05,top:420,cls:"sm",html:"Lit Lin 140 × 190",color:"#B8C3FF"},
+    {k:"w",at:.2,top:540,cls:"hd",text:"269 €",color:"#fff",out:1.4,big:1},
+    {k:"t",at:1.5,top:500,cls:"sm",html:"ou",color:"#B8C3FF"},
+    {k:"p",at:1.7,top:610,html:"4 × 67,25 €",rot:-3},
+    {k:"t",at:2.3,top:860,cls:"md",html:"sans frais",color:"#fff"},
+    {k:"t",at:2.6,top:1010,cls:"xs",html:"avec Klarna ou Scalapay · sous réserve d'acceptation",color:"#B8C3FF"}]],
+  [6.0,10.0,"#F6F4EF",[{k:"i",at:0,src:"meubles/lit-lin-2.webp",top:180,left:60,w:960,h:960,kb:1},
+    {k:"t",at:.4,top:1190,cls:"sm",html:"Tête de lit et sommier compris.<br>Il ne manque plus que vous.",color:"#101A2C"},
+    {k:"pill",at:1.0,top:1400,html:"Livraison offerte"}]],
+  [10.0,12.8,"#FFFFFF",[{k:"t",at:0,top:430,cls:"md",html:"Chez Foyo :",color:"#101A2C"},
+    {k:"c",at:.25,top:650,step:.35,items:["Chez vous en<br>3 à 7 jours ouvrés","Livraison offerte","14 jours pour<br>changer d'avis"]}]],
+  [12.8,16.0,...END().slice(2)]
+ ],
+ bienvenue:[
+  [0,2.2,"#FFFFFF",[{k:"w",at:.05,top:600,cls:"hd",text:"Votre premier\nachat Foyo ?",color:"#101A2C",step:.13},
+    {k:"t",at:1.3,top:940,cls:"sm",html:"On vous fait un prix.",color:"#3C475C"}]],
+  [2.2,4.6,"#183BCC",[{k:"p",at:.1,top:560,html:"0,50 €",rot:-4,huge:1},
+    {k:"t",at:.8,top:960,cls:"md",html:"Livraison comprise.",color:"#fff"},
+    {k:"t",at:1.2,top:1080,cls:"sm",html:"Oui, 50 centimes.",color:"#B8C3FF"}]],
+  [4.6,9.6,"#F6F4EF",[{k:"t",at:0,top:170,cls:"sm",html:"Un produit au choix :",color:"#3C475C"},
+    {k:"car",at:.15,top:290,each:.95,items:[["cadeaux/cadeau-mousseur.webp","Mousseur à lait"],["cadeaux/cadeau-guirlande.webp","Guirlande LED 2 m"],["cadeaux/cadeau-patins.webp","Patins de meubles"],["cadeaux/cadeau-crochets.webp","Crochets adhésifs"],["cadeaux/cadeau-attaches.webp","Attaches-câbles"]]},
+    {k:"p",at:.6,top:1300,html:"0,50 €",rot:-3}]],
+  [9.6,12.4,"#FFFFFF",[{k:"t",at:0,top:430,cls:"md",html:"Comment ?",color:"#101A2C"},
+    {k:"c",at:.25,top:650,step:.35,items:["Un seul produit,<br>première commande","Pas de code à taper","Compte créé en 20 s<br>au moment de payer"]}]],
+  [12.4,15.6,...END().slice(2)]
+ ],
+ friteuse:[
+  [0,2.4,"#101A2C",[{k:"snow"},{k:"w",at:.05,top:470,cls:"hd",text:"1 achetée\n=\n1 offerte.",color:"#fff",acc:{"offerte.":"color:#FFD23F"},step:.14},
+    {k:"t",at:1.5,top:1000,cls:"sm",html:"Oui, vraiment.",color:"#B8C3FF"}]],
+  [2.4,7.2,"#F6F4EF",[{k:"i",at:0,src:"meubles/friteuse-8l-duo-1.webp",top:180,left:60,w:960,h:960,kb:1,contain:1},
+    {k:"t",at:.4,top:1185,cls:"sm",html:"2 friteuses sans huile 8 L",color:"#101A2C"},
+    {k:"p",at:.9,top:900,html:"109 €",rot:-4},
+    {k:"t",at:1.5,top:1265,cls:"md",html:"les deux.",color:"#183BCC"}]],
+  [7.2,9.6,"#183BCC",[{k:"snow"},{k:"w",at:.05,top:560,cls:"hd",text:"Une pour vous,\nune à offrir.",color:"#fff",acc:{"offrir.":"color:#FFD23F"},step:.12},
+    {k:"t",at:1.1,top:930,cls:"sm",html:"Le cadeau est réglé.",color:"#B8C3FF"}]],
+  [9.6,12.6,"#FFFFFF",[{k:"t",at:0,top:410,cls:"md",html:"8 L · 12 programmes",color:"#101A2C"},
+    {k:"c",at:.25,top:630,step:.35,items:["Écran tactile + fenêtre<br>de cuisson","Livraison offerte","Ou 4 × 27,25 € sans frais<br>avec Klarna ou Scalapay"]},
+    {k:"t",at:1.6,top:1420,cls:"xs",html:"Sous réserve d'acceptation · Offre limitée au stock disponible",color:"#6B7488"}]],
+  [12.6,15.8,...END().slice(2)]
+ ]
+};
+
+let SC=[],DUR=0;
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function build(name){
+  const st=document.getElementById("st");SC=[];
+  V[name].forEach(([t0,t1,bg,items],si)=>{
+    const d=el("div","sc");d.style.background=bg;st.appendChild(d);
+    const its=items.map(it=>{let e;
+      if(it.k==="w"){e=el("div","a "+it.cls,words(it.text,it.acc));e.style.color=it.color}
+      else if(it.k==="t"){e=el("div","a "+it.cls,it.html);e.style.color=it.color}
+      else if(it.k==="i"){e=el("div","img",`<img src="${IMG+it.src}">`);Object.assign(e.style,{left:it.left+"px",width:it.w+"px",height:it.h+"px"});if(it.contain)e.firstChild.style.objectFit="contain"}
+      else if(it.k==="p"){e=el("div","a price",`<span>${it.html}</span>`);if(it.huge)e.firstChild.style.fontSize="230px"}
+      else if(it.k==="pill"){e=el("div","a pill",`<span>${it.html}</span>`)}
+      else if(it.k==="c"){e=el("div","a checks",it.items.map(x=>`<div><i>${CHECK}</i><span>${x}</span></div>`).join(""));e.style.color="#101A2C"}
+      else if(it.k==="strike"){e=el("div","strike");Object.assign(e.style,{left:it.left+"px"})}
+      else if(it.k==="car"){e=el("div","");e.style.cssText="position:absolute;left:60px;width:960px;height:960px";
+        e.innerHTML=it.items.map(([s,l])=>`<div class="img" style="inset:0;opacity:0"><img src="${IMG+s}"><div style="position:absolute;left:0;right:0;bottom:0;padding:120px 40px 40px;background:linear-gradient(transparent,rgba(16,26,44,.8));color:#fff;font:800 60px Sora;letter-spacing:-1.5px;text-align:center">${l}</div></div>`).join("")}
+      else if(it.k==="logo"){e=el("div","");e.style.cssText="position:absolute;inset:0";
+        LAY.letters.forEach((b,i)=>{const im=new Image();im.src=(it.white?"lw":"l")+i+".png";im.className="l";e.appendChild(im)});
+        const r=new Image();r.src="roof.png";r.className="l";e.appendChild(r)}
+      else if(it.k==="snow"){e=el("div","");e.style.cssText="position:absolute;inset:0";
+        let s=7;const rnd=()=>(s=(s*9301+49297)%233280)/233280;it.fl=[];
+        for(let i=0;i<46;i++){const f=el("div","flake");const z=6+rnd()*14;Object.assign(f.style,{width:z+"px",height:z+"px",opacity:.25+rnd()*.5});it.fl.push([f,rnd()*1080,rnd()*1920,40+rnd()*90,rnd()*6]);e.appendChild(f)}}
+      if(it.top!=null)e.style.top=it.top+"px";
+      d.appendChild(e);return [it,e]});
+    SC.push({t0,t1,d,its,last:si===V[name].length-1,first:si===0});DUR=t1;
+  });
+  return Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))).then(()=>document.fonts.ready).then(()=>DUR);
+}
+function place(s,cx,cy){const W=(X1-X0)*s,H=(Y1-Y0)*s,ox=cx-W/2,oy=cy-H/2;return b=>[ox+(b[0]-X0)*s,oy+(b[1]-Y0)*s,(b[2]-b[0])*s,(b[3]-b[1])*s]}
+function setBox(e,[x,y,w,h],ty,sc,op){Object.assign(e.style,{left:x+"px",top:y+"px",width:w+"px",height:h+"px",transform:`translateY(${ty}px) scale(${sc})`,opacity:op})}
+function render(t){
+  SC.forEach(S=>{
+    const lt=t-S.t0,on=t>=S.t0&&t<S.t1+(S.last?1:0);S.d.style.opacity=on?1:0;if(!on)return;
+    // sortie de scène : glisse vers le haut (sauf dernière)
+    const out=S.last?0:eInOut(prog(lt,S.t1-S.t0-.3,S.t1-S.t0));
+    S.d.style.transform=`translateY(${-out*120}px)`;S.d.style.opacity=1-out*.0;
+    S.its.forEach(([it,e])=>{
+      const a=it.at||0,p=prog(lt,a,a+.45),pe=eOut(p);
+      if(it.k==="w"){[...e.querySelectorAll(".w>span")].forEach((s,i)=>{const q=eOut(prog(lt,a+i*(it.step||.12),a+i*(it.step||.12)+.38));s.style.transform=`translateY(${(1-q)*115}%)`});
+        let o=1;if(it.out){o=1-eInOut(prog(lt,it.out,it.out+.3));e.style.transform=`scale(${1-.3*(1-o)})`}e.style.opacity=o;
+        if(it.big)e.style.cssText+=";font-size:190px;line-height:.98"}
+      else if(it.k==="t"||it.k==="pill"){e.style.opacity=pe;let tf=`translateY(${(1-pe)*40}px)`;
+        if(it.k==="pill")tf=`scale(${.6+.4*eBack(p)})`;
+        if(it.bob&&lt>a+.5)tf+=` translateY(${Math.sin((lt-a-.5)*Math.PI*2/.8)*8}px)`;e.style.transform=tf}
+      else if(it.k==="i"){const q=eOut(prog(lt,a,a+.5));e.style.top=(it.top+(1-q)*120)+"px";e.style.opacity=q;
+        const z=it.kb?1.0+0.08*(lt/(S.t1-S.t0)):1;e.firstChild.style.transform=`scale(${z})`}
+      else if(it.k==="p"){const q=prog(lt,a,a+.5);e.style.opacity=q>0?1:0;e.firstChild.style.transform=`rotate(${it.rot||0}deg) scale(${q>0?.2+.8*eBack(q):0})`}
+      else if(it.k==="c"){[...e.children].forEach((c,i)=>{const q=eOut(prog(lt,a+i*it.step,a+i*it.step+.4));c.style.opacity=q;c.style.transform=`translateX(${(1-q)*-80}px)`;
+        const ic=c.firstChild;const qq=prog(lt,a+i*it.step+.1,a+i*it.step+.5);ic.style.transform=`scale(${qq>0?.3+.7*eBack(qq):0})`})}
+      else if(it.k==="strike"){const sp=[...S.d.querySelectorAll(".w>span")].filter(x=>it.words.includes(x.textContent));
+        const r=sp.map(x=>x.parentNode.getBoundingClientRect());const o=S.d.getBoundingClientRect().top;const L=Math.min(...r.map(x=>x.left))-20,R=Math.max(...r.map(x=>x.right))+10,T=r[0].top-o+r[0].height*.5-12;
+        const q=eOut(prog(lt,a,a+.3));Object.assign(e.style,{left:L+"px",top:T+"px",width:((R-L)*q)+"px",opacity:q>0?1:0,transform:"rotate(-4deg)",transformOrigin:"0 50%"})}
+      else if(it.k==="car"){const n=e.children.length;const k=Math.floor((lt-a)/it.each);
+        [...e.children].forEach((c,i)=>{const ph=(lt-a)/it.each-i;const vis=lt>=a&&(i===Math.min(k,n-1));c.style.opacity=vis?1:0;
+          const q=eOut(clamp(ph*3));c.style.transform=`scale(${.92+.08*q}) translateX(${(1-q)*60}px)`;c.firstChild.style.transform=`scale(${1+.05*clamp(ph)})`});
+        e.style.top=it.top+"px"}
+      else if(it.k==="logo"){const P=place(.66,540,it.cy);const ims=e.children;
+        LAY.letters.forEach((b,i)=>{const q=prog(lt,a+i*.08,a+.45+i*.08);setBox(ims[i],P(b),(1-eOut(q))*40,.5+.5*eBack(q),clamp(q*2.5))});
+        const q=prog(lt,a+.5,a+1.0);setBox(ims[4],P(LAY.roof),-420*(1-eBounce(q)),1,q>0?1:0)}
+      else if(it.k==="snow"){it.fl.forEach(([f,x,y,v,ph])=>{const yy=(y+lt*v)%1920,xx=x+Math.sin(lt*1.3+ph)*22;f.style.transform=`translate(${xx}px,${yy}px)`})}
+    });
+  });
+}
+</script></body></html>
