@@ -142,3 +142,52 @@ Pour votre premier achat chez Foyo : 0,50 €, livraison offerte.
 - Paiement en plusieurs fois : garder « sous réserve d'acceptation » (texte ou description).
 - Les liens contiennent un suivi `utm_…` : les ventes Facebook seront visibles dans tes statistiques.
 - Offre à 0,50 € : budget conseillé de départ 10 à 15 € par jour. Chaque client coûte environ 2 à 3 € de produit en plus de la pub : suivez combien repassent commande ensuite (gestion, Clients, filtre « Ont commandé »).
+
+---
+
+# Offre « 50 € offerts » · jusqu'au 31 décembre 2026 à minuit
+
+Visuels : `foyo-facebook-9.jpg` (lit), `foyo-facebook-10.jpg` (pack studio), `foyo-facebook-11.jpg` (derniers jours, les deux).
+Conseil : lance 9 et 10 tout de suite ; garde 11 pour les 3 derniers jours (29, 30 et 31 décembre), avec un budget plus fort.
+Vidéos TikTok / Reels / Stories (9:16) : `marketing/tiktok/foyo-tiktok-50-lit.mp4`, `foyo-tiktok-50-pack.mp4`.
+
+## 9 · Lit coffre Douceur : « Le lit dont vous rêviez. 50 € de moins. »
+
+**Texte principal**
+Le lit coffre Douceur passe à 549 € au lieu de 599 €. 50 € offerts, jusqu'au 31 décembre à minuit. ⏳
+Tête de lit arrondie en tissu bouclé, coffre géant hydraulique sous tout le sommier.
+✓ Livraison offerte, chez vous en 3 à 7 jours ouvrés
+✓ Ou 4 × 137,25 € sans frais avec Klarna ou Scalapay
+✓ 14 jours pour changer d'avis
+
+**Titre** : 50 € offerts · 549 € au lieu de 599 €
+**Description** : Jusqu'au 31 décembre à minuit · Livraison offerte
+**Bouton** : Acheter
+**Lien** : https://chezfoyo.fr/meubles/lit-douceur/?utm_source=facebook&utm_medium=paid&utm_campaign=50-offerts-lit
+
+## 10 · Pack Studio : « Tout votre studio. Une seule commande. »
+
+**Texte principal**
+Premier appart ? Le Pack Studio Tout-en-un passe à 949 € au lieu de 999 € : 50 € offerts jusqu'au 31 décembre. 🏠
+Canapé d'angle convertible avec coffre, ensemble de bar pour deux, bureau et penderie : 137 € de moins qu'en les achetant un par un.
+✓ Livraison offerte
+✓ Ou 4 × 237,25 € sans frais avec Klarna ou Scalapay
+✓ 14 jours pour changer d'avis
+
+**Titre** : Pack Studio 949 € au lieu de 999 €
+**Description** : 50 € offerts jusqu'au 31 décembre
+**Bouton** : Acheter
+**Lien** : https://chezfoyo.fr/meubles/pack-studio/?utm_source=facebook&utm_medium=paid&utm_campaign=50-offerts-pack
+
+## 11 · Derniers jours : « 50 € offerts. Après, c'est fini. »
+
+**Texte principal**
+Dernière ligne droite ⏳ Les 50 € offerts s'arrêtent le 31 décembre à minuit.
+🛏️ Lit coffre Douceur : 549 € au lieu de 599 €
+🛋️ Pack Studio Tout-en-un : 949 € au lieu de 999 €
+Livraison offerte, paiement en 3 ou 4 fois, sans code promo.
+
+**Titre** : Plus que quelques jours pour vos 50 €
+**Description** : Fin le 31 décembre à minuit
+**Bouton** : Acheter
+**Lien** : https://chezfoyo.fr/meubles/lit-douceur/?utm_source=facebook&utm_medium=paid&utm_campaign=50-offerts-derniers-jours
