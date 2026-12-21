@@ -16,3 +16,14 @@ Lit :
 
 Pack :
 Ton studio entier en une seule commande, et 50 € offerts jusqu'au 31 décembre minuit 🚨 Canapé d'angle convertible, bar, bureau, penderie : 949 € au lieu de 999 €. Après, c'est fini. Lien en bio 🏠 #premierappart #studio #deco #bonplan #etudiant #demenagement #promo
+
+# Vidéo TikTok « Tu emménages ? » (nouveaux clients, sans promo)
+
+- `foyo-tiktok-logement.mp4` : présente Foyo (meubles, électroménager, high-tech), livraison offerte en 3 à 7 jours, paiement en 3 ou 4 fois, 14 jours pour changer d'avis. Pas de date limite : elle peut tourner toute l'année.
+
+1080 × 1920, 16 s, 30 images/s, sans son : ajoutez une musique tendance dans TikTok.
+
+Modifier un texte : `marketing/source/logement.html`, puis depuis la racine du dépôt : `node marketing/source/render-logement.js`.
+
+Légende prête à copier :
+Tu emménages et l'appart est vide ? 📦 Canapé, lit, frigo, lave-linge, télé… tout est chez Foyo, livré chez toi en 3 à 7 jours, livraison offerte. Et tu peux payer en 3 ou 4 fois. Lien en bio 🏠 #premierappart #demenagement #deco #amenagement #etudiant #appartement #emmenagement

@@ -1,0 +1,99 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<!-- Vidéo TikTok « Tu emménages ? » : présentation de Foyo pour attirer de nouveaux clients. 1080 × 1920, 30 i/s, 16 s.
+     Rendu depuis la racine du dépôt : node marketing/source/render-logement.js (voir marketing/tiktok/LISEZMOI.md) -->
+<style>
+@font-face{font-family:Sora;src:url(/fonts/sora.woff2) format("woff2");font-weight:100 800}
+@font-face{font-family:Jak;src:url(/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#101A2C}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Jak,sans-serif;color:#101A2C}
+.sc{position:absolute;inset:0;overflow:hidden;opacity:0}
+.c{position:absolute;left:0;right:0;text-align:center}
+.logo{position:absolute;top:90px;left:60px;background:#fff;border-radius:24px;padding:18px 28px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:3}.logo img{height:62px;display:block}
+/* A : accroche */
+#A{background:#101A2C;color:#fff}
+#a1{top:520px;font:800 200px/1 Sora;letter-spacing:-8px}
+#a2{top:750px;font:800 148px/1 Sora;letter-spacing:-6px;color:#FFC93C}
+#a3{top:1080px;font:700 60px/1.3 Jak;color:#C9CFDB;padding:0 100px}
+#a3 b{color:#fff}
+/* B : les meubles, en situation */
+#B{background:#000}
+#B .ph{position:absolute;inset:0;opacity:0}#B .ph img{width:100%;height:100%;object-fit:cover}
+#B .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,26,44,.55) 0,rgba(16,26,44,0) 20%,rgba(16,26,44,0) 50%,rgba(16,26,44,.85) 100%)}
+#bk{position:absolute;left:70px;right:70px;bottom:640px;font:800 50px Jak;letter-spacing:.05em;text-transform:uppercase;color:#FFC93C}
+#bn{position:absolute;left:70px;right:70px;bottom:440px;height:200px;font:800 150px/1 Sora;letter-spacing:-6px;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+#bn p{position:absolute;left:0;right:0;bottom:0;opacity:0}
+#dots{position:absolute;left:70px;bottom:330px;display:flex;gap:18px}
+#dots i{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.4)}#dots i.on{background:#FFC93C;width:60px;border-radius:11px}
+/* C : électroménager et high-tech */
+#C{background:#FBF3E8}
+#c1{top:200px;font:800 60px Jak;color:#3C475C}
+#c2{top:290px;font:800 110px/1.02 Sora;letter-spacing:-4px}
+#c2 em{font-style:normal;color:#183BCC}
+#grid{position:absolute;left:60px;right:60px;top:640px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.card{background:#fff;border-radius:36px;height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 14px 40px rgba(16,26,44,.10);opacity:0}
+.card img{height:310px;max-width:85%;object-fit:contain;mix-blend-mode:multiply}
+.card span{font:800 38px Jak;margin-top:10px}
+/* D : les arguments */
+#D{background:#183BCC;color:#fff}
+#d1{top:300px;font:800 100px/1.02 Sora;letter-spacing:-4px}
+#d1 em{font-style:normal;color:#FFC93C}
+.arg{position:absolute;left:90px;right:90px;height:200px;display:flex;align-items:center;gap:40px;border-bottom:3px solid rgba(255,255,255,.2)}
+.arg i{flex:none;width:110px;height:110px;border-radius:50%;background:#FFC93C;display:grid;place-items:center}
+.arg i svg{width:62px;height:62px}
+.arg b{font:800 62px/1.1 Sora;letter-spacing:-2px}
+#g1{top:640px}#g2{top:860px}#g3{top:1080px}#g4{top:1300px}
+/* E : fin */
+#E{background:#fff}
+#elogo{position:absolute;left:50%;top:500px;transform:translateX(-50%)}#elogo img{height:190px;display:block}
+#e1{top:820px;font:800 110px/1.04 Sora;letter-spacing:-4px;color:#101A2C}
+#e1 em{font-style:normal;color:#183BCC}
+#e2{top:1120px;font:700 50px/1.4 Jak;color:#3C475C}
+#e3{top:1390px;font:800 84px Sora;color:#183BCC;letter-spacing:-2px}
+#e3 svg{width:72px;height:72px;vertical-align:-14px;margin-left:14px}
+</style></head><body>
+<div id="st">
+ <div class="sc" id="A"><p class="c" id="a1">Tu</p><p class="c" id="a2">emménages&nbsp;?</p><p class="c" id="a3">Et l’appart est vide.<br><b>On s’occupe du reste.</b></p></div>
+ <div class="sc" id="B"><div id="bph"></div><div class="shade"></div><div class="logo"><img src="/img/logo-foyo-h.webp" alt=""></div>
+  <p id="bk">Chez Foyo, il y a :</p><div id="bn"></div><div id="dots"></div></div>
+ <div class="sc" id="C"><p class="c" id="c1">Et aussi…</p><p class="c" id="c2">L’électroménager<br><em>et le high-tech.</em></p><div id="grid"></div></div>
+ <div class="sc" id="D"><p class="c" id="d1">Le tout,<br><em>sans prise de tête.</em></p>
+  <div class="arg" id="g1"><i><svg viewBox="0 0 24 24" fill="none" stroke="#101A2C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></i><b>Livré chez toi<br>en 3 à 7 jours</b></div>
+  <div class="arg" id="g2"><i><svg viewBox="0 0 24 24" fill="none" stroke="#101A2C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i><b>Livraison offerte</b></div>
+  <div class="arg" id="g3"><i><svg viewBox="0 0 24 24" fill="none" stroke="#101A2C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></i><b>Paiement en<br>3 ou 4 fois</b></div>
+  <div class="arg" id="g4"><i><svg viewBox="0 0 24 24" fill="none" stroke="#101A2C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></i><b>14 jours pour<br>changer d’avis</b></div></div>
+ <div class="sc" id="E"><div id="elogo"><img src="/img/logo-foyo-h.webp" alt=""></div><p class="c" id="e1">Ton logement,<br><em>équipé.</em></p><p class="c" id="e2">Meubles, électroménager, high-tech<br>sur chezfoyo.fr</p><p class="c" id="e3">Lien en bio<svg viewBox="0 0 24 24" fill="none" stroke="#183BCC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></p></div>
+</div>
+<script>
+const M=[["canape-lin-pouf-2","Le canapé"],["lit-douceur-2","Le lit"],["bureau-arc-2","Le bureau"],["ensemble-bar-duo-2","La table"]];
+const T=[["/marketing/source/p_fr2.jpg","Frigo"],["/marketing/source/p_ll1.jpg","Lave-linge"],["/marketing/source/p_tv43.jpg","Télé 4K"],["/marketing/source/p_ps5.jpg","Console"]];
+const $=id=>document.getElementById(id);
+$("bph").innerHTML=M.map(p=>`<div class="ph"><img src="/img/meubles/${p[0]}.webp" alt=""></div>`).join("");
+$("bn").innerHTML=M.map(p=>`<p>${p[1]}</p>`).join("");
+$("dots").innerHTML=M.map(()=>"<i></i>").join("");
+$("grid").innerHTML=T.map(p=>`<div class="card"><img src="${p[0]}" alt=""><span>${p[1]}</span></div>`).join("");
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),prog=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3),eBack=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const S={A:[0,2.4],B:[2.4,7.0],C:[7.0,10.0],D:[10.0,13.4],E:[13.4,16]};
+const DUR=16;
+function show(id,t){const [a,b]=S[id],on=t>=a&&t<b,el=$(id);el.style.opacity=on?1:0;
+  const p=eOut(prog(t,a,a+.25));el.style.transform=a===0?"none":`translateY(${(1-p)*160}px)`;return on?t-a:-1}
+const pop=(el,t,a,d=.35,y=60)=>{const p=prog(t,a,a+d);el.style.opacity=clamp(p*3);el.style.transform=`translateY(${(1-eOut(p))*y}px) scale(${.6+.4*eBack(p)})`};
+function render(t){
+  let u;
+  if((u=show("A",t))>=0){pop($("a1"),u,.05,.3);pop($("a2"),u,.3,.4);pop($("a3"),u,.9);}
+  if((u=show("B",t))>=0){const d=1.15,ph=[...document.querySelectorAll("#B .ph")],k=Math.min(ph.length-1,Math.floor(u/d));
+    ph.forEach((e,i)=>{e.style.opacity=i===k?1:0;const z=(u-i*d)/d;e.querySelector("img").style.transform=`scale(${1.04+.1*clamp(z)}) translateX(${(i%2?-1:1)*20*clamp(z)}px)`});
+    pop($("bk"),u,.1,.3,30);
+    [...$("bn").children].forEach((p,i)=>{if(i!==k){p.style.opacity=0;return}const q=prog(u,i*d+.03,i*d+.3);p.style.opacity=clamp(q*3);p.style.transform=`translateX(${(1-eOut(q))*-140}px)`});
+    [...$("dots").children].forEach((e,i)=>e.className=i===k?"on":"");}
+  if((u=show("C",t))>=0){pop($("c1"),u,.05,.3,30);pop($("c2"),u,.2);[...$("grid").children].forEach((c,i)=>pop(c,u,.6+i*.3,.35,80));}
+  if((u=show("D",t))>=0){pop($("d1"),u,.05);["g1","g2","g3","g4"].forEach((g,i)=>{const p=prog(u,.5+i*.5,.85+i*.5),el=$(g);el.style.opacity=clamp(p*3);el.style.transform=`translateX(${(1-eOut(p))*-160}px)`;
+      el.querySelector("i").style.transform=`scale(${.4+.6*eBack(prog(u,.65+i*.5,1+i*.5))})`});}
+  if((u=show("E",t))>=0){pop($("elogo"),u,.05,.4,0);$("elogo").style.transform="translateX(-50%) "+$("elogo").style.transform;
+    pop($("e1"),u,.35);pop($("e2"),u,.65);pop($("e3"),u,.9);
+    const sv=$("e3").querySelector("svg");sv.style.transform=`translateY(${u>1.3?Math.sin((u-1.3)*Math.PI*2/.7)*10:0}px)`;}
+}
+window.ready=Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))).then(()=>document.fonts.ready);
+window.DUR=DUR;
+</script></body></html>
