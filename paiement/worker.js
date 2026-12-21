@@ -13,7 +13,7 @@
                  GET /admin/catalogue, POST /admin/manuelle {prenom, nom, email, tel, adresse, articles:[{id, qte, prix}], paiement, envoyer}
                  GET /admin/avis, POST /admin/avis {numero, action: publier | masquer | supprimer}
                  GET /admin/fournisseurs, POST /admin/fournisseurs {id, fournisseur, lien, achat, notes | lot:[…]}  ->  où acheter chaque produit (privé)
-                 GET /admin/achats, POST /admin/achat {numero, achat, note}, POST /admin/prix {numero, total, note}, POST /admin/depenses {date, type, categorie, libelle, montant | supprime}, POST /admin/objectifs {ca, benefice, commandes}  ->  page /achats/
+                 GET /admin/achats, POST /admin/achat {numero, achat, note}, POST /admin/prix {numero, total, note}, POST /admin/envoi {to, from, subject, html, text, desabo} (e-mails de l'Espace), POST /admin/depenses {date, type, categorie, libelle, montant | supprime}, POST /admin/objectifs {ca, benefice, commandes}  ->  page /achats/
                  (en-tête Authorization: Bearer ADMIN_TOKEN, page /gestion/)  ->  met à jour l'étape et prévient le client
             GET  /avis?c=FY-…&t=…, POST /avis {c, t, note, commentaire}  ->  avis du client (lien de l'e-mail « Livrée », page /avis/)
             GET  /avis/publics                         ->  avis publiés depuis la gestion (affichés sur le site)
@@ -541,6 +541,21 @@ async function admin(req, env, url) {
       for (const x of lot) await R.marqueQuestionnaire(x.to, "envoi");
     }
     return json(req, { ok: true, envoyes: lot.length, ecartes });
+  }
+  /* E-mail envoyé depuis l'Espace du groupe au nom de Foyo (modèles « panier », « avis »…) : un seul destinataire, expéditeur @chezfoyo.fr */
+  if (req.method === "POST" && url.pathname === "/admin/envoi") {
+    if (!env.RESEND_API_KEY) return json(req, { error: "Envoi d’e-mails non configuré (RESEND_API_KEY)." }, 500);
+    const b = await req.json().catch(() => ({})), t = (x, n) => String(x == null ? "" : x).slice(0, n);
+    const to = t(b.to, 200).trim().toLowerCase(), from = t(b.from, 200) || (env.MAIL_FROM || EXPEDITEUR);
+    if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(to)) return json(req, { error: "Adresse e-mail invalide." }, 400);
+    if (!/@chezfoyo\.fr>?$/i.test(from)) return json(req, { error: "Expéditeur non autorisé." }, 400);
+    if (!b.subject || !b.html) return json(req, { error: "Message vide." }, 400);
+    const unsub = /^https:\/\/[^\s<>]+$/.test(String(b.desabo || "")) ? { "List-Unsubscribe": `<${b.desabo}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : undefined;
+    const r = await fetch("https://api.resend.com/emails", { method: "POST",
+      headers: { Authorization: "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json", ...(b.cle ? { "Idempotency-Key": t(b.cle, 100) } : {}) },
+      body: JSON.stringify({ from, to: [to], reply_to: t(b.reply_to, 200) || REPONSE, subject: t(b.subject, 300), html: t(b.html, 400000), text: t(b.text, 100000), ...(unsub ? { headers: unsub } : {}) }) });
+    if (!r.ok) { const e = (await r.text()).slice(0, 200); console.error("envoi espace", r.status, e); return json(req, { error: "Refusé par le service d’envoi (" + r.status + ")." }, 502); }
+    return json(req, { ok: true, id: ((await r.json().catch(() => ({}))).id) || "" });
   }
   if (req.method === "DELETE" && url.pathname === "/admin/commande") {
     await R.efface(url.searchParams.get("c") || ""); return json(req, { ok: true });
