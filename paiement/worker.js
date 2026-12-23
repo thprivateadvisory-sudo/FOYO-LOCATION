@@ -131,6 +131,13 @@ async function signatureValide(env, corps, entete) {
 const HORS_VENTE = { gta6: { name: "GTA VI · PS5 et Xbox Series", amount: 4000, img: "img/sm/gta6.jpg", epuise: true } };
 const produitGestion = (id) => (Object.prototype.hasOwnProperty.call(PRIX, id) && PRIX[id]) || (Object.prototype.hasOwnProperty.call(HORS_VENTE, id) && HORS_VENTE[id]) || null;
 const CADEAU_DELAI = "5 à 12 jours ouvrés"; /* délai d'expédition du produit de bienvenue (seo/cadeaux.json, delai) */
+/* PS5 et Xbox : approvisionnement tendu, livraison en 2 semaines (10 jours ouvrés). Même liste que dl:1 dans index.html ;
+   vider la liste quand le stock revient. Les commandes déjà enregistrées gardent leur date. */
+const CONSOLES = new Set(["ps5", "ps5p", "xsx"]);
+const fenetreCommande = (quand, ids) => {
+  const n = ids.filter((id) => CONSOLES.has(id)).length;
+  return !n ? fenetreLivraison(quand) : fenetreLivraison(quand, n === ids.length ? 7 : 3, 10);
+};
 const PAR_PRIX = Object.fromEntries(Object.entries(PRIX).map(([id, p]) => [p.price, { id, ...p }]));
 async function commande(env, id) {
   let s;
@@ -155,7 +162,7 @@ async function commande(env, id) {
     prenom: (cd.name || nom).trim().split(/\s+/)[0] || "", nom, email: cd.email || "", tel: cd.phone || "",
     adresse: [ad.line1, ad.line2, [ad.postal_code, ad.city].filter(Boolean).join(" ")].filter(Boolean),
     articles, total: s.amount_total || 0, paiement: type === "klarna" ? "klarna" : type === "scalapay" ? "scalapay" : type === "card" ? "carte" : "",
-    facture: inv && (inv.hosted_invoice_url || inv.invoice_pdf) || "", meubles, livraison: fenetreLivraison(quand), dateSouhaitee: ds, site: s.metadata.site, paye: s.payment_status };
+    facture: inv && (inv.hosted_invoice_url || inv.invoice_pdf) || "", meubles, livraison: fenetreCommande(quand, (s.line_items && s.line_items.data || []).map((l) => (PAR_PRIX[l.price && l.price.id] || {}).id)), dateSouhaitee: ds, site: s.metadata.site, paye: s.payment_status };
 }
 async function envoie(env, cle, to, m) {
   const r = await fetch("https://api.resend.com/emails", { method: "POST",
@@ -407,7 +414,7 @@ async function admin(req, env, url) {
     let numero; do { numero = "FY-M" + hex(crypto.getRandomValues(new Uint8Array(4))).toUpperCase().slice(0, 7); } while (await R.lit(numero));
     let c = { numero, date: now.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }),
       prenom, nom: [prenom, nomFamille].filter(Boolean).join(" "), email, tel: t(b.tel, 30), adresse, articles,
-      total: articles.reduce((n, a) => n + a.prix * a.qte, 0), paiement, facture: "", meubles, livraison: fenetreLivraison(now),
+      total: articles.reduce((n, a) => n + a.prix * a.qte, 0), paiement, facture: "", meubles, livraison: fenetreCommande(now, lignes.map((l) => l.id)),
       dateSouhaitee: t(b.dateSouhaitee, 40), site: "chezfoyo.fr", paye: paiement === "a-regler" ? "unpaid" : "paid", session: "manuelle", manuelle: true,
       token: jeton(), etape: livree ? "livree" : "confirmee", historique: [{ etape: "confirmee", date: now.toISOString() }, ...(livree ? [{ etape: "livree", date: now.toISOString() }] : [])], cree: now.toISOString() };
     await range(env, c);
@@ -752,6 +759,7 @@ export default {
         /* Sinon, 15 € gagnés en parrainant un ami (un seul crédit par commande : Stripe n'applique qu'une remise) */
         const credit = !offre && cpt && creditsDispo(cpt.u).length > 0 && horsCadeau >= PARRAIN.seuil;
         const meta = { site: "chezfoyo.fr", ...(cpt ? { compte: cpt.u.email } : {}), ...(offre ? { offre: "bienvenue" } : credit ? { offre: "parrainage" } : {}), articles: [...qty].map(([id, q]) => q > 1 ? `${id}x${q}` : id).join(",").slice(0, 500), coloris: colors.join(" | ").slice(0, 500), date_souhaitee: date };
+        const consoles = [...qty.keys()].filter((id) => CONSOLES.has(id)).length;
         const params = {
           ui_mode: "embedded_page", mode: "payment", locale: "fr", adaptive_pricing: { enabled: false },
           return_url: `${SITE}/merci/?commande={CHECKOUT_SESSION_ID}`,
@@ -762,7 +770,7 @@ export default {
           custom_fields: [],
           invoice_creation: { enabled: true, invoice_data: { description: "Commande Foyo", footer: "Foyo · chezfoyo.fr · contact@chezfoyo.fr", metadata: { site: "chezfoyo.fr" } } },
           custom_text: { submit: { message: (cadeaux.length && qty.size === 1 ? `Offre de bienvenue : livraison offerte à domicile en ${CADEAU_DELAI} en France métropolitaine, avec suivi par e-mail. Droit de rétractation de 14 jours.`
-            : (meubles ? `Livraison offerte à domicile en 3 à 7 jours ouvrés en France métropolitaine, avec suivi par e-mail.${kit ? " Meuble livré en kit avec notice." : ""} Droit de rétractation de 14 jours.` : "Livraison offerte à domicile en 3 à 7 jours ouvrés en France métropolitaine, avec suivi par e-mail. Droit de rétractation de 14 jours.")
+            : (meubles ? `Livraison offerte à domicile en 3 à 7 jours ouvrés en France métropolitaine, avec suivi par e-mail.${kit ? " Meuble livré en kit avec notice." : ""} Droit de rétractation de 14 jours.` : `Livraison offerte à domicile en ${consoles === qty.size - cadeaux.length ? "2 semaines" : "3 à 7 jours ouvrés"} en France métropolitaine, avec suivi par e-mail.${consoles && consoles < qty.size - cadeaux.length ? " PS5 et Xbox : 2 semaines." : ""} Droit de rétractation de 14 jours.`)
               + (cadeaux.length ? ` Le produit à 0,50 € est expédié à part, en ${CADEAU_DELAI}.` : "")) } },
           payment_intent_data: { description: "Commande Foyo", metadata: meta },
           metadata: meta,

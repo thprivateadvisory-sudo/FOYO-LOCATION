@@ -13,10 +13,10 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 export const euros = (cents) => (cents / 100).toLocaleString("fr-FR", { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 }).replace(/ /g, " ") + " €";
 const jour = (d) => new Date(d).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long", timeZone: "Europe/Paris" });
 
-/* Livraison : 3 à 7 jours ouvrés (comme sur le site) */
-export const fenetreLivraison = (depuis = new Date()) => {
+/* Livraison : 3 à 7 jours ouvrés (comme sur le site) ; de et a changent la fenêtre (consoles : voir worker.js) */
+export const fenetreLivraison = (depuis = new Date(), de = 3, a = 7) => {
   const ajoute = (n) => { const d = new Date(depuis); let k = 0; while (k < n) { d.setUTCDate(d.getUTCDate() + 1); const w = d.getUTCDay(); if (w && w !== 6) k++; } return d; };
-  return { debut: ajoute(3), fin: ajoute(7) };
+  return { debut: ajoute(de), fin: ajoute(a) };
 };
 
 const pre = (t) => `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">${esc(t)}${"&#8203;&nbsp;".repeat(60)}</div>`;
