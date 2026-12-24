@@ -1,0 +1,122 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<!-- Vidéos TikTok de Noël (1080 × 1920, 30 i/s, 16 s). ?v=oubli | friteuses | programme | lettre. Rendu : node rendernoel.js <v> -->
+<style>
+@font-face{font-family:Sora;src:url(/fonts/sora.woff2) format("woff2");font-weight:100 800}
+@font-face{font-family:Jak;src:url(/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:Caveat;src:url(caveat.woff2) format("woff2");font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0F2A22}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Jak,"Noto Color Emoji",sans-serif;color:#101A2C}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.a{position:absolute}.c{position:absolute;left:60px;right:60px;text-align:center}
+.h{font-family:Sora,"Noto Color Emoji";font-weight:800;line-height:1.04;letter-spacing:-.035em}
+.w{color:#fff}.y{color:#FFC93C}.fill{position:absolute;inset:0}.fill img{width:100%;height:100%;object-fit:cover;display:block}
+.pill{display:inline-block;background:#FFC93C;color:#101A2C;font:800 46px Jak;padding:20px 36px;border-radius:999px}
+canvas{position:absolute;inset:0;pointer-events:none}
+/* oubli */
+.msg{position:relative;max-width:760px;padding:24px 32px 26px;border-radius:12px 40px 40px 40px;background:#fff;font:600 46px/1.28 Jak,"Noto Color Emoji";margin-bottom:26px;width:fit-content;transform-origin:0 0}
+.msg b{display:block;font:800 34px Jak;margin-bottom:6px}
+.msg.me{margin-left:auto;background:#FFC93C;border-radius:40px 12px 40px 40px;transform-origin:100% 0}
+.dot{display:inline-block;width:20px;height:20px;border-radius:50%;background:#101A2C;margin:10px 7px}
+.card{position:absolute;left:110px;top:400px;width:860px;background:#fff;border-radius:48px;padding:30px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.card img{width:800px;height:800px;object-fit:cover;border-radius:28px;display:block}
+.card p{font:800 50px/1.15 Sora;letter-spacing:-.03em;margin:28px 14px 4px}.card strong{display:block;font:800 120px/1 Sora;letter-spacing:-.04em;color:#C2341B;margin:0 14px 14px}
+/* friteuses */
+.tag{position:absolute;background:#FAF3E7;color:#C2341B;font:700 82px/1 Caveat;padding:26px 40px 30px 74px;border-radius:20px;transform-origin:20px 50%;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.tag:before{content:"";position:absolute;left:26px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:#8f2010}
+/* programme */
+.day .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,30,.72) 0,rgba(10,18,30,.35) 30%,rgba(10,18,30,0) 46%,rgba(10,18,30,0) 66%,rgba(10,18,30,.75) 100%)}
+.day .j{top:250px;left:70px}.day .t{top:360px;left:70px;right:40px;font-size:104px;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.low .j{top:900px}.low .t{top:1010px}.low .shade{background:linear-gradient(180deg,rgba(10,18,30,0) 40%,rgba(10,18,30,.5) 56%,rgba(10,18,30,.35) 100%)}
+.day .p{left:70px;bottom:400px;background:#fff;border-radius:28px;padding:22px 34px;font:700 40px/1.3 Jak;box-shadow:0 12px 40px rgba(0,0,0,.3)}.day .p b{font:800 60px/1.1 Sora;display:block;color:#C2341B;letter-spacing:-.03em}
+/* lettre */
+#paper{left:80px;top:230px;width:900px;height:1240px;background:repeating-linear-gradient(#FFFDF6 0 118px,#C9D6EA 118px 121px);border-radius:10px;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+#paper p{position:absolute;left:80px;font:700 90px/121px Caveat;color:#183BCC;white-space:nowrap}
+#stamp{left:170px;top:860px;border:16px solid #C2341B;border-radius:30px;color:#C2341B;font:800 128px/1 Sora;padding:30px 44px 36px;letter-spacing:-.02em;background:rgba(255,253,246,.88)}
+#stamp small{display:block;font:800 40px Jak;letter-spacing:.02em;text-align:center;margin-top:16px}
+#lp .o{position:relative;display:inline-block;font:800 170px/1 Sora;letter-spacing:-.04em;color:#7C8494}
+#lp .o i{position:absolute;left:-20px;right:-20px;top:50%;height:18px;border-radius:9px;background:#C2341B;transform-origin:0 50%}
+</style></head><body><div id="st"></div>
+<script>
+const v=new URLSearchParams(location.search).get("v")||"oubli",st=document.getElementById("st"),$=s=>st.querySelector(s),$$=s=>[...st.querySelectorAll(s)];
+const IMG="/img/meubles/",DUR=16;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),pr=(t,a,d)=>clamp((t-a)/d),eo=x=>1-Math.pow(1-x,3),eb=x=>1+2.9*Math.pow(x-1,3)+1.9*Math.pow(x-1,2);
+/* apparition avec rebond ; r = rotation finale */
+function pop(e,t,a,r=0,d=.32){if(typeof e=="string")e=$(e);const p=pr(t,a,d);e.style.opacity=t<a?0:clamp(p*4);e.style.transform=`rotate(${r}deg) scale(${.55+.45*eb(p)})`}
+function up(e,t,a,y=90,d=.35){if(typeof e=="string")e=$(e);const p=eo(pr(t,a,d));e.style.opacity=t<a?0:clamp(p*2);e.style.transform=`translateY(${(1-p)*y}px)`}
+function sc(id,t,a,b){const e=$("#"+id),on=t>=a&&t<b;e.style.visibility=on?"visible":"hidden";return on}
+/* neige : position calculée d'après t, donc identique à chaque rendu */
+const R=n=>{const x=Math.sin(n*127.1+3.7)*43758.5453;return x-Math.floor(x)};
+function snow(t,n=90,al=.85){const g=cx;g.clearRect(0,0,1080,1920);g.fillStyle="#fff";for(let i=0;i<n;i++){const z=.35+R(i)*.65,y=(R(i+500)*2000+t*(120+260*z))%2000-40,x=R(i+900)*1080+Math.sin(t*1.3+i)*34*z;g.globalAlpha=al*z;g.beginPath();g.arc(x,y,3+9*z*R(i+70),0,7);g.fill()}}
+const endHtml=(bg,a,b,extra="")=>`<div class="sc" id="Z" style="background:${bg}"><div class="a" id="zl" style="left:290px;top:430px;width:500px;background:#fff;border-radius:60px;padding:56px 70px"><img src="/img/logo-foyo-h.webp" style="width:100%;display:block"></div><p class="c h w" id="z1" style="top:770px;font-size:112px">${a}</p><p class="c w" id="z2" style="top:1050px;font:700 50px/1.4 Jak">${b}</p><p class="c" id="z3" style="top:1290px"><span class="pill" style="font-size:62px;padding:28px 56px">Lien en bio</span></p>${extra}</div>`;
+const end=t=>{if(sc("Z",t,14,99)){pop("#zl",t,13.9);up("#z1",t,14.15);up("#z2",t,14.35);pop("#z3",t,14.6);if(t>15)$("#z3").style.transform=`scale(${1+.04*Math.sin((t-15)*12.57)})`}};
+const V={
+oubli:{html:`
+<div class="sc" id="A" style="background:#17352B"><div class="a" style="left:0;right:0;top:0;height:330px;background:#0F2A22"></div>
+ <div class="a" style="left:60px;top:190px;width:104px;height:104px;border-radius:50%;background:#C2341B;font:60px/104px 'Noto Color Emoji';text-align:center">🎄</div>
+ <p class="a w" style="left:194px;top:188px;font:800 48px Jak">Noël en famille</p><p class="a" style="left:194px;top:250px;font:600 34px Jak;color:#A9C2B6">Maman, Papa, Mamie, toi</p>
+ <p class="a h" id="hook" style="left:60px;top:385px;font-size:72px;background:#fff;padding:22px 34px;border-radius:26px">Quand tu as oublié<br>le cadeau de Mamie</p>
+ <div class="a" style="left:60px;right:60px;top:640px">
+ <div class="msg"><b style="color:#C2341B">Maman</b>Tout le monde est là ?</div><div class="msg"><b style="color:#183BCC">Papa</b>On ouvre les cadeaux dans 10&nbsp;min&nbsp;🎁</div>
+ <div class="msg"><b style="color:#1F7A4D">Mamie</b>J’ai hâte de voir le mien ❤️</div><div class="msg me"><span id="typ"><i class="dot"></i><i class="dot"></i><i class="dot"></i></span><span id="rep">oui oui il est super 😅</span></div></div></div>
+<div class="sc" id="B" style="background:#C2341B;box-shadow:0 0 0 60px #C2341B"><p class="c h w" id="b1" style="top:560px;font-size:120px">Le cadeau :</p><p class="c h y" id="b2" style="top:740px;font-size:210px">il n’existe<br>pas.</p></div>
+<div class="sc" id="C" style="background:#183BCC"><p class="c h y" id="c0" style="top:210px;font-size:130px">Plan B</p>
+ <p class="c h w s" style="top:370px;font-size:78px">1. Choisis un cadeau<br>sur chezfoyo.fr</p><p class="c h w s" style="top:370px;font-size:78px">2. Glisse la photo<br>dans une enveloppe</p><p class="c h w s" style="top:370px;font-size:78px">3. Le vrai arrive en<br>3 à 7 jours ouvrés</p>
+ <svg class="a" style="left:130px;top:900px" width="820" height="560"><rect width="820" height="560" rx="24" fill="#D9CBB2"/></svg>
+ <div class="a" id="photo" style="left:300px;top:620px;width:480px;background:#fff;padding:24px 24px 90px;box-shadow:0 20px 50px rgba(0,0,0,.35)"><img src="${IMG}fauteuil-neige-2.webp" style="width:432px;height:432px;display:block"><span class="a" style="left:0;right:0;bottom:14px;text-align:center;font:700 62px/1 Caveat">Pour Mamie</span></div>
+ <svg class="a" style="left:130px;top:900px" width="820" height="560"><path d="M0 24Q0 0 24 16L410 320 796 16Q820 0 820 24V536Q820 560 796 560H24Q0 560 0 536Z" fill="#FAF3E7"/><path d="M10 550L330 258M810 550L490 258M8 10L410 320 812 10" fill="none" stroke="#DCCDB2" stroke-width="5"/></svg>
+ <div class="a" id="seal" style="left:465px;top:1140px;width:150px;height:150px;border-radius:50%;background:#C2341B;font:84px/150px 'Noto Color Emoji';text-align:center">🎄</div></div>
+<div class="sc" id="D" style="background:#0F2A22"><p class="c h w" style="top:215px;font-size:84px">Idées pour te rattraper</p>
+${[["pouf-nuage-2","Pouf coffre Nuage","89 €"],["fauteuil-neige-2","Fauteuil bouclette Neige","139 €"],["expresso-20-bars-1","Machine à expresso 20 bars","169 €"]].map(x=>`<div class="card"><img src="${IMG}${x[0]}.webp"><p>${x[1]}</p><strong>${x[2]}</strong></div>`).join("")}</div>`+endHtml("#C2341B","Mamie n’en<br>saura rien.","Livraison offerte<br>en 3 à 7 jours ouvrés"),
+f(t){
+ if(sc("A",t,0,5)){const m=$$(".msg"),T=[-1,1,2,3];m.forEach((e,i)=>pop(e,t,T[i],0,.25));$("#typ").style.display=t<4?"inline":"none";$("#rep").style.display=t<4?"none":"inline";$$(".dot").forEach((d,i)=>d.style.opacity=.35+.65*Math.max(0,Math.sin(t*9-i*1)));if(t>=4){m[3].style.transform=`scale(${1+.09*(1-pr(t,4,.25))})`}}
+ if(sc("B",t,5,7)){up("#b1",t,5);pop("#b2",t,5.5,-4);const s=1-pr(t,5.5,.4);$("#B").style.transform=`translate(${Math.sin(t*90)*22*(t>5.5?s:0)}px,0)`}
+ if(sc("C",t,7,11)){pop("#c0",t,7,-3);const S=[7.1,8.5,9.75];$$(".s").forEach((e,i)=>{up(e,t,S[i],60);if(i<2&&t>=S[i+1])e.style.opacity=0});
+  const a=eb(pr(t,7.3,.4)),d=eo(pr(t,8.6,.8));$("#photo").style.transform=`translateY(${-20+d*310+(1-a)*900*(t<7.7?1:0)}px) rotate(${-5+5*d}deg)`;$("#photo").style.opacity=t<7.3?0:1;pop("#seal",t,9.75)}
+ if(sc("D",t,11,14))$$(".card").forEach((e,i)=>{const p=eo(pr(t,11+i,.3));e.style.opacity=t<11+i?0:1;e.style.transform=`translate(${(1-p)*1000}px,${i*14}px) rotate(${[-3,2,-1][i]+(1-p)*14}deg)`});
+ end(t);snow(t,t>=5&&t<7?0:60,t<5?.3:.7)}},
+friteuses:{html:`
+<div class="sc" id="A" style="background:radial-gradient(circle at 50% 58%,#E04A2E,#B32A14 70%)">
+ <p class="c h w x" style="top:240px;font-size:122px">N’achète pas<br><span class="y">une</span> friteuse.</p><p class="c h w x" style="top:240px;font-size:122px">Enfin, si.<br>Une.</p><p class="c h w x" style="top:240px;font-size:122px">La deuxième<br><span class="y">est offerte.</span></p><p class="c h w x" style="top:240px;font-size:122px">Une à offrir.<br>Une à garder.</p>
+ <div id="rays" class="a" style="left:-460px;top:100px;width:2000px;height:2000px;border-radius:50%;background:repeating-conic-gradient(rgba(255,201,60,.17) 0 10deg,transparent 10deg 20deg)"></div>
+ <img id="f1" class="a" src="friteuse-detouree.webp" style="left:290px;top:690px;width:500px"><img id="f2" class="a" src="friteuse-detouree.webp" style="left:290px;top:690px;width:500px">
+ <div class="tag" id="t1" style="left:120px;top:850px">Pour maman</div><div class="tag" id="t2" style="left:640px;top:850px">Pour toi</div>
+ <div id="box" class="a" style="left:200px;top:1040px;width:680px;height:470px"><div class="a" style="inset:0;background:linear-gradient(90deg,#1F7A4D,#18663F);border-radius:0 0 26px 26px"></div><div class="a" style="left:285px;width:110px;top:0;bottom:0;background:#FFC93C"></div></div>
+ <div id="lid" class="a" style="left:165px;top:930px;width:750px;height:130px"><svg class="a" style="left:195px;top:-150px" width="360" height="170"><path d="M180 160C60 150 10 90 50 40S170 60 180 160C190 60 270-10 310 40S300 150 180 160Z" fill="none" stroke="#FFC93C" stroke-width="34" stroke-linejoin="round"/></svg><div class="a" style="inset:0;background:linear-gradient(90deg,#2A9260,#1F7A4D);border-radius:20px"></div><div class="a" style="left:320px;width:110px;top:0;bottom:0;background:#FFD766"></div></div></div>
+<div class="sc" id="B" style="background:#101A2C"><img class="a" id="zo" src="friteuse-detouree.webp" style="left:0;top:-180px;width:1080px"><div class="fill" style="background:linear-gradient(180deg,#101A2C 21%,transparent 33%,transparent 54%,#101A2C 66%)"></div><p class="c h w" id="bt" style="top:210px;font-size:104px">Dedans, il y a<br>de la place.</p><div class="a" style="left:60px;top:1130px">${["8 litres chacune","12 programmes","Fenêtre de cuisson"].map(x=>`<div style="margin-bottom:22px"><span class="pill k">${x}</span></div>`).join("")}</div></div>
+<div class="sc" id="C" style="background:#FFC93C"><p class="c h" id="p1" style="top:260px;font-size:100px">Les deux :</p><p class="c h" id="p2" style="top:380px;font-size:330px;color:#C2341B">109&nbsp;€</p><img class="a" src="friteuse-detouree.webp" id="g1" style="left:110px;top:800px;width:410px"><img class="a" src="friteuse-detouree.webp" id="g2" style="left:560px;top:800px;width:410px"><p class="c" id="p3" style="top:1375px;font:800 54px Jak">Livraison offerte</p></div>`+endHtml("#1F7A4D","1 achetée<br>= 1 offerte.","109 € les deux, livraison offerte<br>en 3 à 7 jours ouvrés"),
+f(t){
+ if(sc("A",t,0,9)){const X=[-1,2,4,6];$$(".x").forEach((e,i)=>{up(e,t,X[i],70);if(i<3&&t>=X[i+1])e.style.opacity=0});
+  $("#rays").style.transform=`rotate(${t*14}deg)`;$("#rays").style.opacity=pr(t,2,.3);
+  const sh=t<2?Math.sin(t*44)*(1+4*t)*(Math.sin(t*6.28)>0?1:.25):0;$("#box").style.transform=`rotate(${sh*.4}deg)`;
+  const l=pr(t,2,.7);$("#lid").style.transform=`translate(${l*700}px,${-1500*l+1100*l*l+Math.abs(sh)*-2}px) rotate(${sh*.5+l*160}deg)`;$("#lid").style.opacity=l>=1?0:1;
+  const down=eo(pr(t,6,.4)),q1=eb(pr(t,2.05,.45)),q2=eb(pr(t,4,.45)),mv=eo(pr(t,4,.4)),bob=Math.sin(t*6.28)*8;
+  $("#f1").style.opacity=t<2?0:1;$("#f1").style.transform=`translate(${-245*mv}px,${(1-q1)*560+down*90+bob}px) rotate(${-5*mv}deg) scale(${1-.1*mv})`;
+  $("#f2").style.opacity=t<4?0:1;$("#f2").style.transform=`translate(${245*mv}px,${(1-q2)*560+down*90-bob}px) rotate(${5*mv}deg) scale(.9)`;
+  $("#box").style.top=1040+down*900+"px";
+  pop("#t1",t,6.5,-6+Math.sin(t*5)*4);pop("#t2",t,7,5+Math.sin(t*5+1)*4)}
+ if(sc("B",t,9,12)){$("#zo").style.transform=`scale(${1.02+.09*(t-9)})`;up("#bt",t,9);$$(".k").forEach((e,i)=>pop(e,t,9.5+i*.5))}
+ if(sc("C",t,12,14)){up("#p1",t,12);pop("#p2",t,12.3,-3);const b=Math.abs(Math.sin((t-12)*6.28))*30;$("#g1").style.transform=`translateY(${-b}px) rotate(-3deg)`;$("#g2").style.transform=`translateY(${b-30}px) rotate(3deg)`;up("#p3",t,12.7)}
+ end(t);snow(t,t>=9&&t<14?0:80,.8)}},
+programme:{html:`
+${[["fauteuil-hygge-3","","",""],["fauteuil-hygge-2","Digérer.","Fauteuil à bascule Hygge","309 €"],["canape-lin-pouf-2","Digérer,<br>mais allongé.","Canapé Lin + pouf coffre","489 €"],["couette-hiver-2","Ne plus bouger&nbsp;:<br>le chat dort.","Couette d’hiver 220 × 260","129 €"],["lampadaire-arc-1","Finir<br>les restes.","Lampadaire arc Halo","119 €"],["fauteuil-cocon-2","Prévoir de sortir.<br>Annuler.","Fauteuil bouclette Cocon","199 €"]].map((x,i)=>`<div class="sc day${i==2||i==5?" low":""}" id="d${i}"><div class="fill ph"><img src="${IMG}${x[0]}.webp"></div><div class="shade"></div>${i?`<p class="a j"><span class="pill">Jour ${i}</span></p><p class="a h t">${x[1]}</p><p class="a p">${x[2]}<b>${x[3]}</b></p>`:`<div class="fill" style="background:rgba(10,18,30,.45)"></div><p class="c h w" id="h1" style="top:520px;font-size:132px">Programme<br>des vacances<br><span class="y">de Noël</span></p><p class="c" id="h2" style="top:1010px"><span class="pill">Accroche-toi, c’est intense</span></p>`}</div>`).join("")}
+<div class="sc" id="R" style="background:#101A2C"><div class="fill" id="rp"></div><div class="fill" style="background:rgba(10,18,30,.5)"></div><p class="c" id="r0" style="top:560px"><span class="pill">Jour 6</span></p><p class="c h w" id="r1" style="top:700px;font-size:122px">Tout<br>recommencer.</p></div>`+endHtml("#183BCC","Bonne<br>hibernation.","Livraison offerte<br>en 3 à 7 jours ouvrés"),
+f(t){
+ for(let i=0;i<6;i++)if(sc("d"+i,t,i*2,i*2+2)){const u=t-i*2,im=$("#d"+i+" .ph");im.style.transform=`scale(${1.04+.05*u+.12*(1-eo(pr(u,0,.3)))*(i?1:0)})`;if(i){pop("#d"+i+" .j",u,0);$("#d"+i+" .j").style.transformOrigin="0 50%";up("#d"+i+" .t",u,.12);up("#d"+i+" .p",u,.55)}else{up("#h1",t,-1);pop("#h2",t,.7,-3)}}
+ if(sc("R",t,12,14)){const k=Math.floor((t-12)/(1/3))%5+1;$("#rp").innerHTML="";$("#rp").appendChild(RP[k-1]);pop("#r0",t,12);up("#r1",t,12.15)}
+ end(t);snow(t,70,.75)}},
+lettre:{html:`
+<div class="sc" id="A" style="background:radial-gradient(circle at 50% 40%,#1F7A4D,#0F2A22 75%)"><div class="a" id="paper">${["Cher Père Noël,","J’ai été sage.","(Bon. À peu près.)","Je voudrais un vrai lit.","Avec un coffre énorme.","Et si possible, moins cher.","Merci. Bisous."].map((x,i)=>`<p style="top:${[118,239,360,602,723,844,1086][i]}px">${x}</p>`).join("")}<div class="a" id="stamp">ACCORDÉ<small>signé : le Père Noël</small></div></div></div>
+<div class="sc" id="B"><div class="fill" id="i1"><img src="${IMG}lit-douceur-2.webp"></div><div class="fill" id="i2"><img src="${IMG}lit-douceur-3.webp"></div><div class="fill" style="background:linear-gradient(180deg,rgba(10,18,30,.65),transparent 38%,transparent 55%,rgba(10,18,30,.7))"></div><p class="a h w" id="bn" style="left:70px;top:240px;font-size:124px">Le lit coffre<br>Douceur</p><div class="a" style="left:70px;top:1130px">${["Coffre sous tout le sommier","Ouverture hydraulique","Tissu bouclé"].map(x=>`<div style="margin-bottom:22px"><span class="pill k">${x}</span></div>`).join("")}</div></div>
+<div class="sc" id="lp" style="background:#FAF3E7"><div class="a" style="left:190px;top:200px;width:700px;height:620px;overflow:hidden;border-radius:44px"><img src="${IMG}lit-douceur-1.webp" style="width:700px;margin-top:-50px"></div><p class="c" id="o" style="top:870px"><span class="o">599&nbsp;€<i></i></span></p><p class="c h" id="n" style="top:1040px;font-size:290px;color:#C2341B">549&nbsp;€</p><p class="c" id="l1" style="top:1370px"><span class="pill">Jusqu’au 31 décembre à minuit</span></p><p class="c" style="top:1490px;font:600 34px Jak;color:#5A6474">Lit 140 × 190, matelas non inclus</p></div>`+endHtml("#C2341B","Le Père Noël<br>a dit oui.","50 € de remise jusqu’au 31 décembre<br>Livraison offerte"),
+f(t){
+ if(sc("A",t,0,7)){const L=[-.8,.6,1.4,2.4,3.3,4.2,5.2];$$("#paper p").forEach((e,i)=>{const p=pr(t,L[i],.75);e.style.opacity=p?1:0;e.style.clipPath=`inset(-20px ${100-p*104}% -20px -20px)`});const s=pr(t,6,.16),e=$("#stamp");e.style.opacity=t<6?0:1;e.style.transform=`rotate(-11deg) scale(${3-2*s})`;const k=t>6.16?(1-pr(t,6.16,.35))*16:0;$("#paper").style.transform=`translate(${Math.sin(t*80)*k}px,${Math.cos(t*70)*k}px) rotate(-2deg) scale(${1+t*.006})`}
+ if(sc("B",t,7,11)){$("#i1").style.transform=`scale(${1.03+(t-7)*.04})`;$("#i2").style.transform=`scale(${1.03+(t-9)*.04})`;$("#i2").style.opacity=t<9?0:1;up("#bn",t,7.1);$$(".k").forEach((e,i)=>pop(e,t,8+i))}
+ if(sc("lp",t,11,14)){pop("#o",t,11);$("#o i").style.transform=`rotate(-6deg) scaleX(${eo(pr(t,11.7,.25))})`;pop("#n",t,12,-3);up("#l1",t,12.6)}
+ end(t);snow(t,t>=7&&t<14?0:80,.7)}}
+};
+st.innerHTML=V[v].html+'<canvas width="1080" height="1920"></canvas>';const cx=$("canvas").getContext("2d");
+const RP=[1,2,3,4,5].map(i=>{const e=$(`#d${i} .ph img`);return e?e.cloneNode():null});
+const render=t=>V[v].f(t);
+window.ready=Promise.all([document.fonts.load("700 40px Caveat","é"),document.fonts.load("800 40px Sora","é"),document.fonts.load("800 40px Jak","é"),...[...document.images,...RP.filter(Boolean)].map(i=>i.decode())]).then(()=>render(0));
+</script></body></html>
