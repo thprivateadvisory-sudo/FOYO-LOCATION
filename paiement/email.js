@@ -348,6 +348,21 @@ export function mailCadeau(prenom, desabo) {
       contenu, bouton: "Je choisis mon produit", lien, pied: piedPromo(desabo) }) };
 }
 
+/* Joyeuses fêtes : un cadeau cliquable qui ouvre /joyeuses-fetes/ (mot gentil, puis offres).
+   Le prénom est après « # » : il n'est envoyé à aucun serveur. offre = le client a encore ses 15 € de bienvenue. */
+export function mailFetes(prenom, offre, desabo) {
+  const p = String(prenom || "").trim(), h = new URLSearchParams();
+  if (p) h.set("p", p); if (offre) h.set("o", "1");
+  const lien = SITE + "/joyeuses-fetes/" + (String(h) ? "#" + h : "");
+  const dedans = offre ? "Dedans : un petit mot de toute l’équipe, et vos 15 € de bienvenue qui n’ont pas encore servi." : "Dedans : un petit mot de toute l’équipe, et nos offres de fin d’année.";
+  const contenu = `<a href="${esc(lien)}" style="display:block;text-decoration:none"><img src="${SITE}/img/fetes/cadeau-mail.png" width="536" alt="🎁 Votre cadeau : cliquez pour l’ouvrir" style="display:block;width:100%;max-width:536px;height:auto;border-radius:16px;border:0;background:${C.ink};color:${C.white};font:700 18px/60px ${BODY};text-align:center"></a>
+    <div style="font:500 15px/24px ${BODY};color:${C.ink2};padding:18px 0 0">${dedans}</div>`;
+  return { subject: `${p ? p + ", u" : "U"}n cadeau vous attend 🎁 Joyeuses fêtes !`,
+    text: `Joyeuses fêtes${p ? ", " + p : ""} !\n\nToute l’équipe Foyo vous souhaite de très belles fêtes. On vous a préparé un petit cadeau à déballer.\n${dedans}\n\nOuvrir mon cadeau : ${lien}\n\nNe plus recevoir ces e-mails : ${desabo}`,
+    html: simple({ pretexte: "Toute l’équipe Foyo pense à vous. Cliquez sur le paquet pour l’ouvrir.", kick: "Joyeuses fêtes", titre: p ? `${esc(p)}, un cadeau vous attend.` : "Un cadeau vous attend.",
+      sous: "Toute l’équipe Foyo vous souhaite de très belles fêtes. Cliquez sur le paquet pour l’ouvrir.", contenu, bouton: "Ouvrir mon cadeau", lien, pied: piedPromo(desabo) }) };
+}
+
 /* Message libre écrit dans la gestion */
 export function mailPromo({ prenom, sujet, titre, message, bouton, lien }, desabo) {
   const perso = (t) => String(t || "").replace(/\{prenom\}/g, prenom || "").replace(/^[\s,]+/, "").replace(/\s+,/g, ",");

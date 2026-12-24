@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Page ouverte par le cadeau de l'e-mail « Joyeuses fêtes » (mailFetes dans paiement/email.js).
+     #p=Prénom : prénom affiché · o=1 : le client a encore ses 15 € de bienvenue.
+     compte.js n'est pas chargé exprès : pas de pop-up par-dessus le cadeau. -->
+<script src="/verrou.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un cadeau vous attend | Foyo</title>
+<meta name="description" content="Toute l’équipe Foyo vous souhaite de joyeuses fêtes.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Un cadeau vous attend | Foyo">
+<meta property="og:image" content="https://chezfoyo.fr/img/fetes/cadeau-mail.png">
+<meta name="theme-color" content="#101A2C">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Sora";src:url(/fonts/sora.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#101A2C;color:#fff;font:500 17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2{font-family:"Sora",sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+header{padding:20px;text-align:center}header img{height:32px;width:auto;filter:brightness(0) invert(1)}
+main{max-width:620px;margin:0 auto;padding:12px 18px 56px;position:relative;z-index:1}
+#ferme{text-align:center;padding-top:4vh}
+h1{font-size:clamp(28px,7vw,40px)}
+#ferme p{color:#C9D0DE;margin:12px 0 0}
+#paquet{display:block;margin:30px auto 0;padding:0 12px 8px;border:0;background:none;color:#fff;font:700 17px "Plus Jakarta Sans",sans-serif;cursor:pointer;border-radius:24px}
+#paquet:focus-visible,a:focus-visible{outline:3px solid #FFC93C;outline-offset:4px}
+#paquet svg{display:block;width:min(270px,70vw);height:auto;margin:0 auto 18px;overflow:visible;animation:remue 2.8s ease-in-out infinite;transform-origin:50% 90%}
+#paquet span{display:inline-block;background:#183BCC;border-radius:999px;padding:14px 28px}
+#paquet:hover span{background:#2A4EE0}
+#couv{transition:transform .7s cubic-bezier(.3,.9,.4,1),opacity .6s .15s;transform-origin:120px 80px}
+.ouvre #couv{transform:translate(50px,-130px) rotate(32deg);opacity:0}
+.ouvre#paquet svg{animation:none}.ouvre span{visibility:hidden}
+@keyframes remue{0%,70%,100%{transform:rotate(0)}75%,85%{transform:rotate(-3deg)}80%,90%{transform:rotate(3deg)}}
+#ouvert{animation:monte .7s ease-out}
+@keyframes monte{from{opacity:0;transform:translateY(40px)}}
+.lettre{background:#FBF6EF;color:#101A2C;border-radius:22px;padding:34px clamp(22px,6vw,40px)}
+.lettre h1{font-size:clamp(26px,6.4vw,34px);margin-bottom:18px;outline:0}
+.lettre p{margin:0 0 14px;color:#3C475C}.lettre .sig{margin:22px 0 0;font-weight:800;color:#101A2C}
+.offre{background:#FFC93C;color:#101A2C;border-radius:22px;padding:26px clamp(22px,6vw,40px);margin-top:14px}
+.offre h2{font-size:28px}.offre p{margin:6px 0 0;font-weight:600;font-size:16px}
+.suite{font-size:20px;margin:36px 0 14px}
+.prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.prod{background:#fff;color:#101A2C;border-radius:18px;overflow:hidden;text-decoration:none;display:block}
+.prod img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#FBF6EF}
+.prod div{padding:14px 18px 18px;line-height:1.4}.prod b{display:block}.prod small{display:block;font-size:14px;color:#5D6577;margin-top:4px}
+.prix{font:800 20px Sora,sans-serif;color:#183BCC;margin-top:8px;display:block}.prix s{font-size:15px;color:#5D6577;font-weight:600}
+.btn{display:block;text-align:center;background:#183BCC;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:16px 24px;margin-top:22px}
+.btn:hover{background:#2A4EE0}
+footer{text-align:center;color:#C9D0DE;font-size:14px;margin-top:32px}footer a{color:inherit}
+#fete{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+@media (prefers-reduced-motion:reduce){#paquet svg,#ouvert{animation:none}#couv{transition:none}}
+</style>
+</head>
+<body>
+<header><a href="/"><img src="/img/logo-foyo.png" alt="Foyo, accueil" width="71" height="32"></a></header>
+<main>
+<section id="ferme" hidden>
+  <h1 id="t1">Il y a un cadeau pour vous.</h1>
+  <p>On l’a emballé nous-mêmes. Soyez indulgent avec le ruban.</p>
+  <button id="paquet" type="button">
+    <svg viewBox="0 0 240 230" aria-hidden="true">
+      <rect x="26" y="98" width="188" height="122" rx="10" fill="#D33A1C"/><rect x="26" y="98" width="188" height="14" fill="#A92A11"/><rect x="104" y="98" width="32" height="122" fill="#FFC93C"/>
+      <g id="couv"><rect x="14" y="66" width="212" height="40" rx="9" fill="#E5482A"/><rect x="104" y="66" width="32" height="40" fill="#FFD766"/>
+      <path d="M118 64C92 66 56 58 58 34c2-22 40-18 60 28zM122 64c26 2 62-6 60-30-2-22-40-18-60 28z" fill="#FFC93C"/><path d="M114 58C98 56 74 50 75 38c2-10 26-2 39 20zM126 58c16-2 40-8 39-20-2-10-26-2-39 20z" fill="#C98F00"/><rect x="107" y="48" width="26" height="22" rx="8" fill="#FFD766"/></g>
+    </svg>
+    <span>Ouvrir mon cadeau</span>
+  </button>
+</section>
+<section id="ouvert">
+  <article class="lettre">
+    <h1 id="t2" tabindex="-1">Joyeuses fêtes&nbsp;!</h1>
+    <p>Cette année, vous nous avez ouvert votre porte, ou au moins un onglet de votre navigateur. Pour une jeune maison comme la nôtre, ça compte énormément.</p>
+    <p>Alors avant de parler meubles, on voulait simplement vous dire merci. Merci de votre confiance, de vos messages et de votre gentillesse.</p>
+    <p>On vous souhaite une table bien entourée, un canapé où l’on se serre un peu, et une maison pleine de rires. Prenez soin de vous et de ceux que vous aimez.</p>
+    <p class="sig">Toute l’équipe Foyo ❤️</p>
+  </article>
+  <div class="offre" id="quinze" hidden><h2>Et 15&nbsp;€ pour vous</h2><p>Vos 15&nbsp;€ de bienvenue n’ont pas encore servi. Connectez-vous à votre compte&nbsp;: ils s’appliquent tout seuls au paiement, dès 150&nbsp;€ d’achat.</p></div>
+  <div class="offre" id="livr"><h2>Et la livraison est offerte</h2><p>Sur tous nos meubles, livrés chez vous en 3 à 7 jours ouvrés.</p></div>
+  <h2 class="suite">Pour se faire plaisir</h2>
+  <div class="prods">
+    <a class="prod" id="lit" href="/meubles/lit-douceur/"><img src="/img/meubles/sm/lit-douceur-1.webp" alt="" width="600" height="450"><div><b>Lit coffre Douceur</b><span class="prix">549&nbsp;€ <s>599&nbsp;€</s></span><small>50&nbsp;€ offerts jusqu’au 31 décembre</small></div></a>
+    <a class="prod" href="/meubles/friteuse-8l-duo/"><img src="/img/meubles/sm/friteuse-8l-duo-1.webp" alt="" width="600" height="450"><div><b>Friteuse sans huile 8 L</b><span class="prix">109&nbsp;€ les deux</span><small>1 achetée = 1 offerte</small></div></a>
+  </div>
+  <a class="btn" href="/meubles/">Voir tous les meubles</a>
+  <footer>Une question&nbsp;? <a href="mailto:contact@chezfoyo.fr">contact@chezfoyo.fr</a></footer>
+</section>
+</main>
+<canvas id="fete" aria-hidden="true"></canvas>
+<script>(function(){
+var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.hash.slice(1));
+var p=(q.get("p")||"").trim();if(!/^[\p{L}\p{M}' ’.-]{1,30}$/u.test(p))p="";
+if(p){$("t1").textContent=p+", il y a un cadeau pour vous.";$("t2").textContent="Joyeuses fêtes, "+p+"\u00a0!"}
+if(q.get("o")==="1"){$("quinze").hidden=false;$("livr").hidden=true}
+/* Même date de fin que « lit-douceur » dans seo/meubles.json */
+if(Date.now()>Date.parse("2026-12-31T23:59:59+01:00"))$("lit").hidden=true;
+/* Sans JavaScript, la lettre s'affiche directement */
+$("ferme").hidden=false;$("ouvert").hidden=true;
+var calme=matchMedia("(prefers-reduced-motion:reduce)").matches;
+$("paquet").onclick=function(){
+  var b=this;b.disabled=true;b.classList.add("ouvre");if(!calme)confettis();
+  setTimeout(function(){$("ferme").hidden=true;$("ouvert").hidden=false;scrollTo(0,0);$("t2").focus({preventScroll:true})},calme?0:900);
+};
+function confettis(){
+  var c=$("fete"),x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,r=$("paquet").getBoundingClientRect(),K=["#FFC93C","#D33A1C","#fff","#5C7BFF","#3BC492"],t0=performance.now();
+  var L=Array.from({length:130},function(_,i){var a=-Math.PI/2+(Math.random()-.5)*2,v=7+Math.random()*13;return{x:r.left+r.width/2,y:r.top+90,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:5+Math.random()*7,a:Math.random()*6,c:K[i%5]}});
+  (function f(t){x.clearRect(0,0,W,H);if(t-t0>4500)return;x.globalAlpha=Math.min(1,Math.max(0,(4500-t+t0)/1000));
+    L.forEach(function(o){o.vy+=.28;o.vx*=.985;o.vy=Math.min(o.vy,4.5);o.x+=o.vx;o.y+=o.vy;o.a+=.12;x.save();x.translate(o.x,o.y);x.rotate(o.a);x.fillStyle=o.c;x.fillRect(-o.s/2,-o.s/4,o.s,o.s/2);x.restore()});requestAnimationFrame(f)})(t0);
+}
+})();</script>
+</body>
+</html>
