@@ -48,12 +48,13 @@ Les vignettes des e-mails sont dans `img/meubles/mail/` : après l'ajout d'un me
   le lien se remplit tout seul), puis Livrée. Le client reçoit à chaque fois l'e-mail correspondant, au design Foyo.
 - **Page de suivi du client : /suivi/?c=FY-…&t=…** (lien personnel présent dans chaque e-mail).
 
-## E-mail de retard (avant l'expédition)
+## E-mail de retard (préparation, expédition ou livraison)
 
-- Dans /gestion/, sur une commande « À commander » ou « Commandée » : bloc « Du retard ? », bouton « Préparer l'e-mail de retard ».
+- Dans /gestion/, sur toute commande pas encore livrée : bloc 🐌, bouton « Préparer l'e-mail de retard ».
   On choisit un modèle drôle (ou « Sans humour »), on vérifie la nouvelle date, on modifie le texte si besoin, puis Aperçu, test ou envoi.
-- L'étape ne change pas. La nouvelle date remplace l'ancienne sur /suivi/, dans /compte/ et dans les e-mails suivants ; la liste affiche « Retard annoncé au client ».
-- Modèles : `RETARD` dans `email.js` (copier un bloc pour en ajouter un, il apparaît tout seul). Routes : `GET|POST /admin/retard`. Historique : `c.retards`.
+- Les modèles suivent l'étape : pas encore préparée, préparée mais pas partie, expédiée mais en retard (avec le numéro de suivi). Sur une commande « Commandée », on choisit entre « pas encore préparée » et « pas encore expédiée ».
+- L'étape ne change pas : l'e-mail classique suivant part ensuite normalement. La nouvelle date remplace l'ancienne sur /suivi/, dans /compte/ et dans les e-mails suivants ; la liste affiche « Retard annoncé au client ».
+- Modèles : `RETARD` dans `email.js` (un jeu par situation, copier un bloc pour en ajouter un, il apparaît tout seul). Routes : `GET|POST /admin/retard`. Historique : `c.retards`.
 
 ## Redéployer le worker (deux fichiers, sans perdre les secrets ni le registre)
 

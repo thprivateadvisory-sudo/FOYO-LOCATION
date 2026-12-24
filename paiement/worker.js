@@ -23,17 +23,19 @@
             GET  /questionnaire?e=…&t=…, POST /questionnaire {e, t, source, nps, convaincu, frein, ameliorer, produits, loa, libre, recontact, anonyme}
                  ->  questionnaire « Donnez-nous votre avis » (page /questionnaire/, lien signé envoyé depuis la gestion)
             GET  /admin/questionnaire, POST /admin/questionnaire {emails, forcer, test | supprimer}  ->  destinataires, réponses, envoi
-            GET  /admin/retard?c=…, POST /admin/retard {numero, modele, objet, titre, texte, debut, fin, apercu | test}
-                 ->  prévenir d'un retard avant l'expédition : modèles remplis, aperçu, test, envoi + nouvelle date enregistrée
+            GET  /admin/retard?c=…, POST /admin/retard {numero, etape, situation, modele, objet, titre, texte, debut, fin, apercu | test}
+                 ->  prévenir d'un retard (préparation, expédition ou livraison) : modèles remplis, aperçu, test, envoi + nouvelle date enregistrée
    Parrainage (voir compte.js) : 15 € pour le filleul (offre de bienvenue), 15 € pour le parrain à la première commande payée du filleul,
             appliqués au paiement dès 150 € (coupon Stripe FOYO-PARRAIN-15, un crédit par commande).
    Commandes stockées dans un Durable Object « Registre » (binding REGISTRE, une seule instance, toujours à jour).
    E-mails (paiement/email.js) envoyés avec Resend : secrets RESEND_API_KEY et STRIPE_WEBHOOK_SECRET.
    Expéditeur commande@chezfoyo.fr (domaine chezfoyo.fr vérifié dans Resend), réponses vers contact@chezfoyo.fr. */
 import { DurableObject } from "cloudflare:workers";
-import { mailCommande, mailBoutique, fenetreLivraison, ETAPES, mailRelanceOffre, mailPromo, mailHumour, HUMOUR, mailInviteParrainage, mailParrainageMission, mailCadeau, mailQuestionnaire, mailRetard, textesRetard, RETARD } from "./email.js";
+import { mailCommande, mailBoutique, fenetreLivraison, ETAPES, mailRelanceOffre, mailPromo, mailHumour, HUMOUR, mailInviteParrainage, mailParrainageMission, mailCadeau, mailQuestionnaire, mailRetard, textesRetard, situationsRetard, SITUATIONS, RETARD } from "./email.js";
 import { compte, session as sessionCompte, OFFRE, PARRAIN, creditsDispo, recompenseParrain, lienParrain } from "./compte.js";
 
+/* Le dernier retard annoncé concerne l'étape en cours (sinon la commande a avancé depuis) */
+const retardEnCours = (c) => { const r = (c.retards || []).at(-1); return !!r && (!r.etape || r.etape === c.etape); };
 /* Registre des commandes : stockage cohérent (une écriture est lue tout de suite) */
 export class Registre extends DurableObject {
   async lit(numero) { return (await this.ctx.storage.get("cmd:" + numero)) || null; }
@@ -101,7 +103,7 @@ export class Registre extends DurableObject {
     if (quoi === "repondu") v.repondu = new Date().toISOString(); else v.envois = [...(v.envois || []), new Date().toISOString()].slice(-10);
     await this.ctx.storage.put(k, v); }
   async liste() { const m = await this.ctx.storage.list({ prefix: "cmd:" });
-    return [...m.values()].map((c) => ({ numero: c.numero, cree: c.cree, etape: c.etape, nom: c.nom, total: c.total, n: c.articles.length, retard: !!(c.retards && c.retards.length) })); }
+    return [...m.values()].map((c) => ({ numero: c.numero, cree: c.cree, etape: c.etape, nom: c.nom, total: c.total, n: c.articles.length, retard: retardEnCours(c) })); }
 }
 const registre = (env) => env.REGISTRE ? env.REGISTRE.get(env.REGISTRE.idFromName("commandes")) : null;
 const SITE = "https://chezfoyo.fr";
@@ -285,13 +287,17 @@ async function admin(req, env, url) {
     const b = req.method === "POST" ? await req.json().catch(() => ({})) : {};
     const c = await R.lit((req.method === "GET" ? url.searchParams.get("c") : b.numero) || "");
     if (!c) return json(req, { error: "Commande introuvable." }, 404);
-    if (ETAPES.indexOf(c.etape) >= ETAPES.indexOf("expediee")) return json(req, { error: "Cette commande est déjà expédiée." }, 409);
+    const possibles = situationsRetard(c.etape); /* pas préparée, pas partie, ou en route : les textes changent */
+    if (!possibles.length) return json(req, { error: "Cette commande est déjà livrée." }, 409);
     if (req.method === "GET") {
       const prevue = c.livraison ? new Date(c.livraison.fin).getTime() : 0, f = fenetreLivraison(new Date(Math.max(Date.now(), prevue || 0)), 2, 6), j = (d) => d.toISOString().slice(0, 10);
-      return json(req, { modeles: textesRetard(c), debut: j(f.debut), fin: j(f.fin) });
+      return json(req, { situations: possibles.map((id) => ({ id, nom: SITUATIONS[id].nom, modeles: textesRetard(c, id) })), etape: c.etape, debut: j(f.debut), fin: j(f.fin) });
     }
+    if (b.etape !== c.etape) return json(req, { error: "La commande a changé d’étape : rechargez la page." }, 409);
+    const situation = b.situation;
+    if (!possibles.includes(situation)) return json(req, { error: "Choisissez où en est la commande." }, 400);
     const t = (x, n) => String(x == null ? "" : x).trim().slice(0, n);
-    const m = { objet: t(b.objet, 150).replace(/\s+/g, " "), titre: t(b.titre, 150), texte: t(b.texte, 4000), sobre: b.modele === "simple" };
+    const m = { objet: t(b.objet, 150).replace(/\s+/g, " "), titre: t(b.titre, 150), texte: t(b.texte, 4000), sobre: b.modele === "simple", situation };
     if (!m.objet || !m.titre || !m.texte) return json(req, { error: "Remplissez l’objet, le titre et le message." }, 400);
     const d = (x) => { const v = /^\d{4}-\d{2}-\d{2}$/.test(x || "") ? new Date(x + "T12:00:00Z") : null; return v && !isNaN(v) && v.toISOString().slice(0, 10) === x ? v : null; };
     const debut = d(b.debut), fin = d(b.fin);
@@ -305,7 +311,7 @@ async function admin(req, env, url) {
     if (!c.email) return json(req, { error: "Cette commande n’a pas d’adresse e-mail." }, 400);
     /* On envoie d'abord : si l'e-mail échoue, l'ancienne date reste affichée au client */
     await envoie(env, `foyo-retard-${c.numero}-${Date.now()}`, c.email, mail);
-    c.retards = [...(c.retards || []), { date: new Date().toISOString(), modele: RETARD[b.modele] ? b.modele : "", objet: m.objet, avant: c.livraison || null }];
+    c.retards = [...(c.retards || []), { date: new Date().toISOString(), etape: c.etape, situation, modele: RETARD[situation][b.modele] ? b.modele : "", objet: m.objet, avant: c.livraison || null }];
     c.livraison = n.livraison; await range(env, c);
     return json(req, { ok: true, envoye: true, commande: { ...c, suiviUrl: n.suiviUrl } });
   }
