@@ -169,9 +169,9 @@ pre.adr{white-space:pre-wrap;font:inherit;background:#fff;border:1px solid var(-
           (next === "livree" ? '<p style="margin:0;color:var(--ink2)">À cliquer quand le transporteur indique « livré ».</p>' : "") +
           '<label class="chk"><input type="checkbox" id="mail" checked> Envoyer l’e-mail « ' + N[i + 1] + " » au client</label>" +
           '<p style="margin:14px 0 0"><button class="btn g" id="valide">' + (next === "preparee" ? "C’est commandé" : "Marquer comme " + N[i + 1].toLowerCase()) + "</button></p><p class=\"msg\" id=\"amsg\"></p></div>";
-        act += '<div class="act" id="rt"><h3>🐌 ' + ["Pas encore préparée ?", "Pas encore préparée ou expédiée ?", "Livraison en retard ?"][i] + '</h3><p style="margin:0;color:var(--ink2)">Prévenez le client avec un e-mail drôle et une nouvelle date. L’étape ne change pas : vous enverrez ensuite l’e-mail « ' + N[i + 1] + ' » normalement.</p>' +
+        act += '<div class="act" id="rt"><h3>🐌 ' + ["Pas encore préparée ?", "Pas encore préparée ou expédiée ?", "Livraison en retard ?"][i] + '</h3><p style="margin:0;color:var(--ink2)">Prévenez le client avec un e-mail drôle et rassurant. L’étape ne change pas : vous enverrez ensuite l’e-mail « ' + N[i + 1] + ' » normalement.</p>' +
           (c.retards && c.retards.length ? '<p style="margin:8px 0 0;font-weight:700">Déjà prévenu : ' + c.retards.map(function (r) { return jd(r.date) + " « " + esc(r.objet) + " »"; }).join(", ") + "</p>" : "") +
-          (c.livraison ? '<p style="margin:8px 0 0;color:var(--muted);font-size:13px">Livraison annoncée : du ' + jl(c.livraison.debut) + " au " + jl(c.livraison.fin) + "</p>" : "") +
+          (c.livraison ? '<p style="margin:8px 0 0;color:var(--muted);font-size:13px">Livraison annoncée : du ' + jl(c.livraison.debut) + " au " + jl(c.livraison.fin) + "</p>" : c.dateEnAttente ? '<p style="margin:8px 0 0;color:var(--muted);font-size:13px">Aucune date affichée au client pour l’instant.</p>' : "") +
           '<p style="margin:12px 0 0"><button class="btn l" id="rt-o" type="button">Préparer l’e-mail de retard</button></p><p class="msg" id="rt-msg"></p></div>';
       }
       $("detail").innerHTML = '<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h2>' + esc(c.numero) + '</h2><span class="tag t-' + c.etape + '">' + NL[i] + "</span></div>" +
@@ -252,14 +252,14 @@ pre.adr{white-space:pre-wrap;font:inherit;background:#fff;border:1px solid var(-
     return api("/admin/retard?c=" + encodeURIComponent(c.numero)).then(function (j) {
       if (courant !== c.numero || !$("rt")) return;
       $("rt").innerHTML = '<h3>🐌 E-mail de retard</h3><label for="rt-q">Où en est la commande pour le client ?</label><select id="rt-q">' + j.situations.map(function (x) { return "<option>" + esc(x.nom) + "</option>"; }).join("") + '</select><label for="rt-m">Modèle</label><select id="rt-m"></select>' +
-        '<div class="r2"><div><label for="rt-d">Nouvelle livraison : du</label><input id="rt-d" type="date" value="' + j.debut + '"></div><div><label for="rt-f">au</label><input id="rt-f" type="date" value="' + j.fin + '"></div></div>' +
-        '<p style="margin:4px 0 0;font-size:12px;color:var(--muted)">Dates proposées : vérifiez-les avec le ' + (j.etape === "expediee" ? "transporteur" : "fournisseur") + '. Elles remplacent l’ancienne date sur le suivi du client.</p>' +
+        '<div id="rt-dates"><div class="r2"><div><label for="rt-d">Nouvelle livraison : du</label><input id="rt-d" type="date" value="' + j.debut + '"></div><div><label for="rt-f">au</label><input id="rt-f" type="date" value="' + j.fin + '"></div></div>' +
+        '<p style="margin:4px 0 0;font-size:12px;color:var(--muted)">Dates proposées : vérifiez-les avec le ' + (j.etape === "expediee" ? "transporteur" : "fournisseur") + '. Elles remplacent l’ancienne date sur le suivi du client.</p></div><p id="rt-sd" style="margin:10px 0 0;font-size:13px;color:var(--muted)">Pas de date dans cet e-mail : l’ancienne disparaît aussi du suivi du client. La nouvelle sera calculée à l’envoi de l’e-mail « Préparée ».</p>' +
         '<label for="rt-s">Objet</label><input id="rt-s" maxlength="150"><label for="rt-t">Titre</label><input id="rt-t" maxlength="150"><label for="rt-x">Message (modifiable)</label><textarea id="rt-x" rows="12" maxlength="4000" style="width:100%;resize:vertical"></textarea>' +
-        '<p style="margin:4px 0 0;font-size:12px;color:var(--muted)">La nouvelle date, des excuses sincères et les articles sont ajoutés sous le message.</p>' +
+        '<p style="margin:4px 0 0;font-size:12px;color:var(--muted)">La suite des étapes (ou la nouvelle date), des excuses sincères et les articles sont ajoutés sous le message.</p>' +
         '<p style="margin:14px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn l" id="rt-a" type="button">Aperçu</button><button class="btn l" id="rt-e" type="button">M’envoyer un test</button><button class="btn g" id="rt-ok" type="button">Envoyer au client</button></p><p class="msg" id="rt-msg"></p>' +
         '<iframe id="rt-v" title="Aperçu de l’e-mail" sandbox="" hidden style="width:100%;height:640px;border:1px solid var(--rule);border-radius:12px;margin-top:12px;background:#fff"></iframe>';
       var sit = function () { return j.situations[$("rt-q").selectedIndex]; };
-      var modeles = function () { $("rt-m").innerHTML = sit().modeles.map(function (m) { return '<option value="' + esc(m.id) + '">' + esc(m.nom) + "</option>"; }).join(""); remplit(); };
+      var modeles = function () { $("rt-dates").hidden = !!sit().sansDate; $("rt-sd").hidden = !sit().sansDate; $("rt-m").innerHTML = sit().modeles.map(function (m) { return '<option value="' + esc(m.id) + '">' + esc(m.nom) + "</option>"; }).join(""); remplit(); };
       var remplit = function () { var m = sit().modeles[$("rt-m").selectedIndex]; $("rt-s").value = m.objet; $("rt-t").value = m.titre; $("rt-x").value = m.texte; $("rt-v").hidden = true; };
       var appelle = function (plus, attente) {
         var B = [$("rt-a"), $("rt-e"), $("rt-ok")], m = $("rt-msg"); B.forEach(function (x) { x.disabled = true; }); m.className = "msg"; m.textContent = attente;
@@ -271,7 +271,7 @@ pre.adr{white-space:pre-wrap;font:inherit;background:#fff;border:1px solid var(-
       $("rt-e").onclick = function () { appelle({ test: true }, "Envoi du test…").then(function (r) { if (r) { $("rt-msg").className = "msg ok"; $("rt-msg").textContent = "Test envoyé à la boutique."; } }); };
       $("rt-ok").onclick = function () {
         if (!confirm("Envoyer cet e-mail de retard à " + c.email + " ?")) return;
-        appelle({}, "Envoi…").then(function (r) { if (!r) return; if (courant !== c.numero) return; maj(r.commande); $("rt-msg").className = "msg ok"; $("rt-msg").textContent = "C’est fait : client prévenu, nouvelle date enregistrée."; });
+        appelle({}, "Envoi…").then(function (r) { if (!r) return; if (courant !== c.numero) return; maj(r.commande); $("rt-msg").className = "msg ok"; $("rt-msg").textContent = "C’est fait : client prévenu."; });
       };
     });
   }

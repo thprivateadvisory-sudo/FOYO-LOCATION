@@ -127,7 +127,7 @@ export function mailCommande(c, etape = "confirmee") {
     info = bloc(C.greenWash, surtitre("Livré") + gros("Votre commande est arrivée chez vous")
       + petit("Vous avez <b>14 jours</b> pour changer d’avis, et nos produits ont une <b>garantie légale de 2 ans</b>. Le moindre souci : répondez simplement à cet e-mail."));
   } else {
-    info = bloc(C.greenWash, surtitre("Livraison offerte") + gros(livTxt ? "Prévue " + livTxt : "Sous 3 à 7 jours ouvrés")
+    info = bloc(C.greenWash, surtitre("Livraison offerte") + gros(livTxt ? "Prévue " + livTxt : c.dateEnAttente ? "Date communiquée dès que votre commande est prête" : "Sous 3 à 7 jours ouvrés")
       + petit(etape === "preparee" ? "Dès que votre colis part, vous recevez un e-mail avec le transporteur et le numéro de suivi." : "Livré à domicile avec suivi. Vous recevez le numéro de suivi par e-mail dès l’expédition." + (c.meubles && c.articles.some((a) => a.kit ?? a.meuble) ? " Meuble livré en kit, avec sa notice." : "")));
   }
 
@@ -490,9 +490,10 @@ export const produitRetard = (c) => {
   return t ? { quoi: t[1], votre: t[1] } : { quoi: "vos articles", votre: "votre commande" };
 };
 const maj1 = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-/* Un jeu de modèles par situation : la commande n'est pas préparée, pas partie, ou en route mais en retard */
+/* Un jeu de modèles par situation (texte = la blague, rassure = la fin qui rassure, toujours avec le sourire). Pas de date tant que ce n'est pas préparé.
+   Situations : la commande n'est pas préparée, pas partie, ou en route mais en retard */
 export const SITUATIONS = {
-  preparation: { nom: "Pas encore préparée", etapes: ["confirmee", "preparee"], suite: "Prochaine étape : un e-mail dès que votre commande est préparée, puis un autre avec le numéro de suivi quand elle part." },
+  preparation: { nom: "Pas encore préparée", sansDate: true, etapes: ["confirmee", "preparee"], suite: "Vous n’avez rien à faire : vous recevez un e-mail dès qu’elle est préparée, avec la date de livraison, puis le numéro de suivi quand elle part." },
   expedition: { nom: "Préparée, mais pas encore expédiée", etapes: ["preparee"], suite: "Vous n’avez rien à faire : vous recevrez le numéro de suivi par e-mail dès l’expédition." },
   livraison: { nom: "Expédiée, mais la livraison a du retard", etapes: ["expediee"], suite: "Vous n’avez rien à faire : le suivi du colis reste valable." },
 };
@@ -506,6 +507,7 @@ export const RETARD = {
       texte: (p, o) => [`${p ? p + ", v" : "V"}otre commande n’est pas encore préparée. Et on vous assure qu’on n’est pas en train de fabriquer ${o.quoi} à la main, au fond d’un garage, avec un tournevis et un tutoriel.`,
         "D’ailleurs, si on s’en occupait nous-mêmes, on aurait été plus rapides. Enfin, c’est ce qu’on aime se dire.",
         "La vérité est plus simple : la préparation a pris du retard, et on préfère vous le dire plutôt que de siffloter en regardant ailleurs."],
+      rassure: "Alors respirez, tout va bien : votre commande est entre de bonnes mains (celles qui ne tiennent pas de tournevis). Elle va être prête, et vous serez la première personne prévenue.",
       signature: "L’équipe Foyo (qui a reposé le tournevis)" },
     carton: { nom: "Lettre du carton vide",
       objet: (p) => `${p ? p + ", u" : "U"}n mot de votre carton (il est encore vide)`,
@@ -513,6 +515,7 @@ export const RETARD = {
       texte: (p, o) => [`${p ? p + ", c" : "C"}’est moi, le carton de votre commande.`,
         `Je vais être honnête : je suis vide. On m’a promis ${o.quoi}, alors j’attends, les rabats grands ouverts, avec toute la dignité dont un carton est capable.`,
         "La préparation a pris du retard. Dès qu’on me remplit, on me ferme, on me scotche, et je vous fais prévenir."],
+      rassure: "D’ici là, ne vous inquiétez pas : je ne bouge pas, je garde la place au chaud. Je vais être rempli, c’est ma seule ambition dans la vie.",
       signature: "Votre carton (plein d’espoir, à défaut d’autre chose)" },
     cuisine: { nom: "Au restaurant : ça arrive",
       objet: () => "Votre commande est toujours en cuisine",
@@ -520,6 +523,7 @@ export const RETARD = {
       texte: (p) => [`${p ? p + ", v" : "V"}ous connaissez ce moment, au restaurant, où le serveur passe devant vous avec des assiettes… pour la table d’à côté ? On en est là.`,
         "Votre commande est bien notée et personne ne l’a oubliée, mais sa préparation a pris du retard.",
         "On vous aurait bien apporté du pain pour patienter. Par e-mail, c’est compliqué."],
+      rassure: "Rassurez-vous : votre assiette arrive, et personne d’autre ne partira avec. Dès que c’est prêt, on fait sonner la petite cloche, et vous recevez un e-mail.",
       signature: "Le serveur Foyo (qui évite votre regard)" },
     excuses: { nom: "Les excuses refusées",
       objet: () => "Votre commande a du retard (et nos excuses étaient nulles)",
@@ -527,12 +531,14 @@ export const RETARD = {
       texte: (p) => [`${p ? p + ", v" : "V"}otre commande n’est pas encore préparée. Avant de vous écrire, on a cherché une excuse. Voici celles qui ont été refusées :`,
         "• « Le chien a mangé le bon de commande. » On n’a pas de chien.\n• « Le scotch était en grève. » Le scotch dément.\n• « C’est à cause de Mercure. » On a vérifié, Mercure va très bien.",
         "Il ne restait donc que la vérité : la préparation a pris du retard, et on aurait préféré vous annoncer l’inverse."],
+      rassure: "La bonne nouvelle, c’est qu’il n’y a pas besoin d’excuse pour la suite : votre commande va être prête, on s’en occupe, et on vous écrit dès que c’est fait. Même le chien qu’on n’a pas est sur le coup.",
       signature: "La commission des excuses Foyo (dissoute depuis)" },
     simple: { nom: "Sans humour (client pressé ou deuxième retard)",
       objet: (p, o, n) => `Votre commande ${n} a du retard`,
       titre: () => "Votre commande a du retard.",
       texte: (p) => [`${p ? p + ", n" : "N"}ous vous devons une information claire : la préparation de votre commande a pris du retard, et la date annoncée ne sera pas tenue.`,
         "Nous savons que vous comptiez dessus, et nous suivons votre commande de près."],
+      rassure: "Soyez tranquille : votre commande est bien enregistrée, elle va être préparée, et nous vous écrivons dès qu’elle est prête.",
       signature: "L’équipe Foyo" },
   },
   expedition: {
@@ -542,6 +548,7 @@ export const RETARD = {
       texte: (p, o) => [`${p ? p + ", o" : "O"}n préfère vous rassurer tout de suite : non, nous ne sommes pas en train de fabriquer ${o.quoi} à la main, au fond d’un garage, avec un tournevis et un tutoriel.`,
         "D’ailleurs, si on s’en occupait nous-mêmes, on aurait été plus rapides. Enfin, c’est ce qu’on aime se dire.",
         `La vérité est plus simple : ${o.votre} a pris du retard et n’est pas encore en route.`],
+      rassure: "Mais rassurez-vous : tout est sous contrôle, votre commande va partir, et sans une seule vis posée par nos soins. C’est plutôt une bonne nouvelle.",
       signature: "L’équipe Foyo (qui a reposé le tournevis)" },
     excuses: { nom: "Les excuses refusées",
       objet: () => "Votre commande a du retard (et nos excuses étaient nulles)",
@@ -549,6 +556,7 @@ export const RETARD = {
       texte: (p, o) => [`${p ? p + ", v" : "V"}otre commande a du retard. Avant de vous écrire, on s’est réunis pour trouver une excuse. Voici celles qui ont été refusées :`,
         "• « Le chien a mangé le bon de commande. » On n’a pas de chien.\n• « Le colis est timide. » Pas prouvé.\n• « C’est à cause de Mercure. » On a vérifié, Mercure va très bien.",
         `Il ne restait donc que la vérité : ${o.votre} n’est pas encore en route, et on aurait préféré vous annoncer l’inverse.`],
+      rassure: "La bonne nouvelle : pour la suite, on n’a plus besoin d’excuse. Votre commande va partir, on y veille, et Mercure n’a pas son mot à dire.",
       signature: "La commission des excuses Foyo (dissoute depuis)" },
     colis: { nom: "Lettre de votre colis",
       objet: (p) => `${p ? p + ", u" : "U"}n mot de votre colis (il est en retard)`,
@@ -557,6 +565,7 @@ export const RETARD = {
         "Je sais, on avait dit une date. J’avais même prévu d’arriver en avance, bien coiffé, le scotch impeccable.",
         "Et puis voilà. Je ne suis pas encore parti. Je ne suis pas perdu, je ne vous ai pas oublié, je suis juste… en retard. Comme cet ami qui écrit « j’arrive » alors qu’il est encore sous la douche.",
         "Gardez-moi une place, s’il vous plaît. J’arrive. Pour de vrai, cette fois."],
+      rassure: "Alors dormez tranquille : mes affaires sont prêtes, l’adresse est notée, et je ne compte pas descendre au mauvais arrêt.",
       signature: "Votre colis (un peu gêné)" },
     escargot: { nom: "Ce n’est pas un escargot",
       objet: () => "Non, votre livraison n’a pas été confiée à un escargot",
@@ -564,6 +573,7 @@ export const RETARD = {
       texte: (p, o) => [`${p ? p + ", v" : "V"}u le délai, vous avez le droit de vous poser la question. Alors on répond officiellement : non, nous n’avons pas confié ${o.votre} à un escargot.`,
         "On n’a pas non plus choisi la diligence, le pigeon voyageur ni le pédalo. C’est un retard tout à fait classique, sans aucun animal impliqué.",
         `${maj1(o.votre)} n’est pas encore en route, mais on garde un œil dessus. Les deux yeux, même.`],
+      rassure: "Soyez tranquille : votre commande va partir, et avec un vrai moyen de transport. Des roues, un moteur, tout le confort moderne.",
       signature: "L’équipe Foyo (100 % sans escargot)" },
     meteo: { nom: "Bulletin météo du colis",
       objet: () => "Bulletin météo de votre commande : léger retard",
@@ -571,12 +581,14 @@ export const RETARD = {
       texte: (p, o) => [`${p ? p + ", b" : "B"}onjour et bienvenue dans ce bulletin spécial.`,
         `• Aujourd’hui : retard installé sur ${o.votre}, qui n’est pas encore en route.\n• De notre côté : gros coup de chaud et ciel d’excuses.\n• Tendance : nette amélioration, avec arrivée d’un colis par la porte d’entrée.`,
         "Inutile de sortir le parapluie. Nous, on sort les rames."],
+      rassure: "Notre prévision, indice de confiance maximal : votre commande va partir, et le soleil revient dans votre salon.",
       signature: "Le service météo Foyo (d’habitude, on vend des meubles)" },
     simple: { nom: "Sans humour (client pressé ou deuxième retard)",
       objet: (p, o, n) => `Votre commande ${n} a du retard`,
       titre: () => "Votre commande a du retard.",
       texte: (p, o) => [`${p ? p + ", n" : "N"}ous vous devons une information claire : ${o.votre} n’est pas encore en route, et la date annoncée ne sera pas tenue.`,
         "Nous savons que vous comptiez dessus. Nous suivons votre commande de près et vous recevrez le numéro de suivi dès son départ."],
+      rassure: "Soyez tranquille : votre commande est bien suivie et elle va partir.",
       signature: "L’équipe Foyo" },
   },
   livraison: {
@@ -586,6 +598,7 @@ export const RETARD = {
       texte: (p, o) => [`${p ? p + ", v" : "V"}u le délai, vous avez le droit de vous poser la question. Alors on répond officiellement : non, nous n’avons pas confié ${o.votre} à un escargot.`,
         "Ni à une diligence, ni à un pigeon voyageur, ni à un pédalo. C’est un retard de livraison tout à fait classique, sans aucun animal impliqué.",
         "Votre colis est bien parti, il met juste plus de temps que prévu."],
+      rassure: "Alors soyez tranquille : votre colis avance, il va arriver, et il ne laissera aucune trace de bave sur le paillasson.",
       signature: "L’équipe Foyo (100 % sans escargot)" },
     colis: { nom: "Carte postale de votre colis",
       objet: (p) => `${p ? p + ", u" : "U"}ne carte postale de votre colis`,
@@ -593,6 +606,7 @@ export const RETARD = {
       texte: (p) => [`${p ? p + ", c" : "C"}’est moi, votre colis. Bons baisers de la route.`,
         "Je suis bien parti, mais le voyage est plus long que prévu. Vous savez, « on arrive bientôt ? », la question des enfants à l’arrière de la voiture ? Je la pose aussi.",
         "Je ne vous ai pas oublié. Gardez-moi une place, et évitez de regarder les autres colis."],
+      rassure: "Et surtout, ne vous inquiétez pas : j’ai votre adresse, je suis bien emballé, et je finis toujours par arriver. C’est même tout mon métier.",
       signature: "Votre colis (qui a hâte de voir votre salon)" },
     gps: { nom: "Le GPS recalcule",
       objet: () => "Votre colis : recalcul de l’itinéraire en cours",
@@ -600,6 +614,7 @@ export const RETARD = {
       texte: (p, o) => [`${p ? p + ", s" : "S"}i votre colis avait un GPS, il dirait : « Dans quelques jours, vous serez arrivé à destination. »`,
         `Oui, quelques jours. On espérait mieux, nous aussi. ${maj1(o.votre)} a bien pris la route, mais la livraison a du retard.`,
         "Faites demi-tour dès que possible ? Surtout pas. On continue tout droit, jusqu’à chez vous."],
+      rassure: "Rassurez-vous : la destination est bien enregistrée, c’est chez vous, et on ne coupe pas le moteur avant d’y être.",
       signature: "L’équipe Foyo (copilote un peu tendu)" },
     fabrique: { nom: "On n’est pas venus à pied",
       objet: () => "Promis, on ne vous livre pas à pied",
@@ -607,30 +622,33 @@ export const RETARD = {
       texte: (p, o) => [`${p ? p + ", o" : "O"}n vous assure que personne n’est en train de traverser la France à pied avec ${o.votre} sur le dos.`,
         "Quoique. À ce rythme, on commence à se demander si on n’aurait pas été plus rapides.",
         "Plus sérieusement : votre colis est parti, mais sa livraison a pris du retard."],
+      rassure: "Rassurez-vous : votre colis voyage assis, au sec, et il va arriver chez vous. Les ampoules aux pieds, on les garde pour nous.",
       signature: "L’équipe Foyo (baskets aux pieds, au cas où)" },
     simple: { nom: "Sans humour (client pressé ou deuxième retard)",
       objet: (p, o, n) => `La livraison de votre commande ${n} a du retard`,
       titre: () => "Votre livraison a du retard.",
       texte: (p) => [`${p ? p + ", n" : "N"}ous vous devons une information claire : votre colis est bien parti, mais il n’arrivera pas à la date annoncée.`,
         "Nous savons que vous comptiez dessus. Si vous constatez quoi que ce soit d’anormal sur le suivi, répondez à cet e-mail."],
+      rassure: "Soyez tranquille : nous suivons votre colis jusqu’à sa livraison.",
       signature: "L’équipe Foyo" },
   },
 };
 /* Textes d'un modèle remplis pour une commande, prêts à être modifiés dans la gestion */
 export const textesRetard = (c, situation) => { const p = String(c.prenom || "").trim(), o = produitRetard(c);
-  return Object.entries(RETARD[situation]).map(([id, m]) => ({ id, nom: m.nom, objet: m.objet(p, o, c.numero), titre: m.titre(p, o), texte: m.texte(p, o).join("\n\n") + "\n\n" + m.signature })); };
+  return Object.entries(RETARD[situation]).map(([id, m]) => ({ id, nom: m.nom, objet: m.objet(p, o, c.numero), titre: m.titre(p, o), texte: [...m.texte(p, o), m.rassure, m.signature].join("\n\n") })); };
 
 export function mailRetard(c, { objet, titre, texte, sobre, situation }) {
-  const dates = `entre le ${jour(c.livraison.debut)} et le ${jour(c.livraison.fin)}`;
+  const sansDate = SITUATIONS[situation].sansDate, dates = sansDate ? "" : `entre le ${jour(c.livraison.debut)} et le ${jour(c.livraison.fin)}`;
+  const annonce = sansDate ? "Votre commande va être prête : on vous écrit dès que c’est fait." : `Nouvelle date de livraison : ${dates}.`;
   const ex = (sobre ? "Nous" : "Blague à part, nous") + " sommes désolés pour l’attente. " + SITUATIONS[situation].suite;
   const s = situation === "livraison" && c.suivi || {}, colis = [s.transporteur, s.numero ? "suivi " + s.numero : ""].filter(Boolean).join(" · ");
-  const contact = situation === "livraison" ? "Une question, ou cette date ne vous convient pas ? Répondez à cet e-mail, une vraie personne s’en occupe." : "Cette date ne vous convient pas, ou vous préférez annuler ? Répondez à cet e-mail, une vraie personne s’en occupe.";
+  const contact = situation === "livraison" ? "Une question, ou cette date ne vous convient pas ? Répondez à cet e-mail, une vraie personne s’en occupe." : (sansDate ? "Une question" : "Cette date ne vous convient pas") + ", ou vous préférez annuler ? Répondez à cet e-mail, une vraie personne s’en occupe.";
   const contenu = String(texte).split(/\n{2,}/).map((l) => `<div style="font:500 15px/24px ${BODY};color:${C.ink2};padding:0 0 14px">${esc(l.trim()).replace(/\n/g, "<br>")}</div>`).join("")
-    + `<div style="padding:6px 0 0">${bloc(C.greenWash, surtitre("Nouvelle date de livraison") + gros(maj1(dates)) + petit(ex) + (colis ? petit(`<b style="color:${C.ink}">${esc(colis)}</b>`) : ""))}</div>`
+    + `<div style="padding:6px 0 0">${bloc(C.greenWash, surtitre(sansDate ? "Prochaine étape" : "Nouvelle date de livraison") + gros(sansDate ? "Votre commande va être prête" : maj1(dates)) + petit(ex) + (colis ? petit(`<b style="color:${C.ink}">${esc(colis)}</b>`) : ""))}</div>`
     + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px">${c.articles.map(ligneArticle).join("")}</table>`
     + `<div style="font:500 14px/21px ${BODY};color:${C.ink2};padding-top:18px">${contact}</div>`;
   return { subject: objet,
-    text: [titre, `Commande ${c.numero}`, texte, `Nouvelle date de livraison : ${dates}.`, ex, colis, s.lien ? `Suivre le colis : ${s.lien}` : "", c.articles.map((a) => `- ${a.nom}${a.coloris ? ` (${a.coloris})` : ""} x${a.qte}`).join("\n"), contact, c.suiviUrl ? `Suivi de commande : ${c.suiviUrl}` : "", "Foyo · chezfoyo.fr"].filter(Boolean).join("\n\n"),
-    html: simple({ pretexte: `Nouvelle date de livraison : ${dates}.`, kick: "Des nouvelles de votre commande", titre: esc(titre), sous: `Commande ${esc(c.numero)} · ${esc(c.date)}`,
+    text: [titre, `Commande ${c.numero}`, texte, annonce, ex, colis, s.lien ? `Suivre le colis : ${s.lien}` : "", c.articles.map((a) => `- ${a.nom}${a.coloris ? ` (${a.coloris})` : ""} x${a.qte}`).join("\n"), contact, c.suiviUrl ? `Suivi de commande : ${c.suiviUrl}` : "", "Foyo · chezfoyo.fr"].filter(Boolean).join("\n\n"),
+    html: simple({ pretexte: annonce, kick: "Des nouvelles de votre commande", titre: esc(titre), sous: `Commande ${esc(c.numero)} · ${esc(c.date)}`,
       contenu, bouton: s.lien ? "Suivre mon colis" : c.suiviUrl ? "Voir le suivi de ma commande" : "", lien: s.lien || c.suiviUrl }) };
 }

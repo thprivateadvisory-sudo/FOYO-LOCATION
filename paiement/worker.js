@@ -252,6 +252,10 @@ const jeton = () => hex(crypto.getRandomValues(new Uint8Array(12)));
 const lienSuivi = (c) => `${SITE}/suivi/?c=${encodeURIComponent(c.numero)}&t=${c.token}`;
 const egal = (a, b) => typeof a === "string" && typeof b === "string" && a.length === b.length && [...a].reduce((d, x, i) => d | (x.charCodeAt(0) ^ b.charCodeAt(i)), 0) === 0;
 const range = (env, c) => registre(env).ecrit(c);
+/* Retard annoncé sans date (commande pas préparée) : la date est recalculée quand le client reçoit enfin « Préparée » (ou « Expédiée ») */
+const dateApresAttente = (c) => { if (!c.dateEnAttente) return;
+  const ids = c.articles.map((a) => Object.keys(PRIX).find((id) => PRIX[id].name === a.nom));
+  c.livraison = fenetreCommande(new Date(), ids); delete c.dateEnAttente; };
 async function admin(req, env, url) {
   if (!env.ADMIN_TOKEN || !egal((req.headers.get("Authorization") || "").replace(/^Bearer /, ""), env.ADMIN_TOKEN)) return json(req, { error: "Mot de passe incorrect." }, 401);
   const R = registre(env); if (!R) return json(req, { error: "Stockage des commandes absent." }, 500);
@@ -275,6 +279,7 @@ async function admin(req, env, url) {
       const t = (x, n) => String(x || "").trim().slice(0, n);
       c.suivi = { transporteur: t(b.transporteur, 60), numero: t(b.suivi, 80), lien: /^https:\/\//.test(b.lien || "") ? t(b.lien, 500) : "" };
     }
+    if (b.etape === "expediee" || (b.etape === "preparee" && b.envoyer !== false)) dateApresAttente(c);
     c.etape = b.etape; c.historique = [...(c.historique || []), { etape: b.etape, date: new Date().toISOString() }];
     await range(env, c);
     c.suiviUrl = lienSuivi(c);
@@ -291,7 +296,7 @@ async function admin(req, env, url) {
     if (!possibles.length) return json(req, { error: "Cette commande est déjà livrée." }, 409);
     if (req.method === "GET") {
       const prevue = c.livraison ? new Date(c.livraison.fin).getTime() : 0, f = fenetreLivraison(new Date(Math.max(Date.now(), prevue || 0)), 2, 6), j = (d) => d.toISOString().slice(0, 10);
-      return json(req, { situations: possibles.map((id) => ({ id, nom: SITUATIONS[id].nom, modeles: textesRetard(c, id) })), etape: c.etape, debut: j(f.debut), fin: j(f.fin) });
+      return json(req, { situations: possibles.map((id) => ({ id, nom: SITUATIONS[id].nom, sansDate: !!SITUATIONS[id].sansDate, modeles: textesRetard(c, id) })), etape: c.etape, debut: j(f.debut), fin: j(f.fin) });
     }
     if (b.etape !== c.etape) return json(req, { error: "La commande a changé d’étape : rechargez la page." }, 409);
     const situation = b.situation;
@@ -300,11 +305,13 @@ async function admin(req, env, url) {
     const m = { objet: t(b.objet, 150).replace(/\s+/g, " "), titre: t(b.titre, 150), texte: t(b.texte, 4000), sobre: b.modele === "simple", situation };
     if (!m.objet || !m.titre || !m.texte) return json(req, { error: "Remplissez l’objet, le titre et le message." }, 400);
     const d = (x) => { const v = /^\d{4}-\d{2}-\d{2}$/.test(x || "") ? new Date(x + "T12:00:00Z") : null; return v && !isNaN(v) && v.toISOString().slice(0, 10) === x ? v : null; };
-    const debut = d(b.debut), fin = d(b.fin);
-    if (!debut || !fin) return json(req, { error: "Indiquez la nouvelle date de livraison." }, 400);
-    if (fin < debut) return json(req, { error: "La date de fin est avant la date de début." }, 400);
-    if (debut.toISOString().slice(0, 10) < new Date().toISOString().slice(0, 10)) return json(req, { error: "La nouvelle date est déjà passée." }, 400);
-    const n = { ...c, livraison: { debut: debut.toISOString(), fin: fin.toISOString() }, suiviUrl: lienSuivi(c) }, mail = mailRetard(n, m);
+    const sansDate = !!SITUATIONS[situation].sansDate, debut = d(b.debut), fin = d(b.fin);
+    if (!sansDate) {
+      if (!debut || !fin) return json(req, { error: "Indiquez la nouvelle date de livraison." }, 400);
+      if (fin < debut) return json(req, { error: "La date de fin est avant la date de début." }, 400);
+      if (debut.toISOString().slice(0, 10) < new Date().toISOString().slice(0, 10)) return json(req, { error: "La nouvelle date est déjà passée." }, 400);
+    }
+    const n = { ...c, livraison: sansDate ? null : { debut: debut.toISOString(), fin: fin.toISOString() }, suiviUrl: lienSuivi(c) }, mail = mailRetard(n, m);
     if (b.apercu) return json(req, { ok: true, objet: mail.subject, html: mail.html });
     if (!env.RESEND_API_KEY) return json(req, { error: "Envoi d’e-mails non configuré." }, 500);
     if (b.test) { await envoie(env, `foyo-retard-test-${c.numero}-${Date.now()}`, env.MAIL_ADMIN || BOUTIQUE, { ...mail, subject: "[Test] " + mail.subject }); return json(req, { ok: true, test: true }); }
@@ -312,7 +319,8 @@ async function admin(req, env, url) {
     /* On envoie d'abord : si l'e-mail échoue, l'ancienne date reste affichée au client */
     await envoie(env, `foyo-retard-${c.numero}-${Date.now()}`, c.email, mail);
     c.retards = [...(c.retards || []), { date: new Date().toISOString(), etape: c.etape, situation, modele: RETARD[situation][b.modele] ? b.modele : "", objet: m.objet, avant: c.livraison || null }];
-    c.livraison = n.livraison; await range(env, c);
+    c.livraison = n.livraison; if (sansDate) c.dateEnAttente = true; else delete c.dateEnAttente;
+    await range(env, c);
     return json(req, { ok: true, envoye: true, commande: { ...c, suiviUrl: n.suiviUrl } });
   }
   /* Corriger l'e-mail du client et/ou renvoyer l'e-mail de l'étape en cours */
@@ -324,7 +332,8 @@ async function admin(req, env, url) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(req, { error: "Adresse e-mail invalide." }, 400);
     if (email !== c.email) { c.email = email; await range(env, c); }
     if (!env.RESEND_API_KEY) return json(req, { error: "Envoi d’e-mails non configuré." }, 500);
-    if (!c.livraison) { c.livraison = fenetreLivraison(new Date(c.cree || Date.now())); await range(env, c); }
+    if (c.dateEnAttente && c.etape !== "confirmee") { dateApresAttente(c); await range(env, c); }
+    if (!c.livraison && !c.dateEnAttente) { c.livraison = fenetreLivraison(new Date(c.cree || Date.now())); await range(env, c); }
     c.suiviUrl = lienSuivi(c);
     await envoie(env, `foyo-renvoi-${c.numero}-${Date.now()}`, email, mailCommande(c, c.etape || "confirmee"));
     return json(req, { ok: true, envoye: true, email, commande: c });
@@ -609,7 +618,7 @@ async function admin(req, env, url) {
 async function suiviPublic(req, env, url) {
   const R = registre(env), c = R && await R.lit(url.searchParams.get("c") || "");
   if (!c || !egal(url.searchParams.get("t") || "", c.token)) return json(req, { error: "Commande introuvable. Vérifiez le lien reçu par e-mail." }, 404);
-  return json(req, { numero: c.numero, date: c.date, prenom: c.prenom, etape: c.etape, historique: c.historique, meubles: c.meubles, livraison: c.livraison, retard: !!(c.retards && c.retards.length),
+  return json(req, { numero: c.numero, date: c.date, prenom: c.prenom, etape: c.etape, historique: c.historique, meubles: c.meubles, livraison: c.livraison, attente: !!c.dateEnAttente, retard: !!(c.retards && c.retards.length),
     suivi: c.suivi || null, total: c.total, articles: c.articles.map((a) => ({ nom: a.nom, qte: a.qte, img: a.img, coloris: a.coloris })), ville: c.adresse[c.adresse.length - 1] || "" });
 }
 

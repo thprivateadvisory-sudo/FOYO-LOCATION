@@ -53,6 +53,8 @@ Les vignettes des e-mails sont dans `img/meubles/mail/` : après l'ajout d'un me
 - Dans /gestion/, sur toute commande pas encore livrée : bloc 🐌, bouton « Préparer l'e-mail de retard ».
   On choisit un modèle drôle (ou « Sans humour »), on vérifie la nouvelle date, on modifie le texte si besoin, puis Aperçu, test ou envoi.
 - Les modèles suivent l'étape : pas encore préparée, préparée mais pas partie, expédiée mais en retard (avec le numéro de suivi). Sur une commande « Commandée », on choisit entre « pas encore préparée » et « pas encore expédiée ».
+- « Pas encore préparée » : aucune date dans l'e-mail, et l'ancienne disparaît de /suivi/ et /compte/ (`c.dateEnAttente`). Elle est recalculée à partir du jour où part l'e-mail « Préparée » (3 à 7 jours ouvrés, consoles 2 semaines).
+- Chaque modèle finit par `rassure`, une phrase drôle qui rassure le client.
 - L'étape ne change pas : l'e-mail classique suivant part ensuite normalement. La nouvelle date remplace l'ancienne sur /suivi/, dans /compte/ et dans les e-mails suivants ; la liste affiche « Retard annoncé au client ».
 - Modèles : `RETARD` dans `email.js` (un jeu par situation, copier un bloc pour en ajouter un, il apparaît tout seul). Routes : `GET|POST /admin/retard`. Historique : `c.retards`.
 

@@ -170,7 +170,7 @@ export async function compte(req, env, url, { R, json, envoie }) {
   const u = s.u;
   if (route === "moi" && req.method === "GET") {
     const commandes = (await R.commandesDe(u.email)).map((c) => ({ numero: c.numero, date: c.date, cree: c.cree, etape: c.etape, total: c.total, historique: c.historique,
-      suivi: c.suivi || null, livraison: c.livraison, retard: !!(c.retards && c.retards.length), meubles: c.meubles, articles: c.articles.map((a) => ({ nom: a.nom, qte: a.qte, img: a.img, prix: a.prix })),
+      suivi: c.suivi || null, livraison: c.livraison, attente: !!c.dateEnAttente, retard: !!(c.retards && c.retards.length), meubles: c.meubles, articles: c.articles.map((a) => ({ nom: a.nom, qte: a.qte, img: a.img, prix: a.prix })),
       suiviUrl: `${SITE}/suivi/?c=${encodeURIComponent(c.numero)}&t=${c.token}` }));
     const code = u.code || (await R.codeParrain(u.email)), dispo = creditsDispo(u);
     const parrainage = { code, lien: lienParrain(code), remise: PARRAIN.remise, seuil: PARRAIN.seuil, dispo: dispo.length,
