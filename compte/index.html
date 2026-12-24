@@ -302,7 +302,7 @@
       var L = j.commandes || [];
       document.getElementById("cmds").innerHTML = L.length ? L.map(function (o) {
         var i = Math.max(0, E.indexOf(o.etape)), d = {}; (o.historique || []).forEach(function (h) { d[h.etape] = h.date; });
-        var liv = o.meubles && o.livraison && i < 3 ? "Livraison prévue entre le " + jd(o.livraison.debut) + " et le " + jd(o.livraison.fin) : "";
+        var liv = (o.meubles || o.retard) && o.livraison && i < 3 ? (o.retard ? "Nouvelle date : livraison" : "Livraison") + " prévue entre le " + jd(o.livraison.debut) + " et le " + jd(o.livraison.fin) : "";
         return '<article class="cp-cmd"><div class="cp-cmd-h"><div><b>' + esc(o.numero) + "</b><span>" + esc(o.date) + " · " + eur(o.total) + '</span></div><span class="cp-tag e-' + o.etape + '">' + N[i] + "</span></div>" +
           '<div class="cp-steps">' + N.map(function (n, k) { return '<div class="' + (k <= i ? "on" : "") + '"><i>' + (k <= i ? "✓" : k + 1) + "</i>" + n + (d[E[k]] ? "<small>" + jd(d[E[k]]) + "</small>" : "") + "</div>"; }).join("") + "</div>" +
           (liv ? '<p class="cp-liv">🚚 ' + liv + "</p>" : "") +

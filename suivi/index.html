@@ -71,10 +71,10 @@ if(d.error){$("lead").innerHTML='<span class="sv-err">'+esc(d.error)+'</span><br
 var i=Math.max(0,E.indexOf(d.etape)),h=H[E[i]];$("kick").textContent=h[0];$("titre").textContent=(d.prenom?d.prenom+", v":"V")+h[1].slice(1);$("lead").textContent="Commande "+d.numero+" du "+d.date+". "+h[2];
 var dates={};(d.historique||[]).forEach(function(x){dates[x.etape]=x.date});
 var st='<div class="sv-steps">'+N.map(function(n,k){return'<div class="sv-step'+(k<=i?" on":"")+(k===i?" now":"")+'"><div class="dot">'+(k<=i?"✓":k+1)+"</div>"+n+(dates[E[k]]?"<small>"+J(dates[E[k]])+"</small>":"")+"</div>"}).join("")+"</div>";
-var liv=d.meubles&&d.livraison?"entre le "+J(d.livraison.debut)+" et le "+J(d.livraison.fin):"",box="";
+var liv=(d.meubles||d.retard)&&d.livraison?"entre le "+J(d.livraison.debut)+" et le "+J(d.livraison.fin):"",box="";
 if(d.etape==="expediee"&&d.suivi){var s=d.suivi;box='<div class="sv-box b"><div class="t">Votre colis</div><div class="h">'+esc(s.transporteur||"Colis expédié")+"</div>"+(s.numero?"<p>Numéro de suivi : <b>"+esc(s.numero)+"</b></p>":"")+(liv?"<p>Livraison prévue "+liv+".</p>":"")+(s.lien?'<p style="margin-top:12px"><a class="btn btn-blue" href="'+esc(s.lien)+'" target="_blank" rel="noopener">Suivre mon colis</a></p>':"")+"</div>"}
 else if(d.etape==="livree"){box='<div class="sv-box g"><div class="t">Livré</div><div class="h">Votre commande est arrivée</div><p>14 jours pour changer d’avis, garantie légale de 2 ans.</p></div>'}
-else if(liv){box='<div class="sv-box g"><div class="t">Livraison offerte</div><div class="h">Prévue '+liv+'</div><p>Vous recevez le numéro de suivi par e-mail dès l’expédition.</p></div>'}
+else if(liv){box='<div class="sv-box g"><div class="t">'+(d.retard?"Nouvelle date de livraison":"Livraison offerte")+'</div><div class="h">Prévue '+liv+'</div><p>Vous recevez le numéro de suivi par e-mail dès l’expédition.</p></div>'}
 var it=(d.articles||[]).map(function(a){return'<div class="sv-it">'+(a.img?'<img src="'+esc(a.img)+'" alt="">':"")+"<div><b>"+esc(a.nom)+"</b><span>Quantité : "+a.qte+(a.coloris?" · "+esc(a.coloris):"")+"</span></div></div>"}).join("");
 $("sv").innerHTML='<div class="sv-card">'+st+box+'</div><div class="sv-card"><h2 style="margin:0 0 6px;font-size:20px">Votre commande</h2>'+it+(d.ville?'<p style="margin:14px 0 0;color:#5D6577">Livraison à '+esc(d.ville)+"</p>":"")+"</div>";
 }).catch(function(){$("lead").textContent="Impossible de charger la commande pour le moment. Réessayez dans un instant."})})();</script></main>

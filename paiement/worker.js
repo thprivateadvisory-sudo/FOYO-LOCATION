@@ -23,13 +23,15 @@
             GET  /questionnaire?e=…&t=…, POST /questionnaire {e, t, source, nps, convaincu, frein, ameliorer, produits, loa, libre, recontact, anonyme}
                  ->  questionnaire « Donnez-nous votre avis » (page /questionnaire/, lien signé envoyé depuis la gestion)
             GET  /admin/questionnaire, POST /admin/questionnaire {emails, forcer, test | supprimer}  ->  destinataires, réponses, envoi
+            GET  /admin/retard?c=…, POST /admin/retard {numero, modele, objet, titre, texte, debut, fin, apercu | test}
+                 ->  prévenir d'un retard avant l'expédition : modèles remplis, aperçu, test, envoi + nouvelle date enregistrée
    Parrainage (voir compte.js) : 15 € pour le filleul (offre de bienvenue), 15 € pour le parrain à la première commande payée du filleul,
             appliqués au paiement dès 150 € (coupon Stripe FOYO-PARRAIN-15, un crédit par commande).
    Commandes stockées dans un Durable Object « Registre » (binding REGISTRE, une seule instance, toujours à jour).
    E-mails (paiement/email.js) envoyés avec Resend : secrets RESEND_API_KEY et STRIPE_WEBHOOK_SECRET.
    Expéditeur commande@chezfoyo.fr (domaine chezfoyo.fr vérifié dans Resend), réponses vers contact@chezfoyo.fr. */
 import { DurableObject } from "cloudflare:workers";
-import { mailCommande, mailBoutique, fenetreLivraison, ETAPES, mailRelanceOffre, mailPromo, mailHumour, HUMOUR, mailInviteParrainage, mailParrainageMission, mailCadeau, mailQuestionnaire } from "./email.js";
+import { mailCommande, mailBoutique, fenetreLivraison, ETAPES, mailRelanceOffre, mailPromo, mailHumour, HUMOUR, mailInviteParrainage, mailParrainageMission, mailCadeau, mailQuestionnaire, mailRetard, textesRetard, RETARD } from "./email.js";
 import { compte, session as sessionCompte, OFFRE, PARRAIN, creditsDispo, recompenseParrain, lienParrain } from "./compte.js";
 
 /* Registre des commandes : stockage cohérent (une écriture est lue tout de suite) */
@@ -99,7 +101,7 @@ export class Registre extends DurableObject {
     if (quoi === "repondu") v.repondu = new Date().toISOString(); else v.envois = [...(v.envois || []), new Date().toISOString()].slice(-10);
     await this.ctx.storage.put(k, v); }
   async liste() { const m = await this.ctx.storage.list({ prefix: "cmd:" });
-    return [...m.values()].map((c) => ({ numero: c.numero, cree: c.cree, etape: c.etape, nom: c.nom, total: c.total, n: c.articles.length })); }
+    return [...m.values()].map((c) => ({ numero: c.numero, cree: c.cree, etape: c.etape, nom: c.nom, total: c.total, n: c.articles.length, retard: !!(c.retards && c.retards.length) })); }
 }
 const registre = (env) => env.REGISTRE ? env.REGISTRE.get(env.REGISTRE.idFromName("commandes")) : null;
 const SITE = "https://chezfoyo.fr";
@@ -277,6 +279,35 @@ async function admin(req, env, url) {
     let envoye = false;
     if (c.email && b.envoyer !== false && env.RESEND_API_KEY) { await envoie(env, `foyo-${b.etape}-${c.numero}-${c.historique.length}`, c.email, mailCommande(c, b.etape)); envoye = true; }
     return json(req, { ok: true, etape: c.etape, envoye, commande: c });
+  }
+  /* Retard : modèles d'e-mail (GET), puis aperçu, test ou envoi (POST). L'étape ne change pas ; la nouvelle date remplace l'ancienne partout. */
+  if (url.pathname === "/admin/retard" && (req.method === "GET" || req.method === "POST")) {
+    const b = req.method === "POST" ? await req.json().catch(() => ({})) : {};
+    const c = await R.lit((req.method === "GET" ? url.searchParams.get("c") : b.numero) || "");
+    if (!c) return json(req, { error: "Commande introuvable." }, 404);
+    if (ETAPES.indexOf(c.etape) >= ETAPES.indexOf("expediee")) return json(req, { error: "Cette commande est déjà expédiée." }, 409);
+    if (req.method === "GET") {
+      const prevue = c.livraison ? new Date(c.livraison.fin).getTime() : 0, f = fenetreLivraison(new Date(Math.max(Date.now(), prevue || 0)), 2, 6), j = (d) => d.toISOString().slice(0, 10);
+      return json(req, { modeles: textesRetard(c), debut: j(f.debut), fin: j(f.fin) });
+    }
+    const t = (x, n) => String(x == null ? "" : x).trim().slice(0, n);
+    const m = { objet: t(b.objet, 150).replace(/\s+/g, " "), titre: t(b.titre, 150), texte: t(b.texte, 4000), sobre: b.modele === "simple" };
+    if (!m.objet || !m.titre || !m.texte) return json(req, { error: "Remplissez l’objet, le titre et le message." }, 400);
+    const d = (x) => { const v = /^\d{4}-\d{2}-\d{2}$/.test(x || "") ? new Date(x + "T12:00:00Z") : null; return v && !isNaN(v) && v.toISOString().slice(0, 10) === x ? v : null; };
+    const debut = d(b.debut), fin = d(b.fin);
+    if (!debut || !fin) return json(req, { error: "Indiquez la nouvelle date de livraison." }, 400);
+    if (fin < debut) return json(req, { error: "La date de fin est avant la date de début." }, 400);
+    if (debut.toISOString().slice(0, 10) < new Date().toISOString().slice(0, 10)) return json(req, { error: "La nouvelle date est déjà passée." }, 400);
+    const n = { ...c, livraison: { debut: debut.toISOString(), fin: fin.toISOString() }, suiviUrl: lienSuivi(c) }, mail = mailRetard(n, m);
+    if (b.apercu) return json(req, { ok: true, objet: mail.subject, html: mail.html });
+    if (!env.RESEND_API_KEY) return json(req, { error: "Envoi d’e-mails non configuré." }, 500);
+    if (b.test) { await envoie(env, `foyo-retard-test-${c.numero}-${Date.now()}`, env.MAIL_ADMIN || BOUTIQUE, { ...mail, subject: "[Test] " + mail.subject }); return json(req, { ok: true, test: true }); }
+    if (!c.email) return json(req, { error: "Cette commande n’a pas d’adresse e-mail." }, 400);
+    /* On envoie d'abord : si l'e-mail échoue, l'ancienne date reste affichée au client */
+    await envoie(env, `foyo-retard-${c.numero}-${Date.now()}`, c.email, mail);
+    c.retards = [...(c.retards || []), { date: new Date().toISOString(), modele: RETARD[b.modele] ? b.modele : "", objet: m.objet, avant: c.livraison || null }];
+    c.livraison = n.livraison; await range(env, c);
+    return json(req, { ok: true, envoye: true, commande: { ...c, suiviUrl: n.suiviUrl } });
   }
   /* Corriger l'e-mail du client et/ou renvoyer l'e-mail de l'étape en cours */
   if (req.method === "POST" && url.pathname === "/admin/renvoi") {
@@ -572,7 +603,7 @@ async function admin(req, env, url) {
 async function suiviPublic(req, env, url) {
   const R = registre(env), c = R && await R.lit(url.searchParams.get("c") || "");
   if (!c || !egal(url.searchParams.get("t") || "", c.token)) return json(req, { error: "Commande introuvable. Vérifiez le lien reçu par e-mail." }, 404);
-  return json(req, { numero: c.numero, date: c.date, prenom: c.prenom, etape: c.etape, historique: c.historique, meubles: c.meubles, livraison: c.livraison,
+  return json(req, { numero: c.numero, date: c.date, prenom: c.prenom, etape: c.etape, historique: c.historique, meubles: c.meubles, livraison: c.livraison, retard: !!(c.retards && c.retards.length),
     suivi: c.suivi || null, total: c.total, articles: c.articles.map((a) => ({ nom: a.nom, qte: a.qte, img: a.img, coloris: a.coloris })), ville: c.adresse[c.adresse.length - 1] || "" });
 }
 

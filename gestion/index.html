@@ -113,6 +113,7 @@ pre.adr{white-space:pre-wrap;font:inherit;background:#fff;border:1px solid var(-
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (x) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[x]; }); };
   var eur = function (c) { return (c / 100).toLocaleString("fr-FR", { minimumFractionDigits: c % 100 ? 2 : 0 }) + " €"; };
   var jd = function (d) { return new Date(d).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" }); };
+  var jl = function (d) { return new Date(d).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long", timeZone: "Europe/Paris" }); };
   var tok = localStorage.getItem(K) || "", all = [], filtre = "a-faire", courant = null;
   var cents = function (v) { v = String(v == null ? "" : v).replace(/\s|€/g, "").replace(",", "."); return v === "" ? null : Number(v) >= 0 ? Math.round(Number(v) * 100) : NaN; };
   var enEuros = function (c) { return c == null ? "" : String(c / 100).replace(".", ","); };
@@ -137,13 +138,13 @@ pre.adr{white-space:pre-wrap;font:inherit;background:#fff;border:1px solid var(-
     var L = all.filter(function (c) { return filtre === "toutes" || (filtre === "a-faire" ? c.etape !== "livree" : c.etape === filtre); });
     $("list").innerHTML = L.length ? L.map(function (c) {
       var i = E.indexOf(c.etape);
-      return '<button class="row' + (courant === c.numero ? " sel" : "") + '" data-n="' + esc(c.numero) + '"><div class="l1"><span>' + esc(c.numero) + '</span><span>' + eur(c.total || 0) + '</span></div><div class="l2"><span>' + esc(c.nom || "") + " · " + (c.cree ? jd(c.cree) : "") + '</span><span class="tag t-' + c.etape + '">' + NL[i] + "</span></div></button>";
+      return '<button class="row' + (courant === c.numero ? " sel" : "") + '" data-n="' + esc(c.numero) + '"><div class="l1"><span>' + esc(c.numero) + '</span><span>' + eur(c.total || 0) + '</span></div><div class="l2"><span>' + esc(c.nom || "") + " · " + (c.cree ? jd(c.cree) : "") + '</span><span class="tag t-' + c.etape + '">' + NL[i] + "</span></div>" + (c.retard && i < 2 ? '<div class="l2"><span>🐌 Retard annoncé au client</span></div>' : "") + "</button>";
     }).join("") : '<div class="empty">Aucune commande ici.</div>';
     Array.prototype.forEach.call($("list").querySelectorAll(".row"), function (b) { b.onclick = function () { ouvre(b.dataset.n); }; });
   }
 
   /* Le stockage met jusqu'à une minute à se propager : après une mise à jour, on affiche la commande renvoyée par le serveur */
-  function maj(c) { all.forEach(function (x) { if (x.numero === c.numero) x.etape = c.etape; }); liste(); affiche(c); }
+  function maj(c) { all.forEach(function (x) { if (x.numero === c.numero) { x.etape = c.etape; x.retard = !!(c.retards && c.retards.length); } }); liste(); affiche(c); }
   function ouvre(n) {
     courant = n; liste(); $("detail").innerHTML = '<div class="empty">Chargement…</div>';
     api("/admin/commande?c=" + encodeURIComponent(n)).then(affiche).catch(function (e) { $("detail").innerHTML = '<div class="empty err">' + esc(e.message) + "</div>"; });
@@ -168,6 +169,10 @@ pre.adr{white-space:pre-wrap;font:inherit;background:#fff;border:1px solid var(-
           (next === "livree" ? '<p style="margin:0;color:var(--ink2)">À cliquer quand le transporteur indique « livré ».</p>' : "") +
           '<label class="chk"><input type="checkbox" id="mail" checked> Envoyer l’e-mail « ' + N[i + 1] + " » au client</label>" +
           '<p style="margin:14px 0 0"><button class="btn g" id="valide">' + (next === "preparee" ? "C’est commandé" : "Marquer comme " + N[i + 1].toLowerCase()) + "</button></p><p class=\"msg\" id=\"amsg\"></p></div>";
+        if (i < 2) act += '<div class="act" id="rt"><h3>🐌 Du retard ?</h3><p style="margin:0;color:var(--ink2)">Prévenez le client avec un e-mail drôle et une nouvelle date. L’étape de la commande ne change pas.</p>' +
+          (c.retards && c.retards.length ? '<p style="margin:8px 0 0;font-weight:700">Déjà prévenu : ' + c.retards.map(function (r) { return jd(r.date) + " « " + esc(r.objet) + " »"; }).join(", ") + "</p>" : "") +
+          (c.livraison ? '<p style="margin:8px 0 0;color:var(--muted);font-size:13px">Livraison annoncée : du ' + jl(c.livraison.debut) + " au " + jl(c.livraison.fin) + "</p>" : "") +
+          '<p style="margin:12px 0 0"><button class="btn l" id="rt-o" type="button">Préparer l’e-mail de retard</button></p><p class="msg" id="rt-msg"></p></div>';
       }
       $("detail").innerHTML = '<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h2>' + esc(c.numero) + '</h2><span class="tag t-' + c.etape + '">' + NL[i] + "</span></div>" +
         '<div style="color:var(--muted);font-size:14px">' + esc(c.date) + " · " + eur(c.total) + " · " + (c.paiement === "klarna" ? "Klarna" : c.paiement === "scalapay" ? "Scalapay" : c.paiement === "carte" ? "Carte" : c.paiement === "virement" ? "Virement" : c.paiement === "especes" ? "Espèces" : c.paiement === "a-regler" ? "À régler" : "Payé") + (c.manuelle ? " · saisie à la main" : "") + "</div>" + steps + act +
@@ -224,6 +229,7 @@ pre.adr{white-space:pre-wrap;font:inherit;background:#fff;border:1px solid var(-
           bt.disabled = false; c.email = j.email; m.className = "msg ok"; m.textContent = "E-mail « " + N[i] + " » envoyé à " + j.email + ".";
         }).catch(function (e) { bt.disabled = false; m.className = "msg err"; m.textContent = e.message; });
       };
+      if ($("rt-o")) $("rt-o").onclick = function () { var b = this; b.disabled = true; retard(c).catch(function (e) { b.disabled = false; $("rt-msg").className = "msg err"; $("rt-msg").textContent = e.message; }); };
       var tr = $("tr"), num = $("num"), lien = $("lien");
       var auto = function () { var u = TR[tr.value]; if (u && num.value.trim()) lien.value = u.replace("{n}", encodeURIComponent(num.value.trim())); };
       if (tr) { tr.onchange = auto; num.oninput = auto; }
@@ -239,6 +245,33 @@ pre.adr{white-space:pre-wrap;font:inherit;background:#fff;border:1px solid var(-
         }).catch(function (e) { b.disabled = false; $("amsg").className = "msg err"; $("amsg").textContent = e.message; });
       };
     }
+  }
+
+  /* ---------- E-mail de retard : modèles drôles venus du worker, modifiables, avec aperçu ---------- */
+  function retard(c) {
+    return api("/admin/retard?c=" + encodeURIComponent(c.numero)).then(function (j) {
+      if (courant !== c.numero || !$("rt")) return;
+      $("rt").innerHTML = '<h3>🐌 E-mail de retard</h3><label for="rt-m">Modèle</label><select id="rt-m">' + j.modeles.map(function (m) { return '<option value="' + esc(m.id) + '">' + esc(m.nom) + "</option>"; }).join("") + "</select>" +
+        '<div class="r2"><div><label for="rt-d">Nouvelle livraison : du</label><input id="rt-d" type="date" value="' + j.debut + '"></div><div><label for="rt-f">au</label><input id="rt-f" type="date" value="' + j.fin + '"></div></div>' +
+        '<p style="margin:4px 0 0;font-size:12px;color:var(--muted)">Dates proposées : vérifiez-les avec le fournisseur. Elles remplacent l’ancienne date sur le suivi du client.</p>' +
+        '<label for="rt-s">Objet</label><input id="rt-s" maxlength="150"><label for="rt-t">Titre</label><input id="rt-t" maxlength="150"><label for="rt-x">Message (modifiable)</label><textarea id="rt-x" rows="12" maxlength="4000" style="width:100%;resize:vertical"></textarea>' +
+        '<p style="margin:4px 0 0;font-size:12px;color:var(--muted)">La nouvelle date, des excuses sincères et les articles sont ajoutés sous le message.</p>' +
+        '<p style="margin:14px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn l" id="rt-a" type="button">Aperçu</button><button class="btn l" id="rt-e" type="button">M’envoyer un test</button><button class="btn g" id="rt-ok" type="button">Envoyer au client</button></p><p class="msg" id="rt-msg"></p>' +
+        '<iframe id="rt-v" title="Aperçu de l’e-mail" sandbox="" hidden style="width:100%;height:640px;border:1px solid var(--rule);border-radius:12px;margin-top:12px;background:#fff"></iframe>';
+      var remplit = function () { var m = j.modeles[$("rt-m").selectedIndex]; $("rt-s").value = m.objet; $("rt-t").value = m.titre; $("rt-x").value = m.texte; $("rt-v").hidden = true; };
+      var appelle = function (plus, attente) {
+        var B = [$("rt-a"), $("rt-e"), $("rt-ok")], m = $("rt-msg"); B.forEach(function (x) { x.disabled = true; }); m.className = "msg"; m.textContent = attente;
+        return api("/admin/retard", { method: "POST", body: JSON.stringify(Object.assign({ numero: c.numero, modele: $("rt-m").value, objet: $("rt-s").value, titre: $("rt-t").value, texte: $("rt-x").value, debut: $("rt-d").value, fin: $("rt-f").value }, plus)) })
+          .then(function (r) { B.forEach(function (x) { x.disabled = false; }); m.textContent = ""; return r; }, function (e) { B.forEach(function (x) { x.disabled = false; }); m.className = "msg err"; m.textContent = e.message; });
+      };
+      $("rt-m").onchange = remplit; remplit();
+      $("rt-a").onclick = function () { appelle({ apercu: true }, "Aperçu…").then(function (r) { if (r) { $("rt-v").srcdoc = r.html; $("rt-v").hidden = false; } }); };
+      $("rt-e").onclick = function () { appelle({ test: true }, "Envoi du test…").then(function (r) { if (r) { $("rt-msg").className = "msg ok"; $("rt-msg").textContent = "Test envoyé à la boutique."; } }); };
+      $("rt-ok").onclick = function () {
+        if (!confirm("Envoyer cet e-mail de retard à " + c.email + " ?")) return;
+        appelle({}, "Envoi…").then(function (r) { if (!r) return; if (courant !== c.numero) return; maj(r.commande); $("rt-msg").className = "msg ok"; $("rt-msg").textContent = "C’est fait : client prévenu, nouvelle date enregistrée."; });
+      };
+    });
   }
 
   /* ---------- Nouvelle commande saisie à la main ---------- */

@@ -476,3 +476,78 @@ export function mailQuestionnaire(prenom, lien, desabo, client = true) {
       contenu, bouton: "Répondre au questionnaire", lien,
       pied: `Vous recevez cet e-mail car vous ${client ? "avez commandé" : "avez un compte"} sur chezfoyo.fr.<br><a href="${esc(desabo)}" style="color:${C.muted}">Ne plus recevoir ces e-mails</a>` }) };
 }
+
+/* ---------- Retard : prévenir le client avec humour (gestion, commande pas encore expédiée) ----------
+   Les textes sont une base modifiable dans /gestion/ avant l'envoi. La nouvelle date et les excuses sincères sont ajoutées
+   d'office par mailRetard : on rit du retard, jamais du client. Pour ajouter un modèle, copier un bloc : il apparaît tout seul dans la gestion. */
+const PRODUITS_RETARD = [ /* [nom reconnu, façon d'en parler] ; le premier qui correspond gagne */
+  [/^(?!.*(meuble|pied|console tv)).*\bTV\b/i, "votre télé"], [/^(?!GTA).*(PS5|Xbox|Nintendo)/i, "votre console"], [/iPhone|Galaxy [AS]\d|Pixel|Redmi/i, "votre téléphone"],
+  [/MacBook|PC portable/i, "votre ordinateur"], [/lave-vaisselle/i, "votre lave-vaisselle"], [/lave-linge/i, "votre lave-linge"], [/sèche-linge/i, "votre sèche-linge"],
+  [/réfrigérateur/i, "votre frigo"], [/meuble tv/i, "votre meuble télé"], [/^canapé/i, "votre canapé"], [/^fauteuil/i, "votre fauteuil"], [/^lit\b/i, "votre lit"], [/^matelas/i, "votre matelas"], [/^sapin/i, "votre sapin"],
+];
+export const produitRetard = (c) => {
+  const a = c.articles || [], t = a.length === 1 && a[0].qte === 1 && PRODUITS_RETARD.find(([r]) => r.test(a[0].nom));
+  return t ? { quoi: t[1], votre: t[1] } : { quoi: "vos articles", votre: "votre commande" };
+};
+const maj1 = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+export const RETARD = {
+  fabrique: { nom: "On ne fabrique pas nous-mêmes",
+    objet: (p, o) => `Promis, on ne fabrique pas ${o.quoi} nous-mêmes`,
+    titre: () => "On a un peu de retard.",
+    texte: (p, o) => [`${p ? p + ", o" : "O"}n préfère vous rassurer tout de suite : non, nous ne sommes pas en train de fabriquer ${o.quoi} à la main, au fond d’un garage, avec un tournevis et un tutoriel.`,
+      "D’ailleurs, si on s’en occupait nous-mêmes, on aurait été plus rapides. Enfin, c’est ce qu’on aime se dire.",
+      `La vérité est plus simple : ${o.votre} a pris du retard et n’est pas encore en route.`],
+    signature: "L’équipe Foyo (qui a reposé le tournevis)" },
+  excuses: { nom: "Les excuses refusées",
+    objet: () => "Votre commande a du retard (et nos excuses étaient nulles)",
+    titre: () => "On a cherché une bonne excuse.",
+    texte: (p, o) => [`${p ? p + ", v" : "V"}otre commande a du retard. Avant de vous écrire, on s’est réunis pour trouver une excuse. Voici celles qui ont été refusées :`,
+      "• « Le chien a mangé le bon de commande. » On n’a pas de chien.\n• « Le colis est timide. » Pas prouvé.\n• « C’est à cause de Mercure. » On a vérifié, Mercure va très bien.",
+      `Il ne restait donc que la vérité : ${o.votre} n’est pas encore en route, et on aurait préféré vous annoncer l’inverse.`],
+    signature: "La commission des excuses Foyo (dissoute depuis)" },
+  colis: { nom: "Lettre de votre colis",
+    objet: (p) => `${p ? p + ", u" : "U"}n mot de votre colis (il est en retard)`,
+    titre: () => "Un mot de votre colis.",
+    texte: (p) => [`${p ? p + ", c" : "C"}’est moi, votre colis.`,
+      "Je sais, on avait dit une date. J’avais même prévu d’arriver en avance, bien coiffé, le scotch impeccable.",
+      "Et puis voilà. Je ne suis pas encore parti. Je ne suis pas perdu, je ne vous ai pas oublié, je suis juste… en retard. Comme cet ami qui écrit « j’arrive » alors qu’il est encore sous la douche.",
+      "Gardez-moi une place, s’il vous plaît. J’arrive. Pour de vrai, cette fois."],
+    signature: "Votre colis (un peu gêné)" },
+  escargot: { nom: "Ce n’est pas un escargot",
+    objet: () => "Non, votre livraison n’a pas été confiée à un escargot",
+    titre: () => "Ce n’est pas un escargot. On a vérifié.",
+    texte: (p, o) => [`${p ? p + ", v" : "V"}u le délai, vous avez le droit de vous poser la question. Alors on répond officiellement : non, nous n’avons pas confié ${o.votre} à un escargot.`,
+      "On n’a pas non plus choisi la diligence, le pigeon voyageur ni le pédalo. C’est un retard tout à fait classique, sans aucun animal impliqué.",
+      `${maj1(o.votre)} n’est pas encore en route, mais on garde un œil dessus. Les deux yeux, même.`],
+    signature: "L’équipe Foyo (100 % sans escargot)" },
+  meteo: { nom: "Bulletin météo du colis",
+    objet: () => "Bulletin météo de votre commande : léger retard",
+    titre: () => "Bulletin météo de votre commande.",
+    texte: (p, o) => [`${p ? p + ", b" : "B"}onjour et bienvenue dans ce bulletin spécial.`,
+      `• Aujourd’hui : retard installé sur ${o.votre}, qui n’est pas encore en route.\n• De notre côté : gros coup de chaud et ciel d’excuses.\n• Tendance : nette amélioration, avec arrivée d’un colis par la porte d’entrée.`,
+      "Inutile de sortir le parapluie. Nous, on sort les rames."],
+    signature: "Le service météo Foyo (d’habitude, on vend des meubles)" },
+  simple: { nom: "Sans humour (client pressé ou deuxième retard)",
+    objet: (p, o, n) => `Votre commande ${n} a du retard`,
+    titre: () => "Votre commande a du retard.",
+    texte: (p, o) => [`${p ? p + ", n" : "N"}ous vous devons une information claire : ${o.votre} n’est pas encore en route, et la date annoncée ne sera pas tenue.`,
+      "Nous savons que vous comptiez dessus. Nous suivons votre commande de près et vous recevrez le numéro de suivi dès son départ."],
+    signature: "L’équipe Foyo" },
+};
+/* Textes d'un modèle remplis pour une commande, prêts à être modifiés dans la gestion */
+export const textesRetard = (c) => { const p = String(c.prenom || "").trim(), o = produitRetard(c);
+  return Object.entries(RETARD).map(([id, m]) => ({ id, nom: m.nom, objet: m.objet(p, o, c.numero), titre: m.titre(p, o), texte: m.texte(p, o).join("\n\n") + "\n\n" + m.signature })); };
+
+export function mailRetard(c, { objet, titre, texte, sobre }) {
+  const dates = `entre le ${jour(c.livraison.debut)} et le ${jour(c.livraison.fin)}`;
+  const ex = (sobre ? "Nous" : "Blague à part, nous") + " sommes désolés pour l’attente. Vous n’avez rien à faire : vous recevrez le numéro de suivi par e-mail dès l’expédition.";
+  const contact = "Cette date ne vous convient pas, ou vous préférez annuler ? Répondez à cet e-mail, une vraie personne s’en occupe.";
+  const contenu = String(texte).split(/\n{2,}/).map((l) => `<div style="font:500 15px/24px ${BODY};color:${C.ink2};padding:0 0 14px">${esc(l.trim()).replace(/\n/g, "<br>")}</div>`).join("")
+    + `<div style="padding:6px 0 0">${bloc(C.greenWash, surtitre("Nouvelle date de livraison") + gros(maj1(dates)) + petit(ex))}</div>`
+    + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px">${c.articles.map(ligneArticle).join("")}</table>`
+    + `<div style="font:500 14px/21px ${BODY};color:${C.ink2};padding-top:18px">${contact}</div>`;
+  return { subject: objet,
+    text: [titre, `Commande ${c.numero}`, texte, `Nouvelle date de livraison : ${dates}.`, ex, c.articles.map((a) => `- ${a.nom}${a.coloris ? ` (${a.coloris})` : ""} x${a.qte}`).join("\n"), contact, c.suiviUrl ? `Suivi de commande : ${c.suiviUrl}` : "", "Foyo · chezfoyo.fr"].filter(Boolean).join("\n\n"),
+    html: simple({ pretexte: `Nouvelle date de livraison : ${dates}.`, kick: "Des nouvelles de votre commande", titre: esc(titre), sous: `Commande ${esc(c.numero)} · ${esc(c.date)}`,
+      contenu, bouton: c.suiviUrl ? "Voir le suivi de ma commande" : "", lien: c.suiviUrl }) };
+}
