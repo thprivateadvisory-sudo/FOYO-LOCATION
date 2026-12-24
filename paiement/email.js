@@ -556,7 +556,7 @@ export const RETARD = {
       texte: (p, o) => [`${p ? p + ", v" : "V"}otre commande a du retard. Avant de vous écrire, on s’est réunis pour trouver une excuse. Voici celles qui ont été refusées :`,
         "• « Le chien a mangé le bon de commande. » On n’a pas de chien.\n• « Le colis est timide. » Pas prouvé.\n• « C’est la faute de Macron. » On a vérifié : pour une fois, il n’y est pour rien.",
         `Il ne restait donc que la vérité : ${o.votre} n’est pas encore en route, et on aurait préféré vous annoncer l’inverse.`],
-      rassure: "La bonne nouvelle : pour la suite, on n’a plus besoin d’excuse. Votre commande va partir, on y veille, et sans attendre la signature du président.",
+      rassure: "La bonne nouvelle : pour la suite, on n’a plus besoin d’excuse. Votre commande va partir, on y veille, et Mercure n’a pas son mot à dire.",
       signature: "La commission des excuses Foyo (dissoute depuis)" },
     colis: { nom: "Lettre de votre colis",
       objet: (p) => `${p ? p + ", u" : "U"}n mot de votre colis (il est en retard)`,
