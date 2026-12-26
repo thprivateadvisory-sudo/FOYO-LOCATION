@@ -1,0 +1,111 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<!-- Vidéos TikTok « achat » (1080 × 1920). Textes dits : videos.json. Plans : objet VUES ci-dessous. Rendu : voir marketing/tiktok/LISEZMOI.md -->
+<style>
+@font-face{font-family:Sora;src:url(/fonts/sora.woff2) format("woff2");font-weight:100 800}
+@font-face{font-family:Jak;src:url(/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800}
+:root{--n:#101A2C;--b:#183BCC;--j:#FFC93C;--r:#C2341B;--c:#FBF3E8}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Sora;color:var(--n)}
+.v{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.a{position:absolute}.f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,24,.5) 0,rgba(8,12,24,0) 26%,rgba(8,12,24,0) 52%,rgba(8,12,24,.72) 84%,rgba(8,12,24,.8) 100%)}
+.t{position:absolute;left:70px;right:70px;font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.mid{text-align:center}
+.cap{position:absolute;left:70px;right:130px;top:1190px;font-weight:800;font-size:88px;line-height:1.08;letter-spacing:-.035em;color:#fff;text-shadow:0 5px 26px rgba(0,0,0,.55),0 1px 4px rgba(0,0,0,.5)}
+.cap span{display:inline-block;}.cap .k{background:var(--j);color:var(--n);text-shadow:none;padding:.02em .16em .08em;border-radius:.16em;margin-left:-.02em;white-space:nowrap}
+.prix{position:absolute;background:var(--j);color:var(--n);border-radius:44px;padding:18px 44px 26px;font-weight:800;font-size:170px;line-height:1;letter-spacing:-.05em;box-shadow:0 24px 60px rgba(0,0,0,.35);white-space:nowrap}
+.pill{display:inline-block;background:#fff;color:var(--n);font:800 46px/1 Jak;border-radius:99px;padding:22px 34px;box-shadow:0 12px 34px rgba(0,0,0,.25);white-space:nowrap}
+.num{position:absolute;left:70px;top:190px;width:210px;height:210px;border-radius:50%;background:#fff;color:var(--n);font-weight:800;font-size:130px;display:grid;place-items:center;letter-spacing:-.05em;line-height:1;padding-bottom:10px}
+.btn{position:absolute;top:1300px;width:400px;height:190px;border-radius:44px;font-weight:800;font-size:62px;letter-spacing:-.03em;color:#fff;display:grid;place-items:center;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.mini{font:700 34px/1.3 Jak;opacity:.85}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+[data-lum]{filter:brightness(1.4)}.cap.q{top:180px;font-size:80px;right:70px}.cap.q .k{font-size:1em}</style></head><body><div id="st"></div><script>
+const M="/img/meubles/",W="/_travail/img/",Q=new URLSearchParams(location.search).get("v");
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),pr=(t,a,b)=>cl((t-a)/(b-a)),mix=(a,b,p)=>a+(b-a)*p,eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,bk=x=>x<=0?0:x>=1?1:1+2.9*Math.pow(x-1,3)+1.9*Math.pow(x-1,2);
+const st=document.getElementById("st");
+const h=(cls,html="",css="")=>`<div class="${cls}" style="${css}">${html}</div>`;
+const img=(s,css="",cls="f")=>`<img class="${cls} im" src="${s[0]=="/"?s:M+s+".webp"}" style="${css}">`;
+/* animations : chaque élément reçoit data-in="début" et surgit ; .im : lent travelling */
+const pop=(x,at,rot=0)=>`<div class="a" data-pop="${at}" data-rot="${rot}" style="inset:0">${x}</div>`;
+const prix=(p,at,css,rot=-4)=>`<div class="prix" data-pop="${at}" data-rot="${rot}" data-n="${p}" style="${css}">${p}&nbsp;€</div>`;
+/* photo plein écran qui défile de x0 à x1 (0 = bord gauche, 100 = bord droit) */
+const plein=(s,x0,x1,z0=1.02,z1=1.1,sh=1)=>img(s,"").replace("<img",`<img data-pan="${x0},${x1},${z0},${z1}"`)+(sh?h("sh"):"");
+/* photo carrée entière sur son propre fond flouté */
+const carre=(s,top=330,z1=1.05)=>img(s,"filter:blur(46px) brightness(.72);transform:scale(1.25)")+`<div class="a" style="left:0;top:${top}px;width:1080px;height:1080px;overflow:hidden">${img(s).replace("<img",`<img data-pan="50,50,1,${z1}"`)}</div>`+h("sh");
+const logo=(w,css="")=>`<img src="/img/logo-foyo-h.webp" style="width:${w}px;display:block;${css}">`;
+const lit=(n,s,p,x)=>()=>plein(W+s+"-nuit.jpg",...x,1.03,1.1,0).replace("<img","<img data-lum")+h("sh","","opacity:.45")+`<div class="num" data-pop=".08" style="top:940px;width:190px;height:190px;font-size:118px">${n}</div>`+prix(p,"-1.55","left:300px;top:935px;font-size:160px",-3);
+const quiz=(s,mode)=>()=>(mode=="plein"?plein(s,50,50,1.02,1.09):carre(s,400))+h("f","","background:linear-gradient(180deg,rgba(8,12,24,.7),rgba(8,12,24,0) 24%)")+`<div class="btn" data-pop=".25" style="left:90px;background:#1C8C5A">− de 200 €</div><div class="btn" data-pop=".35" style="left:530px;background:var(--r)">+ de 200 €</div><div class="a" style="left:90px;top:1525px;width:840px;height:22px;border-radius:20px;background:rgba(255,255,255,.3);overflow:hidden"><div data-barre style="height:100%;background:var(--j);border-radius:20px"></div></div>`;
+const rep=(s,mode,moins,p,nom)=>()=>(mode=="plein"?plein(s,50,50,1.09,1.13):carre(s,400,1.08))+`<div class="a" style="inset:0;background:${moins?"#1C8C5A":"#C2341B"};mix-blend-mode:multiply;opacity:.55"></div>`+`<div class="t mid" data-pop=".02" data-rot="-3" style="top:420px;font-size:190px;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.4)">${moins?"MOINS !":"PLUS !"}</div>`+`<div data-conf></div><div class="a" style="left:0;right:0;top:760px;display:grid;justify-items:center">${prix(p,".55","position:relative;font-size:250px")}</div>`+pop(h("t mid",`<span class="pill">${nom}</span>`,"top:1150px"),.8);
+const trouv=(n,ph,p,pan)=>()=>ph.map((s,i)=>`<div class="a" data-suite="${i}" data-a="${s[1]}" style="inset:0">${s[2]=="carre"?carre(s[0],250):plein(s[0],...(s[3]||pan))}</div>`).join("")+`<div class="num" data-pop=".06" style="background:var(--b);color:#fff">${n}</div>`+prix(p,"-1.3","right:120px;top:210px",4);
+const fin=(l1,bg="#183BCC",fg="#fff",ac="#FFC93C")=>()=>h("f","",`background:${bg}`)+`<div class="a" style="left:0;right:0;top:430px;display:grid;justify-items:center"><div data-pop=".05" style="background:#fff;border-radius:60px;padding:54px 76px;box-shadow:0 30px 80px rgba(0,0,0,.25)">${logo(430)}</div></div>`+pop(h("t mid",l1,`top:850px;font-size:92px;color:${fg}`),.22)+`<div class="a" style="left:0;right:0;top:1130px;display:grid;justify-items:center"><div data-pop=".5" data-puls="1" style="background:${ac};color:#101A2C;font-weight:800;font-size:82px;letter-spacing:-.03em;border-radius:99px;padding:34px 70px 42px">Lien en bio</div></div>`+pop(h("t mid","chezfoyo.fr · livraison offerte",`top:1360px;font:700 44px Jak;letter-spacing:0;color:${fg};opacity:.9`),.7);
+const fr=(css,at,from,rot=0)=>`<div class="a" data-vient="${at},${from}" data-rot="${rot}" style="${css}"><img src="${W}friteuse.png" style="width:100%;display:block;border-radius:0 0 7% 7%;filter:drop-shadow(0 40px 40px rgba(60,10,0,.38))"></div>`;
+const or="background:radial-gradient(circle at 50% 42%,#FFB43A 0,#F4791F 62%,#DE5410 100%)";
+const VUES={
+"canape-lit":{
+ hook:()=>h("f","","background:#E3DAD5")+`<div class="a" style="left:0;top:880px;width:1080px;height:705px;overflow:hidden"><img data-pan="50,50,1.02,1.1" class="im a" src="${M}canape-lit-pliable-2.webp" style="left:0;top:-189px;width:1080px"></div>`+`<div class="t" data-mots style="top:250px;font-size:128px">Des amis <i></i>à dormir… <i></i>mais pas de <u>chambre ?</u></div>`,
+ avant:()=>`<div class="a" style="inset:0;background:#CFC6BC"></div><div class="a" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden"><img class="a im" data-glisse="-150,-560" src="${M}canape-lit-pliable-3.webp" style="top:0;height:1920px;filter:blur(40px) brightness(.8)"></div><div class="a" style="left:0;top:340px;width:1080px;height:1040px;overflow:hidden"><img class="a im" data-glisse="-180,-860" src="${M}canape-lit-pliable-1.webp" style="top:0;width:2270px"></div>`+pop(h("t",'<span class="pill">Mode canapé</span>',"top:220px"),.15),
+ deplie:()=>`<div class="a" data-suite="0" data-a="0" style="inset:0">${carre("canape-lit-pliable-1",420,1.04)}</div><div class="a" data-suite="1" data-a="1.0" style="inset:0">${plein("canape-lit-pliable-3",18,62,1.04,1.1)}${pop(h("t",'<span class="pill" style="background:var(--j)">Mode lit double</span>',"top:200px"),1.05)}</div>`,
+ matiere:()=>plein("canape-lit-pliable-3",30,8,1.7,1.5),
+ montage:()=>h("f","","background:var(--j)")+["0 vis.","0 notice.","0 dispute."].map((x,i)=>`<div class="t" data-pop="${[.1,.55,1][i]}" data-rot="${[-3,2,-2][i]}" style="top:${430+i*250}px;font-size:172px;transform-origin:0 50%">${x}</div>`).join("")+pop(h("t","Aucun montage : livré compressé, prêt à déplier.","top:1230px;right:200px;font:700 54px/1.25 Jak;letter-spacing:0"),1.25),
+ prix:()=>h("f","","background:#E3DAD5")+`<div class="a" style="left:0;top:270px;width:1080px;height:700px;overflow:hidden"><img data-pan="50,50,1.02,1.08" class="im a" src="${M}canape-lit-pliable-2.webp" style="left:0;top:-192px;width:1080px"></div>`+`<div class="a" style="left:0;right:0;top:930px;display:grid;justify-items:center">${prix(449,".4","position:relative;font-size:300px;padding:26px 60px 44px")}</div>`+pop(h("t mid",'<span class="pill" style="background:var(--n);color:#fff">Livraison offerte</span>',"top:1370px"),1.5),
+ fin:fin("Canapé le jour.<br>Lit la nuit.")},
+"lit-led":{
+ noir:()=>plein("lit-galaxie-3",0,30,1.02,1.08)+`<div class="a" data-nuit="1.3" style="inset:0">${plein(W+"lit-galaxie-3-nuit.jpg",0,30,1.02,1.08)}</div>`,
+ lit1:lit(1,"lit-led-140-1",299,[0,14]),lit2:lit(2,"lit-neon-2",359,[8,55]),lit3:lit(3,"lit-galaxie-3",409,[70,25]),
+ choix:()=>h("f","","background:#0B1020")+[["lit-led-140-1",299,"50% 24%"],["lit-neon-2",359,"50% 20%"],["lit-galaxie-3",409,"50% 26%"]].map(([s,p,o],i)=>`<div class="a" data-vient="${i*.16},${i%2?1100:-1100}" style="left:40px;top:${330+i*380}px;width:1000px;height:350px;border-radius:44px;overflow:hidden"><img class="f" src="${W+s}-nuit.jpg" style="object-position:${o};filter:brightness(1.35)"><div class="num" style="left:30px;top:30px;width:130px;height:130px;font-size:82px;padding-bottom:6px">${i+1}</div><div class="prix" style="right:30px;bottom:30px;font-size:92px;padding:10px 28px 16px;border-radius:28px">${p} €</div></div>`).join("")+h("t mid","Matelas non inclus","top:1480px;font:700 38px Jak;letter-spacing:0;color:#C9CFDB")+pop(h("t mid","Tu prends lequel ?","top:190px;font-size:96px;color:#fff"),.05),
+ fin:fin("1, 2 ou 3 ?<br>Réponds en com.","#0B1020","#fff")},
+"devine-le-prix":{
+ regle:()=>`<div class="a" data-vient="0,-1300" style="left:-90px;top:-60px;width:1260px;height:1040px;background:#1C8C5A"></div><div class="a" data-vient="0,1300" style="left:-90px;top:960px;width:1260px;height:1040px;background:var(--r)"></div>`+`<div class="t mid" data-pop=".1" style="top:420px;font-size:200px;color:#fff">MOINS</div><div class="t mid" data-pop=".5" style="top:1230px;font-size:200px;color:#fff">PLUS</div><div class="a" style="left:0;right:0;top:790px;display:grid;justify-items:center"><div class="prix" data-pop=".28" data-rot="-3" style="position:relative;font-size:230px">200&nbsp;€ ?</div></div>`,
+ q1:quiz("miroir-arche-2","plein"),r1:rep("miroir-arche-2","plein",1,129,"Miroir arche, 162 cm"),
+ q2:quiz("expresso-20-bars-1","carre"),r2:rep("expresso-20-bars-1","carre",1,169,"Machine à expresso 20 bars"),
+ q3:quiz("coiffeuse-lumineuse-1","carre"),r3:rep("coiffeuse-lumineuse-1","carre",0,249,"Coiffeuse LED + tabouret"),
+ score:()=>h("f","","background:var(--j)")+h("t","Ton score ?","top:330px;font-size:150px")+["0/3 · aïe","1/3 · bof","2/3 · pas mal","3/3 · expert déco"].map((x,i)=>`<div class="t" data-pop="${.3+i*.2}" style="top:${570+i*190}px;transform-origin:0 50%"><span class="pill" style="font:800 74px/1 Sora;letter-spacing:-.03em;padding:32px 46px 38px;${i==3?"background:var(--n);color:#fff":""}">${x}</span></div>`).join("")+pop(h("t","Dis-le en commentaire","top:1360px;font:800 56px Jak;letter-spacing:0"),1.2),
+ fin:fin("Les bons prix,<br>on les affiche.")},
+"5-trouvailles":{
+ titre:()=>h("f","","background:var(--c)")+[["applique-globe-2",60,170,-5],["pouf-nuage-2",560,170,4],["lampe-verre-fume-2",60,1210,4],["plante-olivier-2",560,1210,-4]].map(([s,x,y,r],i)=>`<div class="a" data-vient="${i*.09},${i%2?1100:-1100}" data-rot="${r}" style="left:${x}px;top:${y}px;width:460px;height:460px;border-radius:44px;overflow:hidden;box-shadow:0 24px 60px rgba(16,26,44,.22)"><img class="f" src="${M+s}.webp"></div>`).join("")+`<div class="t mid" data-pop=".15" style="top:700px;font-size:138px">5 trouvailles déco</div><div class="a" style="left:0;right:0;top:1010px;display:grid;justify-items:center"><div data-pop=".6" data-rot="-3" class="prix" style="position:relative;font-size:104px;border-radius:34px;padding:16px 40px 24px;background:var(--r);color:#fff">à moins de 90 €</div></div>`,
+ t5:trouv(5,[["applique-globe-2",0]],49,[62,86]),
+ t4:trouv(4,[["chevet-cannele-2",0],["chevet-cannele-1",1.7,"",[30,55]]],79,[42,52]),
+ t3:trouv(3,[["lampe-verre-fume-3",0],["lampe-verre-fume-2",1.35]],79,[74,84]),
+ t2:trouv(2,[["pouf-nuage-2",0],["pouf-nuage-1",2,"carre"]],89,[45,62]),
+ t1:trouv(1,[["plante-olivier-2",0],["plante-olivier-3",1.9]],89,[14,28]),
+ fin:fin("Laquelle tu prends<br>en premier ?")},
+"friteuse-1-1":{
+ une:()=>h("f","",or)+fr("left:240px;top:560px;width:600px","0",1300)+pop(h("t mid","Friteuse sans huile 8 L","top:270px;font-size:104px;color:#fff"),.15)+prix(109,"1.35","left:250px;top:1240px;font-size:220px"),
+ attends:()=>h("f","","background:#101A2C")+`<div data-secoue class="a" style="inset:0">${h("t mid","Attends,<br>attends.","top:620px;font-size:210px;color:#fff")}</div>`,
+ deux:()=>h("f","",or)+fr("left:70px;top:600px;width:500px;","0",-900,-4)+fr("left:510px;top:600px;width:500px","0.18",1100,4)+pop(h("t mid","1 achetée,<br>1 offerte","top:230px;font-size:150px;color:#fff"),.3)+prix(109,"1.2","left:235px;top:1190px;font-size:230px")+pop(h("t mid",'<span class="pill" style="background:var(--n);color:#fff">les deux</span>',"top:1475px"),1.45),
+ ecran:()=>h("f","","background:#0A0A0C")+`<div class="a" style="inset:0;overflow:hidden"><img class="a im" data-glisse="-190,-420" src="${W}friteuse.png" style="top:330px;width:1700px"></div>`+h("sh"),
+ fenetre:()=>`<div class="a" style="inset:0;background:#0A0A0C;overflow:hidden"><img class="a im" data-glisse="-620,-300" src="${W}friteuse.png" style="top:-1010px;width:2050px"></div>`+h("sh"),
+ partage:()=>h("f","",or)+fr("left:60px;top:680px;width:470px","0",-900,-3)+fr("left:550px;top:680px;width:470px","0",1100,3)+`<div class="t mid" data-pop=".1" style="left:60px;right:auto;width:470px;top:500px"><span class="pill">Toi</span></div><div class="t mid" data-pop="1.0" style="left:550px;right:auto;width:470px;top:500px"><span class="pill">Maman</span></div><div class="t mid" data-pop="-.95" data-rot="-7" style="left:550px;right:auto;width:470px;top:900px"><span class="pill" style="background:var(--r);color:#fff;font-size:70px;padding:30px 40px">Toi aussi</span></div>`+pop(h("t mid","54,50 € chacune","top:1340px;font-size:100px;color:#fff"),.4),
+ fin:fin("1 achetée = 1 offerte<br>109 € les deux","#C2341B")}};
+let TL,els;
+window.ready=(async()=>{
+ TL=(await(await fetch("/_travail/temps.json")).json())[Q];window.DUR=TL.dur;
+ st.innerHTML=TL.plans.map(p=>{const m=(p.cap||"").replace(/\*([^*]+)\*/g,(_,x)=>x.split(" ").map(w=>"§"+w).join("~")).split(" ").map(w=>w[0]=="§"?`<span class="k">${w.replace(/§/g,"").replace(/~/g," ")}</span>`:`<span>${w}</span>`).join(" ");
+  return`<div class="v">${VUES[Q][p.vue]()}${m.length>13?`<div class="cap${p.vue[0]=="q"?" q":""}">${m}</div>`:""}</div>`}).join("")+'<div id="flash"></div>';
+ els=[...st.querySelectorAll(".v")];
+ st.querySelectorAll("[data-mots]").forEach(e=>{e.innerHTML=e.innerHTML.replace(/<i><\/i>/g,"<br>").replace(/<u>(.*?)<\/u>/,'<span style="background:var(--b);color:#fff;border-radius:.16em;padding:0 .14em .06em">$1</span>')});
+ st.querySelectorAll("[data-conf]").forEach(e=>{e.innerHTML=Array.from({length:46},(_,i)=>`<b class="a" style="left:540px;top:900px;width:${18+i%4*7}px;height:${28+i%3*10}px;border-radius:6px;background:${["#FFC93C","#fff","#183BCC","#FFC93C"][i%4]}"></b>`).join("")});
+ await document.fonts.load("800 40px Sora");await document.fonts.load("800 40px Jak");await document.fonts.load("700 40px Jak");
+ await Promise.all([...document.images].map(i=>i.decode().catch(()=>{throw Error("image "+i.src)})));
+})();
+window.render=T=>{
+ let i=TL.plans.findIndex(p=>T<p.fin-1e-4);if(i<0)i=TL.plans.length-1;const p=TL.plans[i],t=T-p.t,D=p.fin-p.t,v=els[i];
+ els.forEach((e,j)=>e.style.visibility=j==i?"visible":"hidden");
+ const q=s=>v.querySelectorAll(s),at=x=>{x=+x;return x<0?D+x:x};
+ /* coup de zoom à chaque coupe, sur le temps */
+ const z=i?mix(1.09,1,eo(pr(t,0,.28))):mix(1.05,1,eo(pr(t,0,.3)));v.style.transform=`scale(${z})`;
+ document.getElementById("flash").style.opacity=i&&p.vue!="noir"?.3*(1-pr(t,0,.13)):0;
+ q("[data-pan]").forEach(e=>{const[a,b,c,d]=e.dataset.pan.split(",").map(Number),k=t/D;e.style.objectPosition=mix(a,b,k)+"% 50%";e.style.transform=`scale(${mix(c,d,k)})`});
+ q("[data-glisse]").forEach(e=>{const[a,b]=e.dataset.glisse.split(",").map(Number);e.style.transform=`translateX(${mix(a,b,t/D)}px)`});
+ q("[data-pop]").forEach(e=>{const s=t-at(e.dataset.pop),k=bk(s/.32);e.style.opacity=s>0||at(e.dataset.pop)<.03?1:0;const pu=e.dataset.puls?1+.035*Math.sin(Math.max(0,s-.3)*Math.PI*TL.bpm/60):1;
+  e.style.transform=`rotate(${e.dataset.rot||0}deg) scale(${Math.max(.001,(.55+.45*k)*pu)})`;if(e.dataset.n){const c=Math.round(mix(e.dataset.n*.4,+e.dataset.n,eo(cl(s/.4))));e.textContent=c+"\u00a0€"}});
+ q("[data-vient]").forEach(e=>{const[a,d]=e.dataset.vient.split(",").map(Number);e.style.transform=`translateX(${(1-bk(pr(t,a,a+.42)))*d}px) rotate(${(+e.dataset.rot||0)+Math.sin(T*3)*.6}deg)`});
+ q("[data-suite]").forEach(e=>{const a=+e.dataset.a,s=t-a;e.style.visibility=s>=0?"visible":"hidden";if(a>0)e.style.clipPath=`inset(${(1-eio(pr(s,0,.26)))*100}% 0 0 0)`});
+ q("[data-nuit]").forEach(e=>{const s=t-e.dataset.nuit;e.style.opacity=s<0?0:s<.06?1:s<.12?.35:1;
+  e.querySelector("img").style.filter=`brightness(${s<.4?.3:mix(1.7,1.08,eo(pr(s,.45,1)))}) saturate(${s<.4?.15:1.1})`});
+ q("[data-barre]").forEach(e=>e.style.width=(1-pr(t,D-1.1,D-.05))*100+"%");
+ q("[data-secoue]").forEach(e=>e.style.transform=`translate(${Math.sin(t*61)*22*Math.exp(-t*3)}px,${Math.cos(t*47)*12*Math.exp(-t*3)}px)`);
+ q("[data-conf] b").forEach((e,j)=>{const s=Math.max(0,t-.55),an=j*2.399,sp=700+j*37%900;e.style.opacity=s>0?1-pr(s,1,1.5):0;e.style.transform=`translate(${Math.cos(an)*sp*s*1.2}px,${Math.sin(an)*sp*s-500*s+1100*s*s}px) rotate(${j*50+s*400}deg)`});
+ const w=q(".cap span"),n=w.length,a=p.va-p.t,b=(p.vue=="deplie"||p.prixfin?p.vb:Math.min(p.vb,p.va+1.7))-p.t;w.forEach((e,j)=>{const s=t-(a+(b-a)*.85*j/n)+.05,k=bk(s/.2);e.style.opacity=s>0?1:0;e.style.transform=`translateY(${(1-k)*26}px) scale(${.8+.2*k})`});
+};
+</script></body></html>

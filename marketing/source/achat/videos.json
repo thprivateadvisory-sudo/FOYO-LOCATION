@@ -1,0 +1,834 @@
+{
+ "canape-lit": {
+  "bpm": 112,
+  "style": "house",
+  "drop": 2,
+  "accords": [
+   [
+    57,
+    60,
+    64,
+    67
+   ],
+   [
+    53,
+    57,
+    60,
+    64
+   ],
+   [
+    60,
+    64,
+    67,
+    71
+   ],
+   [
+    55,
+    59,
+    62,
+    67
+   ]
+  ],
+  "motif": [
+   0,
+   null,
+   2,
+   1,
+   null,
+   3,
+   2,
+   null
+  ],
+  "plans": [
+   {
+    "vue": "hook",
+    "dit": "Tu reçois des amis, mais t'as pas de chambre d'amis ?",
+    "cap": "",
+    "sfx": [
+     [
+      "impact",
+      0
+     ]
+    ]
+   },
+   {
+    "vue": "avant",
+    "dit": "Regarde bien ce canapé.",
+    "cap": "Regarde bien ce canapé.",
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ]
+    ]
+   },
+   {
+    "vue": "deplie",
+    "dit": "Tu le déplies, et c'est un lit double.",
+    "cap": "Tu le déplies : *lit double.*",
+    "p": 0.5,
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "impact",
+      0.95
+     ]
+    ]
+   },
+   {
+    "vue": "matiere",
+    "dit": "Velours côtelé, et mousse à mémoire de forme.",
+    "cap": "Velours côtelé + *mémoire de forme*",
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ]
+    ]
+   },
+   {
+    "vue": "montage",
+    "dit": "Et le montage ? Il n'y en a pas !",
+    "cap": "",
+    "p": 0.3,
+    "sfx": [
+     [
+      "pop",
+      0.1
+     ],
+     [
+      "pop",
+      0.55
+     ],
+     [
+      "pop",
+      1.0
+     ]
+    ]
+   },
+   {
+    "vue": "prix",
+    "dit": "Quatre cent quarante-neuf euros, livraison offerte.",
+    "cap": "",
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "ding",
+      0.5
+     ]
+    ]
+   },
+   {
+    "vue": "fin",
+    "dit": "Il est chez Foïyo. Lien en bio !",
+    "cap": "",
+    "p": 1.1,
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "ding",
+      0.35
+     ]
+    ]
+   }
+  ]
+ },
+ "lit-led": {
+  "bpm": 140,
+  "style": "trap",
+  "drop": 1,
+  "accords": [
+   [
+    50,
+    57,
+    60,
+    65
+   ],
+   [
+    46,
+    53,
+    58,
+    62
+   ],
+   [
+    53,
+    57,
+    60,
+    65
+   ],
+   [
+    48,
+    55,
+    60,
+    64
+   ]
+  ],
+  "motif": [
+   0,
+   null,
+   null,
+   2,
+   null,
+   3,
+   null,
+   1
+  ],
+  "plans": [
+   {
+    "vue": "noir",
+    "dit": "Éteins la lumière.",
+    "cap": "Éteins la *lumière.*",
+    "p": 1.0,
+    "creux": 1,
+    "sfx": [
+     [
+      "clic",
+      1.3
+     ],
+     [
+      "impact",
+      1.75
+     ]
+    ]
+   },
+   {
+    "vue": "lit1",
+    "dit": "Numéro un : grand coffre, LED et télécommande. Deux cent quatre-vingt-dix-neuf euros.",
+    "cap": "Grand coffre + *télécommande*",
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "ding",
+      -1.5
+     ]
+    ]
+   },
+   {
+    "vue": "lit2",
+    "dit": "Numéro deux : quatre tiroirs, ambiance néon. Trois cent cinquante-neuf euros.",
+    "cap": "4 tiroirs + *ambiance néon*",
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "ding",
+      -1.5
+     ]
+    ]
+   },
+   {
+    "vue": "lit3",
+    "dit": "Numéro trois : coffre, lumières, et prises intégrées. Quatre cent neuf euros.",
+    "cap": "Coffre + *prises intégrées*",
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "ding",
+      -1.4
+     ]
+    ]
+   },
+   {
+    "vue": "choix",
+    "dit": "Tu prends le un, le deux, ou le trois ?",
+    "cap": "",
+    "p": 0.5,
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "pop",
+      0.5
+     ],
+     [
+      "pop",
+      0.9
+     ],
+     [
+      "pop",
+      1.4
+     ]
+    ]
+   },
+   {
+    "vue": "fin",
+    "dit": "Dis-le en commentaire. Lien en bio !",
+    "cap": "",
+    "p": 1.1,
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "ding",
+      0.35
+     ]
+    ]
+   }
+  ]
+ },
+ "devine-le-prix": {
+  "bpm": 120,
+  "style": "pop",
+  "drop": 0,
+  "accords": [
+   [
+    60,
+    64,
+    67,
+    72
+   ],
+   [
+    57,
+    60,
+    64,
+    69
+   ],
+   [
+    53,
+    57,
+    60,
+    65
+   ],
+   [
+    55,
+    59,
+    62,
+    67
+   ]
+  ],
+  "motif": [
+   0,
+   2,
+   null,
+   1,
+   3,
+   null,
+   2,
+   1
+  ],
+  "plans": [
+   {
+    "vue": "regle",
+    "dit": "Plus, ou moins de deux cents euros ?",
+    "cap": "",
+    "sfx": [
+     [
+      "impact",
+      0
+     ],
+     [
+      "pop",
+      0.1
+     ],
+     [
+      "pop",
+      0.5
+     ]
+    ]
+   },
+   {
+    "vue": "q1",
+    "dit": "Ce grand miroir en arche ?",
+    "cap": "Ce grand *miroir arche* ?",
+    "p": 1.0,
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "tic",
+      -1.0
+     ],
+     [
+      "tic",
+      -0.75
+     ],
+     [
+      "tic",
+      -0.5
+     ],
+     [
+      "tic",
+      -0.25
+     ]
+    ]
+   },
+   {
+    "vue": "r1",
+    "dit": "Moins ! Cent vingt-neuf euros.",
+    "cap": "",
+    "p": 0.3,
+    "sfx": [
+     [
+      "impact",
+      0
+     ],
+     [
+      "ding",
+      0.1
+     ]
+    ]
+   },
+   {
+    "vue": "q2",
+    "dit": "Cette machine à expresso ?",
+    "cap": "Cette *machine à expresso* ?",
+    "p": 1.0,
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "tic",
+      -1.0
+     ],
+     [
+      "tic",
+      -0.75
+     ],
+     [
+      "tic",
+      -0.5
+     ],
+     [
+      "tic",
+      -0.25
+     ]
+    ]
+   },
+   {
+    "vue": "r2",
+    "dit": "Moins ! Cent soixante-neuf euros.",
+    "cap": "",
+    "p": 0.3,
+    "sfx": [
+     [
+      "impact",
+      0
+     ],
+     [
+      "ding",
+      0.1
+     ]
+    ]
+   },
+   {
+    "vue": "q3",
+    "dit": "Et cette coiffeuse, avec miroir lumineux et tabouret ?",
+    "cap": "*Coiffeuse LED* + tabouret ?",
+    "p": 1.0,
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "tic",
+      -1.0
+     ],
+     [
+      "tic",
+      -0.75
+     ],
+     [
+      "tic",
+      -0.5
+     ],
+     [
+      "tic",
+      -0.25
+     ]
+    ]
+   },
+   {
+    "vue": "r3",
+    "dit": "Plus ! Deux cent quarante-neuf euros.",
+    "cap": "",
+    "p": 0.3,
+    "sfx": [
+     [
+      "impact",
+      0
+     ],
+     [
+      "ding",
+      0.1
+     ]
+    ]
+   },
+   {
+    "vue": "score",
+    "dit": "T'as eu combien de bonnes réponses ?",
+    "cap": "",
+    "p": 0.3,
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "pop",
+      0.3
+     ],
+     [
+      "pop",
+      0.5
+     ],
+     [
+      "pop",
+      0.7
+     ],
+     [
+      "pop",
+      0.9
+     ]
+    ]
+   },
+   {
+    "vue": "fin",
+    "dit": "Tout est chez Foïyo. Lien en bio !",
+    "cap": "",
+    "p": 1.1,
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "ding",
+      0.35
+     ]
+    ]
+   }
+  ]
+ },
+ "5-trouvailles": {
+  "bpm": 104,
+  "style": "pop",
+  "drop": 1,
+  "accords": [
+   [
+    53,
+    57,
+    60,
+    64
+   ],
+   [
+    52,
+    55,
+    59,
+    62
+   ],
+   [
+    50,
+    53,
+    57,
+    60
+   ],
+   [
+    48,
+    52,
+    55,
+    59
+   ]
+  ],
+  "motif": [
+   0,
+   null,
+   1,
+   2,
+   null,
+   3,
+   null,
+   2
+  ],
+  "plans": [
+   {
+    "vue": "titre",
+    "dit": "Cinq trouvailles déco, à moins de quatre-vingt-dix euros.",
+    "cap": "",
+    "sfx": [
+     [
+      "impact",
+      0
+     ],
+     [
+      "pop",
+      0.6
+     ]
+    ]
+   },
+   {
+    "vue": "t5",
+    "dit": "Numéro cinq. L'applique globe : quarante-neuf euros.",
+    "cap": "L'applique *globe*",
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "ding",
+      -1.2
+     ]
+    ]
+   },
+   {
+    "vue": "t4",
+    "dit": "Numéro quatre. La table de chevet cannelée : soixante-dix-neuf euros.",
+    "cap": "Le chevet *cannelé*",
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "ding",
+      -1.4
+     ]
+    ]
+   },
+   {
+    "vue": "t3",
+    "dit": "Numéro trois. La lampe en verre fumé : soixante-dix-neuf euros.",
+    "cap": "La lampe en *verre fumé*",
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "clic",
+      1.35
+     ],
+     [
+      "ding",
+      -1.4
+     ]
+    ]
+   },
+   {
+    "vue": "t2",
+    "dit": "Numéro deux. Le pouf bouclette, avec son coffre caché : quatre-vingt-neuf euros.",
+    "cap": "Le pouf au *coffre caché*",
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "pop",
+      2.0
+     ],
+     [
+      "ding",
+      -1.5
+     ]
+    ]
+   },
+   {
+    "vue": "t1",
+    "dit": "Numéro un. L'olivier que tu ne peux pas tuer : quatre-vingt-neuf euros.",
+    "cap": "L'olivier *impossible à tuer*",
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "ding",
+      -1.5
+     ]
+    ]
+   },
+   {
+    "vue": "fin",
+    "dit": "Livraison offerte. Foïyo, lien en bio !",
+    "cap": "",
+    "p": 1.1,
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "ding",
+      0.35
+     ]
+    ]
+   }
+  ]
+ },
+ "friteuse-1-1": {
+  "bpm": 124,
+  "style": "house",
+  "drop": 2,
+  "accords": [
+   [
+    55,
+    59,
+    62,
+    65
+   ],
+   [
+    60,
+    64,
+    67,
+    70
+   ],
+   [
+    55,
+    59,
+    62,
+    65
+   ],
+   [
+    53,
+    57,
+    60,
+    63
+   ]
+  ],
+  "motif": [
+   0,
+   1,
+   null,
+   2,
+   null,
+   3,
+   2,
+   null
+  ],
+  "plans": [
+   {
+    "vue": "une",
+    "dit": "Cette friteuse sans huile, à ce prix-là ?",
+    "cap": "",
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "ding",
+      1.4
+     ]
+    ]
+   },
+   {
+    "vue": "attends",
+    "dit": "Attends, attends.",
+    "cap": "",
+    "creux": 1,
+    "p": 0.2,
+    "sfx": [
+     [
+      "scratch",
+      0
+     ]
+    ]
+   },
+   {
+    "vue": "deux",
+    "dit": "T'en as deux, pour ce prix-là !",
+    "cap": "",
+    "p": 0.4,
+    "sfx": [
+     [
+      "impact",
+      0.25
+     ],
+     [
+      "ding",
+      1.3
+     ]
+    ]
+   },
+   {
+    "vue": "ecran",
+    "dit": "Huit litres, et douze programmes.",
+    "cap": "*8 litres,* 12 programmes",
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ]
+    ]
+   },
+   {
+    "vue": "fenetre",
+    "dit": "Et une fenêtre, pour surveiller ton poulet.",
+    "cap": "Une fenêtre pour *surveiller* ton poulet",
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ]
+    ]
+   },
+   {
+    "vue": "partage",
+    "dit": "Une pour toi. L'autre, tu l'offres. Ou pas.",
+    "cap": "",
+    "p": 0.4,
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "pop",
+      0.1
+     ],
+     [
+      "pop",
+      1.0
+     ],
+     [
+      "scratch",
+      -0.95
+     ]
+    ]
+   },
+   {
+    "vue": "fin",
+    "dit": "Une achetée, une offerte, chez Foïyo. Lien en bio !",
+    "cap": "",
+    "p": 1.1,
+    "sfx": [
+     [
+      "whoosh",
+      0
+     ],
+     [
+      "ding",
+      0.35
+     ]
+    ]
+   }
+  ]
+ }
+}
