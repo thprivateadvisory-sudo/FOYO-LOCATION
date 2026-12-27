@@ -1,0 +1,104 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<!-- Vidéos TikTok « nouveautés » (1080 × 1920, 30 i/s). ?v=chat|clic|table|tv|top5. Rendu : node render-nouveautes.js chat
+     Une vidéo = une liste de scènes. Chaque élément entre à « at » secondes et sort à « out » (facultatif). -->
+<style>
+@font-face{font-family:Sora;src:url(/fonts/sora.woff2) format("woff2");font-weight:100 800}
+@font-face{font-family:Jak;src:url(/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#101A2C}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Jak,sans-serif;color:#101A2C}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.sc>*{position:absolute}
+.t{left:70px;right:70px;font:800 110px/1.04 Sora;letter-spacing:-4px;text-align:center}
+.t.k{font:800 46px/1.25 Jak;letter-spacing:0}
+.t.s{font:700 48px/1.35 Jak;letter-spacing:0}
+.t.p{font-size:290px;letter-spacing:-12px;line-height:1;color:#C2341B}
+.t em{font-style:normal;color:#C2341B}
+.dk em{color:#FFC93C}.dk .t.p{color:#FFC93C}
+.im{display:flex;align-items:flex-end;justify-content:center}.im img{max-width:100%;max-height:100%;display:block;filter:drop-shadow(0 26px 26px rgba(16,26,44,.28))}
+.full{left:50px;top:560px;width:980px;height:800px;border-radius:44px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}.full img{width:100%;height:100%;object-fit:cover;object-position:50% 75%;display:block}
+.chip{left:0;right:0;text-align:center}.chip span{display:inline-block;background:#101A2C;color:#fff;font:800 50px Jak;padding:22px 38px;border-radius:999px}
+.chip.y span{background:#FFC93C;color:#101A2C}
+.num{left:60px;width:170px;height:170px;border-radius:50%;background:#C2341B;color:#fff;font:800 96px/170px Sora;text-align:center}
+.lg{left:0;right:0;text-align:center}.lg img{height:190px}
+.bug{top:150px;left:60px;background:#fff;border-radius:22px;padding:14px 24px;box-shadow:0 8px 24px rgba(16,26,44,.18)}.bug img{height:52px;display:block}
+.floor{left:-10%;right:-10%;bottom:0;border-radius:50% 50% 0 0/14% 14% 0 0}
+.par{height:22px;background:#C2341B;border-radius:11px}
+</style></head><body><div id="st"></div>
+<script>
+const Y="#FFC93C",N="#101A2C",C="#FBF3E8",R="#C2341B",B="#183BCC",W="#fff",SG="#CFE0D2",SK="#CFE0F5",PK="#F8D9CB";
+const I=n=>`/marketing/source/nouveautes/${n}.webp`;
+/* fabriques d'éléments */
+const t=(html,y,at,o={})=>({c:"t "+(o.k||""),html,y,at,size:o.size,color:o.color,fx:o.fx||"up",out:o.out});
+const im=(n,x,y,w,h,at,fx="up",o={})=>({c:"im",html:`<img src="${I(n)}">`,x,y,w,h,at,fx,...o});
+const chip=(s,y,at,o={})=>({c:"chip "+(o.y?"y":""),html:`<span>${s}</span>`,y,at,fx:"pop",out:o.out});
+const fin=(a,b,d=3)=>({d,bg:W,e:[{c:"lg",html:'<img src="/img/logo-foyo-h.webp">',y:480,at:.1,fx:"pop"},t(a,790,.35,{size:92}),t(b,1070,.7,{k:"s",color:"#3C475C"}),t("Lien en bio ↓",1290,1,{size:84,color:B,fx:"beat"})]});
+const prix=(n,nom,p,q,bg=C,o={})=>({d:3,bg,fl:o.fl,e:[im(n,120,210,840,o.h||700,0,"zoom"),t(nom,990,.15,{k:"s",size:54,color:"#3C475C"}),t(p,1080,.45,{k:"p",fx:"slam"}),t("Livraison offerte",1400,.95,{size:62}),t(q,1490,1.2,{k:"s",color:"#3C475C"})]});
+const V={
+ /* 1. Humour chat */
+ chat:[
+  {d:2.6,bg:PK,fl:"#F1BFA9",e:[t("Votre chat a choisi<br>son griffoir :",330,.1,{size:96}),im("coquille",110,640,860,680,.5),t("le canapé.",1390,1.15,{size:150,color:R,fx:"slam"})]},
+  {d:3,bg:Y,fl:"#F2B51C",e:[t("Proposez-lui<br>autre chose.",270,.05),im("cactus",130,560,820,860,.35,"pop",{wob:1}),chip("Sisal naturel · 60 cm",1490,1)]},
+  {d:2,bg:SG,fl:"#B4CDB9",e:[t("Le nid.",270,.05,{size:130}),im("nid",170,480,740,920,.1,"left"),chip("109 € livré",1490,.5)]},
+  {d:2,bg:SK,fl:"#B3CCEB",e:[t("La tour.",270,.05,{size:130}),im("tour",190,460,700,960,.1,"right"),chip("89 € livré",1490,.5)]},
+  {d:2.2,bg:PK,fl:"#F1BFA9",e:[t("Le palace. <em>1,50 m.</em>",270,.05,{size:104}),im("palace",190,440,700,980,.1,"up"),chip("209 € livré",1490,.5)]},
+  prix("cactus","Griffoir Cactus","69&nbsp;€","Moins cher qu’un canapé.",C),
+  fin("Votre canapé<br>vous dit <em>merci.</em>","Livraison offerte en 3 à 7 jours ouvrés",2.8)],
+ /* 2. Jour / nuit */
+ clic:[
+  {d:2.4,bg:N,dk:1,e:[t("« Je peux dormir<br>chez toi ce soir ? »",560,.1,{size:100,color:W}),t("Toi, dans<br>ton petit appart :",980,1,{k:"s",size:60,color:"#C9CFDB"}),t("😬",1190,1.2,{size:190,fx:"pop"})]},
+  {d:2.6,bg:SK,fl:"#B3CCEB",e:[t("Le jour :",300,.05,{k:"k",size:70}),t("un canapé.",400,.25,{size:150}),im("clic-canape",50,640,980,700,.3,"up"),chip("3 places · 185 cm",1470,.9)]},
+  {d:2.8,bg:N,dk:1,fl:"#1E2C49",e:[t("La nuit :",300,.05,{k:"k",size:70,color:Y}),t("un lit d’appoint.",400,.25,{size:116,color:W}),im("clic-lit",50,640,980,700,.1,"zoom"),chip("Le dossier s’abaisse",1470,.8,{y:1})]},
+  {d:2.4,bg:Y,fl:"#F2B51C",cuts:.4,e:[t("Jour.",380,0,{size:170,out:.4}),im("clic-canape",50,640,980,700,0,"none",{out:.4}),t("Nuit.",380,.4,{size:170,out:.8}),im("clic-lit",50,640,980,700,.4,"none",{out:.8}),t("Jour.",380,.8,{size:170,out:1.2}),im("clic-canape",50,640,980,700,.8,"none",{out:1.2}),t("Nuit.",380,1.2,{size:170}),im("clic-lit",50,640,980,700,1.2,"none")]},
+  prix("clic-canape","Canapé clic-clac Sable 3 places","359&nbsp;€","ou 4 × 89,75&nbsp;€ sans frais*",C),
+  fin("Dites enfin<br><em>« oui, reste ! »</em>","Livraison offerte en 3 à 7 jours ouvrés<br><small style='font-size:32px'>*Klarna ou Scalapay, sous réserve d’acceptation</small>",3)],
+ /* 3. Une table, une journée */
+ table:[
+  {d:2.2,bg:Y,e:[t("Cette table basse<br>a 3 métiers.",620,.1,{size:108}),t("👀",950,.7,{size:200,fx:"pop"})]},
+  {d:2.2,bg:C,fl:"#EBDDC8",e:[t("15:00",290,.05,{size:190,color:R,fx:"slam"}),t("Table basse.",510,.3,{size:96}),im("transfo-1",90,690,900,690,.1,"up"),chip("Étagère en dessous",1470,.9)]},
+  {d:2.4,bg:SG,fl:"#B4CDB9",e:[t("17:00",290,.05,{size:190,color:R,fx:"slam"}),t("Bureau. On relève.",510,.3,{size:92}),im("transfo-3",90,660,900,740,.1,"up"),chip("Compartiment caché",1470,.9)]},
+  {d:2.6,bg:SK,fl:"#B3CCEB",e:[t("20:00",290,.05,{size:190,color:R,fx:"slam"}),t("Table à manger. On déplie.",510,.3,{size:68}),im("transfo-ouverte",60,650,960,750,.1,"zoom"),chip("Plateau extensible",1470,.9)]},
+  prix("transfo-ouverte","Table basse Transforme","199&nbsp;€","ou 4 × 49,75&nbsp;€ sans frais*",C),
+  fin("Une table.<br><em>Trois pièces.</em>","Livraison offerte en 3 à 7 jours ouvrés<br><small style='font-size:32px'>*Klarna ou Scalapay, sous réserve d’acceptation</small>",3)],
+ /* 4. Meuble TV 2 m : photo d'ambiance */
+ tv:[
+  {d:2.4,bg:R,dk:1,e:[t("Votre télé fait<br>65 pouces.",500,.1,{size:118,color:W}),t("Le meuble,<br>beaucoup moins.",860,.8,{size:104,color:Y}),t("🫠",1130,1.2,{size:190,fx:"pop"})]},
+  {d:3.4,bg:N,dk:1,e:[{c:"full",html:'<img src="/img/meubles/tv-damier-1.webp">',at:0,fx:"zoom"},t("Voilà <em>2 mètres</em><br>de meuble TV.",270,.3,{size:112,color:W}),chip("TV jusqu’à 80 pouces",1440,1.2,{y:1})]},
+  {d:3,bg:C,e:[t("Tout se range<br>dedans.",290,.05,{size:112}),{c:"par",html:"",x:140,y:830,w:800,at:.35,fx:"bar"},t("200 cm",690,.4,{size:110,color:R}),chip("2 portes",930,.8),chip("2 tiroirs",1070,1.05),chip("Des niches pour la box",1210,1.3),chip("Et pour la console",1350,1.55,{y:1})]},
+  {d:3,bg:N,dk:1,e:[{c:"full",html:'<img src="/img/meubles/tv-cannage-1.webp">',at:0,fx:"zoom"},t("Plutôt <em>vintage ?</em>",330,.2,{size:116,color:W}),chip("Version cannage · 309 €",1440,.7,{y:1})]},
+  {d:3,bg:C,e:[{c:"full",html:'<img src="/img/meubles/tv-damier-1.webp">',y:260,h:640,at:0,fx:"zoom"},t("Meuble TV Damier 200 cm",990,.15,{k:"s",size:54,color:"#3C475C"}),t("239&nbsp;€",1080,.45,{k:"p",fx:"slam"}),t("Livraison offerte",1400,.95,{size:62}),t("ou 4 × 59,75&nbsp;€ sans frais*",1490,1.2,{k:"s",color:"#3C475C"})]},
+  fin("La télé respire.<br><em>Vous aussi.</em>","Livraison offerte en 3 à 7 jours ouvrés<br><small style='font-size:32px'>*Klarna ou Scalapay, sous réserve d’acceptation</small>",3)],
+ /* 5. Top 5 petits prix */
+ top5:[
+  {d:2.2,bg:B,dk:1,e:[t("5 nouveautés<br>à moins de",560,.1,{size:120,color:W}),t("150&nbsp;€",840,.6,{k:"p",fx:"slam"}),t("Livraison comprise.",1190,1.1,{size:70,color:W})]},
+  ...[["console","Console Atelier","109 €",Y,"#F2B51C"],["lecture","Fauteuil Lecture","119 €",SK,"#B3CCEB"],["onyx","Table basse Onyx","119 €",PK,"#F1BFA9"],["grange","Buffet Grange","149 €",SG,"#B4CDB9"],["escalier","Étagère Escalier","149 €",C,"#EBDDC8"]].map(([n,nom,p,bg,fl],i)=>({d:2,bg,fl,e:[{c:"num",html:5-i,y:300,at:0,fx:"pop"},t(nom,510,.1,{size:92}),im(n,110,650,860,740,.05,i%2?"right":"left"),chip(p+" livré"+(/^(Con|Tab|Éta)/.test(nom)?"e":""),1470,.5)]})),
+  fin("Votre préféré ?<br><em>Dites-le en com’.</em>","Livraison offerte en 3 à 7 jours ouvrés",3)]
+};
+/* image de couverture : le premier texte est déjà là à la première image */
+for(const k in V)V[k][0].e[0].at=-.5;
+const S=V[new URLSearchParams(location.search).get("v")||"chat"];
+let T0=0;for(const s of S){s.t0=T0;T0+=s.d}
+const st=document.getElementById("st");
+S.forEach((s,k)=>{const d=document.createElement("div");d.className="sc"+(s.dk?" dk":"");d.style.background=s.bg;d.style.zIndex=k;
+ if(s.fl)d.innerHTML=`<div class="floor" style="background:${s.fl};height:640px"></div>`;
+ s.n=s.e.map(e=>{const x=document.createElement("div");x.className=e.c;x.innerHTML=e.html;const q=x.style;if(e.y!=null)q.top=e.y+"px";if(e.x!=null)q.left=e.x+"px";if(e.w)q.width=e.w+"px";if(e.h)q.height=e.h+"px";if(e.size)q.fontSize=e.size+"px";if(e.color)q.color=e.color;d.appendChild(x);return x});
+ if(k<S.length-1)d.insertAdjacentHTML("beforeend",'<div class="bug"><img src="/img/logo-foyo-h.webp"></div>');
+ s.el=d;st.appendChild(d)});
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),eo=x=>1-Math.pow(1-x,3),eb=x=>1+2.7*Math.pow(x-1,3)+1.7*Math.pow(x-1,2);
+function render(T){S.forEach((s,k)=>{const u=T-s.t0,last=k===S.length-1;const vis=u>=0&&(last||u<s.d+.3);s.el.style.visibility=vis?"visible":"hidden";if(!vis)return;
+  const p=k?eo(cl(u/.28)):1;s.el.style.transform=k?(k%2?`translateY(${(1-p)*1920}px)`:`translateX(${(1-p)*1080}px)`):"none";
+  s.e.forEach((e,i)=>{const x=s.n[i],a=e.at||0,z=u-a,fx=e.fx;let o=z>=0&&!(e.out&&u>=e.out)?1:0,tr="";const q=cl(z/.4);
+   if(k===0&&a<=.1&&o===0&&u>=0&&fx!=="none"){}
+   if(fx==="up"){o*=cl(q*3);tr=`translateY(${(1-eo(q))*110}px)`}
+   if(fx==="left")tr=`translateX(${(1-eb(q))*-1100}px)`;if(fx==="right")tr=`translateX(${(1-eb(q))*1100}px)`;
+   if(fx==="pop"){o*=cl(q*4);tr=`scale(${.3+.7*eb(q)})`}
+   if(fx==="zoom"){o*=cl(q*4);tr=`scale(${.75+.25*eb(q)})`}
+   if(fx==="slam"){const r=cl(z/.28);o*=cl(r*3);tr=`scale(${2.4-1.4*eo(r)}) rotate(${(1-eo(r))*-6}deg)`}
+   if(fx==="beat"){o*=cl(q*4);tr=`scale(${z>.4?1+.045*Math.sin((z-.4)*Math.PI*2/.6):.5+.5*eb(q)})`}
+   if(fx==="ken")tr=`scale(${1.02+.035*Math.max(0,z)})`;
+   if(fx==="bar")tr=`scaleX(${eo(cl(z/.5))})`;
+   if(e.c==="im"&&z>.4)tr+=` translateY(${-9*Math.sin((z-.4)*2.6)}px) scale(${1+.014*(z-.4)})`;
+   if(e.wob&&z>.5)tr+=` rotate(${2.2*Math.sin((z-.5)*9)*Math.exp(-(z-.5)*.7)}deg)`;
+   x.style.opacity=o;x.style.transform=tr})})}
+window.DUR=T0;window.ready=Promise.all([...document.images].map(i=>i.decode())).then(()=>document.fonts.load("800 50px Sora")).then(()=>document.fonts.load("800 50px Jak")).then(()=>document.fonts.ready);
+</script></body></html>

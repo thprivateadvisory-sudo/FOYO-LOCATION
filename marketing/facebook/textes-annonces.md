@@ -191,3 +191,76 @@ Livraison offerte, paiement en 3 ou 4 fois, sans code promo.
 **Description** : Fin le 31 décembre à minuit
 **Bouton** : Acheter
 **Lien** : https://chezfoyo.fr/meubles/lit-douceur/?utm_source=facebook&utm_medium=paid&utm_campaign=50-offerts-derniers-jours
+
+---
+
+# 5 visuels « nouveautés » (27 décembre 2026)
+
+Pour une simple publication, copiez le texte principal et ajoutez le lien. Refaire un visuel : `node marketing/source/render-facebook.js 12`.
+
+## 12 · Canapé Coquille (`foyo-facebook-12.jpg`)
+
+**Texte principal**
+Petit salon ? Grande allure quand même. 🛋️
+Le canapé 2 places Coquille ne fait que 117 cm de large : dossier cannelé, tissu aspect lin crème, pieds en bois d'hévéa.
+✓ 289 €, livraison offerte en 3 à 7 jours ouvrés
+✓ Ou 4 × 72,25 € sans frais avec Klarna ou Scalapay
+✓ 14 jours pour changer d'avis
+
+**Titre** : Canapé Coquille · 289 € livré
+**Description** : Livraison offerte · 4 fois sous réserve d’acceptation
+**Bouton** : Acheter
+**Lien** : https://chezfoyo.fr/meubles/canape-coquille/?utm_source=facebook&utm_medium=paid&utm_campaign=nouveau-canape-coquille
+
+## 13 · Griffoir Cactus (`foyo-facebook-13.jpg`)
+
+**Texte principal**
+Identifiez quelqu'un dont le chat a déjà mangé le canapé. 😹🌵
+Le griffoir Cactus en sisal naturel : 60 cm, un pompon, des boules pour jouer. Et il est joli dans le salon.
+✓ 69 €, livraison offerte
+✓ Arbres à chat dès 89 €
+
+**Titre** : Le griffoir qui sauve les canapés · 69 €
+**Description** : Livraison offerte
+**Bouton** : Acheter
+**Lien** : https://chezfoyo.fr/meubles/griffoir-cactus/?utm_source=facebook&utm_medium=paid&utm_campaign=nouveau-griffoir-cactus
+
+## 14 · Buffet Galbé (`foyo-facebook-14.jpg`)
+
+**Texte principal**
+Des arrondis là où il y avait des angles. 🤎
+Buffet ovale Galbé, 147 cm : 6 portes, 2 étagères réglables, finition effet chêne.
+✓ 289 €, livraison offerte en 3 à 7 jours ouvrés
+✓ Ou 4 × 72,25 € sans frais avec Klarna ou Scalapay
+
+**Titre** : Buffet Galbé · 289 € livré
+**Description** : Livraison offerte · 4 fois sous réserve d’acceptation
+**Bouton** : Acheter
+**Lien** : https://chezfoyo.fr/meubles/buffet-galbe/?utm_source=facebook&utm_medium=paid&utm_campaign=nouveau-buffet-galbe
+
+## 15 · Dressing Bambou (`foyo-facebook-15.jpg`)
+
+**Texte principal**
+On a tous une chaise à vêtements. Il est temps de la libérer. 👕
+Armoire dressing Bambou, 145 cm : penderie, étagères et 2 portes coulissantes.
+✓ 299 €, livraison offerte en 3 à 7 jours ouvrés
+✓ Ou 4 × 74,75 € sans frais avec Klarna ou Scalapay
+
+**Titre** : Dressing Bambou · 299 € livré
+**Description** : Livraison offerte · 4 fois sous réserve d’acceptation
+**Bouton** : Acheter
+**Lien** : https://chezfoyo.fr/meubles/dressing-bambou/?utm_source=facebook&utm_medium=paid&utm_campaign=nouveau-dressing-bambou
+
+## 16 · Les 38 nouveautés (`foyo-facebook-16.jpg`)
+
+**Texte principal**
+38 nouveautés viennent d'arriver chez Foyo ✨
+Console 109 €, table basse 119 €, fauteuil 119 €, étagère 149 €… et tout un rayon pour le chat.
+✓ Livraison offerte : le prix affiché est le prix payé
+✓ Chez vous en 3 à 7 jours ouvrés
+Quel est votre préféré ? 👇
+
+**Titre** : 38 nouveautés dès 69 €, livrées
+**Description** : Livraison offerte
+**Bouton** : Acheter
+**Lien** : https://chezfoyo.fr/meubles/?utm_source=facebook&utm_medium=paid&utm_campaign=nouveau-arrivages

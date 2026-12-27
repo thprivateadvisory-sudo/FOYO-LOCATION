@@ -16,3 +16,25 @@ Lit :
 
 Pack :
 Ton studio entier en une seule commande, et 50 € offerts jusqu'au 31 décembre minuit 🚨 Canapé d'angle convertible, bar, bureau, penderie : 949 € au lieu de 999 €. Après, c'est fini. Lien en bio 🏠 #premierappart #studio #deco #bonplan #etudiant #demenagement #promo
+
+# 5 vidéos « nouveautés » (27 décembre 2026)
+
+1080 × 1920, 30 images/s, sans son : ajoutez une musique tendance dans TikTok. Marchent aussi en Reels et en Stories.
+Modifier un texte : `marketing/source/nouveautes.html` (objet `V`), puis depuis la racine : `node marketing/source/render-nouveautes.js chat` (ou `clic`, `table`, `tv`, `top5`).
+
+## Légendes prêtes à copier
+
+**foyo-tiktok-nouveau-chat.mp4**
+Identifie quelqu'un dont le chat a déjà détruit le canapé 😹 Griffoir cactus à 69 €, livraison offerte. Lien en bio 🌵 #chat #chatsdetiktok #griffoir #arbreachat #deco #bonplan
+
+**foyo-tiktok-nouveau-clic.mp4**
+« Je peux dormir chez toi ? » Oui, reste 🛋️➡️🛏️ Canapé clic-clac 3 places à 359 €, livraison offerte. Lien en bio #canape #cliclac #petitappart #studio #deco #premierappart
+
+**foyo-tiktok-nouveau-table.mp4**
+15 h table basse, 17 h bureau, 20 h table à manger. Laquelle tu utiliserais le plus ? 👀 199 €, livraison offerte. Lien en bio #petitespace #studio #gaindeplace #tablebasse #deco #astucedeco
+
+**foyo-tiktok-nouveau-tv.mp4**
+Damier ou cannage ? Dites-le en commentaire 👇 2 mètres de meuble TV à partir de 239 €, livraison offerte. Lien en bio 📺 #meubletv #salon #deco #decosalon #interieur
+
+**foyo-tiktok-nouveau-top5.mp4**
+5, 4, 3, 2 ou 1 : lequel finit chez toi ? 👇 Tout est à moins de 150 €, livraison comprise. Lien en bio #deco #bonplan #petitprix #premierappart #amenagement
