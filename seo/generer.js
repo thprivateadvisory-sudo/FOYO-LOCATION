@@ -189,6 +189,12 @@ const urls = [["/", "1.0"]];
 const SOLD_CARD = `<article class="prod sold"><a href="mailto:contact@chezfoyo.fr?subject=${encodeURIComponent("Prévenez-moi : GTA VI")}"><div class="pic" style="position:relative"><img src="/img/sm/gta6.webp" alt="GTA VI PS5 et Xbox Series, épuisé" loading="lazy" decoding="async" width="800" height="640" style="filter:grayscale(.55);opacity:.75"><span class="sold-stamp">Épuisé</span></div>
 <div class="b"><div class="br">Rockstar Games</div><h3>GTA VI · PS5 et Xbox Series</h3><p class="pr"><b class="num">40 €</b> <small style="color:#D33A1C">rupture de stock</small></p><p class="sold-joke">Il était là. À 40 €. Il est parti.<small>Moralité : la prochaine fois, on commande avant de « réfléchir encore un peu ».</small></p><p class="sp" style="margin-top:6px;text-decoration:underline">Prévenez-moi s’il revient</p></div></a></article>`;
 
+/* --- Articles de la boutique (seo/meubles.json) proposés aussi sur les pages Télévisions, Électroménager et Cuisson --- */
+const BOUTIQUE = JSON.parse(fs.readFileSync(path.join(__dirname, "meubles.json"), "utf8")).items.filter((m) => !m.draft && m.price);
+const boutiqueBlock = (c) => { const cat = c.cats.includes("tv") ? "tv-son" : c.hub ? "electromenager" : null, list = BOUTIQUE.filter((m) => cat && m.cat === cat); if (!list.length) return "";
+  return `<section class="s"><div class="wrap"><h2>Petits prix, livraison offerte en 3 à 7 jours ouvrés</h2><div class="grid">${list.map((m) => `<article class="prod"><a href="/meubles/${m.id}/"><div class="pic"><img src="/img/meubles/sm/${m.img[0]}" srcset="/img/meubles/xs/${m.img[0]} 320w, /img/meubles/sm/${m.img[0]} 600w" sizes="(min-width:1000px) 300px, 50vw" alt="${esc(m.name)}" loading="lazy" decoding="async" width="600" height="600"></div>
+<div class="b"><h3>${esc(m.name)}</h3><p class="sp">${esc(m.tag)}</p><p class="pr"><b class="num">${eur(m.price)}</b> <small>livraison offerte</small></p></div></a></article>`).join("")}</div></div></section>`; };
+
 /* --- Pages catégories --- */
 for (const c of CATS) {
   const items = P.filter((p) => c.cats.includes(p.cat));
@@ -203,7 +209,7 @@ for (const c of CATS) {
     `<section class="hero"><div class="wrap"><p class="kick">${esc(c.quip)}</p><h1>${esc(c.h1)}</h1><p class="lead">${esc(c.lead)}</p>${perks(c.cats)}</div></section>` +
     (subs.length ? `<section class="s w"><div class="wrap"><h2>Choisissez un type d'appareil</h2><ul class="cats">${subs.map((x) => `<li><a href="/${x.slug}/">${esc(x.nav)}</a></li>`).join("")}</ul></div></section>` : "") +
     `<section class="s${subs.length ? "" : " w"}"><div class="wrap"><h2>${items.length} modèle${items.length > 1 ? "s" : ""} disponible${items.length > 1 ? "s" : ""}, dès ${LOA ? eur(min) + " par mois" : eur(Math.min(...items.map((p) => p.price)))}</h2><div class="grid">${items.map(card).join("")}${c.cats.includes("console") ? SOLD_CARD : ""}</div></div></section>` +
-    `<section class="s w"><div class="wrap prose">${c.body.map(([h, t]) => `<h3>${esc(h)}</h3><p>${esc(t)}</p>`).join("")}</div></section>` +
+    boutiqueBlock(c) + `<section class="s w"><div class="wrap prose">${c.body.map(([h, t]) => `<h3>${esc(h)}</h3><p>${esc(t)}</p>`).join("")}</div></section>` +
     faqBlock() + foot();
   write(url, html); urls.push([url, c.parent ? "0.7" : "0.8"]);
 }

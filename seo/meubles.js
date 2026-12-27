@@ -38,7 +38,7 @@ module.exports = (ctx) => {
 
   const TICK = ["Livraison offerte. Même pour le canapé d’angle.", "Livré en 3 à 7 jours. Pas en 3 mois.", "4 fois sans frais avec Klarna ou Scalapay", "14 jours pour changer d’avis", "Le prix affiché est le prix payé. Point.", "Notice et visserie fournies. Le tournevis, on vous fait confiance."];
   /* une phrase par rayon, affichée sous les filtres et sur les fiches */
-  const QUIP = { offre: "1 pour vous, 1 à offrir. Le Père Noël valide.", "": "Pas de délai de 3 mois. Pas de frais de livraison. Pas de piège.", canape: "Pour regarder une série. Ou trois. On ne compte pas.", "canape-angle": "Pour ceux qui ont des amis. Ou beaucoup de coussins.",
+  const QUIP = { "tv-son": "Le film de ce soir mérite mieux qu’un téléphone.", electromenager: "Les corvées, c’est pour les machines.", offre: "1 pour vous, 1 à offrir. Le Père Noël valide.", "": "Pas de délai de 3 mois. Pas de frais de livraison. Pas de piège.", canape: "Pour regarder une série. Ou trois. On ne compte pas.", "canape-angle": "Pour ceux qui ont des amis. Ou beaucoup de coussins.",
     fauteuil: "La meilleure place du salon. Négociez-la dès maintenant.", "meuble-tv": "Votre télé méritait mieux qu’un carton retourné.", "table-basse": "Pour poser la télécommande. Et l’apéro.",
     table: "Manger debout devant le frigo, c’est terminé.", lit: "Huit heures par nuit dessus. Autant qu’il soit beau.", armoire: "La chaise qui sert d’armoire va enfin redevenir une chaise.",
     commode: "Un tiroir pour chaque chose. Enfin.", buffet: "La vaisselle de mamie mérite une vitrine.", chaussures: "Fini le slalom entre les baskets dans l’entrée.",
@@ -87,13 +87,14 @@ document.querySelectorAll("[data-eta]").forEach(function(e){e.textContent="entre
 
   /* ---- Page boutique ---- */
   const hero = M.find((m) => m.id === "canape-lin-pouf") || M[0];
+  const TECH = M.filter((m) => m.cat === "tv-son" || m.cat === "electromenager").length, NB = M.length - TECH;
   const counts = Object.fromEntries(ORDER.map((c) => [c, M.filter((m) => m.cat === c).length]));
-  write("/meubles/", page({ title: "Meubles livrés en 3 à 7 jours, livraison offerte | Foyo", desc: `Canapés, lits, armoires, meubles TV, bureaux : ${M.length} meubles neufs livrés chez vous en ${DELAI}, livraison offerte, paiement en 4 fois sans frais avec Klarna ou Scalapay.`, url: "/meubles/", image: img(hero.img[0]),
+  write("/meubles/", page({ title: "Meubles livrés en 3 à 7 jours, livraison offerte | Foyo", desc: `Canapés, lits, armoires, meubles TV, bureaux : ${NB} meubles neufs, plus TV et petit électroménager, livrés chez vous en ${DELAI}, livraison offerte, paiement en 4 fois sans frais avec Klarna ou Scalapay.`, url: "/meubles/", image: img(hero.img[0]),
     ld: [crumbsLd([["Accueil", "/"], ["Meubles", "/meubles/"]]), faqLd(FAQ), { "@context": "https://schema.org", "@type": "ItemList", itemListElement: M.map((m, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + url(m), name: m.name })) }] }) +
 `<section class="mb-hero"><div class="wrap">
 <div class="mb-hero-t"><p class="mb-kick">Nouveau chez Foyo : les meubles. Oui, on a osé.</p>
 <h1>Le canapé, c’est maintenant.<br><span>Pas dans 3 mois.</span></h1>
-<p class="mb-lead">${M.length} meubles neufs, livrés chez vous en ${DELAI}. Livraison offerte, paiement en 4 fois sans frais. Et rien d’autre à payer.</p>
+<p class="mb-lead">${NB} meubles neufs, et maintenant ${TECH} TV et appareils pour la maison, livrés chez vous en ${DELAI}. Livraison offerte, paiement en 4 fois sans frais. Et rien d’autre à payer.</p>
 <div class="mb-cta"><a class="mb-btn" href="#meubles">Voir les meubles</a><a class="mb-btn ghost" href="#packs">Voir les packs</a></div>
 <p class="mb-eta">Commandé aujourd’hui, livré <b data-eta>en ${DELAI}</b>.</p></div>
 <div class="mb-hero-i"><img src="${img(hero.img[1] || hero.img[0])}" alt="${esc(hero.name)}" width="1200" height="1200" fetchpriority="high"><span class="mb-burst"><b>${eur(hero.price)}</b>livré</span></div>
@@ -126,7 +127,7 @@ ${dates}${tabTitle("Psst… vos meubles vous attendent 🛋️")}
     const isP = m.cat === "pack", inPk = isP ? [] : PK.filter((p) => p.items.includes(m.id));
     const sim = isP ? PK.filter((p) => p.id !== m.id).slice(0, 3) : M.filter((x) => x.cat === m.cat && x.id !== m.id).concat(M.filter((x) => x.cat !== m.cat && x.price <= m.price * 1.5 && x.price >= m.price * 0.5)).slice(0, 4);
     const link = BUY[m.id] || "";
-    const ld = { "@context": "https://schema.org", "@type": "Product", name: m.name, description: m.desc, image: m.img.map((f) => SITE + img(f)), sku: m.id, brand: { "@type": "Brand", name: "Foyo" },
+    const ld = { "@context": "https://schema.org", "@type": "Product", name: m.name, description: m.desc, image: m.img.map((f) => SITE + img(f)), sku: m.id, brand: { "@type": "Brand", name: m.brand || "Foyo" },
       offers: { "@type": "Offer", url: SITE + url(m), priceCurrency: "EUR", price: m.price, availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition",
         shippingDetails: { "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "EUR" }, shippingDestination: { "@type": "DefinedRegion", addressCountry: "FR" },
           deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitCode: "DAY" }, transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 5, unitCode: "DAY" } } },
