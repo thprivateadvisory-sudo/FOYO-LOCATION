@@ -41,7 +41,9 @@
     else d.innerHTML = "🎁 <b>15 € offerts</b> sur votre commande dès 150 € en créant votre compte. <a href=\"/compte/?inscription=1\">C’est par ici</a> (20 secondes, montre en main).";
     var x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", "Fermer"); x.textContent = "×";
     x.onclick = function () { d.remove(); try { sessionStorage.setItem("fy-hint", "1"); } catch (e) {} };
-    d.appendChild(x); setTimeout(function () { document.body.appendChild(d); }, 2500);
+    d.appendChild(x); /* après la lecture de la fiche : jamais par-dessus le titre à l’arrivée */
+    function va() { if (scrollY < 900) return; removeEventListener("scroll", va); document.body.appendChild(d); }
+    addEventListener("scroll", va, { passive: true });
   }
   /* Parrainage : un lien chezfoyo.fr/?p=CODE est gardé 60 jours ; l'inscription l'envoie au serveur.
      Tant que la personne n'a pas de compte, un bandeau rappelle « Camille vous offre 15 € ». */

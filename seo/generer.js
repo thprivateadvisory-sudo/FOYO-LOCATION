@@ -147,30 +147,30 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script
 </head>
 <body>
 <header class="top"><div class="wrap"><a href="/" aria-label="Foyo, accueil"><img src="${LOGO}" alt="Foyo" width="67" height="30"></a>
-<nav aria-label="Navigation principale"><a href="/pack-demenagement/">Packs</a><a href="/meubles/">Meubles</a>${CATS.filter((c) => !c.parent).map((c) => `<a href="/${c.slug}/">${c.nav}</a>`).join("")}<a class="btn btn-blue cta" href="/#packs">Composer mon pack</a></nav></div></header>
-${LOA ? "" : `<div class="soon"><div class="wrap">Achetez au prix affiché, en une fois ou <b>en 3 ou 4 fois avec Klarna ou Scalapay</b>. La location avec option d'achat arrive bientôt.</div></div>`}
+<nav aria-label="Navigation principale"><a href="/pack-demenagement/">Packs</a><a href="/meubles/">Meubles</a>${CATS.filter((c) => !c.parent).map((c) => `<a href="/${c.slug}/">${c.nav}</a>`).join("")}<a class="btn btn-blue cta" href="/#selection">Coups de cœur</a></nav></div></header>
+${LOA ? "" : `<div class="soon"><div class="wrap">Achetez au prix affiché, en une fois ou <b>en 3 ou 4 fois avec Klarna ou Scalapay</b>. Livraison offerte, 14 jours pour changer d’avis.</div></div>`}
 <main>`);
 
 const crumbs = (items) => `<nav class="crumbs wrap" aria-label="Fil d'Ariane"><ol>${items.map(([n, u], i) => i < items.length - 1 ? `<li><a href="${u}">${esc(n)}</a></li>` : `<li aria-current="page">${esc(n)}</li>`).join("")}</ol></nav>`;
 const crumbsLd = (items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + u })) });
 
 const perks = (cats) => LOA ? `<ul class="perks"><li>Sans apport</li><li>Livraison${cats.every((c) => NOINSTALL.includes(c)) ? " comprise" : " comprise"}</li><li>Pannes couvertes tout le contrat</li><li>À vous à la fin si vous le voulez</li></ul>`
-  : `<ul class="perks"><li>Livraison${cats.every((c) => NOINSTALL.includes(c)) ? " comprise" : " comprise"}</li><li>En 3 ou 4 fois avec Klarna ou Scalapay</li><li>Neuf, garantie 2 ans</li><li>Location avec option d'achat bientôt</li></ul>`;
+  : `<ul class="perks"><li>Livraison${cats.every((c) => NOINSTALL.includes(c)) ? " comprise" : " comprise"}</li><li>En 3 ou 4 fois avec Klarna ou Scalapay</li><li>Neuf, garantie 2 ans</li><li>14 jours pour changer d’avis</li></ul>`;
 
 const faqBlock = () => `<section class="s"><div class="wrap"><h2>Questions fréquentes</h2><div class="faq">${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></div></section>`;
 
 const foot = () => `</main>
-<section class="final"><div class="wrap"><h2>Votre logement équipé, livré la veille de votre arrivée.</h2><a class="btn btn-blue" href="/#packs">Composer mon pack</a></div></section>
+<section class="final"><div class="wrap"><h2>Chez vous, en mieux. Livraison offerte.</h2><a class="btn btn-blue" href="/#selection">Voir les coups de cœur</a></div></section>
 <footer class="ft"><div class="wrap">
 <div class="cols">
-<div><p class="fh">Location par catégorie</p><ul>${CATS.filter((c) => !c.parent).map((c) => `<li><a href="/${c.slug}/">${esc(c.h1.replace(/ avec option d'achat/, ""))}</a></li>`).join("")}</ul></div>
+<div><p class="fh">${LOA ? "Location par catégorie" : "Par catégorie"}</p><ul>${CATS.filter((c) => !c.parent).map((c) => `<li><a href="/${c.slug}/">${esc(c.h1.replace(/ avec option d'achat/, ""))}</a></li>`).join("")}</ul></div>
 <div><p class="fh">Électroménager</p><ul>${CATS.filter((c) => c.parent).map((c) => `<li><a href="/${c.slug}/">${esc(c.h1.replace(/ avec option d'achat/, ""))}</a></li>`).join("")}</ul></div>
 <div><p class="fh">Foyo</p><ul><li><a href="/meubles/">Meubles livrés en 3 à 7 jours</a></li><li><a href="/vendre/">Vends ton produit</a></li><li><a href="/qui-sommes-nous/">Qui sommes-nous</a></li><li><a href="/pack-demenagement/">Packs déménagement</a></li><li><a href="/pack-demenagement-studio-t2/">Pack studio et T2</a></li><li><a href="/pack-demenagement-famille/">Pack famille et maison</a></li><li><a href="/pack-etudiant/">Pack rentrée étudiant</a></li><li><a href="/guides/">Guides emménagement</a></li><li><a href="/partenaires/">Partenaires</a></li><li><a href="/#fonctionnement">Comment ça marche</a></li><li><a href="/#questions">Questions fréquentes</a></li><li><a href="/#aide">Service client</a></li></ul></div>
 </div>
 <div class="pay-foot"><span class="pay-t">🔒 Paiement sécurisé</span><div class="pay-logos" aria-label="Moyens de paiement acceptés"><span class="pl"><img src="/img/paiement/visa.svg" alt="Visa" width="31" height="13" loading="lazy" decoding="async"></span><span class="pl"><img src="/img/paiement/mastercard.svg" alt="Mastercard" width="22" height="14" loading="lazy" decoding="async"></span><img class="pl-k" src="/img/paiement/applepay.svg" alt="Apple Pay" width="37" height="24" loading="lazy" decoding="async"><span class="pl"><img src="/img/paiement/googlepay.svg" alt="Google Pay" width="28" height="13" loading="lazy" decoding="async"></span><img class="pl-k" src="/img/paiement/klarna.svg" alt="Klarna" width="57" height="24" loading="lazy" decoding="async"><span class="pl"><img src="/img/paiement/scalapay.png" alt="Scalapay" width="62" height="12" loading="lazy" decoding="async"></span></div></div>
 <div class="legal"><p class="warn">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p>
 <p>Location avec option d'achat sous réserve d'acceptation de votre dossier par notre partenaire financier. Mensualités indiquées hors assurance facultative, calculées sur la base du prix de l'appareil neuf. Vous disposez d'un délai de rétractation de 14 jours.</p>
-<p>Contact : <a href="mailto:contact@chezfoyo.fr">contact@chezfoyo.fr</a></p>
+<p>Foyo, 200 rue de la Croix-Nivert, 75015 Paris · SIRET 889 287 462 00036 · <a href="mailto:contact@chezfoyo.fr">contact@chezfoyo.fr</a></p>
 <p>Photos des produits : © leurs marques respectives. Photos non contractuelles. © Foyo.</p></div>
 </div></footer>
 </body>
@@ -179,7 +179,7 @@ const foot = () => `</main>
 
 const card = (p) => { const u = imgOf(p);
   return `<article class="prod"><a href="${prodUrl(p)}"><div class="pic">${u ? `<img src="/${u.replace("img/", "img/sm/").replace(/\.jpg$/, ".webp")}" srcset="/${u.replace("img/", "img/xs/").replace(/\.jpg$/, ".webp")} 400w, /${u.replace("img/", "img/sm/").replace(/\.jpg$/, ".webp")} 800w" sizes="(min-width:1000px) 300px, 50vw" alt="${esc(full(p))}" loading="lazy" decoding="async" width="800" height="600">` : ""}</div>
-<div class="b"><div class="br">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><p class="sp">${esc(p.spec)}</p>${p.dl ? `<p class="sp" style="color:#9A4A06;font-weight:700">Livraison jusqu’à 2 semaines</p>` : ""}${LOA ? `<p class="pr">dès <b class="num">${eur(from(p))}</b> <small>/mois sur 36 mois</small></p>` : `<p class="pr"><b class="num">${eur(p.price)}</b> <small>livraison comprise</small></p>${soonPill(from(p))}`}</div></a></article>`; };
+<div class="b"><div class="br">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><p class="sp">${esc(p.spec)}</p>${p.dl ? `<p class="sp" style="color:#9A4A06;font-weight:700">Livraison jusqu’à 2 semaines</p>` : ""}${LOA ? `<p class="pr">dès <b class="num">${eur(from(p))}</b> <small>/mois sur 36 mois</small></p>` : `<p class="pr"><b class="num">${eur(p.price)}</b> <small>livraison comprise</small></p>`}</div></a></article>`; };
 
 const SOON = [["Vous pourriez aussi louer", "Vous aimerez aussi"], ["à payer par mois", "à payer en une fois ou en 3 ou 4 fois"], ["et payez par mois", "et payez en une fois ou en 3 ou 4 fois"], ["Vous payez par mois, sans apport.", "Vous payez en une fois, ou en 3 ou 4 fois avec Klarna ou Scalapay."], ["et vous payez par mois, sans apport.", "et vous payez en une fois, ou en 3 ou 4 fois avec Klarna ou Scalapay."], ["que vous payez par mois. À la fin du contrat, tout est à vous.", "que vous payez en une fois ou en 3 ou 4 fois, et bientôt par mois."], ["payé par mois et sans apport", "payé en une fois ou en 3 ou 4 fois"], ["payé par mois, sans apport", "payé en une fois ou en 3 ou 4 fois"]];
 const write = (url, content) => { if (!LOA) for (const [a, b] of SOON) content = content.split(a).join(b); const f = path.join(ROOT, url, "index.html"); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content); };
@@ -291,7 +291,7 @@ const packsOf = (fmt) => PACKS[fmt].list.map(([name, prio, desc, ids], i) => {
 const packCard = (k, d = 24) => { const a = d === 36 ? k.m36 : k.m24, b = d === 36 ? k.m24 : k.m36, e = d === 36 ? 24 : 36;
   return `<article class="pk${k.feat ? " feat" : ""}">${k.feat ? '<span class="tag">Recommandé</span>' : ""}<h3>${esc(k.name)}</h3><p class="sp">${esc(k.desc)}</p>
 ${LOA ? `<p class="pr"><b class="num">${eur(a)}</b> <small>/mois sur ${d} mois</small></p><p class="fine" style="margin-top:2px">ou ${eur(b)}/mois sur ${e} mois · ${k.items.length} appareils</p>`
-  : `<p class="pr"><b class="num">${eur(k.neuf)}</b> <small>livraison comprise</small></p><p class="fine" style="margin-top:2px">${KLARNA} · ${k.items.length} appareils</p>${soonPill(k.m36)}`}
+  : `<p class="pr"><b class="num">${eur(k.neuf)}</b> <small>livraison comprise</small></p><p class="fine" style="margin-top:2px">${KLARNA} · ${k.items.length} appareils</p>`}
 <ul>${k.items.map((p) => `<li><a href="${prodUrl(p)}">${esc(full(p))}</a></li>`).join("")}</ul>
 <a class="btn ${k.feat ? "btn-blue" : "btn-line"}" href="${!LOA && buyOf(k.items.map((p) => p.id)) ? payLink(k.items.map((p) => p.id)) : `/#louer/${k.items.map((p) => p.id).join(",")}/${d}`}">${LOA ? "Louer ce pack" : "Acheter ce pack"}</a></article>`; };
 const steps = `<section class="s w"><div class="wrap"><h2>Comment ça marche</h2><ol class="steps">
@@ -408,5 +408,6 @@ fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="
 ${urls.map(([u, pr]) => `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority>${imagesDe(u).map((i) => `<image:image><image:loc>${esc(i)}</image:loc></image:image>`).join("")}</url>`).join("\n")}
 </urlset>
 `);
+require("./vitrine.js").accueil();
 require("./recherche.js"); /* index de la barre de recherche : /recherche.json */
 console.log(`${CATS.length} pages catégories, ${P.length} pages produits, sitemap de ${urls.length} adresses.`);

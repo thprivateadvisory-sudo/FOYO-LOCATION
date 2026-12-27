@@ -1,0 +1,24 @@
+{
+  "_aide": "Sélection mise en avant sur l'accueil et en haut de /meubles/. L'ordre compte : les 8 premiers sont visibles tout de suite. ids = article de meubles.json, ou appareil de index.html. Après un changement : node seo/generer.js",
+  "groupes": { "petit": "Moins de 100 €", "cine": "Ciné et jeux", "cuisine": "Cuisine", "menage": "Zéro corvée", "forme": "Janvier en forme", "salon": "Salon" },
+  "articles": [
+    { "id": "friteuse-8l-duo", "g": ["cuisine"], "p": "54,50 € la friteuse" },
+    { "id": "four-pizza", "g": ["cuisine"], "p": "Jusqu’à 420 °C, 2 pelles incluses" },
+    { "id": "projecteur-cine", "g": ["cine"], "p": "Full HD, sur le mur ou le plafond" },
+    { "id": "oreiller-cervical", "g": ["petit", "forme"], "p": "Notre plus petit prix" },
+    { "id": "aspirateur-balai-r11", "g": ["menage"], "p": "Jusqu’à 60 min sans fil" },
+    { "id": "ps5", "g": ["cine"], "p": "4K, 1 To" },
+    { "id": "tapis-marche-9", "g": ["forme"], "p": "Les 10 000 pas, au chaud" },
+    { "id": "griffoir-cactus", "g": ["petit", "salon"], "p": "60 cm, sisal naturel" },
+    { "id": "tv-koorui-40", "g": ["cine"], "p": "100 cm, QLED, applis intégrées" },
+    { "id": "robot-vitres", "g": ["menage"], "p": "Il grimpe, pas vous" },
+    { "id": "chauffage-appoint", "g": ["petit"], "p": "Avec télécommande" },
+    { "id": "mini-frigo", "g": ["petit", "cuisine"], "p": "Pour la chambre ou le bureau" },
+    { "id": "sw2", "g": ["cine"], "p": "Au salon et dans le train" },
+    { "id": "pouf-nuage", "g": ["petit", "salon"], "p": "Assise et rangement" },
+    { "id": "canape-clic-clac-sable", "g": ["salon"], "p": "Canapé et lit d’amis" },
+    { "id": "table-basse-transforme", "g": ["salon"], "p": "2 tables en 1" },
+    { "id": "machine-glacons", "g": ["cuisine"], "p": "Jusqu’à 12 kg par jour" },
+    { "id": "velo-spinning", "g": ["forme"], "p": "Silencieux et connecté" }
+  ]
+}
