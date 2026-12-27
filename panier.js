@@ -6,7 +6,7 @@
 (function () {
   if (document.getElementById("cartBtn")) return; /* page d'accueil : elle gère son propre panier */
   var K = "foyo_panier", KI = "foyo_panier_info", MAX = 20;
-  function lire(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v || d; } catch (e) { return d; } }
+  function lire(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); if (Array.isArray(v)) v = v.filter(function (id) { return String(id).indexOf("cadeau-") !== 0; }); /* offre à 0,50 € terminée */ return v || d; } catch (e) { return d; } }
   function ecrire(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function panier() { var c = lire(K, []); return Array.isArray(c) ? c : []; }
 

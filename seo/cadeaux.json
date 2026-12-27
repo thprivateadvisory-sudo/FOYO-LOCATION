@@ -1,6 +1,6 @@
 {
  "_": "Offre de bienvenue : un produit à 0,50 €, livraison offerte, pour la toute première commande d'un client (compte Foyo obligatoire). Page /offre-bienvenue/ (seo/cadeaux.js). Prix Stripe à 0,50 € sans lien de paiement (seo/stripe.js) ; le service de paiement vérifie que le client n'a jamais commandé (paiement/worker.js). Pas de prix barré : ces produits n'ont jamais été vendus à un autre prix.",
- "actif": true,
+ "actif": false,
  "prix": 0.5,
  "delai": "5 à 12 jours ouvrés",
  "items": [

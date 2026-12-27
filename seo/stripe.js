@@ -124,7 +124,7 @@ for (const m of MEUBLES) {
 /* 2 ter. Offre de bienvenue (seo/cadeaux.json) : un produit et un prix Stripe à 0,50 € par cadeau, SANS lien de paiement :
    ils ne se vendent que par le paiement intégré, qui vérifie que c'est la première commande du client (paiement/worker.js). */
 const CJ = JSON.parse(fs.readFileSync(path.join(__dirname, "cadeaux.json"), "utf8"));
-for (const m of CJ.items) {
+if (CJ.actif) for (const m of CJ.items) {
   let s = st.products[m.id];
   if (!s) {
     const pr = api("POST", "products", { name: m.name + " (offre de bienvenue)", description: m.desc, images: [SITE + "/img/cadeaux/" + m.img + ".webp"], metadata: { ...META, foyo_id: m.id, rayon: "bienvenue" }, shippable: true });
@@ -156,7 +156,8 @@ const W = path.join(ROOT, "paiement", "worker.js");
 const PRIX = Object.fromEntries(P.map((p) => [p.id, { price: st.products[p.id].price, name: full(p), install: !noInstall(p), img: IMG[p.id] ? IMG[p.id].u : "", amount: st.products[p.id].amount }]));
 /* img : vignette JPEG 160 px de l'e-mail de confirmation (img/meubles/mail/, créée par seo/vignettes-mail.py) */
 for (const m of MEUBLES) PRIX[m.id] = { price: st.products[m.id].price, name: m.name, install: false, meuble: true, ...(m.kit === false ? { kit: false } : {}), img: `img/meubles/mail/${m.id}.jpg`, amount: st.products[m.id].amount };
-/* cadeau : produit de l'offre de bienvenue (un seul, première commande, compte obligatoire) */
-for (const m of CJ.items) PRIX[m.id] = { price: st.products[m.id].price, name: m.name + " (offre de bienvenue)", install: false, meuble: true, kit: false, cadeau: true, img: `img/cadeaux/mail/${m.img}.jpg`, amount: st.products[m.id].amount };
+/* cadeau : produit de l'offre de bienvenue (un seul, première commande, compte obligatoire).
+   fini : offre arrêtée ("actif": false dans cadeaux.json), refusé au paiement ; gardé ici pour afficher les anciennes commandes */
+for (const m of CJ.items) PRIX[m.id] = { price: st.products[m.id].price, name: m.name + " (offre de bienvenue)", install: false, meuble: true, kit: false, cadeau: true, ...(CJ.actif ? {} : { fini: true }), img: `img/cadeaux/mail/${m.img}.jpg`, amount: st.products[m.id].amount };
 fs.writeFileSync(W, fs.readFileSync(W, "utf8").replace(/\/\*PRIX\*\/.*\/\*\/PRIX\*\//, `/*PRIX*/const PRIX = ${JSON.stringify(PRIX)};/*/PRIX*/`));
 console.log(`${Object.keys(BUY).length} liens de paiement à jour.`);
