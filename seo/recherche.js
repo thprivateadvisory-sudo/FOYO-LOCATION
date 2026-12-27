@@ -28,6 +28,7 @@ const MOTS_MB = {
   lit: "chambre sommier", coiffeuse: "chambre maquillage", "banc-pouf": "assise", armoire: "penderie dressing rangement chambre",
   commode: "rangement tiroirs chambre", chevet: "chambre", buffet: "rangement salle a manger", bibliotheque: "etagere rangement livres",
   chaussures: "range chaussures entree", miroir: "glace", "salle-de-bain": "sdb", bureau: "travail teletravail", luminaire: "lampe lumiere eclairage",
+  entree: "console couloir vestibule meuble", animaux: "chat griffoir arbre niche animal",
   enfant: "bebe chambre", exterieur: "jardin terrasse balcon", cuisine: "electromenager", tapis: "salon", deco: "decoration plante", literie: "matelas couette oreiller",
 };
 

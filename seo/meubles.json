@@ -27,7 +27,9 @@
   "tapis": "Tapis",
   "deco": "Décoration",
   "literie": "Matelas et literie",
-  "sport": "Sport"
+  "sport": "Sport",
+  "entree": "Consoles d’entrée",
+  "animaux": "Pour le chat"
  },
  "items": [
   {
@@ -1234,7 +1236,12 @@
    }
   },
   {
-   "id": "tv-perche", "support": {"min": 32, "max": 72, "kg": 50},
+   "id": "tv-perche",
+   "support": {
+    "min": 32,
+    "max": 72,
+    "kg": 50
+   },
    "cat": "meuble-tv",
    "name": "Meuble TV Perche avec support écran",
    "tag": "L’écran fixé en hauteur, le meuble en dessous.",
@@ -1539,7 +1546,12 @@
    ]
   },
   {
-   "id": "pied-atelier", "support": {"min": 40, "max": 65, "kg": 45},
+   "id": "pied-atelier",
+   "support": {
+    "min": 40,
+    "max": 65,
+    "kg": 45
+   },
    "cat": "pied-tv",
    "name": "Pied TV trépied Atelier",
    "tag": "La télé posée comme un tableau de chevalet.",
@@ -1570,7 +1582,12 @@
    ]
   },
   {
-   "id": "pied-pilier", "support": {"min": 32, "max": 65, "kg": 60},
+   "id": "pied-pilier",
+   "support": {
+    "min": 32,
+    "max": 65,
+    "kg": 60
+   },
    "cat": "pied-tv",
    "name": "Pied TV Pilier avec étagère",
    "tag": "Le support mural, sans le mur.",
@@ -1600,7 +1617,12 @@
    ]
   },
   {
-   "id": "pied-nomade", "support": {"min": 17, "max": 55, "kg": 20},
+   "id": "pied-nomade",
+   "support": {
+    "min": 17,
+    "max": 55,
+    "kg": 20
+   },
    "cat": "pied-tv",
    "name": "Pied TV à roulettes Nomade",
    "tag": "La télé passe du salon à la chambre en 10 secondes.",
@@ -4473,6 +4495,1117 @@
    "img": [
     "haltere-25kg-1.webp",
     "haltere-25kg-2.webp"
+   ]
+  },
+  {
+   "id": "canape-coquille",
+   "cat": "canape",
+   "name": "Canapé 2 places Coquille crème",
+   "tag": "Petit salon, grande allure.",
+   "desc": "Canapé 2 places au dossier cannelé, en tissu aspect lin crème, posé sur des pieds en bois d’hévéa. Avec 117 cm de large, il trouve sa place dans un petit salon, une entrée ou une chambre.",
+   "specs": [
+    [
+     "Dimensions",
+     "117 × 56,5 × 77 cm"
+    ],
+    [
+     "Places",
+     "2"
+    ],
+    [
+     "Revêtement",
+     "Tissu aspect lin, crème"
+    ],
+    [
+     "Pieds",
+     "Bois d’hévéa"
+    ]
+   ],
+   "price": 289,
+   "badge": "Petit espace",
+   "img": [
+    "canape-coquille-1.webp"
+   ]
+  },
+  {
+   "id": "canape-clic-clac-sable",
+   "cat": "canape",
+   "name": "Canapé convertible clic-clac Sable 3 places",
+   "tag": "Canapé le jour. Lit d’ami la nuit.",
+   "desc": "Canapé 3 places beige dont le dossier se règle et s’abaisse pour devenir un couchage d’appoint. Assise rembourrée, lignes arrondies et pieds clairs : il ne ressemble pas à un clic-clac, et c’est bien l’idée.",
+   "specs": [
+    [
+     "Dimensions",
+     "185 × 84 × 83 cm"
+    ],
+    [
+     "Places",
+     "3"
+    ],
+    [
+     "Fonction",
+     "3 en 1, dossier réglable, convertible"
+    ],
+    [
+     "Couleur",
+     "Beige"
+    ]
+   ],
+   "price": 359,
+   "badge": "Convertible",
+   "img": [
+    "canape-clic-clac-sable-1.webp"
+   ]
+  },
+  {
+   "id": "canape-lit-compact",
+   "cat": "canape",
+   "name": "Canapé-lit compact 2 places noir, 4 en 1",
+   "tag": "102 cm de large. Et un lit dedans.",
+   "desc": "Canapé, méridienne ou lit : le dossier se règle sur 5 niveaux. Livré avec 2 coussins, il ne prend que 102 cm de large, parfait pour un studio ou une chambre d’amis.",
+   "specs": [
+    [
+     "Dimensions",
+     "102 × 73 × 81 cm"
+    ],
+    [
+     "Places",
+     "2"
+    ],
+    [
+     "Dossier",
+     "5 niveaux de réglage"
+    ],
+    [
+     "Inclus",
+     "2 coussins"
+    ],
+    [
+     "Couleur",
+     "Noir"
+    ]
+   ],
+   "price": 369,
+   "badge": "Studio",
+   "img": [
+    "canape-lit-compact-1.webp"
+   ]
+  },
+  {
+   "id": "fauteuil-fjord",
+   "cat": "fauteuil",
+   "name": "Fauteuil de détente Fjord velours crème",
+   "tag": "Il se balance un peu. Vous aussi.",
+   "desc": "Fauteuil de détente aux accoudoirs incurvés effet bois clair, avec un long coussin matelassé en velours crème qui soutient jusqu’à la nuque.",
+   "specs": [
+    [
+     "Dimensions",
+     "67 × 83 × 105 cm"
+    ],
+    [
+     "Revêtement",
+     "Velours crème"
+    ],
+    [
+     "Accoudoirs",
+     "Incurvés"
+    ]
+   ],
+   "price": 149,
+   "badge": "Scandinave",
+   "img": [
+    "fauteuil-fjord-1.webp"
+   ]
+  },
+  {
+   "id": "fauteuil-lecture",
+   "cat": "fauteuil",
+   "name": "Fauteuil Lecture gris avec coussin de tête",
+   "tag": "Encore un chapitre. Promis.",
+   "desc": "Fauteuil en tissu effet lin gris, accoudoirs incurvés effet bois clair et coussin pour la tête. Un petit prix pour un vrai coin lecture.",
+   "specs": [
+    [
+     "Dimensions",
+     "65 × 79 × 98 cm"
+    ],
+    [
+     "Revêtement",
+     "Tissu effet lin, gris"
+    ],
+    [
+     "Accoudoirs",
+     "Incurvés"
+    ],
+    [
+     "Inclus",
+     "Coussin de tête"
+    ]
+   ],
+   "price": 119,
+   "badge": "Petit prix",
+   "img": [
+    "fauteuil-lecture-1.webp",
+    "fauteuil-lecture-2.webp"
+   ]
+  },
+  {
+   "id": "fauteuil-galet",
+   "cat": "fauteuil",
+   "name": "Fauteuil Galet en chenille crème",
+   "tag": "Le fauteuil qu’on voit dans les magazines.",
+   "desc": "Fauteuil d’appoint sans accoudoirs, coussin épais en chenille crème et structure foncée aux formes arrondies. Une pièce forte pour le salon ou la chambre.",
+   "specs": [
+    [
+     "Dimensions",
+     "72 × 73,5 × 81 cm"
+    ],
+    [
+     "Revêtement",
+     "Chenille crème"
+    ],
+    [
+     "Assise",
+     "Rembourrée, coussin épais"
+    ]
+   ],
+   "price": 199,
+   "badge": "Coup de cœur",
+   "img": [
+    "fauteuil-galet-1.webp"
+   ]
+  },
+  {
+   "id": "fauteuil-relax-president",
+   "cat": "fauteuil",
+   "name": "Fauteuil relax pivotant Président noir",
+   "tag": "Réunion annulée. Repose-pieds sorti.",
+   "desc": "Fauteuil relax inclinable avec repose-pieds réglable, pivotant à 360° sur un piètement en bois. Large dossier rembourré et accoudoirs moelleux.",
+   "specs": [
+    [
+     "Dimensions",
+     "78 × 87 × 100 cm"
+    ],
+    [
+     "Rotation",
+     "360°"
+    ],
+    [
+     "Repose-pieds",
+     "Réglable"
+    ],
+    [
+     "Piètement",
+     "Bois"
+    ],
+    [
+     "Couleur",
+     "Noir"
+    ]
+   ],
+   "price": 399,
+   "badge": "Grand confort",
+   "img": [
+    "fauteuil-relax-president-1.webp"
+   ]
+  },
+  {
+   "id": "table-basse-marbre-noir",
+   "cat": "table-basse",
+   "name": "Table basse Onyx effet marbre noir",
+   "tag": "L’effet marbre. Sans le poids du marbre.",
+   "desc": "Table basse à deux plateaux effet marbre noir sur une structure noire : un pour les verres, un pour les magazines et les télécommandes.",
+   "specs": [
+    [
+     "Dimensions",
+     "106 × 50 × 47 cm"
+    ],
+    [
+     "Plateaux",
+     "2 niveaux"
+    ],
+    [
+     "Finition",
+     "Effet marbre noir"
+    ]
+   ],
+   "price": 119,
+   "badge": "Petit prix",
+   "img": [
+    "table-basse-marbre-noir-1.webp"
+   ]
+  },
+  {
+   "id": "table-basse-transforme",
+   "cat": "table-basse",
+   "name": "Table basse relevable et extensible Transforme",
+   "tag": "Table basse à 17 h. Table à manger à 20 h.",
+   "desc": "Le plateau se relève et se déplie pour dîner ou travailler depuis le canapé. Dessous, un compartiment caché et une étagère ouverte.",
+   "specs": [
+    [
+     "Dimensions",
+     "100 × 45 × 50,5 cm"
+    ],
+    [
+     "Plateau",
+     "Relevable et extensible"
+    ],
+    [
+     "Rangement",
+     "Compartiment caché et étagère"
+    ],
+    [
+     "Finition",
+     "Brun rustique"
+    ]
+   ],
+   "price": 199,
+   "badge": "3 en 1",
+   "img": [
+    "table-basse-transforme-1.webp"
+   ]
+  },
+  {
+   "id": "table-basse-bambou",
+   "cat": "table-basse",
+   "name": "Table basse ronde Bambou avec rangement caché",
+   "tag": "Tout ce qui traîne disparaît dedans.",
+   "desc": "Table basse ronde en bambou avec une porte coulissante qui cache un vrai rangement. Compacte, elle sert aussi de bout de canapé.",
+   "specs": [
+    [
+     "Diamètre",
+     "60 cm"
+    ],
+    [
+     "Matière",
+     "Bambou"
+    ],
+    [
+     "Rangement",
+     "Caché, porte coulissante"
+    ]
+   ],
+   "price": 149,
+   "badge": "Bambou",
+   "h": 45,
+   "img": [
+    "table-basse-bambou-1.webp"
+   ]
+  },
+  {
+   "id": "table-ronde-chevron",
+   "cat": "table",
+   "name": "Table à manger ronde Chevron Ø 120 cm",
+   "tag": "Une table ronde : personne n’est en bout de table.",
+   "desc": "Table ronde de 120 cm pour 4 à 6 personnes, plateau effet bois naturel à motif chevron et piètement conique en métal noir.",
+   "specs": [
+    [
+     "Diamètre",
+     "120 cm"
+    ],
+    [
+     "Places",
+     "4 à 6"
+    ],
+    [
+     "Piètement",
+     "Métal noir"
+    ],
+    [
+     "Finition",
+     "Bois naturel"
+    ]
+   ],
+   "price": 179,
+   "badge": "4 à 6 places",
+   "h": 75,
+   "img": [
+    "table-ronde-chevron-1.webp"
+   ]
+  },
+  {
+   "id": "table-ronde-pliante",
+   "cat": "table",
+   "name": "Table ronde pliante Ø 89 cm, 2 abattants",
+   "tag": "Dépliée pour quatre, repliée pour un.",
+   "desc": "Table ronde grise à deux abattants, sur pieds en bois. Ouverte, elle accueille 4 personnes ; abattants baissés, elle se range le long d’un mur.",
+   "specs": [
+    [
+     "Diamètre ouverte",
+     "89 cm"
+    ],
+    [
+     "Places",
+     "Jusqu’à 4"
+    ],
+    [
+     "Abattants",
+     "2"
+    ],
+    [
+     "Pieds",
+     "Bois"
+    ],
+    [
+     "Couleur",
+     "Gris"
+    ]
+   ],
+   "price": 159,
+   "badge": "Gain de place",
+   "h": 73.5,
+   "img": [
+    "table-ronde-pliante-1.webp"
+   ]
+  },
+  {
+   "id": "chaises-tressees",
+   "cat": "table",
+   "name": "Lot de 4 chaises tressées Bohème noires",
+   "tag": "L’esprit rotin. Sans les brins qui piquent.",
+   "desc": "Quatre chaises en résine tressée imitation rotin sur piètement métal. Un style bohème qui change tout autour d’une table simple.",
+   "specs": [
+    [
+     "Dimensions",
+     "44 × 58 × 85 cm"
+    ],
+    [
+     "Quantité",
+     "4 chaises"
+    ],
+    [
+     "Assise et dossier",
+     "Résine tressée imitation rotin"
+    ],
+    [
+     "Piètement",
+     "Métal"
+    ]
+   ],
+   "price": 249,
+   "badge": "Lot de 4",
+   "img": [
+    "chaises-tressees-1.webp"
+   ]
+  },
+  {
+   "id": "buffet-galbe",
+   "cat": "buffet",
+   "name": "Buffet ovale Galbé 147 cm effet chêne",
+   "tag": "Des arrondis là où il y avait des angles.",
+   "desc": "Buffet aux extrémités arrondies, 6 portes et 2 étagères réglables. Une grande capacité de rangement avec une silhouette douce.",
+   "specs": [
+    [
+     "Dimensions",
+     "147 × 40 × 76 cm"
+    ],
+    [
+     "Rangement",
+     "6 portes, 2 étagères réglables"
+    ],
+    [
+     "Finition",
+     "Effet chêne"
+    ]
+   ],
+   "price": 289,
+   "badge": "Coup de cœur",
+   "img": [
+    "buffet-galbe-1.webp"
+   ]
+  },
+  {
+   "id": "buffet-grange",
+   "cat": "buffet",
+   "name": "Petit buffet Grange blanc 77 cm",
+   "tag": "Un air de campagne, même au 4e étage.",
+   "desc": "Buffet blanc à portes style grange avec plateau brun, un tiroir et une étagère réglable. Compact, il se glisse dans une entrée, une cuisine ou une salle à manger.",
+   "specs": [
+    [
+     "Dimensions",
+     "77 × 39,3 × 81,5 cm"
+    ],
+    [
+     "Rangement",
+     "2 portes, 1 tiroir, étagère réglable"
+    ],
+    [
+     "Finition",
+     "Blanc et brun"
+    ]
+   ],
+   "price": 149,
+   "badge": "Compact",
+   "img": [
+    "buffet-grange-1.webp"
+   ]
+  },
+  {
+   "id": "buffet-bambou",
+   "cat": "buffet",
+   "name": "Buffet Bambou 3 portes ajourées",
+   "tag": "Il laisse respirer la vaisselle.",
+   "desc": "Buffet en bambou naturel, 3 portes ajourées et une niche ouverte sous le plateau. Une matière claire et chaleureuse pour l’entrée, la cuisine ou la salle de bain.",
+   "specs": [
+    [
+     "Dimensions",
+     "100 × 35 × 82 cm"
+    ],
+    [
+     "Rangement",
+     "3 portes ajourées, étagères"
+    ],
+    [
+     "Matière",
+     "Bambou"
+    ]
+   ],
+   "price": 209,
+   "badge": "Bambou",
+   "img": [
+    "buffet-bambou-1.webp"
+   ]
+  },
+  {
+   "id": "buffet-manoir",
+   "cat": "buffet",
+   "name": "Buffet Manoir noir et bois clair 120 cm",
+   "tag": "Sobre, large, et beaucoup plus chic que son prix.",
+   "desc": "Buffet noir à 3 portes et plateau aspect bois clair, avec 2 étagères réglables à l’intérieur. 120 cm de rangement pour la salle à manger, le salon ou l’entrée.",
+   "specs": [
+    [
+     "Dimensions",
+     "120 × 40 × 70 cm"
+    ],
+    [
+     "Rangement",
+     "3 portes, 2 étagères réglables"
+    ],
+    [
+     "Finition",
+     "Noir, plateau aspect bois clair"
+    ]
+   ],
+   "price": 189,
+   "badge": "Très demandé",
+   "img": [
+    "buffet-manoir-1.webp"
+   ]
+  },
+  {
+   "id": "vaisselier-scandi",
+   "cat": "cuisine",
+   "name": "Vaisselier Scandi 180 cm, 4 portes et tiroir",
+   "tag": "Toute la cuisine dans un seul meuble.",
+   "desc": "Grand meuble de cuisine scandinave blanc et bois naturel : 4 portes, un tiroir, un plan pour le café ou le micro-ondes et des niches ouvertes.",
+   "specs": [
+    [
+     "Dimensions",
+     "98 × 39 × 180 cm"
+    ],
+    [
+     "Rangement",
+     "4 portes, 1 tiroir, niches"
+    ],
+    [
+     "Finition",
+     "Blanc et bois naturel"
+    ]
+   ],
+   "price": 349,
+   "badge": "Grande capacité",
+   "img": [
+    "vaisselier-scandi-1.webp"
+   ]
+  },
+  {
+   "id": "tabourets-cotele",
+   "cat": "cuisine",
+   "name": "Lot de 2 tabourets de bar Côtelé beige",
+   "tag": "L’apéro en hauteur.",
+   "desc": "Deux chaises de bar en velours côtelé beige, dossier courbé et repose-pieds, sur pieds noirs. Pour un îlot, un bar ou une table haute.",
+   "specs": [
+    [
+     "Dimensions",
+     "49 × 52 × 88 cm"
+    ],
+    [
+     "Quantité",
+     "2 tabourets"
+    ],
+    [
+     "Revêtement",
+     "Velours côtelé beige"
+    ],
+    [
+     "Repose-pieds",
+     "Oui"
+    ]
+   ],
+   "price": 239,
+   "badge": "Lot de 2",
+   "img": [
+    "tabourets-cotele-1.webp"
+   ]
+  },
+  {
+   "id": "dressing-bambou",
+   "cat": "armoire",
+   "name": "Armoire dressing Bambou 145 cm, portes coulissantes",
+   "tag": "Le dressing des vacances. Toute l’année.",
+   "desc": "Penderie en bambou avec 2 portes coulissantes ajourées, une tringle et des étagères ouvertes de chaque côté. Tout est visible, tout est rangé.",
+   "specs": [
+    [
+     "Dimensions",
+     "145 × 35 × 165 cm"
+    ],
+    [
+     "Rangement",
+     "Tringle et étagères"
+    ],
+    [
+     "Portes",
+     "2, coulissantes"
+    ],
+    [
+     "Matière",
+     "Bambou"
+    ]
+   ],
+   "price": 299,
+   "badge": "Bambou",
+   "img": [
+    "dressing-bambou-1.webp"
+   ]
+  },
+  {
+   "id": "armoire-entree-miroir",
+   "cat": "armoire",
+   "name": "Armoire Duo avec miroir 80 × 170 cm",
+   "tag": "Un dernier coup d’œil avant de sortir.",
+   "desc": "Penderie avec miroir, tringle, placard et compartiments ouverts pour les chaussures ou les sacs. 30 cm de profondeur seulement : elle passe dans une entrée comme dans une petite chambre.",
+   "specs": [
+    [
+     "Dimensions",
+     "80 × 30 × 170 cm"
+    ],
+    [
+     "Rangement",
+     "Tringle, placard, compartiments ouverts"
+    ],
+    [
+     "Miroir",
+     "Oui"
+    ],
+    [
+     "Finition",
+     "Effet bois naturel et noir"
+    ]
+   ],
+   "price": 289,
+   "badge": "Avec miroir",
+   "img": [
+    "armoire-entree-miroir-1.webp"
+   ]
+  },
+  {
+   "id": "etagere-escalier",
+   "cat": "bibliotheque",
+   "name": "Étagère Escalier 160 cm, séparateur de pièce",
+   "tag": "Elle sépare la pièce. Sans la couper.",
+   "desc": "Cinq étagères en escalier, style industriel brun rustique. Contre un mur ou en séparation entre le salon et le coin nuit d’un studio.",
+   "specs": [
+    [
+     "Dimensions",
+     "102 × 30 × 160 cm"
+    ],
+    [
+     "Étagères",
+     "5"
+    ],
+    [
+     "Finition",
+     "Brun rustique"
+    ]
+   ],
+   "price": 149,
+   "badge": "Industriel",
+   "img": [
+    "etagere-escalier-1.webp"
+   ]
+  },
+  {
+   "id": "biblio-zigzag",
+   "cat": "bibliotheque",
+   "name": "Bibliothèque Zigzag 200 cm, 15 niches",
+   "tag": "Quinze niches. Quinze excuses pour acheter des livres.",
+   "desc": "Bibliothèque en forme de S de 2 mètres de haut, 5 niveaux et 15 compartiments ouverts. 24 cm de profondeur : elle décore le mur sans manger la pièce.",
+   "specs": [
+    [
+     "Dimensions",
+     "80 × 24 × 200 cm"
+    ],
+    [
+     "Rangement",
+     "15 compartiments ouverts"
+    ],
+    [
+     "Finition",
+     "Effet chêne"
+    ]
+   ],
+   "price": 149,
+   "badge": "2 m de haut",
+   "img": [
+    "biblio-zigzag-1.webp"
+   ]
+  },
+  {
+   "id": "biblio-loft",
+   "cat": "bibliotheque",
+   "name": "Bibliothèque industrielle Loft 7 niveaux 180 cm",
+   "tag": "Du noir, du métal, et vos plantes dessus.",
+   "desc": "Étagère à 7 niveaux décalés avec cadre en acier. Un style loft pour les livres, les plantes et les objets, dans le salon, la chambre ou la cuisine.",
+   "specs": [
+    [
+     "Dimensions",
+     "83 × 34 × 180 cm"
+    ],
+    [
+     "Niveaux",
+     "7"
+    ],
+    [
+     "Structure",
+     "Acier"
+    ],
+    [
+     "Couleur",
+     "Noir"
+    ]
+   ],
+   "price": 169,
+   "badge": "Loft",
+   "img": [
+    "biblio-loft-1.webp"
+   ]
+  },
+  {
+   "id": "biblio-cannelee",
+   "cat": "bibliotheque",
+   "name": "Bibliothèque Cannelée 160 cm, 2 tiroirs",
+   "tag": "Les livres en haut. Le bazar dans les tiroirs.",
+   "desc": "Quatre étagères ouvertes et deux tiroirs cannelés à poignées dorées, en finition bois naturel. Un rangement étroit et élégant pour le salon, la chambre ou le bureau.",
+   "specs": [
+    [
+     "Dimensions",
+     "60 × 30 × 160 cm"
+    ],
+    [
+     "Rangement",
+     "4 étagères, 2 tiroirs cannelés"
+    ],
+    [
+     "Poignées",
+     "Dorées"
+    ],
+    [
+     "Finition",
+     "Bois naturel"
+    ]
+   ],
+   "price": 149,
+   "badge": "Tendance",
+   "img": [
+    "biblio-cannelee-1.webp"
+   ]
+  },
+  {
+   "id": "console-acajou",
+   "cat": "entree",
+   "name": "Console d’entrée Atelier avec tiroir 80 cm",
+   "tag": "Les clés ont enfin une adresse.",
+   "desc": "Console à la finition bois marron chaleureuse, avec un tiroir et des pieds en acier noir. 30 cm de profondeur, idéale dans un couloir.",
+   "specs": [
+    [
+     "Dimensions",
+     "80 × 30 × 76 cm"
+    ],
+    [
+     "Rangement",
+     "1 tiroir"
+    ],
+    [
+     "Pieds",
+     "Acier"
+    ],
+    [
+     "Finition",
+     "Marron"
+    ]
+   ],
+   "price": 109,
+   "badge": "Petit prix",
+   "img": [
+    "console-acajou-1.webp"
+   ]
+  },
+  {
+   "id": "console-loft",
+   "cat": "entree",
+   "name": "Console étroite Loft 110 cm noire",
+   "tag": "Étroite dans le couloir. Généreuse en rangement.",
+   "desc": "Console de style industriel à niveaux décalés, cadre en acier noir. Pour l’entrée, derrière un canapé ou dans un couloir.",
+   "specs": [
+    [
+     "Dimensions",
+     "110 × 30 × 75 cm"
+    ],
+    [
+     "Niveaux",
+     "4"
+    ],
+    [
+     "Structure",
+     "Acier"
+    ],
+    [
+     "Couleur",
+     "Noir"
+    ]
+   ],
+   "price": 139,
+   "badge": "Loft",
+   "img": [
+    "console-loft-1.webp"
+   ]
+  },
+  {
+   "id": "console-scandi",
+   "cat": "entree",
+   "name": "Console Scandi 2 tiroirs chêne et blanc",
+   "tag": "L’entrée qui souhaite la bienvenue.",
+   "desc": "Console d’entrée effet chêne avec 2 tiroirs blancs et pieds en bois. Elle sert aussi de petite coiffeuse ou de bureau d’appoint.",
+   "specs": [
+    [
+     "Dimensions",
+     "86 × 35 × 75 cm"
+    ],
+    [
+     "Rangement",
+     "2 tiroirs"
+    ],
+    [
+     "Pieds",
+     "Bois"
+    ],
+    [
+     "Finition",
+     "Effet chêne et blanc"
+    ]
+   ],
+   "price": 189,
+   "badge": "Scandinave",
+   "img": [
+    "console-scandi-1.webp"
+   ]
+  },
+  {
+   "id": "tv-damier",
+   "cat": "meuble-tv",
+   "name": "Meuble TV Damier 200 cm bois naturel",
+   "tag": "Deux mètres. La télé respire enfin.",
+   "desc": "Grand meuble TV en finition bois naturel, façades en relief, avec 2 portes, 2 tiroirs et des niches pour la box et la console. Pour un téléviseur jusqu’à 80 pouces.",
+   "specs": [
+    [
+     "Dimensions",
+     "200 × 35 × 44,5 cm"
+    ],
+    [
+     "Téléviseur",
+     "Jusqu’à 80 pouces"
+    ],
+    [
+     "Rangement",
+     "2 portes, 2 tiroirs, niches"
+    ],
+    [
+     "Finition",
+     "Bois naturel"
+    ]
+   ],
+   "price": 239,
+   "badge": "2 mètres",
+   "tv": {
+    "w": 200,
+    "maxIn": 80
+   },
+   "img": [
+    "tv-damier-1.webp"
+   ]
+  },
+  {
+   "id": "tv-cannage",
+   "cat": "meuble-tv",
+   "name": "Meuble TV Cannage 200 cm brun et rotin",
+   "tag": "Le vintage, avec de la place pour la box.",
+   "desc": "Meuble TV brun de 2 mètres avec façades en cannage : 2 portes, 2 tiroirs et des niches ouvertes. Pour un téléviseur jusqu’à 80 pouces.",
+   "specs": [
+    [
+     "Dimensions",
+     "200 × 37 × 49,5 cm"
+    ],
+    [
+     "Téléviseur",
+     "Jusqu’à 80 pouces"
+    ],
+    [
+     "Rangement",
+     "2 portes, 2 tiroirs, niches"
+    ],
+    [
+     "Finition",
+     "Brun, façades en rotin"
+    ]
+   ],
+   "price": 309,
+   "badge": "2 mètres",
+   "tv": {
+    "w": 200,
+    "maxIn": 80
+   },
+   "img": [
+    "tv-cannage-1.webp"
+   ]
+  },
+  {
+   "id": "colonne-sdb-fine",
+   "cat": "salle-de-bain",
+   "name": "Colonne de salle de bain Fine 30 cm blanche",
+   "tag": "30 cm de libre ? C’est réglé.",
+   "desc": "Colonne haute et étroite avec 2 portes et 2 compartiments ouverts. Elle se glisse à côté du lavabo ou de la machine à laver.",
+   "specs": [
+    [
+     "Dimensions",
+     "30 × 24 × 170 cm"
+    ],
+    [
+     "Rangement",
+     "2 portes, 2 compartiments ouverts"
+    ],
+    [
+     "Couleur",
+     "Blanc"
+    ]
+   ],
+   "price": 129,
+   "badge": "Gain de place",
+   "img": [
+    "colonne-sdb-fine-1.webp"
+   ]
+  },
+  {
+   "id": "bain-de-soleil",
+   "cat": "exterieur",
+   "name": "Bain de soleil pliant noir avec tablette",
+   "tag": "Rien à faire. Et tout pour le faire bien.",
+   "desc": "Bain de soleil pliant, dossier réglable sur 5 niveaux, avec tablette, appuie-tête et poche latérale. Il se replie et se range dans un placard.",
+   "specs": [
+    [
+     "Dimensions",
+     "60 × 190 × 31 cm"
+    ],
+    [
+     "Dossier",
+     "5 niveaux"
+    ],
+    [
+     "Inclus",
+     "Tablette, appuie-tête, poche latérale"
+    ],
+    [
+     "Pliable",
+     "Oui"
+    ]
+   ],
+   "price": 99,
+   "badge": "Pliant",
+   "kit": false,
+   "img": [
+    "bain-de-soleil-1.webp"
+   ]
+  },
+  {
+   "id": "parasol-boheme",
+   "cat": "exterieur",
+   "name": "Parasol Bohème à franges Ø 265 cm",
+   "tag": "Les vacances commencent sous les franges.",
+   "desc": "Parasol blanc à franges, inclinable, avec manivelle et 8 baleines. Pied non inclus.",
+   "specs": [
+    [
+     "Diamètre",
+     "265 cm"
+    ],
+    [
+     "Ouverture",
+     "Manivelle"
+    ],
+    [
+     "Inclinable",
+     "Oui"
+    ],
+    [
+     "Baleines",
+     "8"
+    ],
+    [
+     "Pied",
+     "Non inclus"
+    ]
+   ],
+   "price": 149,
+   "badge": "Bohème",
+   "h": 244,
+   "img": [
+    "parasol-boheme-1.webp"
+   ]
+  },
+  {
+   "id": "parasol-xxl",
+   "cat": "exterieur",
+   "name": "Parasol double XXL 451 × 264 cm gris",
+   "tag": "De l’ombre pour toute la tablée.",
+   "desc": "Très grand parasol double rectangulaire avec manivelle et toile polyester 200 g/m². Il couvre une grande table de jardin. Pied non inclus.",
+   "specs": [
+    [
+     "Toile",
+     "451 × 264 cm"
+    ],
+    [
+     "Matière",
+     "Polyester 200 g/m²"
+    ],
+    [
+     "Ouverture",
+     "Manivelle"
+    ],
+    [
+     "Pied",
+     "Non inclus"
+    ],
+    [
+     "Couleur",
+     "Gris"
+    ]
+   ],
+   "price": 249,
+   "badge": "XXL",
+   "img": [
+    "parasol-xxl-1.webp"
+   ]
+  },
+  {
+   "id": "griffoir-cactus",
+   "cat": "animaux",
+   "name": "Griffoir Cactus pour chat 60 cm",
+   "tag": "Votre canapé vous dit merci.",
+   "desc": "Un griffoir cactus en sisal naturel, avec pompon suspendu et base à boules pour jouer. Joli dans le salon, irrésistible pour le chat.",
+   "specs": [
+    [
+     "Diamètre",
+     "32 cm"
+    ],
+    [
+     "Matière",
+     "Sisal naturel"
+    ],
+    [
+     "Jeux",
+     "Pompon et boules"
+    ]
+   ],
+   "price": 69,
+   "badge": "Sauve-canapé",
+   "h": 60,
+   "img": [
+    "griffoir-cactus-1.webp"
+   ]
+  },
+  {
+   "id": "arbre-chat-tour",
+   "cat": "animaux",
+   "name": "Arbre à chat Tour 134 cm gris",
+   "tag": "Vue panoramique sur vos allées et venues.",
+   "desc": "Arbre à chat à plusieurs niveaux avec niche, 3 plateformes, hamac et poteaux à griffer. Un terrain de jeu complet dans peu de place.",
+   "specs": [
+    [
+     "Dimensions",
+     "60 × 35 × 134 cm"
+    ],
+    [
+     "Équipement",
+     "Niche, 3 plateformes, hamac"
+    ],
+    [
+     "Couleur",
+     "Gris"
+    ]
+   ],
+   "price": 89,
+   "badge": "Petit prix",
+   "img": [
+    "arbre-chat-tour-1.webp"
+   ]
+  },
+  {
+   "id": "arbre-chat-nid",
+   "cat": "animaux",
+   "name": "Arbre à chat Nid en jacinthe d’eau 74 cm",
+   "tag": "Un arbre à chat qu’on n’a pas envie de cacher.",
+   "desc": "Niche et panier tressés en jacinthe d’eau, griffoir en sisal naturel, peluche beige et pompon. Il va avec la déco, pas contre.",
+   "specs": [
+    [
+     "Dimensions",
+     "45 × 40 × 74 cm"
+    ],
+    [
+     "Équipement",
+     "1 niche, 1 panier, pompon"
+    ],
+    [
+     "Matières",
+     "Jacinthe d’eau, sisal naturel, peluche"
+    ]
+   ],
+   "price": 109,
+   "badge": "Déco",
+   "img": [
+    "arbre-chat-nid-1.webp"
+   ]
+  },
+  {
+   "id": "arbre-chat-palace",
+   "cat": "animaux",
+   "name": "Arbre à chat Palace 150 cm, 2 niches et hamac",
+   "tag": "Le chat a pris la suite. Vous gardez le canapé.",
+   "desc": "Grand arbre à chat de 1,50 m : 2 niches, plateforme, hamac et griffoirs en sisal naturel, habillés de jacinthe d’eau et de peluche beige.",
+   "specs": [
+    [
+     "Dimensions",
+     "60 × 60 × 150 cm"
+    ],
+    [
+     "Équipement",
+     "2 niches, plateforme, hamac"
+    ],
+    [
+     "Matières",
+     "Jacinthe d’eau, sisal naturel, peluche"
+    ]
+   ],
+   "price": 209,
+   "badge": "Grand modèle",
+   "img": [
+    "arbre-chat-palace-1.webp"
    ]
   }
  ],
