@@ -5,7 +5,7 @@ module.exports = (ctx) => {
   const MTV = require("./meubles-tv.js");
   const { cats: CATS, items: ALL, packs: PK = [] } = JSON.parse(fs.readFileSync(path.join(__dirname, "meubles.json"), "utf8"));
   const M = ALL.filter((m) => !m.draft); /* "draft": true = meuble en préparation (fournisseur ou photos à valider), non publié */
-  const ORDER = Object.keys(CATS); CATS.pack = "Packs";
+  const TETE = ["offre", "electromenager", "tv-son"], ORDER = [...TETE, ...Object.keys(CATS).filter((c) => !TETE.includes(c))]; /* rayons qui partent le plus vite en premier */ CATS.pack = "Packs";
   const BYID = Object.fromEntries(M.map((m) => [m.id, m]));
   /* Prix « achetés séparément » = somme des prix actuels des meubles (suit les offres limitées) */
   for (const p of PK) { p.was = p.items.reduce((t, i) => t + (BYID[i] ? BYID[i].price : 0), 0); p.cat = "pack"; p.specs = [["Contenu", `${p.items.length} meubles assortis`], ["Prix séparés", eur(p.was)], ["Économie", eur(p.was - p.price)]]; }
@@ -20,7 +20,7 @@ module.exports = (ctx) => {
   const cdLong = (m) => m.fin ? `<div class="mb-cd" data-fin="${m.fin}" hidden><p>⏳ Offre limitée : elle se termine le <b>${finTxt(m)} à minuit</b></p><div class="mb-cdt" data-t></div></div>` : "";
   const write = (u, h) => ctx.write(u, h.includes("data-fin=") ? h.replace("</body>", '<script src="/meubles/compte-a-rebours.js" defer></script>\n</body>') : h);
   const PAY = { api: (CONFIG.PAY_API || "").replace(/\/$/, ""), pk: CONFIG.STRIPE_PK || "" };
-  const css = `<link rel="stylesheet" href="/meubles/meubles.css">`;
+  const css = `<link rel="stylesheet" href="/meubles/meubles.css"><link rel="stylesheet" href="/vitrine.css">`;
   const page = (o) => head(o).replace("</head>", css + "\n</head>").replace("<body>", '<body class="mb">');
   const DELAI = "3 à 7 jours ouvrés";
   /* Hauteur toujours lisible : « L × P × H cm » donne une ligne Hauteur à part ; sinon champ "h" (cm, ou "49 à 62,5") dans meubles.json */
@@ -38,7 +38,7 @@ module.exports = (ctx) => {
 
   const TICK = ["Livraison offerte. Même pour le canapé d’angle.", "Livré en 3 à 7 jours. Pas en 3 mois.", "4 fois sans frais avec Klarna ou Scalapay", "14 jours pour changer d’avis", "Le prix affiché est le prix payé. Point.", "Notice et visserie fournies. Le tournevis, on vous fait confiance."];
   /* une phrase par rayon, affichée sous les filtres et sur les fiches */
-  const QUIP = { "tv-son": "Le film de ce soir mérite mieux qu’un téléphone.", electromenager: "Les corvées, c’est pour les machines.", offre: "1 pour vous, 1 à offrir. Le Père Noël valide.", "": "Pas de délai de 3 mois. Pas de frais de livraison. Pas de piège.", canape: "Pour regarder une série. Ou trois. On ne compte pas.", "canape-angle": "Pour ceux qui ont des amis. Ou beaucoup de coussins.",
+  const QUIP = { "tv-son": "Le film de ce soir mérite mieux qu’un téléphone.", electromenager: "Les corvées, c’est pour les machines.", offre: "1 pour vous, 1 à offrir. Ou à garder, on ne dira rien.", "": "Pas de délai de 3 mois. Pas de frais de livraison. Pas de piège.", canape: "Pour regarder une série. Ou trois. On ne compte pas.", "canape-angle": "Pour ceux qui ont des amis. Ou beaucoup de coussins.",
     fauteuil: "La meilleure place du salon. Négociez-la dès maintenant.", "meuble-tv": "Votre télé méritait mieux qu’un carton retourné.", "table-basse": "Pour poser la télécommande. Et l’apéro.",
     table: "Manger debout devant le frigo, c’est terminé.", lit: "Huit heures par nuit dessus. Autant qu’il soit beau.", armoire: "La chaise qui sert d’armoire va enfin redevenir une chaise.",
     commode: "Un tiroir pour chaque chose. Enfin.", buffet: "La vaisselle de mamie mérite une vitrine.", chaussures: "Fini le slalom entre les baskets dans l’entrée.",
@@ -48,7 +48,7 @@ module.exports = (ctx) => {
   const perDay = (p) => (p / 1825).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
   const tabTitle = (t) => `<script>(function(){var o=document.title;document.addEventListener("visibilitychange",function(){document.title=document.hidden?${JSON.stringify(t)}:o})})();</script>`;
   const ticker = `<div class="mb-tick" aria-hidden="true"><div>${[...TICK, ...TICK].map((t) => `<span>${t}</span>`).join("")}</div></div>`;
-  const card = (m) => `<article class="mb-card" data-cat="${m.cat}"${MTV.plage(m) ? ` data-tvmin="${MTV.plage(m)[0]}" data-tvmax="${MTV.plage(m)[1]}"` : ""}><a href="${url(m)}">
+  const card = (m) => `<article class="mb-card" data-cat="${m.cat}" data-p="${m.price}"${MTV.plage(m) ? ` data-tvmin="${MTV.plage(m)[0]}" data-tvmax="${MTV.plage(m)[1]}"` : ""}><a href="${url(m)}">
 <div class="mb-pic"><img src="${img(m.img[0], 1)}" ${ss(m.img[0])} alt="${esc(m.name)}" width="600" height="600" loading="lazy" decoding="async">${m.img[1] ? `<img class="mb-alt" src="${img(m.img[1], 1)}" ${ss(m.img[1])} alt="" width="600" height="600" loading="lazy" decoding="async">` : ""}${m.badge ? `<span class="mb-sticker">${esc(m.badge)}</span>` : ""}</div>
 <div class="mb-b"><h3>${esc(m.name)}</h3><p class="mb-tag">${esc(m.tag)}</p>
 <p class="mb-price"><b class="num">${eur(m.price)}</b><small>${m.avant ? `<s>${eur(m.avant)}</s> · <b class="mb-off">${eur(m.avant - m.price)} offerts</b>` : `ou 4 × ${four(m.price)}`}</small></p>
@@ -95,16 +95,18 @@ document.querySelectorAll("[data-eta]").forEach(function(e){e.textContent="entre
 <div class="mb-hero-t"><p class="mb-kick">Nouveau chez Foyo : les meubles. Oui, on a osé.</p>
 <h1>Le canapé, c’est maintenant.<br><span>Pas dans 3 mois.</span></h1>
 <p class="mb-lead">${NB} meubles neufs, et maintenant ${TECH} TV et appareils pour la maison, livrés chez vous en ${DELAI}. Livraison offerte, paiement en 4 fois sans frais. Et rien d’autre à payer.</p>
-<div class="mb-cta"><a class="mb-btn" href="#meubles">Voir les meubles</a><a class="mb-btn ghost" href="#packs">Voir les packs</a></div>
+<div class="mb-cta"><a class="mb-btn" href="#selection">Voir les coups de cœur</a><a class="mb-btn ghost" href="#meubles">Tout le catalogue</a></div>
 <p class="mb-eta">Commandé aujourd’hui, livré <b data-eta>en ${DELAI}</b>.</p></div>
 <div class="mb-hero-i"><img src="${img(hero.img[1] || hero.img[0])}" alt="${esc(hero.name)}" width="1200" height="1200" fetchpriority="high"><span class="mb-burst"><b>${eur(hero.price)}</b>livré</span></div>
 </div></section>
 ${ticker}
+<section class="mb-s" id="selection"><div class="wrap"><h2 class="mb-h">Nos coups de cœur du moment.</h2>${require("./vitrine.js").boutique()}</div></section>
 ${PK.length ? `<section class="mb-s mb-packs" id="packs"><div class="wrap"><h2 class="mb-h">Les menus. Plus copieux, moins chers.</h2><p class="mb-sub">Un pack, c’est comme un menu : tout ce qu’il faut pour une pièce, assorti, en une seule commande, et moins cher qu’à la carte. Jusqu’à ${eur(Math.max(...PK.map((p) => p.was - p.price)))} d’économie par rapport aux meubles achetés séparément.</p><div class="mb-grid mb-pgrid">${PK.map(packCard).join("")}</div></div></section>` : ""}
 <section class="mb-s" id="meubles"><div class="wrap">
 <h2 class="mb-h">Choisissez. On livre.</h2>
 <div class="mb-chips" role="group" aria-label="Filtrer par type de meuble"><button class="on" type="button" data-f="">Tout <small>${M.length}</small></button>${ORDER.filter((c) => counts[c]).map((c) => `<button type="button" data-f="${c}">${esc(CATS[c])} <small>${counts[c]}</small></button>`).join("")}</div>
 <p class="mb-quip" id="mbQuip">${QUIP[""]}</p>
+<label class="mb-tri">Trier par <select id="mbTri"><option value="">notre ordre</option><option value="up">prix croissant</option><option value="down">prix décroissant</option></select></label>
 <div class="mb-tvsz" id="mbTv"><span>Quel meuble pour ma TV ? Elle fait</span>${[32, 43, 50, 55, 65, 75].map((i) => `<button type="button" data-in="${i}">${i}″</button>`).join("")}<span id="mbTvR" class="mb-tvr" aria-live="polite"></span></div>
 <div class="mb-grid">${M.map(card).join("")}</div></div></section>
 ${trust}
@@ -115,7 +117,7 @@ ${vs}
 <li><b>Jour 3 à 7</b><span>Livraison chez vous. Notice et visserie fournies, montage simple. Un souci ? On vous répond sous 24 heures.</span></li></ol></div></section>
 ${faq(FAQ)}
 <section class="mb-final"><div class="wrap"><h2>Votre salon ne va pas se meubler tout seul.</h2><a class="mb-btn" href="#meubles">Je choisis mon meuble</a></div></section>
-<script>(function(){var Q=${JSON.stringify(QUIP)},q=document.getElementById("mbQuip"),b=document.querySelectorAll(".mb-chips button"),c=document.querySelectorAll(".mb-card");b.forEach(function(x){x.addEventListener("click",function(){b.forEach(function(y){y.classList.toggle("on",y===x)});var f=x.dataset.f;c.forEach(function(k){k.hidden=!!f&&k.dataset.cat!==f});q.textContent=Q[f]||Q[""];t.forEach(function(y){y.classList.remove("on")});r.textContent=""})});
+<script>(function(){var Q=${JSON.stringify(QUIP)},q=document.getElementById("mbQuip"),b=document.querySelectorAll(".mb-chips button"),c=document.querySelectorAll("#meubles .mb-card"),gr=document.querySelector("#meubles .mb-grid"),o0=[].slice.call(c),tr=document.getElementById("mbTri");tr.addEventListener("change",function(){var v=tr.value;o0.slice().sort(function(x,y){return v==="up"?x.dataset.p-y.dataset.p:v==="down"?y.dataset.p-x.dataset.p:0}).forEach(function(k){gr.appendChild(k)})});function ray(){var m=/^#rayon-([a-z-]+)$/.exec(location.hash);if(!m)return;b.forEach(function(x){if(x.dataset.f===m[1]){x.click();x.parentNode.scrollLeft=x.offsetLeft-40;document.getElementById("meubles").scrollIntoView()}})}addEventListener("hashchange",ray);setTimeout(ray,0);b.forEach(function(x){x.addEventListener("click",function(){b.forEach(function(y){y.classList.toggle("on",y===x)});var f=x.dataset.f;c.forEach(function(k){k.hidden=!!f&&k.dataset.cat!==f});q.textContent=Q[f]||Q[""];t.forEach(function(y){y.classList.remove("on")});r.textContent=""})});
 var t=document.querySelectorAll("#mbTv button"),r=document.getElementById("mbTvR");t.forEach(function(x){x.addEventListener("click",function(){var n=+x.dataset.in,k=0;t.forEach(function(y){y.classList.toggle("on",y===x)});b.forEach(function(y){y.classList.toggle("on",y.dataset.f==="meuble-tv")});
 c.forEach(function(e){var ok=e.dataset.tvmax&&+e.dataset.tvmax>=n&&+e.dataset.tvmin<=n;e.hidden=!ok;if(ok)k++});q.textContent=Q["meuble-tv"];var sp=document.querySelector(".mb-card[data-tvmin]:not([data-tvmin='0']):not([hidden])");r.textContent=k?k+(k>1?" meubles conviennent":" meuble convient")+" à une TV de "+n+" pouces"+(sp?". Pour les pieds et supports, vérifiez aussi le poids et la fixation VESA de votre TV dans la fiche.":", quelle que soit sa marque."):"Pas encore de meuble assez large pour "+n+" pouces. Écrivez-nous : on vous en trouve un.";document.getElementById("meubles").scrollIntoView({block:"start"})})})})();</script>
 ${dates}${tabTitle("Psst… vos meubles vous attendent 🛋️")}
@@ -145,6 +147,7 @@ ${m.img.length > 1 ? `<div class="mb-thumbs">${m.img.map((f, i) => `<button type
 <p class="mb-micro">Compte facultatif. Pas de frais cachés. Pas de piège.</p>
 <div class="mb-paysafe"><span>🔒 Paiement 100 % sécurisé</span><div class="pay-logos" aria-label="Moyens de paiement acceptés"><span class="pl"><img src="/img/paiement/visa.svg" alt="Visa" width="31" height="13" loading="lazy" decoding="async"></span><span class="pl"><img src="/img/paiement/mastercard.svg" alt="Mastercard" width="22" height="14" loading="lazy" decoding="async"></span><img class="pl-k" src="/img/paiement/applepay.svg" alt="Apple Pay" width="37" height="24" loading="lazy" decoding="async"><span class="pl"><img src="/img/paiement/googlepay.svg" alt="Google Pay" width="28" height="13" loading="lazy" decoding="async"></span></div></div>
 <ul class="mb-ok"><li>Livraison à domicile offerte, avec suivi</li><li>${PAY.api && PAY.pk ? "Paiement sécurisé, sans quitter le site" : "Paiement sécurisé par Stripe"}</li><li>14 jours pour changer d’avis</li><li>Neuf, garantie légale de 2 ans</li></ul>
+<div class="mb-qui"><p><b>Qui vous vend cet article ?</b> Foyo, 200 rue de la Croix-Nivert, 75015 Paris, SIRET 889 287 462 00036.</p><p><b>Une question avant d’acheter ?</b> <a href="mailto:contact@chezfoyo.fr?subject=${encodeURIComponent("Question : " + m.name)}">contact@chezfoyo.fr</a>, réponse sous 24 heures ouvrées.</p><p><b>Il ne vous plaît pas ?</b> 14 jours pour le renvoyer, remboursé sous 14 jours. Retour à vos frais. <a href="/#conditions-de-vente">Conditions</a></p></div>
 <p class="mb-day">Utilisé tous les jours pendant 5 ans, ${isP ? "ce pack revient" : "il revient"} à <b>${perDay(m.price)} par jour</b>. Moins qu’un café.</p>
 <p class="mb-desc">${esc(m.desc)}</p>
 ${m.support ? `<div class="mb-tvok"><p><b>Pour une télévision de ${m.support.min} à ${m.support.max} pouces${m.support.kg ? `, jusqu’à ${m.support.kg} kg` : ""}</b>, fixée sur le support : l’écran est porté au-dessus, pas de question de largeur. Le poids et la fixation VESA de votre TV sont dans sa notice. Un doute ? Écrivez-nous le modèle, on vérifie pour vous.</p></div>` : ""}${m.tv ? (() => { const mx = MTV.maxInch(m), ok = TVS.filter((t) => MTV.fits(m, t.inch)); return `<div class="mb-tvok"><p><b>Pour une télévision jusqu’à ${mx} pouces</b>, de n’importe quelle marque : ${m.tv.angle ? "posée dans l’angle, selon la taille annoncée par le fabricant" : `${m.tv.w} cm de large, la TV ne déborde pas`}.</p>${ok.length ? `<p class="mb-tvl">Il va avec nos télévisions :</p><ul>${ok.map((t) => `<li><a href="${t.url}">${t.img ? `<img src="/${t.img.replace("img/", "img/xs/").replace(/\.jpg$/, ".webp")}" alt="" width="56" height="56" loading="lazy">` : ""}<span><b>${esc(t.name)}</b><small>${esc(MTV.why(m, t.inch))}</small></span></a></li>`).join("")}</ul>` : ""}</div>`; })() : ""}${isP ? `<h2 class="mb-in">Dans ce pack</h2><ul class="mb-inc">${m.items.map((i) => { const x = BYID[i]; return `<li><a href="${url(x)}"><img src="${img(x.img[0], 1)}" alt="" width="72" height="72" loading="lazy"><span><b>${esc(x.name)}</b><small>${esc(x.specs[0][1])}</small></span><em>${eur(x.price)}</em></a></li>`; }).join("")}</ul>` : ""}

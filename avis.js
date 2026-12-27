@@ -45,7 +45,7 @@
 
     /* Bandeau d'accueil */
     document.querySelectorAll("[data-avis-top]").forEach(function (el) {
-      var a = L[0];
+      var a = L.filter(function (x) { return photos(x); })[0] || L[0]; /* un avis avec photo d’abord : c’est le plus parlant */
       el.innerHTML = '<div class="wrap">' + et(m) + " <b>" + fr(m) + "/5</b> · " + n + " avis client" + (n > 1 ? "s" : "") +
         (a.commentaire ? " <q>" + esc(a.commentaire.length > 90 ? a.commentaire.slice(0, 88) + "…" : a.commentaire) + "</q> — " + esc(a.nom) : "") +
         ' <a href="/#avis">Lire les avis</a><small>Écrits par nos clients, après la livraison. Pas par nous : on se serait mis 6 sur 5.</small></div>';

@@ -1,0 +1,52 @@
+/* Sélection mise en avant, hero vente et blocs de confiance (accueil et /meubles/) */
+.vt [hidden]{display:none!important}
+.vt-f{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin:0 -16px 16px;padding:0 16px}
+.vt-f::-webkit-scrollbar{display:none}
+.vt-f button{flex:none;min-height:42px;padding:0 16px;border-radius:99px;border:1.5px solid #DFE2E9;background:#fff;color:#101A2C;font:700 14px/1 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
+.vt-f button.on{background:#101A2C;border-color:#101A2C;color:#fff}
+.vt-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vt-c{display:flex;flex-direction:column;background:#fff;border:1px solid #DFE2E9;border-radius:16px;overflow:hidden;text-decoration:none;color:#101A2C;transition:transform .2s,box-shadow .2s}
+.vt-c:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(16,26,44,.12)}
+.vt-c:focus-visible,.vt-f button:focus-visible,.vt-m:focus-visible{outline:3px solid #183BCC;outline-offset:2px}
+.vt-i{position:relative;display:block;aspect-ratio:1;background:#fff}
+.vt-i img{width:100%;height:100%;object-fit:contain;display:block}
+.vt-i em{position:absolute;left:8px;top:8px;max-width:calc(100% - 16px);background:#FFC93C;color:#101A2C;font:800 11px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;padding:5px 8px;border-radius:6px}
+.vt-b{display:flex;flex-direction:column;gap:4px;padding:12px;flex:1;border-top:1px solid #EEF0F4}
+.vt-n{font:700 15px/1.25 "Plus Jakarta Sans",system-ui,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vt-p{font-size:13px;line-height:1.35;color:#5D6577}
+.vt-pr{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.vt-pr b{font:700 23px/1.1 "Sora",system-ui,sans-serif;letter-spacing:-.02em}
+.vt-pr small{font-size:12.5px;color:#3C475C}
+.vt-l{font-size:12.5px;line-height:1.35;font-weight:700;color:#0F7A55}.vt-l i{display:block;font-style:normal;font-weight:500;color:#5D6577}
+.vt-m{display:block;margin:18px auto 0;min-height:48px;padding:0 24px;border-radius:99px;border:1.5px solid #101A2C;background:none;color:#101A2C;font:700 15px/1 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
+@media(min-width:760px){.vt-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.vt-f{flex-wrap:wrap;margin-left:0;padding-left:0}.vt-b{padding:16px}}
+/* Hero vente */
+.hv{background:#FFF9EA;border-bottom:1px solid #F1E3BF}
+.hv .wrap{display:grid;gap:18px;padding-top:26px;padding-bottom:26px}
+.hv h1{font-size:clamp(36px,6vw,68px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.hv h1 span{color:#183BCC;display:block}
+.hv-l{margin-top:12px;font-size:clamp(16px,1.7vw,20px);color:#3C475C;max-width:34em}
+.hv-a{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hv-ok{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;font-size:14px;font-weight:600;color:#3C475C}
+.hv-ok li::before{content:"✓";color:#0F7A55;font-weight:800;margin-right:7px}
+.hv-o{position:relative;display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;background:#101A2C;color:#fff;border-radius:20px;padding:12px;text-decoration:none}
+.hv-o img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.hv-o small{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#FFC93C}
+.hv-o strong{display:block;font:700 20px/1.12 "Sora",system-ui,sans-serif;letter-spacing:-.02em;margin:4px 0 6px}
+.hv-o i{font-style:normal;font-size:14px;color:#C9D0DE;display:block}
+.hv-o i b{color:#fff;font-size:18px}
+@media(min-width:900px){.hv .wrap{grid-template-columns:1.25fr .75fr;gap:56px;align-items:center;padding-top:60px;padding-bottom:60px}.hv-o{grid-template-columns:1fr;padding:18px}.hv-o strong{font-size:28px}.hv-o img{aspect-ratio:4/3}.hv-ok{grid-template-columns:repeat(2,max-content);gap:8px 28px}}
+/* Qui vend */
+.qv{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.qv div{background:#fff;border:1px solid #DFE2E9;border-radius:16px;padding:16px}
+.qv b{display:block;font:700 18px/1.2 "Sora",system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:5px}
+.qv span,.qv a{font-size:14px;line-height:1.45;color:#3C475C;overflow-wrap:anywhere}
+@media(min-width:900px){.qv{grid-template-columns:repeat(4,1fr);gap:18px}.qv div{padding:20px}}
+/* Rayons */
+.ry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ry a{position:relative;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #DFE2E9;border-radius:16px;padding:10px;text-decoration:none;color:#101A2C;font:700 15px/1.2 "Plus Jakarta Sans",system-ui,sans-serif}
+.ry a:hover{border-color:#183BCC}
+.ry img{width:60px;height:60px;object-fit:contain;flex:none;border-radius:10px}
+@media(min-width:900px){.ry{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.ry a{padding:14px;font-size:17px}.ry img{width:84px;height:84px}}
+@media(max-width:640px){.hv .wrap{padding-top:20px;padding-bottom:20px}.hv-a{flex-wrap:nowrap}.hv-a .btn{flex:1;padding-left:10px;padding-right:10px;font-size:15px;white-space:nowrap;justify-content:center}.hv-ok{font-size:13px}#top>#selection{padding-top:28px;padding-bottom:28px}#qui-vend{padding-top:36px}#rayons{padding-top:36px;padding-bottom:40px}.ry a{font-size:14px;padding:8px}.ry img{width:48px;height:48px}.qv div{padding:14px}.qv b{font-size:16px}.qv span{font-size:13.5px}#selection .shead{margin-bottom:16px}}
+@media(max-width:640px){.ry a{font-size:13px;gap:8px;letter-spacing:-.01em;min-width:0}.ry img{width:42px;height:42px}.qv a{font-size:12.5px;letter-spacing:-.02em}}
