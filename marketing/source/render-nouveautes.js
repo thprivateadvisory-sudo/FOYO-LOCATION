@@ -1,5 +1,5 @@
 /* Vidéos TikTok « nouveautés » : depuis la racine du dépôt,
-   node marketing/source/render-nouveautes.js chat   (clic, table, tv, top5)  ->  marketing/tiktok/foyo-tiktok-nouveau-<v>.mp4
+   node marketing/source/render-nouveautes.js chat   (clic, table, tv, top5, pizza, tele, menage, cine, electro)  ->  marketing/tiktok/foyo-tiktok-nouveau-<v>.mp4
    Avec un dossier en 2e argument : planche d'images de contrôle au lieu de la vidéo. */
 const { chromium } = require("playwright"); const fs = require("fs"), path = require("path"), http = require("http"), { spawn } = require("child_process");
 const v = process.argv[2] || "chat", test = process.argv[3], ROOT = path.join(__dirname, "../.."), fps = 30;

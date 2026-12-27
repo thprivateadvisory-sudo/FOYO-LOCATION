@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8">
-<!-- Vidéos TikTok « nouveautés » (1080 × 1920, 30 i/s). ?v=chat|clic|table|tv|top5. Rendu : node render-nouveautes.js chat
+<!-- Vidéos TikTok « nouveautés » (1080 × 1920, 30 i/s). ?v=chat|clic|table|tv|top5|pizza|tele|menage|cine|electro. Rendu : node render-nouveautes.js chat
      Une vidéo = une liste de scènes. Chaque élément entre à « at » secondes et sort à « out » (facultatif). -->
 <style>
 @font-face{font-family:Sora;src:url(/fonts/sora.woff2) format("woff2");font-weight:100 800}
@@ -17,6 +17,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#101A2C}
 .dk em{color:#FFC93C}.dk .t.p{color:#FFC93C}
 .im{display:flex;align-items:flex-end;justify-content:center}.im img{max-width:100%;max-height:100%;display:block;filter:drop-shadow(0 26px 26px rgba(16,26,44,.28))}
 .full{left:50px;top:560px;width:980px;height:800px;border-radius:44px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}.full img{width:100%;height:100%;object-fit:cover;object-position:50% 75%;display:block}
+.ph{display:flex;align-items:center;justify-content:center}.ph img{width:100%;height:100%;object-fit:contain}
 .chip{left:0;right:0;text-align:center}.chip span{display:inline-block;background:#101A2C;color:#fff;font:800 50px Jak;padding:22px 38px;border-radius:999px}
 .chip.y span{background:#FFC93C;color:#101A2C}
 .num{left:60px;width:170px;height:170px;border-radius:50%;background:#C2341B;color:#fff;font:800 96px/170px Sora;text-align:center}
@@ -31,6 +32,9 @@ const I=n=>`/marketing/source/nouveautes/${n}.webp`;
 /* fabriques d'éléments */
 const t=(html,y,at,o={})=>({c:"t "+(o.k||""),html,y,at,size:o.size,color:o.color,fx:o.fx||"up",out:o.out});
 const im=(n,x,y,w,h,at,fx="up",o={})=>({c:"im",html:`<img src="${I(n)}">`,x,y,w,h,at,fx,...o});
+/* photo sur fond blanc : à utiliser dans une scène bg:W */
+const ph=(id,y,h,at,fx="zoom",o={})=>({c:"ph",html:`<img src="/img/meubles/${id}-1.webp">`,x:90,y,w:900,h,at,fx,...o});
+const K="Livraison offerte en 3 à 7 jours ouvrés<br><small style='font-size:32px'>*Klarna ou Scalapay, sous réserve d’acceptation</small>";
 const chip=(s,y,at,o={})=>({c:"chip "+(o.y?"y":""),html:`<span>${s}</span>`,y,at,fx:"pop",out:o.out});
 const fin=(a,b,d=3)=>({d,bg:W,e:[{c:"lg",html:'<img src="/img/logo-foyo-h.webp">',y:480,at:.1,fx:"pop"},t(a,790,.35,{size:92}),t(b,1070,.7,{k:"s",color:"#3C475C"}),t("Lien en bio ↓",1290,1,{size:84,color:B,fx:"beat"})]});
 const prix=(n,nom,p,q,bg=C,o={})=>({d:3,bg,fl:o.fl,e:[im(n,120,210,840,o.h||700,0,"zoom"),t(nom,990,.15,{k:"s",size:54,color:"#3C475C"}),t(p,1080,.45,{k:"p",fx:"slam"}),t("Livraison offerte",1400,.95,{size:62}),t(q,1490,1.2,{k:"s",color:"#3C475C"})]});
@@ -72,7 +76,44 @@ const V={
  top5:[
   {d:2.2,bg:B,dk:1,e:[t("5 nouveautés<br>à moins de",560,.1,{size:120,color:W}),t("150&nbsp;€",840,.6,{k:"p",fx:"slam"}),t("Livraison comprise.",1190,1.1,{size:70,color:W})]},
   ...[["console","Console Atelier","109 €",Y,"#F2B51C"],["lecture","Fauteuil Lecture","119 €",SK,"#B3CCEB"],["onyx","Table basse Onyx","119 €",PK,"#F1BFA9"],["grange","Buffet Grange","149 €",SG,"#B4CDB9"],["escalier","Étagère Escalier","149 €",C,"#EBDDC8"]].map(([n,nom,p,bg,fl],i)=>({d:2,bg,fl,e:[{c:"num",html:5-i,y:300,at:0,fx:"pop"},t(nom,510,.1,{size:92}),im(n,110,650,860,740,.05,i%2?"right":"left"),chip(p+" livré"+(/^(Con|Tab|Éta)/.test(nom)?"e":""),1470,.5)]})),
-  fin("Votre préféré ?<br><em>Dites-le en com’.</em>","Livraison offerte en 3 à 7 jours ouvrés",3)]
+  fin("Votre préféré ?<br><em>Dites-le en com’.</em>","Livraison offerte en 3 à 7 jours ouvrés",3)],
+ /* 6. Four à pizza */
+ pizza:[
+  {d:2.4,bg:R,dk:1,e:[t("« On commande<br>une pizza ? »",540,.1,{size:100,color:W}),t("Non.",860,1,{size:260,color:Y,fx:"slam"})]},
+  {d:2.6,bg:Y,fl:"#F2B51C",e:[t("On la fait.",300,.05,{size:160}),im("pizza",70,600,940,720,.25,"pop",{wob:1}),chip("Four à pizza de table",1470,.9)]},
+  {d:2.6,bg:N,dk:1,e:[t("Il monte à",330,.05,{size:96,color:W}),t("420&nbsp;°C",460,.35,{k:"p",size:250,fx:"slam"}),im("pizza",140,800,800,600,.2),chip("Pierre en céramique",1470,1,{y:1})]},
+  {d:2.6,bg:SG,fl:"#B4CDB9",e:[t("Tout est<br>dans la boîte.",290,.05,{size:112}),chip("Le four, 1 200 W",680,.4),chip("2 pelles à pizza",830,.7),chip("Le grattoir",980,1),chip("Pas la pâte. Désolé.",1160,1.4,{y:1})]},
+  prix("pizza","Four à pizza électrique 30 cm","119&nbsp;€","ou 4 × 29,75&nbsp;€ sans frais*",C),
+  fin("Ce soir,<br><em>c’est vous le chef.</em>",K,3)],
+ /* 7. Télés : la classe énergétique doit rester affichée avec le prix */
+ tele:[
+  {d:2.4,bg:B,dk:1,e:[t("Regarder un film<br>sur son téléphone…",580,.1,{size:86,color:W}),t("À deux.",850,.9,{size:200,color:Y,fx:"slam"}),t("🥲",1110,1.2,{size:190,fx:"pop"})]},
+  {d:2.8,bg:Y,fl:"#F2B51C",e:[t("Voilà 1 mètre<br>d’écran.",280,.05,{size:130}),im("tv40",60,660,960,660,.25,"up"),chip("40 pouces QLED",1470,.9)]},
+  {d:2.8,bg:N,dk:1,e:[t("Et <em>tout</em> est dedans.",280,.05,{size:92,color:W}),im("tv40",140,470,800,560,.1,"zoom"),chip("Applis de streaming",1130,.5,{y:1}),chip("Full HD",1270,.8,{y:1}),chip("Télécommande fournie",1410,1.1,{y:1})]},
+  {d:2.8,bg:SK,fl:"#B3CCEB",e:[t("Petite chambre ?",290,.05,{size:104}),t("Il y a la 32 pouces.",430,.25,{size:80}),im("tv32",110,600,860,680,.2,"up"),chip("229 € livrée",1410,.7),t("Classe énergétique E (de A à G)",1560,.9,{k:"s",size:36})]},
+  {d:3.2,bg:C,e:[im("tv40",120,210,840,700,0,"zoom"),t("TV KOORUI QLED 40 pouces",990,.15,{k:"s",size:54,color:"#3C475C"}),t("269&nbsp;€",1080,.45,{k:"p",fx:"slam"}),t("Livraison offerte",1400,.95,{size:62}),t("ou 4 × 67,25&nbsp;€ sans frais*",1490,1.2,{k:"s",color:"#3C475C"}),t("Classe énergétique E (de A à G)",1570,1.2,{k:"s",size:36,color:"#3C475C"})]},
+  fin("Rendez-lui<br><em>son téléphone.</em>",K,3)],
+ /* 8. Ménage */
+ menage:[
+  {d:2.4,bg:PK,e:[t("Qui passe<br>l’aspirateur<br>ce soir ?",480,.1,{size:130}),t("🙄",960,.9,{size:200,fx:"pop"})]},
+  {d:2.6,bg:W,e:[t("Lui.",270,.05,{size:200,color:R,fx:"slam"}),ph("robot-aspirateur-ilife",500,860,.25,"left"),chip("Robot ILIFE A30 Pro",1470,.9)]},
+  {d:3,bg:W,e:[ph("robot-aspirateur-ilife",240,680,0,"none"),chip("Il aspire",980,.2),chip("Il lave",1120,.6),chip("Il vide son bac tout seul",1260,1),chip("Vous, vous regardez",1430,1.5,{y:1})]},
+  {d:2.8,bg:N,dk:1,e:[t("Et les vitres ?",330,.05,{size:120,color:W}),{c:"full",html:'<img src="/img/meubles/robot-vitres-1.webp">',x:90,y:490,w:900,h:900,at:.15,fx:"zoom"},chip("Lui aussi existe · 109 €",1440,.8,{y:1})]},
+  {d:3,bg:W,e:[ph("robot-aspirateur-ilife",230,740,0),t("Robot aspirateur laveur",1000,.15,{k:"s",size:54,color:"#3C475C"}),t("239&nbsp;€",1080,.45,{k:"p",fx:"slam"}),t("Livraison offerte",1400,.95,{size:62}),t("ou 4 × 59,75&nbsp;€ sans frais*",1490,1.2,{k:"s",color:"#3C475C"})]},
+  fin("Le ménage est fait.<br><em>Pas par vous.</em>",K,3)],
+ /* 9. Cinéma */
+ cine:[
+  {d:2.4,bg:W,e:[t("Votre mur blanc",700,.1,{size:112}),t("s’ennuie.",850,.8,{size:170,color:R,fx:"slam"})]},
+  {d:2.4,bg:N,dk:1,e:[t("Lumières éteintes.",560,.05,{size:92,color:W}),t("Silence.",720,.6,{size:92,color:W}),t("🍿",880,1.1,{size:260,fx:"pop"})]},
+  {d:3,bg:W,e:[t("Votre salon,<br>version cinéma.",270,.05,{size:108}),ph("projecteur-cine",520,760,.25,"up"),chip("Full HD natif",1330,.9),chip("WiFi et Bluetooth",1470,1.2)]},
+  {d:2.6,bg:W,e:[t("Et pour le son ?",270,.05,{size:112}),ph("enceinte-festival",430,960,.2,"right"),chip("Enceinte 100 W · 229 €",1470,.8,{y:1})]},
+  {d:3,bg:W,e:[ph("projecteur-cine",230,740,0),t("Vidéoprojecteur Ciné",1000,.15,{k:"s",size:54,color:"#3C475C"}),t("149&nbsp;€",1080,.45,{k:"p",fx:"slam"}),t("Livraison offerte",1400,.95,{size:62}),t("ou 4 × 37,25&nbsp;€ sans frais*",1490,1.2,{k:"s",color:"#3C475C"})]},
+  fin("Ce soir, c’est vous<br><em>le cinéma.</em>",K,3)],
+ /* 10. Top 5 électroménager */
+ electro:[
+  {d:2.2,bg:R,dk:1,e:[t("5 appareils<br>malins à moins de",560,.1,{size:104,color:W}),t("130&nbsp;€",840,.6,{k:"p",fx:"slam"}),t("Livraison comprise.",1190,1.1,{size:70,color:W})]},
+  ...[["balai","Aspirateur balai R11","129 €",SK,"#B3CCEB"],["pizza","Four à pizza","119 €",Y,"#F2B51C"],["purif","Purificateur d’air","109 €",SG,"#B4CDB9"],["frigo","Mini-frigo 8 canettes","79 €",PK,"#F1BFA9"],["","Chauffage d’appoint","59 €",W]].map(([n,nom,p,bg,fl],i)=>({d:2,bg,fl,e:[{c:"num",html:5-i,y:300,at:0,fx:"pop"},t(nom,520,.1,{size:76}),n?im(n,110,650,860,740,.05,i%2?"right":"left"):ph("chauffage-appoint",650,760,.05,"left"),chip(p+" livré",1470,.5)]})),
+  fin("Lequel il vous faut ?<br><em>Dites-le en com’.</em>","Livraison offerte en 3 à 7 jours ouvrés",3)]
 };
 /* image de couverture : le premier texte est déjà là à la première image */
 for(const k in V)V[k][0].e[0].at=-.5;

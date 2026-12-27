@@ -20,7 +20,7 @@ Ton studio entier en une seule commande, et 50 € offerts jusqu'au 31 décembre
 # 5 vidéos « nouveautés » (27 décembre 2026)
 
 1080 × 1920, 30 images/s, sans son : ajoutez une musique tendance dans TikTok. Marchent aussi en Reels et en Stories.
-Modifier un texte : `marketing/source/nouveautes.html` (objet `V`), puis depuis la racine : `node marketing/source/render-nouveautes.js chat` (ou `clic`, `table`, `tv`, `top5`).
+Modifier un texte : `marketing/source/nouveautes.html` (objet `V`), puis depuis la racine : `node marketing/source/render-nouveautes.js chat` (ou `clic`, `table`, `tv`, `top5`, `pizza`, `tele`, `menage`, `cine`, `electro`).
 
 ## Légendes prêtes à copier
 
@@ -28,7 +28,7 @@ Modifier un texte : `marketing/source/nouveautes.html` (objet `V`), puis depuis 
 Identifie quelqu'un dont le chat a déjà détruit le canapé 😹 Griffoir cactus à 69 €, livraison offerte. Lien en bio 🌵 #chat #chatsdetiktok #griffoir #arbreachat #deco #bonplan
 
 **foyo-tiktok-nouveau-clic.mp4**
-« Je peux dormir chez toi ? » Oui, reste 🛋️➡️🛏️ Canapé clic-clac 3 places à 359 €, livraison offerte. Lien en bio #canape #cliclac #petitappart #studio #deco #premierappart
+« Je peux dormir chez toi ? » Oui, reste 🛋️➡️🛏️ Canapé clic-clac 3 places à 359 €, livraison offerte. Lien en bio #canape #clicclac #petitappart #studio #deco #premierappart
 
 **foyo-tiktok-nouveau-table.mp4**
 15 h table basse, 17 h bureau, 20 h table à manger. Laquelle tu utiliserais le plus ? 👀 199 €, livraison offerte. Lien en bio #petitespace #studio #gaindeplace #tablebasse #deco #astucedeco
@@ -38,3 +38,22 @@ Damier ou cannage ? Dites-le en commentaire 👇 2 mètres de meuble TV à parti
 
 **foyo-tiktok-nouveau-top5.mp4**
 5, 4, 3, 2 ou 1 : lequel finit chez toi ? 👇 Tout est à moins de 150 €, livraison comprise. Lien en bio #deco #bonplan #petitprix #premierappart #amenagement
+
+# 5 vidéos « TV et électroménager » (27 décembre 2026)
+
+La classe énergétique affichée dans la vidéo `tele` doit y rester : elle accompagne le prix d'un téléviseur dans une publicité.
+
+**foyo-tiktok-nouveau-pizza.mp4**
+« On commande ? » Non, on la fait 🍕 Four à pizza qui monte à 420 °C, 119 €, livraison offerte. Tu mets quoi sur la tienne ? Lien en bio #pizza #pizzamaison #fourapizza #cuisine #bonplan
+
+**foyo-tiktok-nouveau-tele.mp4**
+Identifie la personne qui regarde des films sur son téléphone 🥲 TV QLED 40 pouces à 269 €, livraison offerte (classe énergétique E). Lien en bio 📺 #tv #smarttv #premierappart #bonplan #soireefilm
+
+**foyo-tiktok-nouveau-menage.mp4**
+Qui passe l'aspirateur ce soir ? Lui 🤖 Il aspire, il lave et il vide son bac tout seul. 239 €, livraison offerte. Lien en bio #robotaspirateur #menage #cleantok #maison #bonplan
+
+**foyo-tiktok-nouveau-cine.mp4**
+Ton mur blanc s'ennuie 🍿 Vidéoprojecteur Full HD à 149 €, livraison offerte. Premier film que tu lances ? 👇 Lien en bio #videoprojecteur #homecinema #soireefilm #deco #bonplan
+
+**foyo-tiktok-nouveau-electro.mp4**
+5 appareils malins à moins de 130 €, livraison comprise. Lequel il te faut ? 👇 Lien en bio #electromenager #bonplan #premierappart #maison #petitprix
