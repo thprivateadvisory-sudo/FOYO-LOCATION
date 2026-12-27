@@ -116,7 +116,9 @@ Les produits épuisés sur le site mais vendables à la main sont dans `HORS_VEN
 - Stockage : `u.code`, index `p:<CODE>` → e-mail, `u.parrain` (e-mail du parrain), `u.filleuls`, `u.credits` (`utilise` = numéro de la commande où les 15 € ont servi), `u.parrainRecompense`.
 - Routes : `GET /compte/parrain?code=…` (prénom du parrain seulement), `parrain` dans `POST /compte/inscription`, `parrainage` dans `GET /compte/moi`.
 
-## Offre de bienvenue : un produit à 0,50 €, livraison offerte (/offre-bienvenue/)
+## Offre de bienvenue : un produit à 0,50 €, livraison offerte (/offre-bienvenue/) — ARRÊTÉE le 27/12/2026
+
+`"actif": false` dans `seo/cadeaux.json` : refusée au paiement, page « offre terminée ». Bandeau, pop-up, encart du panier et modèle d'e-mail retirés du code (voir l'historique git).
 
 - 5 produits (guirlande LED, crochets adhésifs, mousseur à lait, patins en feutre, attaches-câbles) dans `seo/cadeaux.json`, page générée par `seo/cadeaux.js`.
   Pour arrêter l'offre : `"actif": false` dans `seo/cadeaux.json`, puis `node seo/generer.js` (la page affiche « offre terminée »).

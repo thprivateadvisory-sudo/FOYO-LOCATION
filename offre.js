@@ -24,28 +24,8 @@
       fin: "Promis, on ne vous embête plus."
     }
   };
-  /* Visiteur qui n'a jamais commandé (window.FOYO_NOUVEAU, compte.js) : on lui montre l'offre de bienvenue à 0,50 € à la place */
-  var OB = {
-    url: "/offre-bienvenue/",
-    img: "/img/cadeaux/sm/cadeau-mousseur.webp",
-    badge: "Nouveau client",
-    titre: "Votre premier achat à 0,50\u202f€. Livraison offerte.",
-    texte: "Mousseur à lait, guirlande LED, crochets, patins ou attaches-câbles : choisissez-en un, on vous l’envoie pour 50 centimes.",
-    prix: "0,50 €", sous: "livré chez vous · 1 par client, 1re commande",
-    cta: "Je choisis mon produit",
-    r: {
-      badge: "Toujours 0,50 €",
-      kick: "Attendez… ☕",
-      titre: "Vous avez dit non à un cappuccino à 50 centimes\u202f?",
-      texte: "On ne juge pas. Enfin, un peu. Le mousseur, la guirlande et les autres sont toujours à 0,50 €, livrés, pour votre première commande.",
-      cta: "Bon, d’accord, je regarde",
-      non: "Non, je bois mon café noir",
-      fin: "Promis, on ne vous embête plus."
-    }
-  };
-  if (window.FOYO_NOUVEAU && window.FOYO_NOUVEAU()) O = OB;
   /* 50 € offerts sur le Lit coffre Douceur et le Pack Studio, jusqu'à une date réelle (la même que "fin" dans seo/meubles.json) :
-     prioritaire sur les deux autres offres tant qu'elle dure, avec compte à rebours. Après la date, retour automatique aux offres ci-dessus. */
+     prioritaire sur l'autre offre tant qu'elle dure, avec compte à rebours. Après la date, retour automatique à l'offre ci-dessus. */
   var O50 = {
     fin: "2026-12-31T23:59:59+01:00",
     url: "/meubles/lit-douceur/",
