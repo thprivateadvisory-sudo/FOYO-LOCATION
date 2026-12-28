@@ -1,6 +1,6 @@
 /* Pop-up « Offre spéciale » (chargé par compte.js sur toutes les pages publiques).
    Pour l'arrêter : ACTIF = false. Pour changer d'offre : modifier O.
-   S'affiche après quelques secondes, jamais par-dessus une autre fenêtre (intro, sapin, paiement),
+   S'affiche après 20 secondes (le temps de voir le site), jamais par-dessus une autre fenêtre (intro, sapin, paiement),
    Après un premier « Non merci », une relance avec une blague quelques secondes plus tard
    (même sur la page suivante) ; si le client refuse encore, plus rien pendant 2 jours. */
 (function () {
@@ -50,7 +50,7 @@
   if (O === O50 && p.indexOf("/meubles/pack-studio/") === 0) return;
   if (!ACTIF || p.indexOf(O.url) === 0 || /^\/(gestion|vendre\/admin|compte|suivi)\//.test(p) || /paiement/.test(location.hash)) return;
   /* sessionStorage KS : "1" déjà montré · "relance:<heure>" refusé une fois · "fini" */
-  var st = "", attente = 4000, relance = false;
+  var st = "", attente = 20000, relance = false;
   try {
     st = sessionStorage.getItem(KS) || "";
     if (st.indexOf("relance:") === 0) { relance = true; attente = Math.max(2500, 7000 - (Date.now() - +st.slice(8))); }

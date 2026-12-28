@@ -3255,8 +3255,8 @@
    "price": 79,
    "badge": "Ultra solide",
    "img": [
-    "etagere-5-niveaux-1.webp",
     "etagere-5-niveaux-2.webp",
+    "etagere-5-niveaux-1.webp",
     "etagere-5-niveaux-3.webp"
    ]
   },
@@ -4070,8 +4070,8 @@
    "badge": "5 en 1",
    "kit": false,
    "img": [
-    "machine-multi-capsules-1.webp",
     "machine-multi-capsules-2.webp",
+    "machine-multi-capsules-1.webp",
     "machine-multi-capsules-3.webp"
    ]
   },

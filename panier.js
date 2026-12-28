@@ -68,7 +68,7 @@
     if (buy && !document.querySelector(".fy-add")) {
       var id = buy.dataset.id, h1 = document.querySelector("h1"), img = document.getElementById("mbMain");
       var info = {}; info[id] = {
-        name: (h1 ? h1.textContent : document.title.split(" : ")[0]).trim(),
+        name: (h1 ? h1.textContent : document.title.split(" : ")[0]).replace(/\u00a0/g, " ").trim(),
         price: Number(buy.dataset.price) || 0,
         img: img ? img.getAttribute("src").replace("/img/meubles/", "/img/meubles/sm/") : ""
       };

@@ -6,6 +6,9 @@ const V = JSON.parse(fs.readFileSync(path.join(__dirname, "vitrine.json"), "utf8
 const M = JSON.parse(fs.readFileSync(path.join(__dirname, "meubles.json"), "utf8")).items.filter((m) => !m.draft && m.price);
 const four = (p) => eur(Math.ceil(p * 100 / 4) / 100);
 
+/* Espaces insécables dans les titres affichés : « 420 °C », « 1 200 W », « 8 L : » ne se coupent plus en fin de ligne */
+const insec = (s) => esc(s).replace(/(\d) (?=\d{3}\b|[^\s\wÀ-ÿ]|(?:cm|mm|m|L|W|kg|g|pouces|portes|places|tiroirs|bars|en)(?![\wÀ-ÿ]))/g, "$1\u00a0").replace(/ (?=[:;?!%=×])/g, "\u00a0").replace(/([=×]) /g, "$1\u00a0");
+
 const LIST = V.articles.map((v) => {
   const m = M.find((x) => x.id === v.id);
   if (m) return { ...v, nom: m.name, prix: m.price, avant: m.avant, tag: m.badge, url: `/meubles/${m.id}/`, img: `/img/meubles/sm/${m.img[0]}`, xs: `/img/meubles/xs/${m.img[0]}`, xw: 320, sw: 600, delai: "en 3 à 7 jours ouvrés", boutique: true };
@@ -16,7 +19,7 @@ const LIST = V.articles.map((v) => {
 }).filter(Boolean);
 
 const carte = (a, i, max) => `<a class="vt-c" href="${a.url}" data-g="${a.g.join(" ")}"${i >= max ? " data-plus hidden" : ""}><span class="vt-i"><img src="${a.img}" srcset="${a.xs} ${a.xw}w, ${a.img} ${a.sw}w" sizes="(min-width:1000px) 270px, 46vw" alt="${esc(a.nom)}" width="600" height="600" loading="${i < 2 ? "eager" : "lazy"}" decoding="async">${a.tag ? `<em>${esc(a.tag)}</em>` : ""}</span>
-<span class="vt-b"><b class="vt-n">${esc(a.nom)}</b><span class="vt-p">${esc(a.p)}</span><span class="vt-pr"><b class="num">${eur(a.prix)}</b>${a.prix >= 50 ? `<small>ou 4 × ${four(a.prix)}</small>` : ""}</span><span class="vt-l">Livraison offerte<i>${a.delai}</i></span></span></a>`;
+<span class="vt-b"><b class="vt-n">${insec(a.nom)}</b><span class="vt-p">${esc(a.p)}</span><span class="vt-pr"><b class="num">${eur(a.prix)}</b>${a.prix >= 50 ? `<small>ou 4 × ${four(a.prix)}</small>` : ""}</span><span class="vt-l">Livraison offerte<i>${a.delai}</i></span></span></a>`;
 
 const bloc = (liste, max, id) => {
   const G = Object.entries(V.groupes).filter(([k]) => liste.filter((a) => a.g.includes(k)).length > 1);
@@ -26,6 +29,7 @@ ${liste.length > max ? `<button class="vt-m" type="button">Voir les ${liste.leng
 };
 
 module.exports = {
+  insec,
   boutique: () => bloc(LIST.filter((a) => a.boutique), 8, "vtB"),
   accueil() {
     const f = path.join(ROOT, "index.html"), h = fs.readFileSync(f, "utf8"), a = "<!-- VITRINE:debut -->", b = "<!-- VITRINE:fin -->";

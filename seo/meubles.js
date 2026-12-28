@@ -10,6 +10,7 @@ module.exports = (ctx) => {
   /* Prix « achetés séparément » = somme des prix actuels des meubles (suit les offres limitées) */
   for (const p of PK) { p.was = p.items.reduce((t, i) => t + (BYID[i] ? BYID[i].price : 0), 0); p.cat = "pack"; p.specs = [["Contenu", `${p.items.length} meubles assortis`], ["Prix séparés", eur(p.was)], ["Économie", eur(p.was - p.price)]]; }
   M.sort((a, b) => ORDER.indexOf(a.cat) - ORDER.indexOf(b.cat));
+  const insec = require("./vitrine.js").insec;
   const url = (m) => `/meubles/${m.id}/`;
   const img = (f, sm) => `/img/meubles/${sm ? "sm/" : ""}${f}`;
   const ss = (f) => `srcset="/img/meubles/xs/${f} 320w, /img/meubles/sm/${f} 600w" sizes="(min-width:1000px) 300px, 50vw"`;
@@ -50,7 +51,7 @@ module.exports = (ctx) => {
   const ticker = `<div class="mb-tick" aria-hidden="true"><div>${[...TICK, ...TICK].map((t) => `<span>${t}</span>`).join("")}</div></div>`;
   const card = (m) => `<article class="mb-card" data-cat="${m.cat}" data-p="${m.price}"${MTV.plage(m) ? ` data-tvmin="${MTV.plage(m)[0]}" data-tvmax="${MTV.plage(m)[1]}"` : ""}><a href="${url(m)}">
 <div class="mb-pic"><img src="${img(m.img[0], 1)}" ${ss(m.img[0])} alt="${esc(m.name)}" width="600" height="600" loading="lazy" decoding="async">${m.img[1] ? `<img class="mb-alt" src="${img(m.img[1], 1)}" ${ss(m.img[1])} alt="" width="600" height="600" loading="lazy" decoding="async">` : ""}${m.badge ? `<span class="mb-sticker">${esc(m.badge)}</span>` : ""}</div>
-<div class="mb-b"><h3>${esc(m.name)}</h3><p class="mb-tag">${esc(m.tag)}</p>
+<div class="mb-b"><h3>${insec(m.name)}</h3><p class="mb-tag">${esc(m.tag)}</p>
 <p class="mb-price"><b class="num">${eur(m.price)}</b><small>${m.avant ? `<s>${eur(m.avant)}</s> · <b class="mb-off">${eur(m.avant - m.price)} offerts</b>` : `ou 4 × ${four(m.price)}`}</small></p>
 <p class="mb-ship">Livraison offerte · ${DELAI}</p>${cdCourt(m)}</div></a></article>`;
 
@@ -140,7 +141,7 @@ ${dates}${tabTitle("Psst… vos meubles vous attendent 🛋️")}
 <section class="mb-pp"><div class="wrap">
 <div class="mb-gal"><div class="mb-main"><img id="mbMain" src="${img(m.img[0])}" srcset="${img(m.img[0], 1)} 600w, ${img(m.img[0])} 1200w" sizes="(min-width:881px) 550px, 100vw" alt="${esc(m.name)}" width="1200" height="1200" fetchpriority="high">${m.badge ? `<span class="mb-sticker">${esc(m.badge)}</span>` : ""}</div>
 ${m.img.length > 1 ? `<div class="mb-thumbs">${m.img.map((f, i) => `<button type="button" data-src="${img(f)}"${i ? "" : ' class="on"'} aria-label="Photo ${i + 1}"><img src="/img/meubles/xs/${f}" alt="" width="120" height="120" loading="lazy" decoding="async"></button>`).join("")}</div>` : ""}</div>
-<div class="mb-info"><p class="mb-kick">${esc(CATS[m.cat])}</p><p class="mb-q">${esc(QUIP[m.cat])}</p><h1>${esc(m.name)}</h1><p data-avis-note="${esc(m.name)}" hidden></p><p class="mb-punch">${esc(m.tag)}</p>
+<div class="mb-info"><p class="mb-kick">${esc(CATS[m.cat])}</p><p class="mb-q">${esc(QUIP[m.cat])}</p><h1>${insec(m.name)}</h1><p data-avis-note="${esc(m.name)}" hidden></p><p class="mb-punch">${esc(m.tag)}</p>
 <p class="mb-big num">${eur(m.price)}</p>${m.avant ? `<p class="mb-was mb-50">🎁 <b>${eur(m.avant - m.price)} offerts</b> : au lieu de <s>${eur(m.avant)}</s>, prix habituel chez Foyo</p>${cdLong(m)}` : ""}${isP ? `<p class="mb-was">au lieu de <s>${eur(m.was)}</s> si achetés séparément · <b>${eur(m.was - m.price)} d’économie</b></p>` : ""}<p class="mb-klarna">ou <b>4 × ${four(m.price)}</b> sans frais avec <span class="mb-or"><img class="pl-k" src="/img/paiement/klarna.svg" alt="Klarna" width="57" height="24"> ou <span class="pl"><img src="/img/paiement/scalapay.png" alt="Scalapay" width="62" height="12"></span></span></p>
 <p class="mb-when"><b>Livraison offerte</b>, livré chez vous <b data-eta>en ${DELAI}</b></p>
 <button class="mb-btn mb-buy" type="button" data-id="${m.id}" data-price="${m.price}" data-link="${esc(link)}">${isP ? "Je prends le pack" : "Je le veux"} · ${eur(m.price)}</button>
