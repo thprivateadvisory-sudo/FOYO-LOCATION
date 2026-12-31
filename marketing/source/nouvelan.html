@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8">
-<!-- 4 vidéos TikTok « Nouvel an 2027 » (1080 × 1920, 30 i/s). ?v=minuit | decompte | resolutions | maman
+<!-- 5 vidéos TikTok « Nouvel an 2027 » (1080 × 1920, 30 i/s). ?v=minuit | decompte | resolutions | maman | voeux
      Rendu : node marketing/source/render-nouvelan.js <v>   (voir marketing/tiktok/nouvel-an/LISEZMOI.md)
      Chaque .sc a data-s / data-e (secondes). Chaque élément animé a data-in (secondes depuis le début de sa scène),
      data-fx (pop, zoom, slide, fade), data-out facultatif, data-son facultatif (bruitage). -->
@@ -116,6 +116,18 @@ if(v==="maman"){ DUR=20.5; const F=16.6;
     <div class="a" style="left:210px;top:158px;font:800 56px Jak">Maman ❤️</div><div class="a" style="left:210px;top:228px;font:600 36px Jak;color:#5D6577">1er janvier 2027, 11:42</div>`)
    +fin(F,DUR,`1 achetée<br><span class="r">= 1 offerte.</span>`,"2 friteuses sans huile 8 L : 109&nbsp;€<br>Livraison offerte");
 }
+if(v==="voeux"){ DUR=16; const F=2.1,W=6.3,D=1.9,E=W+3*D;
+  const logo=(top,i)=>el("c",`top:${top}px`,i,"zoom",`<span style="display:inline-block;background:#fff;border-radius:44px;padding:36px 56px"><img src="${LOGO}" style="height:120px;display:block"></span>`,'data-son="pop"');
+  [["3","bleu"],["2","rouge"],["1","jaune"]].forEach(([n,bg],i)=>{H+=sc(i*.7,(i+1)*.7,bg,el("c h",`top:480px;font-size:860px;line-height:1;letter-spacing:-30px;${i<2?"color:#fff":""}`,i?0:-.2,"zoom",n),'data-son="choc"')});
+  H+=sc(F,W,"nuit",`<canvas data-feu="24" width="1080" height="1920"></canvas>`+
+      el("c","top:470px;height:360px;overflow:hidden",0,"zoom",`<div class="h j" style="font-size:330px;line-height:360px;letter-spacing:-12px;display:flex;justify-content:center"><span>202</span><span style="display:block;height:360px;overflow:hidden"><span id="an" style="display:block"><span style="display:block">6</span><span style="display:block">7</span></span></span></div>`)+
+      logo(890,.9)+el("c h","top:1130px;font-size:102px;text-shadow:0 0 30px #101A2C,0 0 30px #101A2C",1.2,"pop","vous souhaite<br>une bonne année."),'data-son="feu"');
+  [["Des siestes<br>bien placées.","lit-douceur-2","creme"],["Du monde<br>à table.","table-extensible-2","jaune"],["Et zéro vis en trop<br>à la fin du montage.","chaises-nordik-2","bleu"]].forEach(([x,im,bg],i)=>{
+    H+=sc(W+i*D,W+(i+1)*D,bg,el("l h","top:260px;font-size:100px",.05,"pop",x)+el("carte","left:70px;top:560px;width:940px;height:940px",.1,"slide",`<img data-zoom src="${M+im}.webp">`),'data-son="woosh"')});
+  H+=sc(E,DUR,"nuit",`<canvas data-feu="24" width="1080" height="1920"></canvas>`+logo(560,.05)+
+      el("c h","top:860px;font-size:130px;text-shadow:0 0 30px #101A2C,0 0 30px #101A2C",.35,"pop",`Belle année<br><span class="j">chez vous.</span>`)+
+      el("c","top:1190px;font:700 54px Jak;text-shadow:0 0 20px #101A2C,0 0 20px #101A2C",.8,"pop","Et merci d’être là."),'data-son="feu"');
+}
 document.getElementById("st").innerHTML=H;
 
 /* Messagerie : [heure, "moi"|"elle", texte ou {img}, durée des trois points avant] */
@@ -135,8 +147,8 @@ function chat(t){let bas=0;msgs.forEach(m=>{const a=pr(t,m.t,m.t+.28);m.e.style.
 
 /* Feux d'artifice : fonction pure du temps */
 const rnd=s=>{const x=Math.sin(s*127.1+11.7)*43758.5453;return x-Math.floor(x)};
-function feu(cv,u){const g=cv.getContext("2d");g.clearRect(0,0,1080,1920);const C=["#FFC93C","#FF6B4A","#6F8BFF","#FFFFFF"];
-  for(let b=0;b<16;b++){const t0=b*.16-.2,a=(u-t0)/1.35;if(a<=0||a>=1)continue;const x=130+rnd(b+1)*820,y=170+rnd(b+40)*1450,R=300+rnd(b+80)*260;
+function feu(cv,u){const nb=+cv.dataset.feu||16;const g=cv.getContext("2d");g.clearRect(0,0,1080,1920);const C=["#FFC93C","#FF6B4A","#6F8BFF","#FFFFFF"];
+  for(let b=0;b<nb;b++){const t0=b*.16-.2,a=(u-t0)/1.35;if(a<=0||a>=1)continue;const x=130+rnd(b+1)*820,y=170+rnd(b+40)*1450,R=300+rnd(b+80)*260;
     for(let i=0;i<64;i++){const an=i/64*6.283+rnd(b*99+i)*.1,r=R*eOut(a)*(.55+.45*rnd(b*31+i)),px=x+Math.cos(an)*r,py=y+Math.sin(an)*r+150*a*a;
       g.globalAlpha=(1-a)*.95;g.strokeStyle=C[(b+(i%5?0:1))%4];g.lineWidth=11*(1-a*.6);g.lineCap="round";g.beginPath();g.moveTo(x+(px-x)*(.72+.2*a),y+(py-y)*(.72+.2*a));g.lineTo(px,py);g.stroke();}}
   g.globalAlpha=1;}
@@ -150,6 +162,7 @@ function render(t){SC.forEach(({e,s,f,k},n)=>{const on=t>=s-1e-6&&t<f-1e-6;e.sty
     e.querySelectorAll("[data-zoom]").forEach(x=>x.style.transform=`scale(${1.02+.09*u/(f-s)})`);
     e.querySelectorAll("[data-trait]").forEach(x=>{const q=eOut(pr(u,1,1.3));x.style.strokeDasharray=`${q} 2`;x.style.opacity=q>0&&x.dataset.trait==="1"?1:0});
     e.querySelectorAll("[data-feu]").forEach(x=>feu(x,u));
+    const an=e.querySelector("#an");if(an)an.style.transform=`translateY(${-360*eBack(pr(u,.35,.75))}px)`;
     const hm=e.querySelector("#hm");if(hm){const a=-54+54*eOut(pr(u,.2,2.4));hm.setAttribute("transform",`rotate(${a})`);e.querySelector("#hh").setAttribute("transform",`rotate(${a/12})`)}});
   if(fil)chat(t);}
 window.DUR=DUR;

@@ -15,8 +15,8 @@ def pluck(m, d=.5): t = T(d); f = hz(m); return sum(np.sin(2 * np.pi * f * h * t
 def bass(m, d): t = T(d); f = hz(m); return np.tanh(1.6 * np.sin(2 * np.pi * f * t) + .4 * np.sin(4 * np.pi * f * t)) * np.minimum(1, t * 200) * np.minimum(1, (d - t) * 60) * np.exp(-t * 2)
 def pad(ns, d): t = T(d); e = np.minimum(1, t * 6) * np.minimum(1, (d - t) * 6); return sum(np.sin(2 * np.pi * hz(m) * t) + .3 * np.sin(2 * np.pi * hz(m) * 2.003 * t) for m in ns) / len(ns) * e
 bpm, ch, doux = {"minuit": (120, [[57,60,64],[53,57,60],[60,64,67],[55,59,62]], 0), "decompte": (100, [[60,64,67],[57,60,64],[53,57,60],[55,59,62]], 0),
-  "resolutions": (112, [[60,64,67],[65,69,72],[57,60,64],[55,59,62]], 0), "maman": (86, [[62,65,69,72],[55,59,62,65],[60,64,67,71],[57,60,64,67]], 1)}[v]
-b = 60 / bpm; off = {"decompte": 1.8 % (2 * b)}.get(v, 0)
+  "resolutions": (112, [[60,64,67],[65,69,72],[57,60,64],[55,59,62]], 0), "voeux": (120, [[60,64,67],[67,71,74],[57,60,64],[53,57,60]], 0), "maman": (86, [[62,65,69,72],[55,59,62,65],[60,64,67,71],[57,60,64,67]], 1)}[v]
+b = 60 / bpm; off = {"decompte": 1.8 % (2 * b), "voeux": 2.1 - 2}.get(v, 0)
 for k in range(-2, int(dur / b) + 2):
     t = off + k * b; c = ch[(k // 4) % 4]
     if t >= -1e-9:
@@ -50,6 +50,7 @@ for t, s in ev:
 if v == "minuit": # tic-tac d'ouverture
     mus[:int(2.6 * SR)] *= .25
     for k in range(10): t = T(.04); put(fx, k * .26, np.sin(2 * np.pi * (1900 if k % 2 else 2500) * t) * np.exp(-t * 130), .6)
+if v == "voeux": mus[:int(2.1 * SR)] *= .15 # silence avant minuit
 x = mus * (.5 if doux else .6) + fx
 f = int(.7 * SR); x[-f:] *= np.linspace(1, 0, f); x = np.tanh(x * 1.1); x *= .89 / np.abs(x).max()
 w = wave.open(out, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype("<i2").tobytes()); w.close()

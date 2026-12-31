@@ -1,4 +1,4 @@
-# 4 vidéos TikTok « Nouvel an 2027 »
+# 5 vidéos TikTok « Nouvel an 2027 »
 
 1080 × 1920, 30 images/s, avec musique et bruitages originaux (aucun droit à payer).
 Marchent aussi en Reels et en Stories. Prix du site au 31 décembre 2026.
@@ -24,6 +24,13 @@ Envoie ça à ta mère. Ou pas. 🍗 2 friteuses sans huile 8 L : 109 €, livra
 
 Légende :
 La 5e, on y croit moyennement. C'est quoi la vôtre ? 😴 #resolutions #2027 #humour #maison #motivation
+
+## 5 · `foyo-nouvelan-voeux.mp4` (16 s) : le 1er janvier à 00 h 00
+
+Sans prix ni promotion : seulement des vœux.
+
+Légende :
+Foyo vous souhaite une bonne année 2027 🎆 Des siestes bien placées, du monde à table, et zéro vis en trop. #bonneannee #2027 #nouvelan #minuit #maison
 
 ## Modifier
 
