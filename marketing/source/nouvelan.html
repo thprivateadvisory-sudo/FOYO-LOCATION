@@ -1,0 +1,160 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<!-- 4 vidéos TikTok « Nouvel an 2027 » (1080 × 1920, 30 i/s). ?v=minuit | decompte | resolutions | maman
+     Rendu : node marketing/source/render-nouvelan.js <v>   (voir marketing/tiktok/nouvel-an/LISEZMOI.md)
+     Chaque .sc a data-s / data-e (secondes). Chaque élément animé a data-in (secondes depuis le début de sa scène),
+     data-fx (pop, zoom, slide, fade), data-out facultatif, data-son facultatif (bruitage). -->
+<style>
+@font-face{font-family:Sora;src:url(/fonts/sora.woff2) format("woff2");font-weight:100 800}
+@font-face{font-family:Jak;src:url(/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#101A2C}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Jak,"Noto Color Emoji",sans-serif;color:#101A2C}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.a{position:absolute}.l{left:70px;right:70px}.c{left:60px;right:60px;text-align:center}
+h1,.h{font:800 120px/1.04 Sora,"Noto Color Emoji";letter-spacing:-4px}
+.nuit{background:#101A2C;color:#fff}.creme{background:#FBF3E8}.rouge{background:#C2341B;color:#fff}.bleu{background:#183BCC;color:#fff}.jaune{background:#FFC93C;color:#101A2C}.blanc{background:#fff}
+.j{color:#FFC93C}.r{color:#C2341B}.b{color:#183BCC}
+.pill{display:inline-block;background:#FFC93C;color:#101A2C;font:800 84px/1 Sora;letter-spacing:-3px;padding:26px 40px;border-radius:999px;white-space:nowrap}
+.carte{background:#fff;border-radius:56px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.carte img{width:100%;height:100%;object-fit:cover}.carte.k img{object-fit:contain;padding:36px}
+canvas{position:absolute;inset:0}
+/* tarifs ce soir / demain */
+.tarif{display:flex;align-items:center;justify-content:space-between;border-radius:44px;padding:0 48px;height:180px;font:800 58px/1 Jak}
+.tarif b{font:800 132px/1 Sora;letter-spacing:-6px}
+/* liste de résolutions */
+.res{font:800 104px/1.05 Sora;letter-spacing:-4px;display:flex;gap:34px;align-items:flex-start}
+.case{flex:none;width:92px;height:92px;border:9px solid #101A2C;border-radius:22px;margin-top:6px;position:relative}
+.case svg{position:absolute;inset:-22px -30px 0 -4px;width:120px;height:110px}
+.gag{font:700 66px/1.2 Jak;color:#3C475C}
+/* messagerie */
+#chat{position:absolute;left:0;right:0;top:300px;height:1270px;overflow:hidden}
+#fil{position:absolute;left:44px;right:44px;top:0}
+.m{position:absolute;max-width:760px;border-radius:52px;padding:30px 42px;font:600 56px/1.25 Jak,"Noto Color Emoji";background:#E9EBF0}
+.m.moi{right:0;background:#183BCC;color:#fff}
+.m.ph{padding:0;overflow:hidden;width:560px;height:560px}.m.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pts{display:flex;gap:14px;padding:42px}.pts i{width:22px;height:22px;border-radius:50%;background:#8A90A0}
+</style></head><body><div id="st"></div>
+<script>
+const M="/img/meubles/",LOGO="/img/logo-foyo-h.webp";
+const v=new URLSearchParams(location.search).get("v")||"minuit";
+const sc=(s,e,cls,h,x="")=>`<div class="sc ${cls}" data-s="${s}" data-e="${e}" ${x}>${h}</div>`;
+/* el(classes, style, début, effet, contenu, attributs) */
+const el=(c,st,i,fx,h,x="")=>`<div class="a ${c}" style="${st}" data-in="${i}" data-fx="${fx}" ${x}>${h}</div>`;
+const fin=(s,e,h1,sous)=>sc(s,e,"blanc",
+  el("c","top:430px",.05,"pop",`<img src="${LOGO}" style="height:180px">`)+
+  el("c h","top:740px;font-size:104px",.3,"pop",h1)+
+  el("c","top:1080px;font:700 50px/1.4 Jak;color:#3C475C",.6,"pop",sous)+
+  el("c","top:1290px",.9,"pop",`<span class="pill" style="background:#183BCC;color:#fff;font-size:70px">chezfoyo.fr</span>`,'data-son="ding"')+
+  el("c","top:1465px;font:800 48px Jak;color:#183BCC",1.1,"pop","Lien en bio"),'data-son="choc"');
+let H="",DUR=0;
+
+if(v==="minuit"){ DUR=17;
+  const produit=(s,e,num,titre,img,nom,ce,de,pos)=>sc(s,e,"nuit",
+    `<div class="a" style="left:0;top:440px;width:1080px;height:760px;overflow:hidden"><img data-zoom src="${M+img}" style="width:100%;height:100%;object-fit:cover;object-position:${pos}"></div>`+
+    el("l h","top:160px;font-size:116px",.05,"pop",titre)+
+    el("l","top:1085px",.4,"pop",`<span style="display:inline-block;background:#fff;color:#101A2C;font:800 44px/1 Jak;padding:22px 32px;border-radius:999px">${nom}</span>`)+
+    el("tarif jaune","left:70px;width:860px;top:1225px",.8,"slide",`Ce soir <b>${ce}</b>`,'data-son="pop"')+
+    el("tarif rouge","left:70px;width:860px;top:1425px",1.7,"slide",`Demain <b>${de}</b>`,'data-son="choc"'),'data-son="woosh"');
+  H=sc(0,2.6,"nuit",
+    `<svg class="a" style="left:240px;top:860px" width="600" height="600" viewBox="-100 -100 200 200"><circle r="94" fill="#1B2840" stroke="#FFC93C" stroke-width="5"/>${[...Array(12)].map((_,i)=>`<rect x="-2" y="-84" width="4" height="${i%3?9:17}" rx="2" fill="#fff" transform="rotate(${i*30})"/>`).join("")}<rect id="hh" x="-4" y="-50" width="8" height="54" rx="4" fill="#fff"/><rect id="hm" x="-2.8" y="-74" width="5.6" height="78" rx="2.8" fill="#FFC93C"/><circle r="7" fill="#FFC93C"/></svg>`+
+    el("l h","top:230px;font-size:140px",-1,"fade",`Ce soir,<br>à minuit,`)+
+    el("l h j","top:550px;font-size:140px",.45,"pop","il se passe<br>2 choses."))
+  +sc(2.6,4.8,"nuit",`<canvas data-feu width="1080" height="1920"></canvas>`+
+    el("c h j","top:470px;font-size:300px",.05,"zoom","1.")+
+    el("c h","top:850px;font-size:140px",.3,"pop","On change<br>d’année."),'data-son="choc"')
+  +produit(4.8,8.7,2,`<span class="j">2.</span> Ce lit prend 50&nbsp;€.`,"lit-douceur-3.webp","Lit coffre Douceur 140 × 190","549&nbsp;€","599&nbsp;€","50% 85%")
+  +produit(8.7,12.2,2,`Et ce studio complet aussi.`,"canape-angle-oslo-2.webp","Pack Studio : 4 meubles, 1 commande","949&nbsp;€","999&nbsp;€","50% 80%")
+  +fin(12.2,17,`Ce soir 549&nbsp;€,<br><span class="r">demain 599&nbsp;€.</span>`,"Offre jusqu’à ce soir, minuit.<br>Livraison offerte.");
+}
+
+if(v==="decompte"){ DUR=19.8;
+  const N=[[10,"kilos de volant d’inertie",179,"velo-spinning-10kg-1","bleu"],[9,"% de pente, sans montagne",149,"tapis-marche-9-1","jaune"],
+    [8,"canettes au frais",79,"mini-frigo-1","rouge k"],[7,"tiroirs, zéro excuse",219,"coiffeuse-7-tiroirs-2","creme"],[6,"couverts, 8 une fois dépliée",259,"table-extensible-2","nuit"],
+    [5,"machines à café en 1",179,"machine-multi-capsules-2","jaune"],[4,"chaises, d’un coup",219,"chaises-nordik-2","bleu"],[3,"places, et un lit d’ami",359,"canape-clic-clac-sable-1","rouge k"],
+    [2,"friteuses, prix d’une seule",109,"friteuse-8l-duo-1","creme"],[1,"mètre d’écran",269,"tv-koorui-40-1","nuit k"]];
+  const T0=1.8,D=1.2;
+  H=sc(0,T0,"nuit",el("l h","top:420px;font-size:170px",-1,"fade","10, 9, 8…")+
+    el("l h j","top:660px;font-size:124px",.35,"pop","On a un produit pour chaque chiffre.")+
+    el("l","top:1130px;font:700 58px Jak;color:#C9CFDB",.8,"pop","Oui, on a vérifié."));
+  N.forEach(([n,t,p,im,c],i)=>{const s=T0+i*D,[bg,k]=c.split(" "),fonce=bg!=="jaune"&&bg!=="creme";
+    H+=sc(s,s+D,bg,
+      el("","left:56px;top:150px;font:800 520px/1 Sora;letter-spacing:-30px;"+(bg==="creme"?"color:#C2341B":fonce?"color:#FFC93C":""),0,"zoom",n,'data-son="choc"')+
+      el("","right:70px;top:380px",.22,"zoom",`<span class="pill" style="background:${fonce?"#fff":"#101A2C"};color:${fonce?"#101A2C":"#fff"}">${p}&nbsp;€</span>`)+
+      el("l","top:690px;font:800 64px/1.1 Jak",.1,"pop",t)+
+      el("carte "+(k||""),"left:70px;top:800px;width:800px;height:800px",.06,"slide",`<img src="${M+im}.webp">`));});
+  const z=T0+10*D;
+  H+=sc(z,z+2.5,"nuit",`<canvas data-feu width="1080" height="1920"></canvas>`+
+      el("c h j","top:360px;font-size:640px;letter-spacing:-20px",0,"zoom","0")+
+      el("c h","top:1050px;font-size:140px",.4,"pop","frais caché.")+
+      el("c","top:1230px;font:700 58px Jak;color:#C9CFDB",.8,"pop","Et la livraison est offerte."),'data-son="feu"')
+    +fin(z+2.5,DUR,`Bonne année<br><span class="b">2027.</span>`,"Tout pour chez vous,<br>livraison offerte.");
+}
+
+if(v==="resolutions"){ DUR=19;
+  const R=[["Faire 10&nbsp;000 pas","Au chaud.<br>Devant une série.","tapis-marche-9-1","149&nbsp;€","Tapis de marche",""],
+    ["Mieux manger","Deux friteuses sans huile.<br>Deux fois plus motivé.","friteuse-8l-duo-1","109&nbsp;€ les 2","Friteuses 8 L",""],
+    ["Faire les vitres","Enfin… lui.","robot-vitres-1","109&nbsp;€","Robot lave-vitres",""],
+    ["Voir plus d’amis","Et les coucher<br>quelque part.","canape-clic-clac-sable-1","359&nbsp;€","Clic-clac 3 places","k"],
+    ["Me coucher tôt","Bon. En 2028.","projecteur-cine-1","149&nbsp;€","Vidéoprojecteur","k"]];
+  const T0=1.8,D=2.7;
+  H=sc(0,T0,"jaune",el("l h","top:420px;font-size:150px",-1,"fade","Mes 5 résolutions 2027")+
+    el("l h","top:920px;font-size:92px;letter-spacing:-3px;color:#C2341B",.45,"pop","(réalistes, cette fois)"));
+  R.forEach(([t,g,im,p,nom,k],i)=>{const s=T0+i*D;
+    H+=sc(s,s+D,"creme",
+      el("l","top:190px;font:800 46px Jak;color:#5D6577",0,"fade",`${i+1} / 5`)+
+      el("l res","top:270px;font-size:88px",.05,"pop",`<span class="case"><svg viewBox="0 0 120 110"><path data-trait="${i<4?1:0}" d="M22 62 L48 88 L108 14" fill="none" stroke="#C2341B" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><span>${t}</span>`)+
+      el("carte "+k,"left:70px;top:430px;width:800px;height:800px",.25,"slide",`<img src="${M+im}.webp" ${i===0?'style="object-position:0 50%"':""}>`,'data-son="woosh"')+
+      el("","left:110px;top:1155px",.6,"zoom",`<span class="pill">${p}</span>`,'data-son="pop"')+
+      el("gag h","left:70px;right:120px;top:1320px;font:800 68px/1.12 Sora;letter-spacing:-2px;color:#101A2C",1,"pop",g,i<4?'data-son="coche"':'data-son="recu"'),'');});
+  H+=fin(T0+5*D,DUR,`Bonne année.<br><span class="b">On vous livre.</span>`,"Livraison offerte,<br>en 3 à 7 jours ouvrés.");
+}
+
+if(v==="maman"){ DUR=20.5; const F=16.6;
+  H=sc(0,F,"blanc",`<div id="chat"><div id="fil"></div></div>
+    <div class="a" style="left:0;right:0;top:0;height:300px;background:#F3F4F7;border-bottom:2px solid #DFE2E9"></div>
+    <div class="a" style="left:60px;top:150px;width:120px;height:120px;border-radius:50%;background:#FFC93C;font:800 60px/120px Sora;text-align:center">M</div>
+    <div class="a" style="left:210px;top:158px;font:800 56px Jak">Maman ❤️</div><div class="a" style="left:210px;top:228px;font:600 36px Jak;color:#5D6577">1er janvier 2027, 11:42</div>`)
+   +fin(F,DUR,`1 achetée<br><span class="r">= 1 offerte.</span>`,"2 friteuses sans huile 8 L : 109&nbsp;€<br>Livraison offerte");
+}
+document.getElementById("st").innerHTML=H;
+
+/* Messagerie : [heure, "moi"|"elle", texte ou {img}, durée des trois points avant] */
+const MSG=[[-.5,"moi","Bonne année maman 🎉"],[.7,"elle","Bonne année mon cœur. Tu manges bien au moins ?",.5],[2.5,"moi","J’ai fait un poulet rôti"],[3.4,"moi",{img:"friteuse-8l-duo-2.webp"}],
+  [5,"elle","TOI ???",.7],[6.3,"moi","Friteuse sans huile, maman"],[7.9,"elle","Et ça coûte combien ce truc",.8],[9.2,"moi","109 €. Les deux."],[10.6,"elle","COMMENT ÇA LES DEUX",.6],
+  [11.7,"moi","1 achetée = 1 offerte"],[13.3,"elle","Et la 2e, elle est pour qui ?",.7],[15,"elle","Je mets mon manteau 🧥",.8]];
+const fil=document.getElementById("fil");let msgs=[];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),pr=(t,a,b)=>clamp((t-a)/(b-a)),eOut=x=>1-Math.pow(1-x,3),eBack=x=>1+2.7*Math.pow(x-1,3)+1.7*Math.pow(x-1,2);
+function initChat(){if(!fil)return;let y=40;MSG.forEach(([t,q,c,d],i)=>{
+    const e=document.createElement("div");e.className="m "+(q==="moi"?"moi":"")+(c.img?" ph":"");e.innerHTML=c.img?`<img src="${M+c.img}">`:c;fil.appendChild(e);
+    let p=null;if(d){p=document.createElement("div");p.className="m pts";p.innerHTML="<i></i><i></i><i></i>";fil.appendChild(p)}
+    y+=i&&MSG[i-1][1]!==q?34:(i?12:0);e.style.top=y+"px";if(p)p.style.top=y+"px";const h=e.offsetHeight;msgs.push({t,d,e,p,y,h});y+=h;});}
+function chat(t){let bas=0;msgs.forEach(m=>{const a=pr(t,m.t,m.t+.28);m.e.style.opacity=a>0?1:0;m.e.style.transform=`scale(${.7+.3*eBack(a)})`;m.e.style.transformOrigin=m.e.classList.contains("moi")?"100% 100%":"0 100%";
+    if(m.p){const on=t>=m.t-m.d&&t<m.t;m.p.style.opacity=on?1:0;[...m.p.children].forEach((x,i)=>x.style.opacity=.35+.65*Math.max(0,Math.sin(t*9-i*.9)))}
+    const s=m.p?m.t-m.d:m.t;bas=Math.max(bas,0);const g=eOut(pr(t,s,s+.3)),b=m.y+(m.p&&t<m.t?106:m.h);if(g>0)bas=bas+(Math.max(b,bas)-bas)*g;});
+  fil.style.transform=`translateY(${-Math.max(0,bas+50-1270)}px)`;}
+
+/* Feux d'artifice : fonction pure du temps */
+const rnd=s=>{const x=Math.sin(s*127.1+11.7)*43758.5453;return x-Math.floor(x)};
+function feu(cv,u){const g=cv.getContext("2d");g.clearRect(0,0,1080,1920);const C=["#FFC93C","#FF6B4A","#6F8BFF","#FFFFFF"];
+  for(let b=0;b<16;b++){const t0=b*.16-.2,a=(u-t0)/1.35;if(a<=0||a>=1)continue;const x=130+rnd(b+1)*820,y=170+rnd(b+40)*1450,R=300+rnd(b+80)*260;
+    for(let i=0;i<64;i++){const an=i/64*6.283+rnd(b*99+i)*.1,r=R*eOut(a)*(.55+.45*rnd(b*31+i)),px=x+Math.cos(an)*r,py=y+Math.sin(an)*r+150*a*a;
+      g.globalAlpha=(1-a)*.95;g.strokeStyle=C[(b+(i%5?0:1))%4];g.lineWidth=11*(1-a*.6);g.lineCap="round";g.beginPath();g.moveTo(x+(px-x)*(.72+.2*a),y+(py-y)*(.72+.2*a));g.lineTo(px,py);g.stroke();}}
+  g.globalAlpha=1;}
+
+const SC=[...document.querySelectorAll(".sc")].map(e=>({e,s:+e.dataset.s,f:+e.dataset.e,k:[...e.querySelectorAll("[data-in]")]}));
+function render(t){SC.forEach(({e,s,f,k},n)=>{const on=t>=s-1e-6&&t<f-1e-6;e.style.visibility=on?"visible":"hidden";if(!on)return;const u=t-s;
+    e.style.transform=n&&v!=="decompte"?`translateY(${(1-eOut(pr(u,0,.22)))*170}px)`:"none";
+    k.forEach(x=>{const i=+x.dataset.in,p=pr(u,i,i+.34),fx=x.dataset.fx;
+      x.style.opacity=fx==="fade"?p:clamp(p*4);
+      x.style.transform=fx==="pop"?`translateY(${(1-eOut(p))*60}px)`:fx==="zoom"?`scale(${1.7-.7*eBack(p)})`:fx==="slide"?`translateY(${(1-eOut(p))*130}px) scale(${.94+.06*eOut(p)})`:"none";});
+    e.querySelectorAll("[data-zoom]").forEach(x=>x.style.transform=`scale(${1.02+.09*u/(f-s)})`);
+    e.querySelectorAll("[data-trait]").forEach(x=>{const q=eOut(pr(u,1,1.3));x.style.strokeDasharray=`${q} 2`;x.style.opacity=q>0&&x.dataset.trait==="1"?1:0});
+    e.querySelectorAll("[data-feu]").forEach(x=>feu(x,u));
+    const hm=e.querySelector("#hm");if(hm){const a=-54+54*eOut(pr(u,.2,2.4));hm.setAttribute("transform",`rotate(${a})`);e.querySelector("#hh").setAttribute("transform",`rotate(${a/12})`)}});
+  if(fil)chat(t);}
+window.DUR=DUR;
+window.ready=Promise.all([...document.images].map(i=>i.decode())).then(()=>Promise.all(["800 90px Sora","700 50px Jak","600 50px Jak","800 50px Jak"].map(f=>document.fonts.load(f)))).then(initChat);
+/* Repères sonores, lus par le rendu */
+window.SONS=()=>{const L=[];SC.forEach(({e,s,k})=>{if(e.dataset.son)L.push([s,e.dataset.son]);k.forEach(x=>x.dataset.son&&L.push([s+ +x.dataset.in,x.dataset.son]))});
+  if(fil)MSG.forEach(m=>m[0]>0&&L.push([m[0],m[1]==="moi"?"envoi":"recu"]));return L.sort((a,b)=>a[0]-b[0])};
+</script></body></html>
