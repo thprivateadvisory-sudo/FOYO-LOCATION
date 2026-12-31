@@ -191,3 +191,21 @@ Livraison offerte, paiement en 3 ou 4 fois, sans code promo.
 **Description** : Fin le 31 décembre à minuit
 **Bouton** : Acheter
 **Lien** : https://chezfoyo.fr/meubles/lit-douceur/?utm_source=facebook&utm_medium=paid&utm_campaign=50-offerts-derniers-jours
+
+---
+
+# Bonne année 2027 · à publier le 1er janvier
+
+Visuel : `foyo-facebook-12.jpg` (modifiable dans `marketing/source/facebook-voeux.html`). Publication de vœux, sans promotion.
+
+Foyo vous souhaite une bonne année 2027 ! 🎆
+
+On vous souhaite des siestes bien placées, du monde à table et zéro vis en trop à la fin du montage.
+
+Merci à celles et ceux qui nous ont ouvert leur porte en 2026. Et à ceux qui hésitent encore : on ne bouge pas, on est bien installés. 🛋️
+
+Et vous, qu'est-ce qu'on vous souhaite pour chez vous cette année ? 👇
+
+👉 chezfoyo.fr
+
+#BonneAnnée #2027 #Foyo #Maison #Déco
